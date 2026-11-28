@@ -4,8 +4,9 @@ Each `## TK-n` section below is posted verbatim as that issue's description. Sha
 
 - **Repo:** `/Users/nvmmonsalud/Projects/hackathon/c0mpiled-15/6-tekigo` (`main`). You work in your own
   `git_worktree`. Read `README.md`, `docs/ARCHITECTURE.md` and `CLAIMS.md` first.
-- **Python 3.9+, stdlib only**, except `openpyxl` (already installed) inside `tools/`. No new dependencies
-  without saying why in your done comment.
+- **Python 3.9+, stdlib only**, except `openpyxl` inside `tools/`. No new dependencies without saying why in your
+  done comment. `openpyxl` is installed in the USER site (`~/Library/Python/3.9/...`), so it disappears under an
+  empty `HOME`; any test that needs it must `skipUnless` it is importable. Read `data/spec/*.json`, not the xlsx.
 - **Offline:** tests must pass with no network and an empty `HOME` (`HOME=$(mktemp -d) python3 -m unittest`).
   Never call a model API from code or tests.
 - **Never edit `data/raw/`.** `data/spec/*.json` is regenerated only by `tools/extract_spec.py`.
