@@ -1,0 +1,3224 @@
+{
+ "from": "v1.0",
+ "to": "v1.1",
+ "from_sha256": "bfe589d3e5eecd4a900299b509a63f14ad64259b8bf87aee1d44b80bd908e851",
+ "to_sha256": "73f264fa9fbbe701a2cdf7732406bd66079ae0bb5d6e9720c0b0c521a9ed2511",
+ "summary": {
+  "from_count": 329,
+  "to_count": 386,
+  "added": 57,
+  "removed": 0,
+  "renumbered": 0,
+  "text_changed": 49,
+  "class_changed": 329,
+  "unchanged": 0
+ },
+ "added": [
+  "0270330",
+  "0270331",
+  "0270332",
+  "0270333",
+  "0270334",
+  "0270335",
+  "0270336",
+  "0270337",
+  "0270338",
+  "0270339",
+  "0270340",
+  "0270341",
+  "0270342",
+  "0270343",
+  "0270344",
+  "0270345",
+  "0270346",
+  "0270347",
+  "0270348",
+  "0270349",
+  "0270350",
+  "0270351",
+  "0270352",
+  "0270353",
+  "0270354",
+  "0270355",
+  "0270356",
+  "0270357",
+  "0270358",
+  "0270359",
+  "0270360",
+  "0270361",
+  "0270362",
+  "0270363",
+  "0270364",
+  "0270365",
+  "0270366",
+  "0270367",
+  "0270368",
+  "0270369",
+  "0270370",
+  "0270371",
+  "0270372",
+  "0270373",
+  "0270374",
+  "0270375",
+  "0270376",
+  "0270377",
+  "0270378",
+  "0270379",
+  "0270380",
+  "0270381",
+  "0270382",
+  "0270383",
+  "0270384",
+  "0270385",
+  "0270386"
+ ],
+ "removed": [],
+ "renumbered": [],
+ "text_changed": [
+  "0270005",
+  "0270008",
+  "0270012",
+  "0270026",
+  "0270029",
+  "0270032",
+  "0270033",
+  "0270034",
+  "0270042",
+  "0270047",
+  "0270055",
+  "0270059",
+  "0270073",
+  "0270074",
+  "0270077",
+  "0270083",
+  "0270089",
+  "0270100",
+  "0270113",
+  "0270166",
+  "0270180",
+  "0270196",
+  "0270200",
+  "0270203",
+  "0270207",
+  "0270210",
+  "0270211",
+  "0270219",
+  "0270222",
+  "0270223",
+  "0270231",
+  "0270235",
+  "0270244",
+  "0270246",
+  "0270254",
+  "0270256",
+  "0270261",
+  "0270264",
+  "0270268",
+  "0270273",
+  "0270288",
+  "0270292",
+  "0270299",
+  "0270309",
+  "0270311",
+  "0270313",
+  "0270316",
+  "0270322",
+  "0270327"
+ ],
+ "class_changed": [
+  {
+   "id": "0270001",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270002",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270003",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270004",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270005",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270006",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270007",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270008",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270009",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270010",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270011",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270012",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270013",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270014",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270015",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270016",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270017",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270018",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270019",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270020",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270021",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270022",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270023",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270024",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270025",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270026",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270027",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270028",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270029",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ],
+    "designated_city": [
+     "required",
+     "optional"
+    ],
+    "core_city": [
+     "required",
+     "optional"
+    ],
+    "general": [
+     "required",
+     "optional"
+    ]
+   }
+  },
+  {
+   "id": "0270030",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270031",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270032",
+   "changes": {
+    "prefecture": [
+     "raw:ambiguous",
+     "na"
+    ],
+    "designated_city": [
+     "raw:ambiguous",
+     "required"
+    ],
+    "core_city": [
+     "raw:ambiguous",
+     "required"
+    ],
+    "general": [
+     "raw:ambiguous",
+     "required"
+    ]
+   }
+  },
+  {
+   "id": "0270033",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ],
+    "designated_city": [
+     "optional",
+     "required"
+    ],
+    "core_city": [
+     "optional",
+     "required"
+    ],
+    "general": [
+     "optional",
+     "required"
+    ]
+   }
+  },
+  {
+   "id": "0270034",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270035",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270036",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270037",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270038",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270039",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270040",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270041",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270042",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270043",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270044",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270045",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270046",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270047",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270048",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270049",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270050",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270051",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270052",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270053",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270054",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270055",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270056",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270057",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270058",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270059",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270060",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270061",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270062",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270063",
+   "changes": {
+    "prefecture": [
+     "forbidden",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270064",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270065",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270066",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270067",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270068",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270069",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270070",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270071",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270072",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270073",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270074",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270075",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270076",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270077",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270078",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270079",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270080",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270081",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270082",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270083",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270084",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ],
+    "designated_city": [
+     "required",
+     "optional"
+    ],
+    "core_city": [
+     "required",
+     "optional"
+    ],
+    "general": [
+     "required",
+     "optional"
+    ]
+   }
+  },
+  {
+   "id": "0270085",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270086",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270087",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270088",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270089",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270090",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270091",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270092",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270093",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270094",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270095",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270096",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270097",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270098",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270099",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270100",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270101",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270102",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270103",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270104",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270105",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270106",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270107",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270108",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270109",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270110",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270111",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270112",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270113",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270114",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270115",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270116",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270117",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270118",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270119",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270120",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270121",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270122",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270123",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ],
+    "designated_city": [
+     "required",
+     "optional"
+    ],
+    "core_city": [
+     "required",
+     "optional"
+    ],
+    "general": [
+     "required",
+     "optional"
+    ]
+   }
+  },
+  {
+   "id": "0270124",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270125",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270126",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270127",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270128",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270129",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270130",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270131",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270132",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270133",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270134",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270135",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270136",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270137",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270138",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270139",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270140",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270141",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270142",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270143",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270144",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270145",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270146",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270147",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270148",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270149",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270150",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270151",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270152",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270153",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270154",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270155",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270156",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270157",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ],
+    "designated_city": [
+     "required",
+     "optional"
+    ],
+    "core_city": [
+     "required",
+     "optional"
+    ],
+    "general": [
+     "required",
+     "optional"
+    ]
+   }
+  },
+  {
+   "id": "0270158",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270159",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270160",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270161",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ],
+    "designated_city": [
+     "required",
+     "optional"
+    ],
+    "core_city": [
+     "required",
+     "optional"
+    ],
+    "general": [
+     "required",
+     "optional"
+    ]
+   }
+  },
+  {
+   "id": "0270162",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270163",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270164",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270165",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270166",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270167",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270168",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270169",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270170",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270171",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270172",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270173",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270174",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270175",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270176",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270177",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270178",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270179",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270180",
+   "changes": {
+    "prefecture": [
+     "raw:ambiguous",
+     "na"
+    ],
+    "designated_city": [
+     "raw:ambiguous",
+     "optional"
+    ],
+    "core_city": [
+     "raw:ambiguous",
+     "optional"
+    ],
+    "general": [
+     "raw:ambiguous",
+     "optional"
+    ]
+   }
+  },
+  {
+   "id": "0270181",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270182",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270183",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270184",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270185",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270186",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270187",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270188",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270189",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270190",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270191",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270192",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270193",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270194",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270195",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270196",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270197",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270198",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270199",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270200",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270201",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270202",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270203",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270204",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270205",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270206",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270207",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270208",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270209",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270210",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270211",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270212",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270213",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270214",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270215",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270216",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270217",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270218",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270219",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270220",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270221",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270222",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270223",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270224",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270225",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270226",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ],
+    "designated_city": [
+     "required",
+     "optional"
+    ],
+    "core_city": [
+     "required",
+     "optional"
+    ],
+    "general": [
+     "required",
+     "optional"
+    ]
+   }
+  },
+  {
+   "id": "0270227",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270228",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270229",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270230",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270231",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270232",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270233",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270234",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270235",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270236",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270237",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270238",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270239",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270240",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270241",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270242",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270243",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270244",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270245",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270246",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270247",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270248",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270249",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270250",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270251",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270252",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270253",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270254",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270255",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270256",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270257",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270258",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270259",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270260",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270261",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270262",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270263",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270264",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270265",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270266",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270267",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270268",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270269",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270270",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270271",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270272",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270273",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270274",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270275",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270276",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270277",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270278",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270279",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270280",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270281",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270282",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270283",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270284",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270285",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270286",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270287",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270288",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270289",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270290",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270291",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270292",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270293",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270294",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270295",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270296",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270297",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270298",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270299",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270300",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270301",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270302",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270303",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270304",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270305",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270306",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270307",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270308",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270309",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270310",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270311",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ],
+    "designated_city": [
+     "required",
+     "optional"
+    ],
+    "core_city": [
+     "required",
+     "optional"
+    ],
+    "general": [
+     "required",
+     "optional"
+    ]
+   }
+  },
+  {
+   "id": "0270312",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270313",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270314",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270315",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270316",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270317",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270318",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270319",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270320",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270321",
+   "changes": {
+    "prefecture": [
+     "raw:ambiguous",
+     "na"
+    ],
+    "designated_city": [
+     "raw:ambiguous",
+     "na"
+    ],
+    "core_city": [
+     "raw:ambiguous",
+     "na"
+    ],
+    "general": [
+     "raw:ambiguous",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270322",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270323",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270324",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270325",
+   "changes": {
+    "prefecture": [
+     "optional",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270326",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270327",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270328",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  },
+  {
+   "id": "0270329",
+   "changes": {
+    "prefecture": [
+     "required",
+     "na"
+    ]
+   }
+  }
+ ],
+ "unchanged": []
+}
