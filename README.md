@@ -47,4 +47,4 @@ what existed. Tag `pre-event` marks the last commit before Dec 5.
 
 More: [`docs/ONE-PAGER.md`](docs/ONE-PAGER.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) ·
 [`docs/TIMELINE.md`](docs/TIMELINE.md) · [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) ·
-[`docs/JUDGE-QA.md`](docs/JUDGE-QA.md) · [`CLAIMS.md`](CLAIMS.md) · [`specs/LANES.md`](specs/LANES.md)
+[`docs/JUDGE-QA.md`](docs/JUDGE-QA.md) · [`CLAIMS.md`](CLAIMS.md) · [`specs/LANES.md`](specs/LANES.md) · [`docs/PAPERCLIP.md`](docs/PAPERCLIP.md)
