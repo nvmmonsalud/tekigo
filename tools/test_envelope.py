@@ -172,6 +172,8 @@ class ContractDoc(unittest.TestCase):
                        "却下", "取下げ", "out of scope", "0270203", "0270204", "0270396", "0290008", "0290011",
                        "999999", "SYN-OP-01", "Synthetic", "tools/make_applications.py"):
             self.assertIn(needle, t)
+        for x in load(SPEC / "shinsei_kanri.json")["items"]:                 # the reading-aid table cannot drift
+            self.assertIn(f"| `{x['id']}` | {x['name']} | {x['type_raw']} | {x['length']} | {x['output_condition']} |", t)
 
 
 class FactoryNote(unittest.TestCase):

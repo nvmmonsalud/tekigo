@@ -1,0 +1,62 @@
+{
+ "kind": "tekigo.intake.application",
+ "version": 1,
+ "generator": "tools/make_applications.py",
+ "contract": "docs/contracts/SHINSEI-ENVELOPE.md",
+ "case": "I17",
+ "why": "extra documents are ignored",
+ "request": {
+  "shinsei": {
+   "市区町村コード": "999999",
+   "受付番号": "SYN202410150017",
+   "最新フラグ": "1",
+   "手続コード": "SYN-027-NINTEISEIKYU",
+   "手続名称": "児童手当等の受給資格及び児童手当の額についての認定請求",
+   "手続名称通称": "児童手当の認定請求",
+   "宛名番号": "SYN000000000017",
+   "形式審査年月日": "2024-10-15",
+   "形式審査時刻": "09:00:00",
+   "削除フラグ": "0",
+   "操作者ID": "SYN-OP-01",
+   "操作年月日": "2024-10-15",
+   "操作時刻": "09:00:00"
+  },
+  "application": {
+   "household": {
+    "id": "I17",
+    "children": [
+     {
+      "id": "c1",
+      "birth_date": "2017-05-10"
+     }
+    ],
+    "income": {
+     "2020": 3000000,
+     "2021": 3000000,
+     "2022": 3000000,
+     "2023": 3000000,
+     "2024": 3000000,
+     "2025": 3000000,
+     "2026": 3000000
+    },
+    "dependents": 1,
+    "elderly_dependents": 0,
+    "claimant": {
+     "employee": true,
+     "jan1_resident_here": {}
+    }
+   },
+   "submitted": [
+    "ninteiseikyusho",
+    "health_insurance_proof",
+    "bank_account"
+   ]
+  }
+ },
+ "expected": {
+  "status": "accept",
+  "missing": [],
+  "shinsei_status": "完了",
+  "jichitai_comment": ""
+ }
+}

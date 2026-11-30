@@ -84,6 +84,16 @@ CITATION_RULE = (
     "route and handler must map to a ◎/○ ID of this work item; anything else, and any ID on the must-NOT list, is "
     "FORBIDDEN_PRESENT (whitelist rule, 基本方針 §5.1.4).")
 
+# TK-2c: the work item that receives the 申請管理 hand-off points at the envelope contract. The citation rule is unchanged.
+CONTRACT_NOTES = {
+    "027-1.1": {"doc": "docs/contracts/SHINSEI-ENVELOPE.md", "schema": "data/spec/shinsei_envelope.schema.json",
+                "samples": "data/fixtures/applications/",
+                "note": "Input is the 申請管理 envelope `{shinsei, application}` (official item names, synthetic values); "
+                        "output is the `check_application` result plus `shinsei_status` (完了 | 要再申請) and "
+                        "`jichitai_comment`. On 要再申請, register the 返戻・保留 (0270203) with the missing document "
+                        "types and print this work item's 返戻・保留 notice."},
+}
+
 
 class FactoryError(ValueError):
     """Bad input to the factory driver (not a contract violation of a frozen type)."""
@@ -276,6 +286,8 @@ def _finish(item, inp, ctx, mode, extra=None):
     item["law_params"] = inp.law_block(names)
     if extra:
         item.update(extra)
+    if item["key"] in CONTRACT_NOTES:
+        item["contract"] = dict(CONTRACT_NOTES[item["key"]])
     item["sha256"] = sha256_json(item)
     item["issue"] = {"title": issue_title(item, ctx, mode), "description": issue_description(item, ctx, mode)}
     return item
@@ -503,6 +515,10 @@ def issue_description(item, ctx, mode):
             for e in law_ids:
                 L.append(f"- `{e['id']}`: " + (", ".join(f"`{m}`" for m in e["mutants"]) or "no named mutant yet"))
             L.append("")
+    if item.get("contract"):
+        c = item["contract"]
+        L += ["### Input/output contract", "", f"{c['note']} Contract: `{c['doc']}`; schema: `{c['schema']}`; "
+              f"samples: `{c['samples']}`.", ""]
     L += ["### Must NOT implement", ""]
     for m in ctx["must_not"]:
         txt = (m["text"] or "").splitlines()[0] if m["text"] else ""

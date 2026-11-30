@@ -31,3 +31,20 @@ SHA256: `85d9677d00685255cd217e1852456d66c07988df4352812054a5acf83d77d1dc`
 cell C4: 2026-08-31 (release date; not a blanket requirement effective date).
 The original download is unchanged. The rehearsal-only extraction adapter, continuation-row and
 municipality limits, and the ten-ID intake slice are documented in `docs/REHEARSAL.md`.
+
+## 共通機能 029 申請管理 (TK-2c, the intake checker's front door)
+
+Official page: デジタル庁, 地方公共団体の基幹業務システムの共通機能に関する標準仕様書,
+https://www.digital.go.jp/policies/local_governments/common-feature-specification . Both files were downloaded by the
+board (2026-11-30) into the sandbox inputs, then copied byte-for-byte here. The upstream file names below are the ones
+the page links. Checksums: `SHA256SUMS`.
+
+| Local file | Upstream file | Version | Published | Sheets read |
+|---|---|---|---|---|
+| `kyoutsuu_kinou_v2.8.xlsx` | `20260930_policies_local_governments_common_05.xlsx` | 共通機能 機能要件 第2.8版 | 2026-09-30 (改定履歴シート 改定日 for 第2.8版, Excel serial 46295) | `共通機能` (rows 0290001–0290030), `改定履歴シート` |
+| `shinsei_kanri_koumoku_v1.3.xlsx` | `20260930_policies_local_governments_common_06.xlsx` | 申請管理 項目定義書 第1.3版 | 2026-09-30 (upstream date prefix; the workbook has no revision sheet) | `項目定義書（申請管理）` (029-00001…00014), `グループ構成表` |
+
+`tools/extract_common.py` (stdlib only) turns them into `data/spec/shinsei_kanri.json`. The 029 rows carry 適合基準日
+2026-04-01 (Excel serial 46113). The 項目定義書's サンプル値 column holds real-looking codes (for example 市区町村コード
+`131016`). They are kept verbatim in the extracted JSON as part of the official text, and they never reach a synthetic
+application (`tools/test_envelope.py`).
