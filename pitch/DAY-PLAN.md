@@ -1,0 +1,70 @@
+# Dec 5 day plan (14:30 → 19:45 JST), team of 2
+
+**Deliverable:** a 90 s video (`docs/DEMO-SCRIPT.md`) + the GitHub URL. Portal closes **19:45**; we submit by
+**19:40**. Freeze at **19:00**: after that, no code, only video and submission.
+
+- **A = driver** (board seat in Paperclip): runs commands, merges lanes, owns the repo and CLAIMS.
+- **B = capture + voice:** owns the screen recordings, the edit and the voice-over, and checks every chip.
+
+Times in this file are plan times, not claims. Every number that goes on screen comes from `CLAIMS.md`
+(Day rows filled from the Day artifacts at 18:30–18:45).
+
+## Day flow
+
+`factory plan` (v1.1) → Paperclip lanes build the intake checker in `jidou-kit/` → `prove` →
+`factory revise v1.1→v2.0` → `prove --mark-stale` (the STALE card) → lanes fix the affected IDs →
+`prove --since v1.1` → card.
+
+```bash
+KEY=~/.tekigo/operator.key          # once: mkdir -p ~/.tekigo && head -c 32 /dev/urandom > $KEY (never inside jidou-kit/)
+./run.sh factory plan --spec v1.1 --slice data/spec/slice.json --municipality general          # -> factory/plan.json
+./run.sh prove --spec v1.1 --sut jidou-kit --reuse-key-file $KEY --out /tmp/v11.json
+cp /tmp/v11.json app/web/fixtures/verdict-latest.json && ./run.sh serve --port 8766            # card: "latest"
+./run.sh factory revise --from v1.1 --to v2.0                                                  # -> factory/revise_v1.1_v2.0.json
+./run.sh prove --spec v2.0 --sut jidou-kit --previous /tmp/v11.json --since v1.1 --mark-stale \
+  --reuse-key-file $KEY --out app/web/fixtures/verdict-latest.json                             # STALE card, no tests run
+./run.sh prove --spec v2.0 --sut jidou-kit --previous /tmp/v11.json --since v1.1 \
+  --reuse-key-file $KEY --out app/web/fixtures/verdict-latest.json                             # after the fixes
+```
+
+Prove-time gotchas, checked on the toy on 2026-11-30: `0270410` (the 確認書) is **× forbidden in v1.1**, so the
+v1.1 build must not implement it (it becomes ◎ in v2.0); `0270063` is on every work item's must-NOT list.
+
+## Before Dec 5 (board, by Dec 4)
+
+- [ ] `factory/recorded/` holds at least one recorded builder layer (it is **empty** on 2026-11-30). Without it the
+      17:00 "replay builder" fallback has nothing to replay, and the fallback becomes the recorded toy card.
+- [ ] `pre-event` tag on the last pre-event commit; fresh clone → `./run.sh selftest` green.
+- [ ] `pitch/fallback/` opens on the stage laptop (VP9 webm plays; PNGs open offline).
+- [ ] The デジタル庁 table screenshot (0:00 beat) is on disk, not a live web page.
+
+## Minute by minute
+
+| Time | A (driver) | B (capture + voice) | Cutoff → fallback |
+|---|---|---|---|
+| 14:30 | `git pull`; `HOME=$(mktemp -d) python3 -m unittest -q` green; `python3 -m app.web.make_fixtures --check` | Start screen recorder test (1280×800); open xlsx + Paperclip board | Suite red → stop; fix or revert to `main` before anything else |
+| 14:35 | `factory plan --spec v1.1 …`; `plan --check` | Record the xlsx 機能ID column (0:30 beat background) | Plan fails → use the committed `factory/plan.json` (pinned by tests) |
+| 14:45 | Post the plan's issues to Paperclip; assign builder lanes (Claude concurrency limit: `docs/PAPERCLIP.md`) | Record the board with the issues appearing | Posting fails → assign the work items by hand from `plan.json` |
+| 15:00 | Lanes build; A answers lane questions, reviews each done comment | Card QA on fixtures (`./run.sh serve`); draft voice lines for 0:00–0:42 | — |
+| 16:00 | First merge into `main`; `prove --spec v1.1` on what's merged | Record one lane's diff showing `# 機能ID:` on code + test | No merge by 16:15 → A builds the intake IDs (`0270203`, `0270204`) by hand in the next 45 min |
+| 16:30 | Merge remaining lanes; re-`prove`; publish `verdict-latest.json` | Record the product beat (0:08–0:30) on the built checker | **17:00: no merged build → `./run.sh factory replay --from factory/recorded/ …` + prove; chip `mock` over the replayed parts. If `factory/recorded/` is empty: use the `recorded-toy` card, chip `recorded`, and cut the product beat** |
+| 17:00 | `prove --spec v1.1` final → copy to `/tmp/v11.json`; screenshot the card | Record the card beat (PROVEN filter, `0270201` evidence row) | Prover infra error (UNVERIFIED) → re-run once; else show it as is, no retouching |
+| 17:15 | `factory revise --from v1.1 --to v2.0`; `prove --mark-stale` → STALE card | Record `./run.sh diff v1.1 v2.0` + the STALE card (`0270201`, `0270284`) | — |
+| 17:30 | Post the revise work items; lanes fix only those IDs (`0270284` → `not_adopted` with its reason) | Write the 0:58–1:24 voice lines | — |
+| 18:15 | Merge fixes; `prove --spec v2.0 --since v1.1`; note wall time from 17:15 for `_M_` | Record the re-proved card | **18:30: no revision run → show the diff + the `--mark-stale` STALE card only; cut the 1:14 beat and use the F8 line** |
+| 18:30 | Fill the CLAIMS Day row (`_N_`, `_P_`, `_M_`, cost) from the verdict + timing; README "Built on Dec 5" | Edit: assemble 0:00–1:30; chips visible | Any Day number not measured → its beat is cut, never estimated |
+| 18:45 | Secret scan (`git grep -nE 'sk-|BEGIN .*KEY|PAPERCLIP_'`); make the repo public | Record the voice-over | Voice not done by 18:55 → captions only |
+| **19:00** | **Freeze.** Last commit pushed; note the head sha | Export the video | Video not exported by 19:15 → `pitch/fallback/card-walkthrough.webm` + the 0:00 table + voice-over, chips stated as `recorded` |
+| 19:15 | Open the repo URL in a private window: README renders, `pitch/` visible | Watch the export once end to end with the never-say list | A never-say slip → re-record that line only, or cut it |
+| 19:30 | Fill the submission form; paste the URL | Upload the video | Upload slow → start it now, don't wait for the form |
+| **19:40** | **Submitted.** Screenshot the confirmation | — | Portal down → email organizers with URL + video link at 19:40 |
+| 19:45 | Deadline | — | — |
+
+## Never say
+
+- **"6 removals"**: the audited count is **3** unlogged removals plus the `0270311` log/body contradiction.
+- **"Certified" or "guaranteed conformant"**: it's evidence for the people who certify; the prover says "not
+  certification or an OS sandbox".
+- **"Nobody else does this"**: say "no product found".
+- **Any number not in `CLAIMS.md`**, including Day numbers that weren't measured. No "about", no "roughly".
+- **"Live" over a recorded card**: check the chip. `recorded` = an earlier prover run; `mock` = fixture or replay.
