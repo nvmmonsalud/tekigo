@@ -64,6 +64,24 @@ class CommittedSpecPins(unittest.TestCase):
             self.assertEqual(json.loads(out.read_text())["summary"]["added"], 65)
 
 
+class SlicePins(unittest.TestCase):
+    """The Dec 5 demo slice (intake checker) is regenerated, never hand-edited."""
+
+    def test_committed_slice_matches_generator(self):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "make_slice.py"), "--check"], capture_output=True)
+        self.assertEqual(r.returncode, 0, "data/spec/slice.json is stale: run python3 tools/make_slice.py")
+
+    def test_slice_shape(self):
+        s = json.loads((SPEC / "slice.json").read_text(encoding="utf-8"))
+        self.assertEqual((s["count"], s["counts"]), (71, {"build": 63, "forbidden": 1, "audit": 7}))
+        by = {x["id"]: x for x in s["items"]}
+        for i in ("0270199", "0270201", "0270203", "0270217", "0270396", "0270410"):
+            self.assertEqual(by[i]["role"], "build", i)
+        self.assertEqual(by["0270063"]["role"], "forbidden")
+        self.assertEqual(by["0270410"]["law_params"], ["third_child_sibling_rule", "required_documents"])
+        self.assertEqual(by["0270396"]["diff"], "added")  # the 返戻・保留 notice is new in v2.0
+
+
 @unittest.skipUnless(HAVE_OPENPYXL, "openpyxl not importable (expected under an empty HOME)")
 class ReExtractionPins(unittest.TestCase):
     def test_committed_json_matches_regeneration(self):
