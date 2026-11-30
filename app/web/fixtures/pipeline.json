@@ -1,0 +1,274 @@
+{
+ "kind": "tekigo.web.pipeline",
+ "version": 1,
+ "generator": "app/web/make_fixtures.py",
+ "inputs": {
+  "diff": {
+   "path": "data/spec/diff_v1.1_v2.0.json",
+   "sha256": "46446f59a2b98395be2c520ddc85245596414224ac35662bc1ef6333b11972d4"
+  },
+  "plan": {
+   "path": "factory/plan.json",
+   "sha256": "303694955809fbb7d70bb9e2fd8d8bf54087a6cc6d67a863b38bed303233fdd0"
+  },
+  "revise": {
+   "path": "factory/revise_v1.1_v2.0.json",
+   "sha256": "f079ae2f4a20edb011da97d33890d396de82efff4d52196255881f5a263c5d11"
+  },
+  "slice": {
+   "path": "data/spec/slice.json",
+   "sha256": "e304849514b4f14bfbed712d33c4aad50c587bedbea7797647e00e7fde38d6f5"
+  },
+  "sums": {
+   "path": "data/raw/SHA256SUMS",
+   "sha256": "bae07fc80dd5729aa2ae08ca26b12842e12a2b8d9e924cc0d3e88b8c1a657195"
+  },
+  "v1.1": {
+   "path": "data/spec/v1.1.json",
+   "sha256": "723f75d94be89a283ec06d1cda53a5f62b7eb9464e30aee457774b2e17be0f13"
+  },
+  "v2.0": {
+   "path": "data/spec/v2.0.json",
+   "sha256": "7d5673cf8107f1d86003f547d38c88fc6eacdb603deb6083af4219dd4dccb0bb"
+  }
+ },
+ "spec": {
+  "from": {
+   "version": "v1.1",
+   "title": "児童手当システム_機能要件（第1.1版）",
+   "file": "jidouteate_kinou_v1.1.xlsx",
+   "sha256": "73f264fa9fbbe701a2cdf7732406bd66079ae0bb5d6e9720c0b0c521a9ed2511",
+   "sha256_short": "73f264fa9fbb",
+   "rows": 386,
+   "struck": 3,
+   "live": 383
+  },
+  "to": {
+   "version": "v2.0",
+   "title": "児童手当システム_機能要件（第2.0版案）",
+   "file": "jidouteate_kinou_v2.0.xlsx",
+   "sha256": "732271189c8be1831d502c85780c5d5075ad064560370727437e131a01cea06e",
+   "sha256_short": "732271189c8b",
+   "rows": 406,
+   "struck": 0,
+   "live": 406
+  },
+  "struck_ids": [
+   "0270023",
+   "0270074",
+   "0270321"
+  ],
+  "diff": {
+   "added": 65,
+   "removed_live": 42,
+   "removed_extracted": 45,
+   "renumbered": 37,
+   "text_changed": 53,
+   "class_changed": 12,
+   "unchanged": 277
+  }
+ },
+ "plan": {
+  "spec_version": "v1.1",
+  "municipality_type": "general",
+  "work_items": [
+   {
+    "key": "027-1.1",
+    "label": "認定請求受付",
+    "ids": 20
+   },
+   {
+    "key": "027-1.2",
+    "label": "認定審査",
+    "ids": 7
+   },
+   {
+    "key": "027-2.3",
+    "label": "額改定要件審査",
+    "ids": 1
+   },
+   {
+    "key": "027-5.2",
+    "label": "現況届受付",
+    "ids": 7
+   },
+   {
+    "key": "027-5.3",
+    "label": "現況審査",
+    "ids": 5
+   },
+   {
+    "key": "027-6.2",
+    "label": "支払額算定",
+    "ids": 1
+   }
+  ],
+  "ids": 41,
+  "required": 23,
+  "optional": 18,
+  "must_not": [
+   "0270063"
+  ],
+  "excluded": 22,
+  "audit_not_planned": 7
+ },
+ "citation_rule": "# 機能ID: 0270xxx",
+ "revise": {
+  "from": "v1.1",
+  "to": "v2.0",
+  "affected": 31,
+  "by_action": {
+   "implement": 13,
+   "re-prove": 10,
+   "retire": 8
+  },
+  "carried_forward": 23,
+  "affected_ids": [
+   "0270195",
+   "0270196",
+   "0270198",
+   "0270201",
+   "0270202",
+   "0270203",
+   "0270204",
+   "0270205",
+   "0270211",
+   "0270217",
+   "0270238",
+   "0270280",
+   "0270281",
+   "0270283",
+   "0270284",
+   "0270304",
+   "0270365",
+   "0270368",
+   "0270393",
+   "0270394",
+   "0270395",
+   "0270396",
+   "0270397",
+   "0270398",
+   "0270399",
+   "0270410",
+   "0270412",
+   "0270413",
+   "0270432",
+   "0270433",
+   "0270434"
+  ],
+  "showcase": [
+   {
+    "id": "0270201",
+    "action": "re-prove",
+    "text_changed": false,
+    "law_params_changed": [
+     "amount_by_age_and_order",
+     "eligible_child_age_cap",
+     "third_child_sibling_rule"
+    ],
+    "expect_state": "STALE",
+    "expect_reason": "law_params changed"
+   },
+   {
+    "id": "0270284",
+    "action": "re-prove",
+    "class_from": "required",
+    "class_to": "optional",
+    "law_params_changed": [
+     "income_limit",
+     "income_upper_limit"
+    ],
+    "abolished": [
+     "income_limit",
+     "income_upper_limit"
+    ],
+    "abolished_from": [
+     "2024-10-01"
+    ],
+    "mapping_kind": "not_adopted",
+    "expect_state": "OPTIONAL_ABSENT"
+   }
+  ]
+ },
+ "slice": {
+  "count": 71,
+  "counts": {
+   "build": 63,
+   "forbidden": 1,
+   "audit": 7
+  },
+  "roles": {
+   "0270023": "audit",
+   "0270063": "forbidden",
+   "0270074": "audit",
+   "0270195": "build",
+   "0270196": "build",
+   "0270197": "build",
+   "0270198": "build",
+   "0270199": "build",
+   "0270200": "build",
+   "0270201": "build",
+   "0270202": "build",
+   "0270203": "build",
+   "0270204": "build",
+   "0270205": "build",
+   "0270206": "build",
+   "0270207": "build",
+   "0270208": "build",
+   "0270209": "build",
+   "0270210": "build",
+   "0270211": "build",
+   "0270212": "audit",
+   "0270213": "build",
+   "0270214": "build",
+   "0270215": "build",
+   "0270216": "build",
+   "0270217": "build",
+   "0270218": "build",
+   "0270227": "audit",
+   "0270238": "build",
+   "0270273": "build",
+   "0270274": "build",
+   "0270275": "build",
+   "0270276": "build",
+   "0270277": "build",
+   "0270278": "build",
+   "0270279": "build",
+   "0270280": "build",
+   "0270281": "build",
+   "0270282": "build",
+   "0270283": "build",
+   "0270284": "build",
+   "0270304": "build",
+   "0270311": "audit",
+   "0270321": "audit",
+   "0270364": "build",
+   "0270365": "build",
+   "0270366": "build",
+   "0270367": "build",
+   "0270368": "build",
+   "0270369": "build",
+   "0270370": "build",
+   "0270371": "audit",
+   "0270376": "build",
+   "0270377": "build",
+   "0270378": "build",
+   "0270379": "build",
+   "0270380": "build",
+   "0270393": "build",
+   "0270394": "build",
+   "0270395": "build",
+   "0270396": "build",
+   "0270397": "build",
+   "0270398": "build",
+   "0270399": "build",
+   "0270410": "build",
+   "0270412": "build",
+   "0270413": "build",
+   "0270432": "build",
+   "0270433": "build",
+   "0270434": "build",
+   "0270435": "build"
+  }
+ }
+}

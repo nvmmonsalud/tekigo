@@ -639,7 +639,8 @@ class PipelineData(unittest.TestCase):
         self.assertEqual((s201["id"], s201["text_changed"], s201["expect_state"]), ("0270201", False, "STALE"))
         self.assertIn("eligible_child_age_cap", s201["law_params_changed"])
         self.assertEqual((s284["id"], s284["class_from"], s284["class_to"]), ("0270284", "required", "optional"))
-        self.assertEqual((s284["abolished"], s284["expect_state"]), (["income_limit"], "OPTIONAL_ABSENT"))
+        self.assertEqual((s284["abolished"], s284["expect_state"]),
+                         (["income_limit", "income_upper_limit"], "OPTIONAL_ABSENT"))
         self.assertEqual(doc["slice"]["count"], 71)
         self.assertEqual(set(doc["slice"]["roles"]), SLICE_IDS)
         self.assertEqual(doc["slice"]["counts"], {"build": 63, "forbidden": 1, "audit": 7})
