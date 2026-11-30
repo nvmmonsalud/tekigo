@@ -33,10 +33,22 @@ python3 tools/diff_spec.py data/spec/v1.1.json data/spec/v2.0.json --out /tmp/d.
 The event page doesn't say whether code written before the event is allowed. We assumed it is, and we list exactly
 what existed. Tag `pre-event` marks the last commit before Dec 5.
 
-- **Before:** the spec extraction and diff tools, the prover, the result card, the factory driver that turns a spec
-  slice into agent work items, and a dress rehearsal on a *different* business (児童扶養手当).
-- **On the day:** the 児童手当 module, built by the agents from the official spec, then re-certified against v2.0.
+- **Before (Nov 28 → Dec 4):** the harness (`run.sh`, offline test suite, socket guard); the spec extraction and
+  diff tools and the official data in `data/`; the frozen contracts (`app/contracts.py`); the law parameters and
+  reference oracle with planted mutants (`params/`, `oracle/`); the prover (`app/prover.py`); the result card
+  (`app/web/`); the factory driver that turns a spec slice into agent work items (`app/factory.py`); a dress
+  rehearsal on a *different* business, 児童扶養手当 (`docs/REHEARSAL.md`); the reviews (`docs/reviews/`); and the pitch
+  pack with recorded fallback media (`docs/DEMO-SCRIPT.md`, `docs/JUDGE-QA.md`, `pitch/`).
+- **On the day:** the 児童手当 intake checker (`jidou-kit/`), built by Paperclip agent lanes from the official
+  機能IDs; its verdicts; and the v1.1 → v2.0 revision run (affected IDs fixed and re-proved).
   _[filled from the day's artifacts]_
+
+## Review trail
+
+The engineering lanes were reviewed after merge and the reviews are committed verbatim in
+[`docs/reviews/`](docs/reviews/): contracts, prover + oracle, card + factory, prover hardening. Each review says
+whether it was cross-family or same-family (the oracle's TK-8 review was same-family; its contested rules were then
+adjudicated cross-family in TK-2b, NVM-318). The evidence for each pitch claim is in [`CLAIMS.md`](CLAIMS.md).
 
 ## What this does not claim
 - It isn't a certification. It's evidence a city or vendor can hand to the people who certify.
@@ -47,4 +59,4 @@ what existed. Tag `pre-event` marks the last commit before Dec 5.
 
 More: [`docs/ONE-PAGER.md`](docs/ONE-PAGER.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) ·
 [`docs/TIMELINE.md`](docs/TIMELINE.md) · [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) ·
-[`docs/JUDGE-QA.md`](docs/JUDGE-QA.md) · [`CLAIMS.md`](CLAIMS.md) · [`specs/LANES.md`](specs/LANES.md) · [`docs/PAPERCLIP.md`](docs/PAPERCLIP.md)
+[`docs/JUDGE-QA.md`](docs/JUDGE-QA.md) · [`pitch/DAY-PLAN.md`](pitch/DAY-PLAN.md) · [`docs/reviews/`](docs/reviews/) · [`CLAIMS.md`](CLAIMS.md) · [`specs/LANES.md`](specs/LANES.md) · [`docs/PAPERCLIP.md`](docs/PAPERCLIP.md)
