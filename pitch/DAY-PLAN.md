@@ -68,3 +68,6 @@ Under the whitelist rule (基本方針 §5.1.4, CLAIMS) a mapped ID outside the 
 - **"Nobody else does this"**: say "no product found".
 - **Any number not in `CLAIMS.md`**, including Day numbers that weren't measured. No "about", no "roughly".
 - **"Live" over a recorded card**: check the chip. `recorded` = an earlier prover run; `mock` = fixture or replay.
+- **"Approved" for a 完了 application**: 完了 means formal review passed and the application was handed to the
+  児童手当 system (`docs/contracts/SHINSEI-ENVELOPE.md`, board ruling). Approval (認定) is a separate step.
+- **"We built the 申請管理 hand-off" / citing `0270008`**: the envelope simulates it; `0270008` is outside the slice.
