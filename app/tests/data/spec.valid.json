@@ -1,0 +1,72 @@
+{
+ "business": "児童手当",
+ "business_id": "027",
+ "version": "v0.0-fixture",
+ "title": "contract fixture (not official)",
+ "source": {
+  "file": "fixture.xlsx",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sheet": "機能要件"
+ },
+ "count": 2,
+ "requirements": [
+  {
+   "id": "0270901",
+   "old_id": null,
+   "renumbered_from": [],
+   "path": [
+    "1.認定請求",
+    "1.1認定請求受付",
+    null
+   ],
+   "name": null,
+   "text": "fixture requirement A",
+   "class": {
+    "prefecture": "na",
+    "designated_city": "required",
+    "core_city": "required",
+    "general": "required"
+   },
+   "class_raw": {
+    "prefecture": "ー",
+    "designated_city": "◎",
+    "core_city": "◎",
+    "general": "◎"
+   },
+   "rationale": null,
+   "revision_note": null,
+   "revision_kind": null,
+   "conformance_date": null,
+   "source_row": 3
+  },
+  {
+   "id": "0270902",
+   "old_id": null,
+   "renumbered_from": [],
+   "path": [
+    "1.認定請求",
+    "1.1認定請求受付",
+    null
+   ],
+   "name": null,
+   "text": "fixture requirement B",
+   "class": {
+    "prefecture": "na",
+    "designated_city": "optional",
+    "core_city": "optional",
+    "general": "optional"
+   },
+   "class_raw": {
+    "prefecture": "ー",
+    "designated_city": "◎",
+    "core_city": "◎",
+    "general": "◎"
+   },
+   "rationale": null,
+   "revision_note": null,
+   "revision_kind": null,
+   "conformance_date": "2026-04-01",
+   "source_row": 3
+  }
+ ]
+}

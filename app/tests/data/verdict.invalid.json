@@ -1,0 +1,157 @@
+{
+ "schema_version": 1,
+ "spec_version": "v0.0-fixture",
+ "municipality_type": "general",
+ "method": "mock",
+ "generated_at": "2026-11-30T00:00:00Z",
+ "items": [
+  {
+   "id": "0270901",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/intake.py:12"
+    ],
+    "tests": [
+     "test_intake.HoldTests"
+    ],
+    "mutants_killed": 2,
+    "mutants_total": 3,
+    "oracle_cases": 40
+   },
+   "gloss_en": "Hold an application with missing documents (model gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270902",
+   "state": "OPTIONAL_ABSENT",
+   "class": "optional",
+   "evidence": {
+    "citations": [],
+    "tests": [],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": null,
+   "stale_reason": null
+  },
+  {
+   "id": "0270903",
+   "state": "LOCATED",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/routes.py:5"
+    ],
+    "tests": [
+     "test_routes.smoke"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": null,
+   "stale_reason": null
+  },
+  {
+   "id": "0270904",
+   "state": "MISSING",
+   "class": "required",
+   "evidence": {
+    "citations": [],
+    "tests": [],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": null,
+   "stale_reason": null
+  },
+  {
+   "id": "0270905",
+   "state": "FORBIDDEN_PRESENT",
+   "class": "forbidden",
+   "evidence": {
+    "citations": [
+     "jidou_kit/extra.py:1"
+    ],
+    "tests": [],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": null,
+   "stale_reason": null
+  },
+  {
+   "id": "0270906",
+   "state": "STALE",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/amount.py:7"
+    ],
+    "tests": [
+     "test_amount.Table"
+    ],
+    "mutants_killed": 8,
+    "mutants_total": 8,
+    "oracle_cases": 40
+   },
+   "gloss_en": null,
+   "stale_reason": "law params changed 2024-10-01: amount_by_age_and_order"
+  },
+  {
+   "id": "0270907",
+   "state": "UNVERIFIED",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/x.py:1"
+    ],
+    "tests": [
+     "test_x"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": null,
+   "stale_reason": null
+  },
+  {
+   "id": "0270908",
+   "state": "OPTIONAL_DECLARED",
+   "class": "optional",
+   "evidence": {
+    "citations": [
+     "jidou_kit/y.py:1"
+    ],
+    "tests": [
+     "test_y"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": null,
+   "stale_reason": null
+  }
+ ],
+ "summary": {
+  "total": 8,
+  "by_state": {
+   "PROVEN": 1,
+   "LOCATED": 1,
+   "OPTIONAL_DECLARED": 1,
+   "OPTIONAL_ABSENT": 1,
+   "MISSING": 1,
+   "FORBIDDEN_PRESENT": 1,
+   "STALE": 1,
+   "UNVERIFIED": 1
+  },
+  "conformant": false
+ }
+}

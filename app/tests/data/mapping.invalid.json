@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "0270901": {
+  "kind": "code",
+  "ref": "jidou_kit/intake.py:check_application",
+  "tests": [
+   "jidou_kit/tests/test_intake.py::HoldTests"
+  ]
+ },
+ "0270902": {
+  "kind": "not_adopted",
+  "ref": "○ ID not adopted by this city (fixture)",
+  "tests": []
+ },
+ "0270903": {
+  "kind": "handler",
+  "ref": "POST /applications",
+  "tests": [
+   "jidou_kit/tests/test_routes.py::smoke"
+  ]
+ }
+}
