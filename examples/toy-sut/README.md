@@ -29,3 +29,6 @@ fingerprints of the prover implementation; regenerate it deliberately after chan
 Golden reproduction uses seed `20241001` and the public **test-only** key in `app/tests/test_prover.py`.
 Normal proof runs draw a new seed; the seed is visible in the evidence for replay. See `app/README.md` for the
 report boundary, import policy and operator-key requirements for saved evidence.
+
+
+**Board, 2026-11-30 (TK-2b reconciliation):** `law.json` and `cases.json` were refreshed from `params/jidouteate_law.json` and `oracle/cases.py` after TK-2b confirmed F8. With the old copies the prover flagged this toy NOT conformant (4 PROVEN -> MISSING, 37 oracle mismatches; `docs/evidence/f8-toy-caught-verdict.json`). After mirroring the corrected sibling rule (`in_care` applies to 児童 only), all 4 are PROVEN again with 0 mismatches and every new mutant killed.

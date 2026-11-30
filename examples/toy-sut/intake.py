@@ -2,8 +2,8 @@
 
 Law values and verbatim citations are in law.json (snapshot of params/jidouteate_law.json).
 The arithmetic and intake rules below are implemented here, with no oracle imports.
-The existing oracle's in_care convention for older siblings is retained pending F8's
-separate legal review; this toy is not an independent legal authority.
+Older siblings (兄姉等) count when supported (法第6条第2項第2号 / 規則第1条の3の2第2項); the separate
+児童 in_care condition does not apply to them (TK-2b, F8 CONFIRMED). This toy is not a legal authority.
 """
 from datetime import date, timedelta
 import json
@@ -60,8 +60,8 @@ def amount(household, as_of):
     on = date.fromisoformat(as_of).replace(day=1)
     rates = value("amount_by_age_and_order", on)
     caps = value("eligible_child_age_cap", on)
-    kids = sorted((c for c in household.get("children", []) if c.get("in_care", True)
-                   and date.fromisoformat(c["birth_date"]) < on and (child(c, on) or older(c, on))),
+    kids = sorted((c for c in household.get("children", []) if date.fromisoformat(c["birth_date"]) < on
+                   and ((child(c, on) and c.get("in_care", True)) or older(c, on))),
                   key=lambda c: (c["birth_date"], c.get("id", "")))
     payments = []
     for rank, c in enumerate(kids, 1):
@@ -93,12 +93,12 @@ def amount(household, as_of):
 def documents(household, as_of):
     on = date.fromisoformat(as_of)
     claimant = household.get("claimant", {})
-    kids = [c for c in household.get("children", []) if c.get("in_care", True)
-            and date.fromisoformat(c["birth_date"]) <= on]
+    kids = [c for c in household.get("children", []) if date.fromisoformat(c["birth_date"]) <= on]
     year = str(on.year - (1 if on.month <= 4 else 0))
     conditions = {"always": True, "claimant_employee": bool(claimant.get("employee", False)),
                   "no_jan1_residence_here": not claimant.get("jan1_resident_here", {}).get(year, True),
-                  "counted_older_sibling": any(child(c, on) for c in kids) and any(older(c, on) for c in kids)}
+                  "counted_older_sibling": any(child(c, on) and c.get("in_care", True) for c in kids)
+                  and any(older(c, on) for c in kids)}
     return sorted(r["type"] for r in value("required_documents", on) if conditions[r["when"]])
 
 

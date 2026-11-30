@@ -326,11 +326,22 @@ class ToyGoldenTests(unittest.TestCase):
         self.assertEqual(items["0270201"]["state"], "PROVEN")
 
     def test_nonapplicable_mutants_never_count_as_killed(self):
+        # Invariant over every item: a not-applicable mutant is never applied, never killed, never in the totals.
+        # (Board, 2026-11-30: TK-2b's added intake cases made age_cap_minus_one genuinely apply to 0270217, so the
+        # toy no longer has a live not_applicable example; the aggregation rule is checked here on all items.)
+        for item in self.verdict["items"]:
+            muts = item["evidence"].get("mutations", {})
+            if not muts:
+                continue
+            applicable = [m for m in muts.values() if m["mutation"] != "not_applicable"]
+            for name, m in muts.items():
+                if m["mutation"] == "not_applicable":
+                    self.assertFalse(m["applied"], (item["id"], name))
+            self.assertEqual(item["evidence"]["mutants_total"], len(applicable), item["id"])
+            self.assertEqual(item["evidence"]["mutants_killed"], sum(m["mutation"] == "killed" for m in applicable))
         item = next(i for i in self.verdict["items"] if i["id"] == "0270217")
-        mutants = item["evidence"]["mutations"]
-        self.assertEqual(mutants["age_cap_minus_one"]["mutation"], "not_applicable")
-        self.assertEqual(mutants["age_cap_minus_one"]["applied"], False)
-        self.assertEqual(item["evidence"]["mutants_total"], 2)
+        self.assertEqual(item["evidence"]["mutations"]["age_cap_minus_one"]["mutation"], "killed")
+        self.assertEqual((item["evidence"]["mutants_killed"], item["evidence"]["mutants_total"]), (4, 4))
 
     def test_oracle_excludes_out_of_domain(self):
         for item in self.verdict["items"]:
