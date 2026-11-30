@@ -3,7 +3,7 @@
 #
 #   ./run.sh selftest          contract selftest (app/contracts.py) + the app/ unit tests
 #   ./run.sh diff A B [--out F] diff two spec versions (v1.1, v2.0, … or paths); prints the summary
-#   ./run.sh prove ...         prover (TK-4)        — stub, exits 3
+#   ./run.sh prove ...         prover (TK-4)
 #   ./run.sh serve             result card (TK-5)   — stub, exits 3
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -32,7 +32,7 @@ stub() { echo "$1: not implemented yet ($2). A stub is never a pass." >&2; exit 
 case "$CMD" in
   selftest) selftest ;;
   diff)     diff_cmd "$@" ;;
-  prove)    stub prove TK-4 ;;
+  prove)    "$PY" -m app.prover "$@" ;;
   serve)    stub serve TK-5 ;;
   *)        echo "unknown command: $CMD (selftest|diff|prove|serve)" >&2; exit 2 ;;
 esac

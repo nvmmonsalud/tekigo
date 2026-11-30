@@ -1,0 +1,66 @@
+{
+  "0270201": {
+    "kind": "code",
+    "ref": "intake.py:amount",
+    "tests": [
+      "test_intake.py:IntakeTests.test_amount"
+    ],
+    "oracle_method": "monthly_amount"
+  },
+  "0270203": {
+    "kind": "code",
+    "ref": "intake.py:hold",
+    "tests": [
+      "test_intake.py:IntakeTests.test_hold"
+    ],
+    "oracle_method": "check_application"
+  },
+  "0270217": {
+    "kind": "code",
+    "ref": "intake.py:review",
+    "tests": [
+      "test_intake.py:IntakeTests.test_review"
+    ],
+    "oracle_method": "check_application"
+  },
+  "0270410": {
+    "kind": "code",
+    "ref": "intake.py:documents",
+    "tests": [
+      "test_intake.py:IntakeTests.test_documents"
+    ],
+    "oracle_method": "required_documents"
+  },
+  "0270205": {
+    "kind": "code",
+    "ref": "intake.py:hold_list",
+    "tests": [
+      "test_intake.py:IntakeTests.test_hold_list"
+    ]
+  },
+  "0270206": {
+    "kind": "code",
+    "ref": "intake.py:missing_notice",
+    "tests": [
+      "test_intake.py:IntakeTests.test_notice"
+    ]
+  },
+  "0270208": {
+    "kind": "code",
+    "ref": "intake.py:reminder_count",
+    "tests": [
+      "test_intake.py:IntakeTests.test_reminders"
+    ]
+  },
+  "0270207": {
+    "kind": "not_adopted",
+    "ref": "Repeated reminders are not adopted in this toy.",
+    "tests": []
+  },
+  "0270063": {
+    "kind": "route",
+    "ref": "/bank-export",
+    "entrypoint": "intake.py:bank_export_handler",
+    "tests": []
+  }
+}
