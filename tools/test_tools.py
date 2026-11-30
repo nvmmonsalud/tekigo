@@ -78,7 +78,8 @@ class SlicePins(unittest.TestCase):
         for i in ("0270199", "0270201", "0270203", "0270217", "0270396", "0270410"):
             self.assertEqual(by[i]["role"], "build", i)
         self.assertEqual(by["0270063"]["role"], "forbidden")
-        self.assertEqual(by["0270410"]["law_params"], ["third_child_sibling_rule", "required_documents"])
+        self.assertEqual(by["0270410"]["law_params"], ["required_documents", "third_child_sibling_rule"])
+        self.assertEqual(by["0270284"]["law_params"], ["income_limit", "income_upper_limit"])  # TK-2: 上限 is its own param
         self.assertEqual(by["0270396"]["diff"], "added")  # the 返戻・保留 notice is new in v2.0
 
 
