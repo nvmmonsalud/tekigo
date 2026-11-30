@@ -136,7 +136,8 @@ def injection():
         item("0270991", "STALE", "raw:" + PWN_IMG, ev(["jidou_kit/a.py:1"], ["test_a"], 1, 1, 0),
              gloss=PWN_ATTR, stale=PWN_SCRIPT),
         item("0270992", "MISSING", "required", ev(), gloss=PWN_ROW),
-        item("0270993", "OPTIONAL_ABSENT", "mixed:" + PWN_ATTR, ev(),
+        # An unresolved raw:/mixed: class can only be MISSING (or STALE/UNVERIFIED): TK-1b state/class matrix.
+        item("0270993", "MISSING", "mixed:" + PWN_ATTR, ev(),
              gloss="&lt;already-escaped&gt; &amp; entities stay literal"),
         item("0270994", "LOCATED", "required", ev([PWN_ATTR], [PWN_ROW]), gloss="javascript:alert(1)"),
     ]

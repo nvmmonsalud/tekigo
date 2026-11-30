@@ -61,7 +61,7 @@
   },
   {
    "id": "0270993",
-   "state": "OPTIONAL_ABSENT",
+   "state": "MISSING",
    "class": "mixed:\"><svg onload=\"document.body.dataset.pwned='attr'\"></svg>",
    "evidence": {
     "citations": [],
@@ -100,8 +100,8 @@
    "PROVEN": 1,
    "LOCATED": 1,
    "OPTIONAL_DECLARED": 0,
-   "OPTIONAL_ABSENT": 1,
-   "MISSING": 1,
+   "OPTIONAL_ABSENT": 0,
+   "MISSING": 2,
    "FORBIDDEN_PRESENT": 0,
    "STALE": 1,
    "UNVERIFIED": 0

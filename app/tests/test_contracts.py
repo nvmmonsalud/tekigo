@@ -41,13 +41,16 @@ class CommittedData(unittest.TestCase):
                 C.validate_spec(C.load(p))
 
     def test_committed_slice_and_diffs_validate_with_their_own_validators(self):
+        # Auxiliary shapes (C.AUX_TYPES): a problem prints WARN, exactly like the selftest, and never fails the gate.
         spec_dir = ROOT / "data" / "spec"
-        self.assertEqual(C.classify_spec_file(spec_dir / "slice.json"), "Slice")
-        C.validate_slice(C.load(spec_dir / "slice.json"))
-        for p in sorted(spec_dir.glob("diff_*.json")):
-            with self.subTest(p.name):
-                self.assertEqual(C.classify_spec_file(p), "SpecDiff")
-                C.validate_spec_diff(C.load(p))
+        paths = [spec_dir / "slice.json"] + sorted(spec_dir.glob("diff_*.json"))
+        for p in paths:
+            kind = C.classify_spec_file(p)
+            self.assertIn(kind, C.AUX_TYPES)
+            try:
+                C.VALIDATORS[kind](C.load(p))
+            except Exception as e:  # noqa: BLE001  any aux problem, including unreadable JSON, is a warning
+                print(f"WARN  {p.name} as {kind} (aux shape, not a test failure): {e}", file=sys.stderr)
 
     def test_selftest_passes_and_prints_pass(self):
         buf = io.StringIO()
@@ -167,6 +170,132 @@ class VerdictRules(unittest.TestCase):
         doc["summary"] = C.summarize(doc["items"])
         with self.assertRaisesRegex(C.ContractError, "duplicate"):
             C.validate_verdict(doc)
+
+
+def one_item_verdict(idx, **changes):
+    """Verdict fixture cut down to item `idx`, with `changes` applied and the summary recomputed."""
+    doc = fixture("verdict.valid.json")
+    doc["items"] = [doc["items"][idx]]
+    doc["items"][0].update(changes)
+    doc["summary"] = C.summarize(doc["items"])
+    return doc
+
+
+CLASS_SAMPLES = ("required", "optional", "forbidden", "na", "raw:◎?", "mixed:required+optional")
+
+
+class ReviewNVM312(unittest.TestCase):
+    """TK-1b: one pin per cross-family review finding (NVM-312). Each failed on main @ 8a29158."""
+
+    # The ARCHITECTURE §Verdict states matrix, written out by hand so the code's table can't grade itself.
+    ALLOWED = {
+        "PROVEN": {"required", "optional"},
+        "LOCATED": {"required", "optional"},
+        "OPTIONAL_DECLARED": {"optional"},
+        "OPTIONAL_ABSENT": {"optional"},
+        "MISSING": {"required", "optional", "raw:◎?", "mixed:required+optional"},
+        "FORBIDDEN_PRESENT": {"forbidden", "na"},
+        "STALE": set(CLASS_SAMPLES),
+        "UNVERIFIED": set(CLASS_SAMPLES),
+    }
+
+    def test_p1_state_class_compatibility_matrix(self):
+        base = {it["state"]: i for i, it in enumerate(fixture("verdict.valid.json")["items"])}
+        for state in C.STATES:
+            for klass in CLASS_SAMPLES:
+                with self.subTest(state=state, klass=klass):
+                    doc = one_item_verdict(base[state], **{"class": klass})
+                    if klass in self.ALLOWED[state]:
+                        C.validate_verdict(doc)
+                    else:
+                        with self.assertRaisesRegex(C.ContractError, "not allowed for class"):
+                            C.validate_verdict(doc)
+
+    def test_p1_review_repro_conformant_on_wrong_class(self):
+        for idx, state, klass in ((1, "OPTIONAL_ABSENT", "required"), (0, "PROVEN", "forbidden")):
+            with self.subTest(state=state, klass=klass):
+                doc = one_item_verdict(idx, state=state, **{"class": klass})
+                self.assertTrue(doc["summary"]["conformant"])
+                with self.assertRaisesRegex(C.ContractError, "not allowed for class"):
+                    C.validate_verdict(doc)
+
+    def test_p1_evidence_guards_cover_located_and_optional_declared(self):
+        for idx, state in ((2, "LOCATED"), (7, "OPTIONAL_DECLARED")):
+            for empty in (("citations",), ("tests",), ("citations", "tests")):
+                with self.subTest(state=state, empty=empty):
+                    doc = one_item_verdict(idx)
+                    self.assertEqual(doc["items"][0]["state"], state)
+                    for k in empty:
+                        doc["items"][0]["evidence"][k] = []
+                    with self.assertRaisesRegex(C.ContractError, f"{state} needs citations and tests"):
+                        C.validate_verdict(doc)
+
+    def test_p2_aux_shapes_only_warn_inside_the_unittest_suite(self):
+        import tempfile
+        from unittest import mock
+        from app.tests import test_contracts as T
+        for broken in ("slice.json", "diff_v1.1_v2.0.json"):
+            with self.subTest(broken), tempfile.TemporaryDirectory() as d:
+                spec = Path(d) / "data" / "spec"
+                spec.mkdir(parents=True)
+                for p in (ROOT / "data" / "spec").glob("*.json"):
+                    if p.name == "slice.json" or p.name.startswith("diff_"):
+                        (spec / p.name).write_bytes(p.read_bytes())
+                (spec / broken).write_text("{}", encoding="utf-8")
+                err = io.StringIO()
+                with mock.patch.object(T, "ROOT", Path(d)), mock.patch("sys.stderr", err):
+                    result = unittest.TestResult()
+                    T.CommittedData("test_committed_slice_and_diffs_validate_with_their_own_validators").run(result)
+                self.assertTrue(result.wasSuccessful(), result.errors + result.failures)
+                self.assertIn(f"WARN  {broken}", err.getvalue())
+
+    def test_p2_whole_string_ids_and_patterns(self):
+        cases = []
+        for bad in ("0270901\n", "０２７０９０１", "٠٢٧٠٩٠١", " 0270901"):
+            doc = fixture("spec.valid.json")
+            doc["requirements"][0]["id"] = bad
+            cases.append(("Spec", doc, "7-digit"))
+            doc = fixture("mapping.valid.json")
+            doc[bad] = doc.pop("0270901")
+            cases.append(("Mapping", doc, "7-digit"))
+            doc = fixture("verdict.valid.json")
+            doc["items"][0]["id"] = bad
+            cases.append(("Verdict", doc, "7-digit"))
+            doc = fixture("slice.valid.json")
+            doc["items"][0]["id"] = bad
+            cases.append(("Slice", doc, "7-digit"))
+        doc = fixture("spec.valid.json")
+        doc["source"]["sha256"] += "\n"
+        cases.append(("Spec", doc, "64 lowercase hex"))
+        doc = fixture("lawparams.valid.json")
+        doc["income_limit\n"] = doc.pop("income_limit")
+        cases.append(("LawParams", doc, "snake_case"))
+        for kind, doc, reason in cases:
+            with self.subTest(kind=kind, reason=reason):
+                with self.assertRaisesRegex(C.ContractError, reason):
+                    C.VALIDATORS[kind](doc)
+
+    def test_p3_summary_types_are_frozen(self):
+        for path, bad in ((("total",), True), (("total",), 1.0), (("by_state", "PROVEN"), True),
+                          (("by_state", "PROVEN"), 1.0), (("conformant",), 1)):
+            with self.subTest(path=path, bad=bad):
+                doc = one_item_verdict(0)
+                tgt = doc["summary"]
+                for k in path[:-1]:
+                    tgt = tgt[k]
+                self.assertEqual(tgt[path[-1]], bad)        # equal under Python ==, different JSON type
+                tgt[path[-1]] = bad
+                with self.assertRaisesRegex(C.ContractError, "summary"):
+                    C.validate_verdict(doc)
+
+    def test_schema_version_must_be_the_int_1(self):
+        for kind in ("Verdict", "LawParams", "Mapping"):
+            for bad in (1.0, True, "1"):
+                with self.subTest(kind=kind, bad=bad):
+                    doc = fixture(f"{kind.lower()}.valid.json")
+                    doc["schema_version"] = bad
+                    with self.assertRaisesRegex(C.ContractError, "schema_version mismatch"):
+                        C.VALIDATORS[kind](doc)
 
 
 class SelftestBehaviour(unittest.TestCase):

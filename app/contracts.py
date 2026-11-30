@@ -24,10 +24,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC_DIR = ROOT / "data" / "spec"
 CONTRACT_FIXTURES = Path(__file__).resolve().parent / "tests" / "data"
 
-ID_RE = re.compile(r"^\d{7}$")                       # 機能ID, e.g. 0270201
-PARAM_RE = re.compile(r"^[a-z][a-z0-9_]*$")          # law parameter name, e.g. eligible_child_age_cap
-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+# Always used with fullmatch(): `$` also matches before a trailing "\n", and `\d` matches non-ASCII digits (TK-1b).
+ID_RE = re.compile(r"[0-9]{7}")                      # 機能ID, e.g. 0270201
+PARAM_RE = re.compile(r"[a-z][a-z0-9_]*")            # law parameter name, e.g. eligible_child_age_cap
+DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+SHA256_RE = re.compile(r"[0-9a-f]{64}")
 UNVERIFIED = "UNVERIFIED"                            # allowed for source_url / quote when the source wasn't read
 
 MUNICIPALITY_TYPES = ("prefecture", "designated_city", "core_city", "general")
@@ -39,6 +40,21 @@ CLASS_ESCAPES = ("raw:", "mixed:")
 STATES = ("PROVEN", "LOCATED", "OPTIONAL_DECLARED", "OPTIONAL_ABSENT",
           "MISSING", "FORBIDDEN_PRESENT", "STALE", "UNVERIFIED")
 CONFORMANT_STATES = frozenset({"PROVEN", "LOCATED", "OPTIONAL_DECLARED", "OPTIONAL_ABSENT"})
+# Which item `class` each state may carry (ARCHITECTURE §Verdict states; matrix in app/README.md). "escape" stands for
+# the extractor's unresolved raw:/mixed: classes, which the prover fails closed as MISSING. TK-1b, NVM-313.
+ANY_CLASS = frozenset(CLASSES) | {"escape"}
+STATE_CLASSES = {
+    "PROVEN": frozenset({"required", "optional"}),
+    "LOCATED": frozenset({"required", "optional"}),
+    "OPTIONAL_DECLARED": frozenset({"optional"}),
+    "OPTIONAL_ABSENT": frozenset({"optional"}),
+    "MISSING": frozenset({"required", "optional", "escape"}),   # optional: adopted, but its evidence failed
+    "FORBIDDEN_PRESENT": frozenset({"forbidden", "na"}),        # na: mapped but not permitted (whitelist rule)
+    "STALE": ANY_CLASS,
+    "UNVERIFIED": ANY_CLASS,
+}
+# Conformant states that claim an implementation: >=1 citation, >=1 test and every applicable mutant killed.
+EVIDENCED_STATES = ("PROVEN", "LOCATED", "OPTIONAL_DECLARED")
 METHODS = ("recorded", "mock", "live")
 MAPPING_KINDS = ("code", "route", "screen", "not_adopted")  # not_adopted: ○ ID declared not adopted (ref = reason)
 SLICE_ROLES = ("build", "forbidden", "audit")
@@ -89,7 +105,7 @@ def _int(x, where, *, minimum=0):
 
 
 def _iso_date(x, where):
-    _need(isinstance(x, str) and DATE_RE.match(x), where, f"expected YYYY-MM-DD, got {x!r}")
+    _need(isinstance(x, str) and DATE_RE.fullmatch(x), where, f"expected YYYY-MM-DD, got {x!r}")
     try:
         date.fromisoformat(x)
     except ValueError:
@@ -102,7 +118,7 @@ def _class_value(x, where):
 
 
 def _id(x, where):
-    _need(isinstance(x, str) and ID_RE.match(x), where, f"expected 7-digit 機能ID, got {x!r}")
+    _need(isinstance(x, str) and ID_RE.fullmatch(x), where, f"expected 7-digit 機能ID, got {x!r}")
 
 
 def _schema_version(doc, where, *, required):
@@ -110,7 +126,7 @@ def _schema_version(doc, where, *, required):
         _need(not required, where, "missing schema_version")
         return
     v = doc["schema_version"]
-    _need(v == SCHEMA_VERSION and not isinstance(v, bool), where,
+    _need(type(v) is int and v == SCHEMA_VERSION, where,     # not True, not 1.0, not "1"
           f"schema_version mismatch: got {v!r}, this code speaks {SCHEMA_VERSION}")
 
 
@@ -126,7 +142,7 @@ def validate_spec(doc):
     for k in ("business", "business_id", "version", "title"):
         _str(doc[k], f"spec.{k}", nonempty=True)
     _keys(doc["source"], ("file", "sha256", "sheet"), "spec.source")
-    _need(isinstance(doc["source"]["sha256"], str) and SHA256_RE.match(doc["source"]["sha256"]),
+    _need(isinstance(doc["source"]["sha256"], str) and SHA256_RE.fullmatch(doc["source"]["sha256"]),
           "spec.source.sha256", "expected 64 lowercase hex chars")
     reqs = _list(doc["requirements"], "spec.requirements")
     _int(doc["count"], "spec.count")
@@ -175,7 +191,7 @@ def validate_law_params(doc):
     _need(params, "law_params", "no parameters")
     for name in params:
         w = f"law_params.{name}"
-        _need(PARAM_RE.match(name), w, "param name must be snake_case ascii")
+        _need(isinstance(name, str) and PARAM_RE.fullmatch(name), w, "param name must be snake_case ascii")
         entries = _list(doc[name], w)
         _need(entries, w, "needs at least one effective-dated entry")
         prev = None
@@ -244,6 +260,22 @@ def summarize(items):
             "conformant": bool(items) and all(it["state"] in CONFORMANT_STATES for it in items)}
 
 
+def class_kind(klass):
+    """`klass` itself for the four resolved classes, "escape" for the extractor's raw:/mixed: classes."""
+    return klass if klass in CLASSES else "escape"
+
+
+def _same_json(a, b):
+    """== that also requires the same JSON type at every level (True is not 1, 1.0 is not 1)."""
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(_same_json(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(_same_json(x, y) for x, y in zip(a, b))
+    return a == b
+
+
 def validate_verdict(doc):
     _keys(doc, VERDICT_KEYS, "verdict")
     _schema_version(doc, "verdict", required=True)
@@ -267,6 +299,9 @@ def validate_verdict(doc):
         seen.add(it["id"])
         _need(it["state"] in STATES, f"{w}.state", f"expected one of {STATES}, got {it['state']!r}")
         _class_value(it["class"], f"{w}.class")
+        _need(class_kind(it["class"]) in STATE_CLASSES[it["state"]], f"{w}.class",
+              f"{it['state']} is not allowed for class {it['class']!r}; allowed: "
+              f"{sorted(STATE_CLASSES[it['state']])} (app/README.md state/class matrix)")
         ev = it["evidence"]
         _keys(ev, EVIDENCE_KEYS, f"{w}.evidence")
         for k in ("citations", "tests"):
@@ -280,10 +315,12 @@ def validate_verdict(doc):
             _str(it["stale_reason"], f"{w}.stale_reason", nonempty=True)
         else:
             _need(it["stale_reason"] is None, f"{w}.stale_reason", "only STALE items carry a stale_reason")
-        if it["state"] == "PROVEN":
-            _need(ev["citations"] and ev["tests"], f"{w}.evidence", "PROVEN needs citations and tests")
-            _need(ev["mutants_killed"] == ev["mutants_total"], f"{w}.evidence", "PROVEN needs every mutant killed")
-    _need(doc["summary"] == summarize(items), "verdict.summary", "does not match items; build it with summarize()")
+        if it["state"] in EVIDENCED_STATES:
+            _need(ev["citations"] and ev["tests"], f"{w}.evidence", f"{it['state']} needs citations and tests")
+            _need(ev["mutants_killed"] == ev["mutants_total"], f"{w}.evidence",
+                  f"{it['state']} needs every mutant killed")
+    _need(_same_json(doc["summary"], summarize(items)), "verdict.summary",
+          "does not match items (values and JSON types); build it with summarize()")
     return doc
 
 
@@ -300,7 +337,7 @@ def validate_slice(doc):
         _need(it["role"] in SLICE_ROLES, f"{w}.role", f"expected one of {SLICE_ROLES}, got {it['role']!r}")
         counts[it["role"]] += 1
         for p in _list(it["law_params"], f"{w}.law_params"):
-            _need(isinstance(p, str) and PARAM_RE.match(p), f"{w}.law_params", f"bad param name {p!r}")
+            _need(isinstance(p, str) and PARAM_RE.fullmatch(p), f"{w}.law_params", f"bad param name {p!r}")
     _need(doc["counts"] == counts, "slice.counts", f"{doc['counts']} != recount {counts}")
     return doc
 
@@ -308,7 +345,7 @@ def validate_slice(doc):
 def validate_spec_diff(doc):
     _keys(doc, ("from", "to", "from_sha256", "to_sha256", "summary") + DIFF_BUCKETS, "diff")
     for k in ("from_sha256", "to_sha256"):
-        _need(isinstance(doc[k], str) and SHA256_RE.match(doc[k]), f"diff.{k}", "expected 64 lowercase hex chars")
+        _need(isinstance(doc[k], str) and SHA256_RE.fullmatch(doc[k]), f"diff.{k}", "expected 64 lowercase hex chars")
     _obj(doc["summary"], "diff.summary")
     for b in DIFF_BUCKETS:
         _list(doc[b], f"diff.{b}")
