@@ -38,7 +38,7 @@ python3 -m app.contracts Verdict path/to.json   # validate one file (Spec|LawPar
 **States.** `PROVEN, LOCATED, OPTIONAL_DECLARED, OPTIONAL_ABSENT` are conformant. `MISSING, FORBIDDEN_PRESENT,
 STALE, UNVERIFIED` are not. `summary.conformant` is true only when every item is conformant and there is at
 least one item: an empty verdict is not a pass. An infrastructure failure is `UNVERIFIED` and never a pass.
-`./run.sh prove` uses these states; the `serve` stub exits 3.
+`./run.sh prove` uses these states; `./run.sh serve` (TK-5) shows them on the result card.
 
 ## Fixtures
 
@@ -58,7 +58,7 @@ sources. Copy their shape, never their numbers.
 Exit codes: **0** conformant, **1** valid nonconformant Verdict, **2** invalid input / CLI error.
 Output defaults to stdout; `--out` publishes by atomic rename. All Spec, LawParams, Mapping and Verdict inputs
 and outputs, including private worker responses, use the frozen validators. No dependency was added.
-The stub warning above now applies only to `serve`.
+No subcommand is a stub any more: `prove` (TK-4), `serve` (TK-5) and `factory` (TK-6) are all real.
 
 Python SUT ABI:
 
@@ -117,3 +117,18 @@ Official spec dates are taken from `data/SOURCES.md`; custom Specs need an extra
 `generated_at` defaults to `SOURCE_DATE_EPOCH` (Unix epoch when unset), so repeated identical inputs emit identical
 JSON. Set `--generated-at` to an explicit ISO timestamp when a wall-clock label is desired. `method` is `live`:
 these tests execute now; a reproducible timestamp is not a claim of historical execution.
+
+## Evidence fingerprint and the toy golden (board, 2026-11-30)
+
+`engine_hash` covers only what the prover executes: `app/__init__.py`, `app/contracts.py`, `app/prover.py`,
+`app/_prover_worker.py`, `app/guard/sitecustomize.py` and `oracle/*.py` (not tests). Changing any of these
+invalidates every verdict's evidence (by design) and the pinned `app/tests/golden/toy-verdict.json`. Unrelated
+modules (`app/web/`, `app/factory.py`) do not. After an engine change, regenerate the golden ONLY if the
+non-hash fields are unchanged; a changed state or count is a behaviour change and needs review first:
+
+```bash
+python3 -c "import json; from pathlib import Path; from app import prover as P; from app.tests import test_prover as T; \
+  v = P.prove(T.REAL_SPEC, T.PARAMS, Path('examples/toy-sut')); \
+  Path('app/tests/golden/toy-verdict.json').write_text(json.dumps(v, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')"
+git diff --stat app/tests/golden/   # then inspect: only *_hash fields may differ
+```

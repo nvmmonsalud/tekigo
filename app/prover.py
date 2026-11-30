@@ -210,6 +210,19 @@ def worker(sut, mapping_file, params_file, fid, mode, mutant="-", timeout=10, co
                 return {"infrastructure_error": "invalid worker report"}
 
 
+# The engine fingerprint covers ONLY what the prover executes (itself, its worker and guard, the contracts, the
+# oracle). Hashing every app/ module made unrelated code (the result card, the factory driver) invalidate every
+# verdict's evidence and the golden. Board fix at integration, 2026-11-30.
+ENGINE_APP_FILES = ("app/__init__.py", "app/contracts.py", "app/prover.py", "app/_prover_worker.py",
+                    "app/guard/sitecustomize.py")
+
+
+def engine_files():
+    files = [ROOT / f for f in ENGINE_APP_FILES]
+    files += [p for p in sorted((ROOT / "oracle").rglob("*.py")) if "tests" not in p.parts]
+    return sorted(files)
+
+
 def new_item(fid, classification):
     return {"id": fid, "state": "MISSING", "class": classification, "gloss_en": None, "stale_reason": None,
             "evidence": {"citations": [], "tests": [], "mutants_killed": 0, "mutants_total": 0, "oracle_cases": 0}}
@@ -226,9 +239,7 @@ def prove(spec, params, sut, municipality="general", previous=None, timeout=10, 
     mapping = validate_mapping(load(sut / "mapping.json"))
     functions, handlers, files, errors = scan(sut)
     implementation_hash = digest({"files": files, "mapping": mapping})
-    engine_hash = digest({p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8")
-                          for folder in (ROOT / "app", ROOT / "oracle") for p in sorted(folder.rglob("*.py"))
-                          if "tests" not in p.parts})
+    engine_hash = digest({p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in engine_files()})
     on = spec_date(spec)
     reqs = {r["id"]: r for r in spec["requirements"]}
     old = {}

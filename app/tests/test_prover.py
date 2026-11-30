@@ -338,3 +338,17 @@ class ToyGoldenTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EngineFingerprintScope(unittest.TestCase):
+    """Unrelated app/ modules (card, factory) must not change the evidence fingerprint."""
+
+    def test_engine_files_are_only_what_the_prover_executes(self):
+        from app import prover
+        rel = {p.relative_to(prover.ROOT).as_posix() for p in prover.engine_files()}
+        self.assertTrue(all(p.exists() for p in prover.engine_files()))
+        self.assertIn("app/prover.py", rel)
+        self.assertIn("oracle/jidouteate.py", rel)
+        for unrelated in ("app/factory.py", "app/web/serve.py", "app/web/make_fixtures.py"):
+            self.assertNotIn(unrelated, rel)
+        self.assertFalse(any("/tests/" in r for r in rel))
