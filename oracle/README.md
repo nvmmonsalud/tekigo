@@ -1,7 +1,7 @@
 # `oracle/`: 児童手当 reference oracle, law parameters and sabotage mutants (TK-2)
 
 ```bash
-python3 -m unittest discover -s oracle/tests          # 30 tests (1 skips unless app.contracts / TK-1 is importable)
+python3 -m unittest discover -s oracle/tests          # 32 tests (1 skips unless app.contracts / TK-1 is importable)
 HOME=$(mktemp -d) python3 -m unittest discover -s oracle/tests   # same, offline, empty HOME
 python3 oracle/tests/test_mutants.py                  # prints the mutant kill table
 ```
@@ -10,8 +10,8 @@ python3 oracle/tests/test_mutants.py                  # prints the mutant kill t
 |---|---|
 | `params/jidouteate_law.json` | `LawParams` (ARCHITECTURE §Contracts). Every entry has `source_url` + verbatim `quote` (e-Gov 児童手当法 / 施行令 by revision, こども家庭庁 pages, or a web.archive.org capture of a こども家庭庁 page for pre-reform guidance). Extra keys: `also` (corroborating quotes), `ids` (機能IDs fed), `note`, `retrieved`. |
 | `oracle/jidouteate.py` | `monthly_amount`, `explain`, `payment_months`, `required_documents`, `check_application`, `generate_households` (seed 20241001). Pure; reads only the params file. |
-| `oracle/cases.py` | 57 amount + 3 payment-month + 17 intake table cases, expectations derived by hand (each has a `why`). |
-| `oracle/mutants.py` | 23 named mutants, each an `Oracle` subclass breaking one rule, with the 機能IDs it attacks. |
+| `oracle/cases.py` | 62 amount + 3 payment-month + 20 intake table cases, expectations derived by hand (each has a `why`). |
+| `oracle/mutants.py` | 24 named mutants, each an `Oracle` subclass breaking one rule, with the 機能IDs it attacks. |
 
 ## Domain (what the oracle answers, and what it refuses)
 

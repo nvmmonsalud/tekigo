@@ -57,6 +57,12 @@ class SiblingsCountedWithoutSupport(Oracle):
         return bool(rule["older_siblings_counted"]) and self.in_sibling_window(c, first)
 
 
+class SiblingsRequireInCare(Oracle):
+    """Incorrectly impose the 児童 care condition on a supported 兄姉等 (F8)."""
+    def sibling_counts(self, c, first):
+        return c.get("in_care", True) and super().sibling_counts(c, first)
+
+
 class SiblingCap21(Oracle):
     """22-year rule off by one: siblings stop counting after the FY end of age 21 (0270412)."""
     def __init__(self, params=None):
@@ -224,10 +230,11 @@ MUTANTS = {
     "age_cap_minus_one": (AgeCapMinusOne, ["0270201", "0270413", "0270217"]),
     "siblings_19_22_not_counted": (SiblingsNotCounted, ["0270201", "0270410"]),
     "siblings_counted_without_support": (SiblingsCountedWithoutSupport, ["0270201", "0270410"]),
+    "siblings_require_in_care": (SiblingsRequireInCare, ["0270201", "0270410", "0270203", "0270217"]),
     "sibling_cap_21": (SiblingCap21, ["0270412"]),
     "third_child_15000": (ThirdChild15000, ["0270201", "0270238", "0270304"]),
     "income_limit_after_reform": (IncomeLimitAfterReform, ["0270212", "0270284"]),
-    "no_income_limit_before_reform": (NoIncomeLimitBeforeReform, ["0270212", "0270284"]),
+    "no_income_limit_before_reform": (NoIncomeLimitBeforeReform, ["0270201", "0270212", "0270284"]),
     "income_limit_strict_gt": (IncomeLimitStrict, ["0270212"]),
     "elderly_dependent_at_38": (ElderlyDependentAt38, ["0270212", "0270284"]),
     "income_year_calendar": (IncomeYearCalendar, ["0270212"]),

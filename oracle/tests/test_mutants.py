@@ -1,4 +1,5 @@
 import _support  # noqa: F401
+import json
 import unittest
 
 from oracle import jidouteate as J
@@ -39,6 +40,21 @@ def kill_table():
 
 
 class TestMutants(unittest.TestCase):
+    def test_supported_sibling_regression_kills_care_mutant(self):
+        killed = killing_cases(build("siblings_require_in_care"))
+        for case in ("A58", "A62", "I18"):
+            self.assertIn(case, killed)
+
+    def test_pre_reform_income_mutant_attacks_required_amount_id(self):
+        spec = J.PARAMS_PATH.parents[1] / "data" / "spec" / "v2.0.json"
+        required = {r["id"] for r in json.loads(spec.read_text())["requirements"]
+                    if r["class"]["general"] == "required"}
+        self.assertIn("0270201", required)
+        self.assertIn("0270201", MUTANTS["no_income_limit_before_reform"][1])
+        pre = [c for c in AMOUNT_CASES if c["as_of"] < J.REFORM.isoformat()]
+        mutant = build("no_income_limit_before_reform")
+        self.assertTrue(any(mutant.monthly_amount(c["household"], c["as_of"]) != c["expected"] for c in pre))
+
     def test_reference_survives_its_own_table(self):
         self.assertEqual(killing_cases(J.ORACLE), [])
 

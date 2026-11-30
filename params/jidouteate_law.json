@@ -164,6 +164,10 @@
     {
      "source_url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/mottoouen",
      "quote": "児童の兄姉等（18歳に達する日以後の最初の3月31日を経過した後の22歳に達する日以後の最初の3月31日までの間にあって親等に経済的負担のある子をいいます。以下同じ。）について監護に相当する世話等をし、その生計費を負担している方（「監護相当・生計費の負担についての確認書」等の提出が必要となります。）"
+    },
+    {
+     "source_url": "https://laws.e-gov.go.jp/law/346M50000100033/20241001_506M60000002072",
+     "quote": "法第六条第二項第二号の個人受給資格者（同項第一号に規定する個人受給資格者をいう。以下この項において同じ。）によつて監護に相当する日常生活上の世話及び必要な保護並びにその生計費の相当部分の負担が行われている者として内閣府令で定めるものは、次に掲げる要件のいずれにも該当する者とする。\n一個人受給資格者によつて監護に相当する日常生活上の世話及び必要な保護が行われていること。\n二個人受給資格者の収入によつて日常生活の全部又は一部を営んでおり、かつ、これを欠くとその水準を維持することができないこと。"
     }
    ],
    "ids": [
@@ -171,7 +175,7 @@
     "0270238",
     "0270410"
    ],
-   "note": "延長者等 (児童福祉法第31条第4項) and 施設入所等児童 are not modelled.",
+   "note": "延長者等 (児童福祉法第31条第4項) and 施設入所等児童 are not modelled. 規則第1条の3の2第2項: supported asserts BOTH 監護相当 and 生計費負担; a 兄姉等 does not additionally need the 児童 in_care condition. This is not a co-residence flag. e-Gov 法令API v2 text of the cited 2024-10-01 revision; item titles are joined to their sentences.",
    "retrieved": "2026-11-30"
   }
  ],
