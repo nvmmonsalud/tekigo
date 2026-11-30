@@ -1,0 +1,28 @@
+['表紙', '児童扶養手当システム', '【R8.8改定】改定履歴']
+表紙 158 17
+(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+児童扶養手当システム 539 60
+(None, '児童扶養手当システム', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, '機能要件【第4.0版】', None, None, None, None, None, None, '（自治体規模ごとの実装区分）', None, None, None, None, '【実装区分の凡例】◎：実装必須機能、○：標準オプション機能、×：実装不可機能、－：対象外', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, '大項目', '中項目', '小項目', '機能名称', '改定種別\n（直前の版から改定した項目の種別）', '機能ID', '機能要件', '都道府県', '指定都市', '中核市', '一般市区町村', '福祉事務所未設置町村', '要件の考え方・理由', '備考（改定内容等）', '適合基準日', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, '00.児童扶養手当共通', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, '00.児童扶養手当共通', '他基幹業務システムとの連携', None, None, None, '0200001', '住民記録システムに、住民記録情報（外国人情報、異動情報を含む）を照会する\n\n※１\u3000連携は住民記録情報を含む宛名システムや共通基盤等との連携を含む\n※２\u3000データの参照、取り込みは問わず、児童扶養手当システムで利用できること\n※３\u3000住民記録情報の過去の履歴を管理できること\n※４\u3000連携頻度は随時とする\n※５\u3000個人番号を連携できること\n※６\u3000支援措置対象者情報も連携できること\n', '-', '◎', '◎', '◎', '◎', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, '00.児童扶養手当共通', '他基幹業務システムとの連携', None, None, None, '0200337', '住民記録システムに、住民記録情報（外国人情報、異動情報を含む）を照会する\n\n※１\u3000外国人の場合、本名、通称名、英字名のいずれを優先利用するかの氏名優先フラグの情報も連携すること', '-', '○', '○', '○', '○', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, '00.児童扶養手当共通', '他基幹業務システムとの連携', None, None, None, '0200002', '住民税システムに、住民税情報（年次情報及び過年度の更正情報等）を照会する\n\n※１\u3000連携は、共通基盤等との連携を含む\n※２\u3000データの参照、取り込みは問わず、児童扶養手当システムで利用できること\n※３\u3000過去五年分の課税所得情報を連携し、児童扶養手当システムで利用できること\n※４\u3000住民税情報を課税年度ごとに過去の履歴を管理できること\n※５\u3000連携頻度は週次・月次等とする\n', '-', '◎', '◎', '◎', '◎', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+(None, '00.児童扶養手当共通', '他基幹業務システムとの連携', None, None, None, '0200338', '住民税システムに、住民税情報（年次情報及び過年度の更正情報等）を照会する\n\n※１\u3000住登者かつ他市町村で賦課されている住登外課税者であるかを連携できること\n※２\u3000住登外者で課税されている税情報を連携できること\n※３\u3000再転入者や住登外（実態上居住しているが、戸籍の附票又は住民票上は記載の無いこと）転入者についても個人番号や団体内統合宛名番号をキー情報として連携できること\n', '-', '○', '○', '○', '○', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None)
+【R8.8改定】改定履歴 227 7
+(None, '児童扶養手当システム標準仕様書', None, None, None, None, None)
+(None, '機能要件【改定履歴】', None, None, None, None, None)
+(None, '版数', '改定日', '主な改定理由', '機能ID', '機能IDの変更状況\n（削除／新規付番／変更なし）', '適合基準日')
+(None, '第4.0版', datetime.datetime(2026, 8, 31, 0, 0), '法令改正事項（特定親族特別控除の創設）への対応', '0200123', '削除', datetime.datetime(2027, 4, 1, 0, 0))
+(None, None, None, None, '0200500', '新規付番', datetime.datetime(2027, 4, 1, 0, 0))
+(None, None, None, None, '0200481', '削除', datetime.datetime(2027, 4, 1, 0, 0))
+(None, None, None, None, '0200501', '新規付番', datetime.datetime(2027, 4, 1, 0, 0))
+(None, None, None, None, '0200484', '削除', datetime.datetime(2027, 4, 1, 0, 0))

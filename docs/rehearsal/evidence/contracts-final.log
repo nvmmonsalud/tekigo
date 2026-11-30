@@ -1,0 +1,26 @@
+python3: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-NdeuqW63' (errno=Operation not permitted)
+ok    diff_v1.0_v1.1.json as SpecDiff
+ok    diff_v1.1_v2.0.json as SpecDiff
+ok    diff_v2.0_v2.0-errata.json as SpecDiff
+SKIP  rehearsal-v4.0.json: not a known data/spec shape
+ok    slice.json as Slice
+ok    v1.0.json as Spec
+ok    v1.1.json as Spec
+ok    v2.0-errata.json as Spec
+ok    v2.0.json as Spec
+ok    fixture spec.valid.json accepted
+ok    fixture spec.invalid.json rejected: spec.count: 3 != 2 requirements
+ok    fixture lawparams.valid.json accepted
+ok    fixture lawparams.invalid.json rejected: law_params.eligible_child_age_cap[1].effective_from: must be strictly after the previous entry (2024-10-01)
+ok    fixture mapping.valid.json accepted
+ok    fixture mapping.invalid.json rejected: mapping.0270903.kind: expected one of ('code', 'route', 'screen', 'not_adopted'), got 'handler'
+ok    fixture verdict.valid.json accepted
+ok    fixture verdict.invalid.json rejected: verdict.items[0270901].evidence: PROVEN needs every mutant killed
+ok    fixture slice.valid.json accepted
+ok    fixture slice.invalid.json rejected: slice.items[0].role: expected one of ('build', 'forbidden', 'audit'), got 'maybe'
+ok    fixture specdiff.valid.json accepted
+ok    fixture specdiff.invalid.json rejected: diff.summary.added: != len(added) = 1
+ok    Verdict schema_version bump: verdict: schema_version mismatch: got 2, this code speaks 1
+ok    LawParams schema_version bump: law_params: schema_version mismatch: got 2, this code speaks 1
+ok    Mapping schema_version bump: mapping: schema_version mismatch: got 2, this code speaks 1
+PASS  contracts selftest, schema_version 1, 0 failure(s)

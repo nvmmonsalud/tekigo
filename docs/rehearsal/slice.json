@@ -1,0 +1,116 @@
+{
+ "count": 10,
+ "counts": {
+  "build": 10,
+  "forbidden": 0,
+  "audit": 0
+ },
+ "build_sections": [
+  "認定請求受付",
+  "認定審査",
+  "現況届受付",
+  "現況届処理"
+ ],
+ "items": [
+  {
+   "id": "0200501",
+   "role": "build",
+   "law_params": [],
+   "path": [
+    "01.新規認定請求",
+    "認定請求受付",
+    null
+   ]
+  },
+  {
+   "id": "0200154",
+   "role": "build",
+   "law_params": [],
+   "path": [
+    "01.新規認定請求",
+    "認定請求受付",
+    null
+   ]
+  },
+  {
+   "id": "0200155",
+   "role": "build",
+   "law_params": [],
+   "path": [
+    "01.新規認定請求",
+    "認定審査",
+    null
+   ]
+  },
+  {
+   "id": "0200156",
+   "role": "build",
+   "law_params": [],
+   "path": [
+    "01.新規認定請求",
+    "認定審査",
+    null
+   ]
+  },
+  {
+   "id": "0200157",
+   "role": "build",
+   "law_params": [],
+   "path": [
+    "01.新規認定請求",
+    "認定審査",
+    null
+   ]
+  },
+  {
+   "id": "0200158",
+   "role": "build",
+   "law_params": [],
+   "path": [
+    "01.新規認定請求",
+    "認定審査",
+    null
+   ]
+  },
+  {
+   "id": "0200504",
+   "role": "build",
+   "law_params": [],
+   "path": [
+    "13.現況届",
+    "現況届受付",
+    null
+   ]
+  },
+  {
+   "id": "0200262",
+   "role": "build",
+   "law_params": [],
+   "path": [
+    "13.現況届",
+    "現況届受付",
+    null
+   ]
+  },
+  {
+   "id": "0200263",
+   "role": "build",
+   "law_params": [],
+   "path": [
+    "13.現況届",
+    "現況届受付",
+    null
+   ]
+  },
+  {
+   "id": "0200264",
+   "role": "build",
+   "law_params": [],
+   "path": [
+    "13.現況届",
+    "現況届処理",
+    null
+   ]
+  }
+ ]
+}

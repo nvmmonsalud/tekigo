@@ -1,0 +1,23 @@
+{
+ "kind": "tekigo.factory.record",
+ "record_version": 1,
+ "key": "020-1.2",
+ "builder": "QA-authored synthetic capability recording; no model-generated product",
+ "plan_item_sha256": "ef7275bc2e39db9239f175949cc741cc4144e58e0725c96984e2cc42df9531a3",
+ "mapping": {
+  "0200155": {
+   "kind": "code",
+   "ref": "section_1_2.py:review",
+   "tests": [
+    "test_section_1_2.py:Intake.test_review"
+   ]
+  },
+  "0200158": {
+   "kind": "code",
+   "ref": "section_1_2.py:newly_recognized",
+   "tests": [
+    "test_section_1_2.py:Intake.test_newly_recognized"
+   ]
+  }
+ }
+}

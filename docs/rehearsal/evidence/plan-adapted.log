@@ -1,0 +1,10 @@
+python3: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-gQZ7fahz' (errno=Operation not permitted)
+ADAPTED sections: {"認定請求受付": "1.1", "認定審査": "1.2", "現況届受付": "13.1", "現況届処理": "13.2"}
+Counts: {'work_items': 4, 'ids': 10, 'by_class': {'required': 7, 'optional': 3}, 'excluded': 0, 'must_not_implement': 0, 'audit_not_planned': 0}
+020-1.1 ['0200154', '0200501']
+020-1.2 ['0200155', '0200156', '0200157', '0200158']
+020-13.1 ['0200262', '0200263', '0200504']
+020-13.2 ['0200264']
+020 oracle registry: None
+Default params: {'path': 'params/jidouteate_law.json', 'sha256': 'f5adb99adf7b96f06e65f62187c33bfc41559006048109b45e78d0b457510aed'}
+Any jidou-kit work destination: True

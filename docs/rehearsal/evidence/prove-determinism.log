@@ -1,0 +1,2 @@
+python3: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-KlPDeDEs' (errno=Operation not permitted)
+Two byte-identical nonconformant verdicts; expected prover exit 1 on both runs.

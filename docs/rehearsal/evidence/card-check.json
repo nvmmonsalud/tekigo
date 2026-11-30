@@ -1,0 +1,40 @@
+{
+  "fixture_validation": "pass",
+  "transport": [
+    {
+      "path": "/",
+      "status": 200,
+      "cache": "no-store",
+      "bytes": 16154
+    },
+    {
+      "path": "/fixtures/verdict-latest.json",
+      "status": 200,
+      "cache": "no-store",
+      "bytes": 24270
+    },
+    {
+      "path": "/mapping.json",
+      "status": 404
+    }
+  ],
+  "dom_harness": "pass; fake DOM, not browser",
+  "rows": 10,
+  "method": "live",
+  "headline": "Not conformant",
+  "summary": {
+    "by_state": {
+      "FORBIDDEN_PRESENT": 0,
+      "LOCATED": 4,
+      "MISSING": 3,
+      "OPTIONAL_ABSENT": 1,
+      "OPTIONAL_DECLARED": 2,
+      "PROVEN": 0,
+      "STALE": 0,
+      "UNVERIFIED": 0
+    },
+    "conformant": false,
+    "total": 10
+  },
+  "index_matches_production": true
+}

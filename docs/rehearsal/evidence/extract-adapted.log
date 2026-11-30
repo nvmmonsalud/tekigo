@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/nvmmonsalud/Projects/hackathon/c0mpiled-15/6-tekigo/.paperclip/worktrees/NVM-304-tekig-tk-7-dress-rehearsal-on-a-different-business/docs/rehearsal/extract_adapter.py", line 22, in <module>
+    validate_spec(spec)
+  File "/Users/nvmmonsalud/Projects/hackathon/c0mpiled-15/6-tekigo/.paperclip/worktrees/NVM-304-tekig-tk-7-dress-rehearsal-on-a-different-business/app/contracts.py", line 154, in validate_spec
+    _id(r["id"], f"{w}.id")
+  File "/Users/nvmmonsalud/Projects/hackathon/c0mpiled-15/6-tekigo/.paperclip/worktrees/NVM-304-tekig-tk-7-dress-rehearsal-on-a-different-business/app/contracts.py", line 121, in _id
+    _need(isinstance(x, str) and ID_RE.fullmatch(x), where, f"expected 7-digit 機能ID, got {x!r}")
+  File "/Users/nvmmonsalud/Projects/hackathon/c0mpiled-15/6-tekigo/.paperclip/worktrees/NVM-304-tekig-tk-7-dress-rehearsal-on-a-different-business/app/contracts.py", line 76, in _need
+    _fail(where, msg)
+  File "/Users/nvmmonsalud/Projects/hackathon/c0mpiled-15/6-tekigo/.paperclip/worktrees/NVM-304-tekig-tk-7-dress-rehearsal-on-a-different-business/app/contracts.py", line 71, in _fail
+    raise ContractError(f"{where}: {msg}")
+app.contracts.ContractError: spec.requirements[4].id: expected 7-digit 機能ID, got '欠番\n（0200003）'

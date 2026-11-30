@@ -1,0 +1,50 @@
+{
+ "schema_version": 1,
+ "0200154": {
+  "kind": "code",
+  "ref": "section_1_1.py:disaster",
+  "tests": [
+   "test_section_1_1.py:Intake.test_disaster"
+  ]
+ },
+ "0200155": {
+  "kind": "code",
+  "ref": "section_1_2.py:review",
+  "tests": [
+   "test_section_1_2.py:Intake.test_review"
+  ]
+ },
+ "0200158": {
+  "kind": "code",
+  "ref": "section_1_2.py:newly_recognized",
+  "tests": [
+   "test_section_1_2.py:Intake.test_newly_recognized"
+  ]
+ },
+ "0200262": {
+  "kind": "code",
+  "ref": "section_13_1.py:barcode",
+  "tests": [
+   "test_section_13_1.py:Intake.test_barcode"
+  ]
+ },
+ "0200263": {
+  "kind": "not_adopted",
+  "ref": "External resident/tax integration not adopted in synthetic rehearsal",
+  "tests": []
+ },
+ "0200501": {
+  "kind": "code",
+  "ref": "section_1_1.py:new_claim",
+  "tests": [
+   "test_section_1_1.py:Intake.test_new_claim"
+  ]
+ },
+ "0200504": {
+  "kind": "code",
+  "ref": "section_13_1.py:annual_return",
+  "tests": [
+   "test_section_13_1.py:Intake.test_annual_return"
+  ]
+ }
+}
