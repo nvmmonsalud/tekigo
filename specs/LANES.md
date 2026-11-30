@@ -9,7 +9,8 @@ Each `## TK-n` section below is posted verbatim as that issue's description. Sha
   empty `HOME`; any test that needs it must `skipUnless` it is importable. Read `data/spec/*.json`, not the xlsx.
 - **Offline:** tests must pass with no network and an empty `HOME` (`HOME=$(mktemp -d) python3 -m unittest`).
   Never call a model API from code or tests.
-- **Never edit `data/raw/`.** `data/spec/*.json` is regenerated only by `tools/extract_spec.py`.
+- **Never edit `data/raw/`.** `data/spec/*.json` is regenerated only by `tools/extract_spec.py`
+  (`data/spec/slice.json` only by `tools/make_slice.py`).
 - **Cite, don't invent:** every legal number needs a `source_url` and a verbatim `quote` you read. If you can't
   read the source, write `UNVERIFIED` and say so.
 - **Disposition (required):** done = issue status `done` + ONE comment with branch name, full head sha (or
