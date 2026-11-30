@@ -32,7 +32,8 @@ Modelling conventions (not legal numbers; stated so a reviewer can disagree with
   * An age cap "FY end of age N" (N歳に達する日以後の最初の3月31日) includes M iff F <= that 31 March.
   * 3歳未満 in M iff the day the child reaches 3 is on or after F (so a child born on the 1st moves to the
     3歳以上 rate in its birthday month, as 第6条 「月の初日に生まれた児童」 requires).
-  * Order (第3子以降) is counted oldest first among the counted children; twins share a birth date and a rate.
+  * Order (第3子以降) is counted oldest first; equal birth dates use the synthetic id as a stable tie-break.
+    Twins can straddle the 2nd/3rd-child boundary and receive different per-child rates.
   * Only 個人受給資格者 are modelled: no 法人, 施設等受給資格者, 施設入所等児童 or 延長者等.
 """
 import json
@@ -133,9 +134,11 @@ class Oracle:
         """Children counted for 第3子以降, oldest first."""
         out = []
         for c in household.get("children", []):
-            if not c.get("in_care", True) or not self.exists(c, first):
+            if not self.exists(c, first):
                 continue
-            if self.is_child(c, first) or self.sibling_counts(c, first):
+            # 法第6条第2項第2号 / 規則第1条の3の2第2項: supported already means both
+            # 監護相当 and 生計費負担. The separate 児童 care condition does not apply to 兄姉等.
+            if (self.is_child(c, first) and c.get("in_care", True)) or self.sibling_counts(c, first):
                 out.append(c)
         return self.order(out)
 
@@ -221,8 +224,8 @@ class Oracle:
     def has_counted_older_sibling(self, household, as_of):
         """On the application date: a supported 兄姉等 in the 18-22 window, with at least one 児童 in care."""
         d = to_date(as_of)
-        kids = [c for c in household.get("children", []) if c.get("in_care", True) and to_date(c["birth_date"]) <= d]
-        if not any(self.is_child(c, d) for c in kids):
+        kids = [c for c in household.get("children", []) if to_date(c["birth_date"]) <= d]
+        if not any(self.is_child(c, d) and c.get("in_care", True) for c in kids):
             return False
         return any(self.sibling_counts(c, d) for c in kids)
 

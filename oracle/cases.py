@@ -148,6 +148,17 @@ AMOUNT_CASES = [
     dict(id="A56", as_of="2024-11-15", household=hh("A56", P1, "2024-10-03"), expected=25000, why="next month: 15,000 added"),
     dict(id="A57", as_of=POST, household=hh("A57", P2, "2020-01-05", "2020-01-05"), expected=50000,
          why="post: twins 2nd and 3rd: 10,000 + 30,000"),
+    dict(id="A58", as_of=POST, household=hh("B", (S19, {"supported": True, "in_care": False}), H1, P1), expected=40000,
+         why="F8: 法6条2項2号 / 規則1条の3の2第2項: supported covers 監護相当 and 生計費負担; "
+             "a 兄姉等 need not meet the separate 児童 in_care condition. S19 counts, unpaid; H1 10,000 + P1 30,000"),
+    dict(id="A59", as_of=POST, household=hh("A59", (S19, {"supported": False, "in_care": False}), H1, P1), expected=20000,
+         why="F8 control: without 監護相当・生計費負担 the 兄姉等 does not count; two payable children at 10,000"),
+    dict(id="A60", as_of=POST, household=hh("A60", (S19, SUP), (H1, {"supported": True, "in_care": False}), P1), expected=10000,
+         why="F8 control: supported does not replace in_care for a 児童; H1 neither counts nor is paid; P1 is 2nd"),
+    dict(id="A61", as_of=PRE, household=hh("A61", (S19, {"supported": True, "in_care": False}), H1, P1), expected=10000,
+         why="F8 control before reform: S19 does not count; H1 counts but is unpaid; P1 is 2nd at 10,000"),
+    dict(id="A62", as_of=POST, household=hh("A62", (S22, {"supported": True, "in_care": False}), H1, P1), expected=40000,
+         why="F8 at age 22: supported 兄姉等 still within FY cap counts without in_care; 10,000 + 30,000"),
 ]
 
 PAYMENT_CASES = [
@@ -202,4 +213,12 @@ INTAKE_CASES = [
          why="post: the guidance asks for the 確認書 from anyone supporting a 兄姉等; it does not require a 3rd child"),
     dict(app("I17", POST, [R, H, "bank_account"], P1, employee=True), required=[H, R],
          expected={"status": "accept", "missing": []}, why="extra documents are ignored"),
+    dict(app("I18", POST, [R], (S19, {"supported": True, "in_care": False}), H1, P1), required=[K, R],
+         expected={"status": "hold", "missing": [K]},
+         why="F8: supported 兄姉等 counts independently of in_care, so CFA guidance requires the 確認書"),
+    dict(app("I19", POST, [R], (S19, {"supported": False, "in_care": False}), H1, P1), required=[R],
+         expected={"status": "accept", "missing": []}, why="F8 control: unsupported 兄姉等 needs no 確認書"),
+    dict(app("I20", POST, [R], (H3, {"supported": True, "in_care": False}), P1), required=[R],
+         expected={"status": "accept", "missing": []},
+         why="F8 age-boundary control: still a 児童 through FY end of 18, not a 兄姉等; supported alone requires no 確認書"),
 ]

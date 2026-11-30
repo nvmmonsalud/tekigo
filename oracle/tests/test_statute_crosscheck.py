@@ -51,8 +51,8 @@ def post_art6(s, o, u, A=15000, B=10000, C=30000):
 
 
 def counts(o, h, first):
-    kids = [c for c in h["children"] if c.get("in_care", True) and o.exists(c, first)]
-    child = [c for c in kids if o.is_child(c, first)]
+    kids = [c for c in h["children"] if o.exists(c, first)]
+    child = [c for c in kids if o.is_child(c, first) and c.get("in_care", True)]
     if first < J.REFORM:
         u = sum(1 for c in child if o.is_under_3(c["birth_date"], first))
         rest = [c for c in child if not o.is_under_3(c["birth_date"], first)]
