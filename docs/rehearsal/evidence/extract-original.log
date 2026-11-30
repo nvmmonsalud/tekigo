@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/nvmmonsalud/Projects/hackathon/c0mpiled-15/6-tekigo/.paperclip/worktrees/NVM-304-tekig-tk-7-dress-rehearsal-on-a-different-business/tools/extract_spec.py", line 103, in <module>
+    spec = extract(a.xlsx, a.version)
+  File "/Users/nvmmonsalud/Projects/hackathon/c0mpiled-15/6-tekigo/.paperclip/worktrees/NVM-304-tekig-tk-7-dress-rehearsal-on-a-different-business/tools/extract_spec.py", line 44, in extract
+    ws = next(w for w in wb.worksheets if w.title in ("機能要件", "児童手当"))
+StopIteration

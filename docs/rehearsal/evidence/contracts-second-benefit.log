@@ -1,0 +1,2 @@
+python3: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-Jm89onAI' (errno=Operation not permitted)
+ok data/spec/rehearsal-v4.0.json as Spec

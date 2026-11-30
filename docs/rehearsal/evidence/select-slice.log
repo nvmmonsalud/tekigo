@@ -1,0 +1,11 @@
+python3: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-BqSXr05v' (errno=Operation not permitted)
+0200501 [215, 216] ['01.新規認定請求', '認定請求受付', None] required
+0200154 [223] ['01.新規認定請求', '認定請求受付', None] required
+0200155 [224] ['01.新規認定請求', '認定審査', None] required
+0200156 [225] ['01.新規認定請求', '認定審査', None] required
+0200157 [228] ['01.新規認定請求', '認定審査', None] required
+0200158 [229] ['01.新規認定請求', '認定審査', None] optional
+0200504 [420, 421] ['13.現況届', '現況届受付', None] required
+0200262 [425] ['13.現況届', '現況届受付', None] optional
+0200263 [426] ['13.現況届', '現況届受付', None] optional
+0200264 [427] ['13.現況届', '現況届処理', None] required

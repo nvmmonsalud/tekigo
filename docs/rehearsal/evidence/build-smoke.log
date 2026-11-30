@@ -1,0 +1,12 @@
+python3: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-1DFDaaGT' (errno=Operation not permitted)
+test_annual_return (test_section_13_1.Intake) ... ok
+test_barcode (test_section_13_1.Intake) ... ok
+test_disaster (test_section_1_1.Intake) ... ok
+test_new_claim (test_section_1_1.Intake) ... ok
+test_newly_recognized (test_section_1_2.Intake) ... ok
+test_review (test_section_1_2.Intake) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

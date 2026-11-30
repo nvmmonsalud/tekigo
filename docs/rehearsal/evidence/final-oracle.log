@@ -1,0 +1,41 @@
+python3: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-cMEojCeC' (errno=Operation not permitted)
+test_enough_mutants (test_mutants.TestMutants) ... ok
+test_every_mutant_killed (test_mutants.TestMutants) ... ok
+test_mutants_are_killed_by_value_not_by_crashing (test_mutants.TestMutants)
+A mutant should lose on a wrong answer, not because the table input made it raise. ... ok
+test_reference_survives_its_own_table (test_mutants.TestMutants) ... ok
+test_age_reckoning (test_oracle.TestAmountTable) ... ok
+test_at_least_40_cases_straddling_the_reform (test_oracle.TestAmountTable) ... ok
+test_missing_income_is_an_error_pre_reform_only (test_oracle.TestAmountTable) ... ok
+test_out_of_domain_refused_not_guessed (test_oracle.TestAmountTable) ... ok
+test_payment_months (test_oracle.TestAmountTable) ... ok
+test_pure (test_oracle.TestAmountTable) ... ok
+test_table (test_oracle.TestAmountTable) ... ok
+test_deterministic (test_oracle.TestGenerator) ... ok
+test_generator_exercises_the_rules (test_oracle.TestGenerator)
+The generated set reaches each branch, so a prover comparing a SUT on it is not comparing zeros. ... ok
+test_invariants_on_generated_households (test_oracle.TestGenerator) ... ok
+test_synthetic_only (test_oracle.TestGenerator) ... ok
+test_at_least_12_cases (test_oracle.TestIntakeTable) ... ok
+test_check_application (test_oracle.TestIntakeTable) ... ok
+test_no_accept_while_anything_missing (test_oracle.TestIntakeTable)
+0270217: never approve while a defect remains, on every generated application. ... ok
+test_required_documents (test_oracle.TestIntakeTable) ... ok
+test_each_param_maps_to_slice_ids (test_params.TestLawParams) ... ok
+test_every_entry_is_cited_from_a_primary_source (test_params.TestLawParams) ... ok
+test_income_limit_abolished_after_reform (test_params.TestLawParams) ... ok
+test_issue_params_present_and_straddle_the_reform (test_params.TestLawParams) ... ok
+test_kakuninsho_only_after_reform (test_params.TestLawParams) ... ok
+test_no_pii_shapes_in_params (test_params.TestLawParams) ... ok
+test_quoted_numbers_match_values (test_params.TestLawParams)
+The yen amounts in each value appear in its own quote (kanji or arabic), so a value can't drift. ... ok
+test_shape_matches_architecture_contract (test_params.TestLawParams) ... ok
+test_slice_law_params_all_defined_here (test_params.TestLawParams)
+Every param name the slice (board mapping) attaches to an ID exists in the params file. ... ok
+test_tk1_validator_accepts (test_params.TestLawParams) ... ok
+test_per_child_model_equals_article_6 (test_statute_crosscheck.TestStatuteCrosscheck) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.759s
+
+OK

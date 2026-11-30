@@ -1,0 +1,28 @@
+{
+ "kind": "tekigo.factory.record",
+ "record_version": 1,
+ "key": "020-13.1",
+ "builder": "QA-authored synthetic capability recording; no model-generated product",
+ "plan_item_sha256": "93fc337522e2624480fa207f1b8ce12bce1c7eb5bbbc7630eb88e383469b6f3b",
+ "mapping": {
+  "0200504": {
+   "kind": "code",
+   "ref": "section_13_1.py:annual_return",
+   "tests": [
+    "test_section_13_1.py:Intake.test_annual_return"
+   ]
+  },
+  "0200262": {
+   "kind": "code",
+   "ref": "section_13_1.py:barcode",
+   "tests": [
+    "test_section_13_1.py:Intake.test_barcode"
+   ]
+  },
+  "0200263": {
+   "kind": "not_adopted",
+   "ref": "External resident/tax integration not adopted in synthetic rehearsal",
+   "tests": []
+  }
+ }
+}

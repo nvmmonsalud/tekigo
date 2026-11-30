@@ -1,0 +1,5 @@
+python3: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-KgoD5WRV' (errno=Operation not permitted)
+warning: 020-1.2: 0200156 not mapped by any recording
+warning: 020-1.2: 0200157 not mapped by any recording
+warning: 020-13.2: 0200264 not mapped by any recording
+replayed 4 recordings (6 files, 7 mapped IDs) into docs/rehearsal/sut (method: recorded)

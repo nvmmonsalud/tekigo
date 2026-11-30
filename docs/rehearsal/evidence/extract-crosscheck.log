@@ -1,0 +1,5 @@
+Continuation groups: {'0200146': [204, 205], '0200501': [215, 216], '0200502': [245, 246], '0200173': [256, 257], '0200503': [360, 361], '0200504': [420, 421]}
+ADAPTED, not native extraction: 442 IDs -> rehearsal-v4.0.json
+Changes: {"(\"機能要件\", \"児童手当\")": "(\"機能要件\", \"児童手当\", \"児童扶養手当システム\")", "(\"政令\", \"designated_city\")": "(\"指定\", \"designated_city\")", "if not r[ci]:": "if not r[ci] or not re.fullmatch(r\"[0-9]{7}\", str(r[ci]).strip()):", "\"business\": \"児童手当\", \"business_id\": \"027\"": "\"business\": \"児童扶養手当\", \"business_id\": \"020\""}
+Extra municipality 福祉事務所未設置町村 not representable in the four-type contract.
+Source-cell crosscheck passed: 448 active rows; 62 tombstone rows excluded; conflicting dates: ['0200501', '0200502', '0200503', '0200504']

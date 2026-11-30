@@ -1,0 +1,6 @@
+python3: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-9a3yaCDq' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-zGdS2kDi' (errno=Operation not permitted)
+git: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-yxGAEe92' (errno=Operation not permitted)
+SHA256, 442-ID source, 10-ID exact subset and production card bytes verified.
+HEAD 379649984797cf5f68b71a28633dd10a998a49f6
+main 379649984797cf5f68b71a28633dd10a998a49f6

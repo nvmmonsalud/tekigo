@@ -1,0 +1,45 @@
+python3: error: couldn't create cache file '/var/folders/vs/jqvn2yy5161cpsh5wzqms1qh0000gn/T/xcrun_db-Zi20DZLF' (errno=Operation not permitted)
+127.0.0.1 - - [30/Nov/2026 14:03:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 14:03:08] "GET /fixtures/verdict-latest.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 14:03:08] code 404, message the card serves index.html and fixtures/*.json only
+127.0.0.1 - - [30/Nov/2026 14:03:08] "GET /mapping.json HTTP/1.1" 404 -
+{
+  "fixture_validation": "pass",
+  "transport": [
+    {
+      "path": "/",
+      "status": 200,
+      "cache": "no-store",
+      "bytes": 16154
+    },
+    {
+      "path": "/fixtures/verdict-latest.json",
+      "status": 200,
+      "cache": "no-store",
+      "bytes": 24270
+    },
+    {
+      "path": "/mapping.json",
+      "status": 404
+    }
+  ],
+  "dom_harness": "pass; fake DOM, not browser",
+  "rows": 10,
+  "method": "live",
+  "headline": "Not conformant",
+  "summary": {
+    "by_state": {
+      "FORBIDDEN_PRESENT": 0,
+      "LOCATED": 4,
+      "MISSING": 3,
+      "OPTIONAL_ABSENT": 1,
+      "OPTIONAL_DECLARED": 2,
+      "PROVEN": 0,
+      "STALE": 0,
+      "UNVERIFIED": 0
+    },
+    "conformant": false,
+    "total": 10
+  },
+  "index_matches_production": true
+}

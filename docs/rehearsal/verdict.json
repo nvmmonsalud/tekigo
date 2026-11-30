@@ -1,0 +1,390 @@
+{
+  "generated_at": "1970-01-01T00:00:00+00:00",
+  "items": [
+    {
+      "class": "required",
+      "evidence": {
+        "basis": {
+          "class": {
+            "core_city": "required",
+            "designated_city": "required",
+            "general": "required",
+            "prefecture": "required"
+          },
+          "law_params": {},
+          "text": "被災状況書について、以下の情報を登録、修正、削除、照会できること\n\n【管理項目】\n被災有無、被災状況届提出者の住所"
+        },
+        "citations": [
+          "section_1_1.py:disaster",
+          "test_section_1_1.py:Intake.test_disaster"
+        ],
+        "evidence_hash": "5d8b0fb5eafe949d84e71b8f8bad8387cbafd90145454cbb3e2cfbb491771f45",
+        "evidence_spec_version": "rehearsal-v4.0",
+        "implementation_hash": "b6e722f7387302c50a393b05869420fa98670a18629b67025b0e42d78d70a7e7",
+        "inputs_hash": "9e046ccc263fe22b731261a352bae60cad33dd0f897ab82ac2d41202d66ced31",
+        "mutants_killed": 0,
+        "mutants_total": 0,
+        "oracle_cases": 0,
+        "test_result": {
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "skipped": 0,
+          "target_calls": 6,
+          "tests_run": 1,
+          "unexpected_successes": 0
+        },
+        "tests": [
+          "test_section_1_1.py:Intake.test_disaster"
+        ]
+      },
+      "gloss_en": null,
+      "id": "0200154",
+      "stale_reason": null,
+      "state": "LOCATED"
+    },
+    {
+      "class": "required",
+      "evidence": {
+        "basis": {
+          "class": {
+            "core_city": "required",
+            "designated_city": "required",
+            "general": "required",
+            "prefecture": "required"
+          },
+          "law_params": {},
+          "text": "審査結果について、以下の情報を登録、照会できること\n\n【管理項目】\n審査結果（認定、却下、取下、認定処分取消）、決裁日、認定年月日、取下日、却下年月日、却下した理由、公的年金照会の有無\n\n※１　情報の修正、削除を行う場合、児童扶養手当共通「データ管理機能」に記載の職権修正・削除機能の要件を満たすこと"
+        },
+        "citations": [
+          "section_1_2.py:review",
+          "test_section_1_2.py:Intake.test_review"
+        ],
+        "evidence_hash": "7bb94bd34a8e7a53b301becce8f99905fe5a035cf74afd0afcfe6f39821756dd",
+        "evidence_spec_version": "rehearsal-v4.0",
+        "implementation_hash": "b6e722f7387302c50a393b05869420fa98670a18629b67025b0e42d78d70a7e7",
+        "inputs_hash": "a6cf9523a77921c3bca68b8a116899d6451fc9322df8bcbb5684a8f0a360cabf",
+        "mutants_killed": 0,
+        "mutants_total": 0,
+        "oracle_cases": 0,
+        "test_result": {
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "skipped": 0,
+          "target_calls": 2,
+          "tests_run": 1,
+          "unexpected_successes": 0
+        },
+        "tests": [
+          "test_section_1_2.py:Intake.test_review"
+        ]
+      },
+      "gloss_en": null,
+      "id": "0200155",
+      "stale_reason": null,
+      "state": "LOCATED"
+    },
+    {
+      "class": "required",
+      "evidence": {
+        "basis": {
+          "class": {
+            "core_city": "required",
+            "designated_city": "required",
+            "general": "required",
+            "prefecture": "required"
+          },
+          "law_params": {},
+          "text": "請求内容を認定する場合、以下の情報を登録、修正、削除、照会できること\n\n【管理項目】\n支給区分（全部支給、一部支給、全部支給停止）、支給開始年月、当初支給開始日、支給事由発生日、該当事由、非該当予定年月日、支給手当月額、手当額改定年月、対象児童の年齢到達日、支給対象児童数、五年等満了年月、証書番号、支給停止額の内訳（法第9条第1項及び同条第2項～第11条（所得）による支給停止額、法第13条の2（公的年金等）による支給停止額、法第13条の3（一部支給停止措置）による支給停止額）、支払状況（年度、支払期、支払月）\n\n※１　受給（資格）者区分、所得情報、税情報、年金情報等から支給区分の判定、支給手当月額が自動で算出できること\n※２　対象児童の生年月日から、年齢到達日及び非該当予定年月日を自動で算出できること\n※３　対象児童の支給事由発生日、当初支給開始日、生年月日から、受給資格者の五年等満了年月を自動で算出できること\n※４　自動で設定、算出された値の修正、削除を行う場合、児童扶養手当共通「データ管理機能」に記載の職権修正・削除機能の要件を満たすこと"
+        },
+        "citations": [],
+        "evidence_hash": "d757f55211dc155b470e994c8ee95b154acc3b639de1d04868bc3af587e22fe1",
+        "evidence_spec_version": "rehearsal-v4.0",
+        "implementation_hash": "b6e722f7387302c50a393b05869420fa98670a18629b67025b0e42d78d70a7e7",
+        "inputs_hash": "d5fff79a08243e57f405f257070d89dfc104746ee02c9148708ef6253470f920",
+        "mutants_killed": 0,
+        "mutants_total": 0,
+        "oracle_cases": 0,
+        "reason": "required implementation absent",
+        "tests": []
+      },
+      "gloss_en": null,
+      "id": "0200156",
+      "stale_reason": null,
+      "state": "MISSING"
+    },
+    {
+      "class": "required",
+      "evidence": {
+        "basis": {
+          "class": {
+            "core_city": "required",
+            "designated_city": "required",
+            "general": "required",
+            "prefecture": "required"
+          },
+          "law_params": {},
+          "text": "受給資格者世帯に扶養義務者候補を複数登録した場合、『民法第877条第1項に規定する扶養義務者』を扶養人数等から計算した限度額と比較し、自動設定できること\n\n※１　児童扶養手当の世帯員として、扶養義務者の情報を複数管理できること\n※２　世帯全員の所得情報が管理できること\n※３　扶養義務者候補の中に１人でも所得超過となる対象者が存在した場合、支給停止と判定すること"
+        },
+        "citations": [],
+        "evidence_hash": "251f227efa73ac128300e81983d76d05bf4292c3640deb1a2bf233308cf4907b",
+        "evidence_spec_version": "rehearsal-v4.0",
+        "implementation_hash": "b6e722f7387302c50a393b05869420fa98670a18629b67025b0e42d78d70a7e7",
+        "inputs_hash": "3ce740c8ba0008ab581ddc9a59d8f9bad0a3941940773ee13e1e185a58bd67cb",
+        "mutants_killed": 0,
+        "mutants_total": 0,
+        "oracle_cases": 0,
+        "reason": "required implementation absent",
+        "tests": []
+      },
+      "gloss_en": null,
+      "id": "0200157",
+      "stale_reason": null,
+      "state": "MISSING"
+    },
+    {
+      "class": "optional",
+      "evidence": {
+        "basis": {
+          "class": {
+            "core_city": "optional",
+            "designated_city": "optional",
+            "general": "optional",
+            "prefecture": "optional"
+          },
+          "law_params": {},
+          "text": "新規認定者に関する情報を一覧で確認できること"
+        },
+        "citations": [
+          "section_1_2.py:newly_recognized",
+          "test_section_1_2.py:Intake.test_newly_recognized"
+        ],
+        "evidence_hash": "579b2d86909fe3845b5cc6b11d0cee8e7466124618be9ecca55014e3183f4f3f",
+        "evidence_spec_version": "rehearsal-v4.0",
+        "implementation_hash": "b6e722f7387302c50a393b05869420fa98670a18629b67025b0e42d78d70a7e7",
+        "inputs_hash": "3611646cffad2c0210cb5c45891c8faaeef4ed0e06bba41a9acd1ab9d180a79f",
+        "mutants_killed": 0,
+        "mutants_total": 0,
+        "oracle_cases": 0,
+        "test_result": {
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "skipped": 0,
+          "target_calls": 2,
+          "tests_run": 1,
+          "unexpected_successes": 0
+        },
+        "tests": [
+          "test_section_1_2.py:Intake.test_newly_recognized"
+        ]
+      },
+      "gloss_en": null,
+      "id": "0200158",
+      "stale_reason": null,
+      "state": "OPTIONAL_DECLARED"
+    },
+    {
+      "class": "optional",
+      "evidence": {
+        "basis": {
+          "class": {
+            "core_city": "optional",
+            "designated_city": "optional",
+            "general": "optional",
+            "prefecture": "optional"
+          },
+          "law_params": {},
+          "text": "読み込んだバーコードから現況届の受付処理ができること"
+        },
+        "citations": [
+          "section_13_1.py:barcode",
+          "test_section_13_1.py:Intake.test_barcode"
+        ],
+        "evidence_hash": "893bca0f7e79dec6338b5907b839e70b35a6bff2613da7f4666f46d5acb149b9",
+        "evidence_spec_version": "rehearsal-v4.0",
+        "implementation_hash": "b6e722f7387302c50a393b05869420fa98670a18629b67025b0e42d78d70a7e7",
+        "inputs_hash": "e55e8d42bb7211139472bbd3b6dbfe644273f8ff4611d7c09b984e500825a826",
+        "mutants_killed": 0,
+        "mutants_total": 0,
+        "oracle_cases": 0,
+        "test_result": {
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "skipped": 0,
+          "target_calls": 2,
+          "tests_run": 1,
+          "unexpected_successes": 0
+        },
+        "tests": [
+          "test_section_13_1.py:Intake.test_barcode"
+        ]
+      },
+      "gloss_en": null,
+      "id": "0200262",
+      "stale_reason": null,
+      "state": "OPTIONAL_DECLARED"
+    },
+    {
+      "class": "optional",
+      "evidence": {
+        "basis": {
+          "class": {
+            "core_city": "optional",
+            "designated_city": "optional",
+            "general": "optional",
+            "prefecture": "na"
+          },
+          "law_params": {},
+          "text": "受給資格者について、読み込んだバーコードから住記情報、税情報を照会できること"
+        },
+        "citations": [],
+        "evidence_hash": "20dff84f14ae8b84dac9be10a9a0851a21349064a528d0f9a31579797195069f",
+        "evidence_spec_version": "rehearsal-v4.0",
+        "implementation_hash": "b6e722f7387302c50a393b05869420fa98670a18629b67025b0e42d78d70a7e7",
+        "inputs_hash": "92ad0e689f79f2f2e0249fc67da1c20e2503b41f7d82135ed98102aad3549bfc",
+        "mutants_killed": 0,
+        "mutants_total": 0,
+        "oracle_cases": 0,
+        "tests": []
+      },
+      "gloss_en": null,
+      "id": "0200263",
+      "stale_reason": null,
+      "state": "OPTIONAL_ABSENT"
+    },
+    {
+      "class": "required",
+      "evidence": {
+        "basis": {
+          "class": {
+            "core_city": "required",
+            "designated_city": "required",
+            "general": "required",
+            "prefecture": "required"
+          },
+          "law_params": {},
+          "text": "現況届に係る以下の情報を登録、修正、削除、照会できること\n\n【管理項目】\n支給区分（全部支給、一部支給、全部支給停止）、審査結果（継続支給、支給停止解除、全部支給停止、一部支給停止）、支給手当月額、決裁日、支給対象児童数\n\n※１　受給（資格）者区分、所得情報、税情報、年金情報等から支給区分の判定、支給手当月額の算出ができること\n※２　自動で設定、算出された値の修正、削除を行う場合、児童扶養手当共通「データ管理機能」に記載の職権修正・削除機能の要件を満たすこと\n※３　支給区分が「支給停止」及び「一部支給」の場合、「支給停止関係届」に記載の要件を満たすこと\n※４　審査結果が「支給停止解除」又は「一部支給停止」の場合、「支給停止関係届」又は「一部支給停止」に記載の要件を満たすこと"
+        },
+        "citations": [],
+        "evidence_hash": "cc865ce01be765f337328e56e25685ed73e74764b7e00d9b20bc4fd6cfe61608",
+        "evidence_spec_version": "rehearsal-v4.0",
+        "implementation_hash": "b6e722f7387302c50a393b05869420fa98670a18629b67025b0e42d78d70a7e7",
+        "inputs_hash": "0624ba94c02367265382d53599a45a70a52b4c81fbe7012e23a746d6cd426336",
+        "mutants_killed": 0,
+        "mutants_total": 0,
+        "oracle_cases": 0,
+        "reason": "required implementation absent",
+        "tests": []
+      },
+      "gloss_en": null,
+      "id": "0200264",
+      "stale_reason": null,
+      "state": "MISSING"
+    },
+    {
+      "class": "required",
+      "evidence": {
+        "basis": {
+          "class": {
+            "core_city": "required",
+            "designated_city": "required",
+            "general": "required",
+            "prefecture": "required"
+          },
+          "law_params": {},
+          "text": "児童扶養手当の新規認定請求書及び所得状況届等について、以下の情報を登録、修正、削除、照会できること\n\n【管理項目】\n・申請情報（認定請求年月日、申請種別（新規認定請求）、添付書類の省略有無、省略した書類名、添付書類、その他の事項、備考）\n・請求者情報（氏名、振り仮名（フリガナ）氏名、個人番号、宛名番号、生年月日、性別、受給（資格）者区分（父又は母、養育者、孤児等の養育者）、障害の有無、配偶者の有無、住所、電話番号、支払方法、金融機関名、金融機関コード、支店名、支店コード、口座番号、口座種別、口座名義人カナ、公的給付支給等口座の利用希望有無、職業又は勤務先名、勤務先電話番号、勤務先所在地、公的年金受給状況（受けることができる、支給停止、受けることができない）・種別・基礎年金番号・年金コード・年額、遺族補償の受給状況（受けることができる、支給停止、受けることができない）・種類・年額、養育費の取決の有無）\n・支給対象児童情報（氏名、生年月日、個人番号、認定請求年月日、請求者との続柄、同別・別居の別、住所、監護等を始めた年月日、障害の有無、父の氏名・生年月日、母の氏名・生年月日、父又は母の状況について（離婚、死亡、障害、生死不明、遺棄、保護命令、拘禁、未婚、その他）、現在母が死亡・生死不明・拘禁のときは、その該当事由及び該当年月日、現在父が死亡・生死不明・拘禁のときは、その該当事由及び該当年月日、児童が父若しくは母の死亡により受けることができる公的年金・遺族補償の受給状況又は児童が加算対象となっている公的年金の受給状況（受けることができる、支給停止、受けることができない）・種類・基礎年金番号・年金コード・年額、父又は母の身体障害者手帳の番号及び障害等級、父又は母の職業又は勤務先名、9条・9条の2）\n・請求者・配偶者・扶養義務者（所得のある児童を含む）の所得情報（氏名、個人番号、請求者との続柄、該当日、非該当年月日、所得年度、同一生計配偶者及び扶養親族の合計人数（うち老人扶養親族の数（請求者については、特定扶養親族の数、70歳以上の同一生計配偶者、16歳以上19歳未満の控除対象扶養親族の数））、児童（18歳に達する日以後の最初の3月31日までの間にある者）又は障害の状態にある20歳未満の者で、前年（又は前々年）の12月31日において請求者が生計を維持していた児童の数、児童扶養手当法施行令第4条第1項による所得額、児童扶養手当法施行令第3条に定める金品等の金額、児童扶養手当法施行令第3条に定める金品等の金額のうち、母又は父に対し支払われた額及びその8割相当額、児童扶養手当法施行令第3条に定める金品等の金額のうち、児童に対し支払われた額及びその8割相当額、障害者・特別障害者の控除対象人数、寡婦控除又はひとり親控除の有無、勤労学生控除の有無、雑損控除額、医療費控除額、小規模企業共済等掛金控除額、配偶者特別控除額、特定親族特別控除額、地方税法附則第6条第1項による免除額、児童扶養手当法施行令第4条第1項による控除額、控除後の所得額、所得制限限度額（全部支給、一部支給）、（本年度又は前年の）被災の有無、被災年月日）\n\n※１　他システムを参照している場合は、登録、修正、削除の処理は対象外"
+        },
+        "citations": [
+          "section_1_1.py:new_claim",
+          "test_section_1_1.py:Intake.test_new_claim"
+        ],
+        "evidence_hash": "15de1cc034fe45473865649a1e1bfdf36710f48dc82423d648fd16acfd60eb48",
+        "evidence_spec_version": "rehearsal-v4.0",
+        "implementation_hash": "b6e722f7387302c50a393b05869420fa98670a18629b67025b0e42d78d70a7e7",
+        "inputs_hash": "0527f8192fb61edbd39308d65081bc39818da132177467ca5439f3a08f254df4",
+        "mutants_killed": 0,
+        "mutants_total": 0,
+        "oracle_cases": 0,
+        "test_result": {
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "skipped": 0,
+          "target_calls": 6,
+          "tests_run": 1,
+          "unexpected_successes": 0
+        },
+        "tests": [
+          "test_section_1_1.py:Intake.test_new_claim"
+        ]
+      },
+      "gloss_en": null,
+      "id": "0200501",
+      "stale_reason": null,
+      "state": "LOCATED"
+    },
+    {
+      "class": "required",
+      "evidence": {
+        "basis": {
+          "class": {
+            "core_city": "required",
+            "designated_city": "required",
+            "general": "required",
+            "prefecture": "required"
+          },
+          "law_params": {},
+          "text": "児童扶養手当の現況届について、以下の届出情報を登録、修正、削除、照会できること\n\n【管理項目】\n・届出情報（届出年月日、届出種別（現況届）、添付書類の省略有無、省略した書類名、添付書類、整理番号、既認定・新規認定の別、その他の事項）\n・受給資格者情報（氏名、振り仮名（フリガナ）氏名、年齢、証書番号、第9条・第9条の2（前年度）、第9条・第9条の2（今年度）、障害の有無、住所、電話番号、支払金融機関の変更有無、支払金融機関（旧名称、旧口座番号、新名称、新口座番号）、公的給付支給等口座の利用有無、職業又は勤務先名・電話番号、勤務先所在地）\n・支給対象児童情報（児童氏名、生年月日、請求者との続柄、同居・別居の別、受給理由、入所施設名、障害の有無、身体障害者手帳等の名称、障害等級及び番号、再診年月日）\n・父又は母の障害について（父母の氏名、身体障害者手帳の番号及び障害等級、父又は母の障害種別、公的年金の受給状況（受けることができる、支給停止、受けることができない）・種類・障害等級・基礎年金番号・年金コード・年額、対象児童が加算対象に（なっている、なっていない）、加算の年額、父又は母の職業又は勤務先名）\n・父又は母の拘禁について（拘禁されている父又は母の氏名、拘禁終了予定年月日）\n・年金情報（児童が受けることのできる公的年金又は遺族補償の受給状況（受けることができる、支給停止、受けることができない）・種類・基礎年金番号・年金コード・年額、受給者の公的年金受給状況（受けることができる、支給停止、受けることができない）・種類・基礎年金番号・年金コード・年額、遺族補償の受給状況、年額、受給者が障害基礎年金等を受けることができる場合における受給者が受けることができる公的年金（「本年8月1日における対象児童の状況」に記載した児童を有する受給者に係る加算に係る部分に限る。）の受給状況（受けることができる、支給停止、受けることができない）・種類・基礎年金番号・年金コード・年額）\n・受給資格者・孤児等の養育者・配偶者・扶養義務者の所得情報（所得年度、氏名、同一生計配偶者及び扶養親族の合計人数（うち老人扶養親族の数（受給者については、㋑70歳以上の同一生計配偶者及び老人扶養親族の合計数、㋺特定扶養親族の数、㋩16歳以上19歳未満の控除対象扶養親族の数））、児童（18歳に達する日以後の最初の3月31日までの間にある者）又は障害の状態にある20歳未満の者で、前年（又は前々年）の12月31日において請求者が生計を維持していた児童の数、児童扶養手当法施行令第4条第1項による所得額、児童扶養手当法施行令第3条に定める金品等の金額、児童扶養手当法施行令第3条に定める金品等の金額のうち、母又は父に対し支払われた額及びその8割相当額、児童扶養手当法施行令第3条に定める金品等の金額のうち、児童に対し支払われた額及びその8割相当額、障害者・特別障害者の控除対象人数、寡婦控除又はひとり親控除の有無、勤労学生控除の有無、雑損控除額、医療費控除額、小規模企業共済等掛金控除額、配偶者特別控除額、特定親族特別控除額、地方税法附則第6条第1項による免除額、児童扶養手当法施行令第4条第1項による控除額、非課税公的年金等所得と給与所得がある場合の租税特別措置法による所得金額調整控除額、控除後の所得額）\n・支給停止の状況（前年度の支給停止の状況（支給、一部停止、全部停止）、今年度の支給停止の状況（支給、一部停止、全部停止）、本年又は前年の被災の有無・被災年月日）\n※１　他システムを参照している場合は登録、修正、削除の処理は対象外"
+        },
+        "citations": [
+          "section_13_1.py:annual_return",
+          "test_section_13_1.py:Intake.test_annual_return"
+        ],
+        "evidence_hash": "b13bc991626814d1b6195d72995237b2bf08c6a98bdd6cc8472bcd3cd9126882",
+        "evidence_spec_version": "rehearsal-v4.0",
+        "implementation_hash": "b6e722f7387302c50a393b05869420fa98670a18629b67025b0e42d78d70a7e7",
+        "inputs_hash": "a019b9b8d811b1f6e764ca3c37071ad1790b21932c44cc4c3badbeeedf468e1d",
+        "mutants_killed": 0,
+        "mutants_total": 0,
+        "oracle_cases": 0,
+        "test_result": {
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "skipped": 0,
+          "target_calls": 6,
+          "tests_run": 1,
+          "unexpected_successes": 0
+        },
+        "tests": [
+          "test_section_13_1.py:Intake.test_annual_return"
+        ]
+      },
+      "gloss_en": null,
+      "id": "0200504",
+      "stale_reason": null,
+      "state": "LOCATED"
+    }
+  ],
+  "method": "live",
+  "municipality_type": "general",
+  "schema_version": 1,
+  "spec_version": "rehearsal-v4.0",
+  "summary": {
+    "by_state": {
+      "FORBIDDEN_PRESENT": 0,
+      "LOCATED": 4,
+      "MISSING": 3,
+      "OPTIONAL_ABSENT": 1,
+      "OPTIONAL_DECLARED": 2,
+      "PROVEN": 0,
+      "STALE": 0,
+      "UNVERIFIED": 0
+    },
+    "conformant": false,
+    "total": 10
+  }
+}

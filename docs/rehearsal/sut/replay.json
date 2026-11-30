@@ -1,0 +1,101 @@
+{
+ "kind": "tekigo.factory.replay",
+ "method": "recorded",
+ "layers": [
+  "docs/rehearsal/recorded"
+ ],
+ "records": [
+  {
+   "layer": "docs/rehearsal/recorded",
+   "key": "020-1.1",
+   "builder": "QA-authored synthetic capability recording; no model-generated product",
+   "plan_item_sha256": "381691ccb63be851e74db9ca72b2056f2b3b9ac1f40976f08e965d0b3ed2465f",
+   "mapped": [
+    "0200154",
+    "0200501"
+   ],
+   "retired": [],
+   "files": [
+    {
+     "path": "section_1_1.py",
+     "sha256": "018f5ad6528bbddd99f8d5a577d31b0d863df34b6b4874099d019f26011585ec"
+    },
+    {
+     "path": "test_section_1_1.py",
+     "sha256": "fc58609d806d4cb34fcf62522f142d9d3cd8c226fdfaf4985ff515137ea7f034"
+    }
+   ]
+  },
+  {
+   "layer": "docs/rehearsal/recorded",
+   "key": "020-1.2",
+   "builder": "QA-authored synthetic capability recording; no model-generated product",
+   "plan_item_sha256": "ef7275bc2e39db9239f175949cc741cc4144e58e0725c96984e2cc42df9531a3",
+   "mapped": [
+    "0200155",
+    "0200158"
+   ],
+   "retired": [],
+   "files": [
+    {
+     "path": "section_1_2.py",
+     "sha256": "1fed8a8203d1290718d00f74c0ede654872f876748c696765e13fd9fd77161ba"
+    },
+    {
+     "path": "test_section_1_2.py",
+     "sha256": "32b36e7b95593e33ba9d01bb4a9bd0f9f27eca653d6f24296608c0f152d1588c"
+    }
+   ]
+  },
+  {
+   "layer": "docs/rehearsal/recorded",
+   "key": "020-13.1",
+   "builder": "QA-authored synthetic capability recording; no model-generated product",
+   "plan_item_sha256": "93fc337522e2624480fa207f1b8ce12bce1c7eb5bbbc7630eb88e383469b6f3b",
+   "mapped": [
+    "0200262",
+    "0200263",
+    "0200504"
+   ],
+   "retired": [],
+   "files": [
+    {
+     "path": "section_13_1.py",
+     "sha256": "e268694d05801a3f77aae53f67834ca99ff28d44e7ed5be5d53ab62706ca07fc"
+    },
+    {
+     "path": "test_section_13_1.py",
+     "sha256": "cfe6f77c9827c68998045017840de06015481ef7008c4fbc8c35667fa715b730"
+    }
+   ]
+  },
+  {
+   "layer": "docs/rehearsal/recorded",
+   "key": "020-13.2",
+   "builder": "QA-authored synthetic capability recording; no model-generated product",
+   "plan_item_sha256": "ca53f2660d2f8485dfb35045de9f56c754325fdf2c6282b00b17030d6dc00984",
+   "mapped": [],
+   "retired": [],
+   "files": []
+  }
+ ],
+ "files": 6,
+ "mapped_ids": [
+  "0200154",
+  "0200155",
+  "0200158",
+  "0200262",
+  "0200263",
+  "0200501",
+  "0200504"
+ ],
+ "warnings": [
+  "020-1.2: 0200156 not mapped by any recording",
+  "020-1.2: 0200157 not mapped by any recording",
+  "020-13.2: 0200264 not mapped by any recording"
+ ],
+ "plan": {
+  "path": "docs/rehearsal/plan.json",
+  "sha256": "a81a6f7e2c135fb86b7328d9eefd468da3415faf25247386e0d0da78e5970fe1"
+ }
+}
