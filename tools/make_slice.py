@@ -7,7 +7,7 @@ Slice = the product the factory builds on Dec 5 (the teammate's intake checker, 
   build      every ID in 1.1 認定請求受付, 1.2 認定審査, 5.2 現況届受付, 5.3 現況審査 (v1.1 ∪ v2.0),
              plus the law-linked IDs and the required 2.5 第三子加算 IDs (0270410 = the new 確認書 document)
   forbidden  × IDs the prover must flag as FORBIDDEN_PRESENT if a builder implements them
-  audit      the 6 "unlogged removals" + 0270311 (TK-3), kept so the card can show them; never built
+  audit      the 6 claimed "unlogged removals" + 0270311 (TK-3 audit: 3 real, 3 dead v1.1 rows), kept so the card can show them; never built
 
 LAW_PARAMS is a board decision (which law parameter feeds which 機能ID), not extracted from the spec.
 """

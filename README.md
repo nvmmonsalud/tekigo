@@ -21,8 +21,8 @@ QA → review → maintenance.
 
 | | v1.1 (2023-03-31) | v2.0 (2024-10-31) |
 |---|---|---|
-| 機能IDs | 386 | 406 |
-| v1.1 → v2.0 | | +65 added · −45 removed (37 renumbered) · 53 text changed · 12 class changed · 277 unchanged |
+| 機能IDs | 383 live (386 rows; 3 struck through in v1.1) | 406 |
+| v1.1 → v2.0 | | +65 added · −42 removed (37 renumbered; −45 as extracted incl. 3 dead v1.1 rows) · 53 text changed · 12 class changed · 277 unchanged |
 
 ```bash
 python3 tools/diff_spec.py data/spec/v1.1.json data/spec/v2.0.json --out /tmp/d.json   # prints the summary above

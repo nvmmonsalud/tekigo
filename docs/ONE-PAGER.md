@@ -9,8 +9,8 @@
 ## The problem
 - 34,366 municipal systems had to move to one national spec; **10,013 missed the deadline**, mostly because
   vendors ran out of engineers.
-- The specs keep moving: **115 revisions** so far. The 児童手当 spec alone went from 386 to 406 IDs in one revision
-  (+65 / −45).
+- The specs keep moving: **115 revisions** so far. The 児童手当 spec alone went from 383 to 406 IDs in one revision
+  (+65 / −42).
 - The **city is legally responsible** for proving each required ID is implemented and nothing else is. The
   national test tool checks data formats only. Functional conformance is checked by hand, ID by ID.
 

@@ -8,7 +8,7 @@ All issues were created **backlog + unassigned** (parked) on 2026-11-28; edges v
 |---|---|---|---|---|
 | TK-1 contracts + selftest | NVM-298 | Head of Engineering (claude) | — | 1 |
 | TK-2 law params + oracle + mutants | NVM-299 | Simulation Engineer (claude) | — | 1 |
-| TK-3 PDF audit of the 6 unlogged removals | NVM-300 | QA & Beta Coordinator (codex) | — | 1 |
+| TK-3 PDF audit of the 6 claimed unlogged removals (result: 3 real) | NVM-300 | QA & Beta Coordinator (codex) | — | 1 |
 | TK-4 prover engine | NVM-301 | Integration Engineer (codex) | NVM-298, NVM-299 | 2 |
 | TK-5 result card | NVM-302 | Full-stack Engineer (claude) | NVM-298 | 2 |
 | TK-6 factory driver + replay | NVM-303 | Head of Engineering (claude) | NVM-298 | 2 |

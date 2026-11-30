@@ -11,8 +11,10 @@
    IDs are checked against an independent oracle with cited amounts, and every pass must also kill planted mutants.
 5. **"How many IDs are really testable?"** Measured on our slice: _N proven, M located_ (Day). Capability IDs
    are reported as LOCATED, never PROVEN.
-6. **"Is the 6-unlogged-removals claim right?"** Only quote it if TK-3 confirmed it against the PDFs. Otherwise
-   don't mention it.
+6. **"Did you find errors in the government's own spec?"** Checked against the official PDFs (TK-3,
+   `docs/AUDIT-unlogged-removals.md`, page-cited): **3** active v1.1 requirements (incl. `0270212`, the income-limit
+   check) vanish from v2.0 with no 削除 entry, and `0270311` is logged 削除 but still in the body. Our first count
+   said 6; the PDF audit corrected it to 3, which is the method working. Never say 6.
 7. **"Pre-event code?"** The README lists the split; tag `pre-event`. The product module was built on the day.
 8. **"Why does this need agents at all?"** It doesn't for the proof; that's the point. Agents do the building and
    rebuilding (the SE shortage); the proof stays deterministic.
