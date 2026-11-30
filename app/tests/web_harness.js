@@ -5,6 +5,7 @@
 // Actions run in order after the first load settles; a snapshot is taken after each click and each wait.
 //   --click N / --click-filter N   press picker / filter button N, then let the card settle
 //   --click-nowait N               press picker button N without waiting (to race a second click)
+//   --click-in ID:N                press the Nth button (depth-first) anywhere inside element #ID, then settle
 //   --fail URL                     every later fetch of URL answers HTTP 500 (broke while the tab was open)
 //   --delay URL:MS                 every later fetch of URL answers after MS milliseconds (a slow load)
 //   --stall URL                    every later fetch of URL never settles (a load that hangs forever)
@@ -38,7 +39,7 @@ class El {
   getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
   addEventListener(k, f) { this.listeners[k] = f; }
   dump() { return { tag: this.tagName, id: this.id, className: this.className, text: this.textContent, html: this._html,
-    attrs: { ...this.attrs }, title: this.title, disabled: this.disabled,
+    attrs: { ...this.attrs }, title: this.title, disabled: this.disabled, hidden: this.hidden,
     children: this.children.map(c => typeof c === "string" ? { text: c } : c.dump()) }; }
 }
 
@@ -76,6 +77,15 @@ const settle = () => new Promise(r => setTimeout(r, 30));
     if (kind === "--stall") { stalled.add(arg); continue; }
     if (kind === "--delay") { const i = arg.lastIndexOf(":"); delays[arg.slice(0, i)] = Number(arg.slice(i + 1)); continue; }
     if (kind === "--wait") { await new Promise(r => setTimeout(r, Number(arg))); snaps.push(snap()); continue; }
+    if (kind === "--click-in") {
+      const i = arg.lastIndexOf(":"), root = byId[arg.slice(0, i)], found = [];
+      const walk = el => { for (const c of el.children) if (typeof c !== "string") { if (c.tagName === "button") found.push(c); walk(c); } };
+      if (!root) throw new Error("no element " + arg);
+      walk(root);
+      const b = found[Number(arg.slice(i + 1))];
+      if (!b) throw new Error("no button " + arg);
+      b.onclick(); await settle(); snaps.push(snap()); continue;
+    }
     const parent = kind === "--click" || kind === "--click-nowait" ? byId.picker : kind === "--click-filter" ? byId.filters : null;
     if (!parent) throw new Error("unknown action " + kind);
     const b = parent.children.filter(c => typeof c !== "string" && c.tagName === "button")[Number(arg)];

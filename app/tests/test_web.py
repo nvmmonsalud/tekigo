@@ -33,7 +33,19 @@ NODE = shutil.which("node")
 
 
 def fixtures():
-    return {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(FIXTURES.glob("*.json"))}
+    """The Verdict fixtures. fixtures/ also holds two non-Verdict data files (TK-5c): see data_files()."""
+    return {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(FIXTURES.glob("verdict-*.json"))}
+
+
+DATA_FILES = ("gloss_en.json", "pipeline.json")
+
+
+def data_file(name):
+    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+
+
+def recorded_names():
+    return set(MF.RECORDED) | set(MF.RECORDED_STALE)
 
 
 def page():
@@ -98,14 +110,14 @@ class Fixtures(unittest.TestCase):
     def test_fixtures_are_honestly_mock(self):
         # A generated fixture claiming recorded/live would be a lie on the method chip.
         for name, doc in fixtures().items():
-            if name in MF.RECORDED:
+            if name in recorded_names():
                 continue
             with self.subTest(name):
                 self.assertEqual(doc["method"], "mock")
 
     def test_fixture_ids_stay_out_of_the_real_id_space(self):
         for name, doc in fixtures().items():
-            if name in MF.RECORDED:
+            if name in recorded_names():
                 continue                                            # real verdicts carry real IDs
             for it in doc["items"]:
                 self.assertTrue(it["id"].startswith("02709"), f"{name}: {it['id']}")
@@ -320,7 +332,7 @@ class Server(unittest.TestCase):
         r = subprocess.run(["bash", str(C.ROOT / "run.sh"), "serve", "--check"], capture_output=True, text=True,
                            env=env, timeout=60)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertEqual(r.stdout.count("ok "), len(fixtures()))
+        self.assertEqual(r.stdout.count("ok "), len(fixtures()) + len(DATA_FILES))
 
 
 # ------------------------------------------------------------------------------------------- page (static)
@@ -463,7 +475,7 @@ class PageRendered(unittest.TestCase):
         snap = self.run_card()[0]
         names = [c["text"] for c in snap["els"]["picker"]["children"]]
         self.assertEqual(names, ["contract", "mock-slice", "conformant", "empty", "injection", "recorded-toy",
-                                 "recorded-f8-caught", "recorded-rehearsal"])                    # no "latest"
+                                 "recorded-f8-caught", "recorded-rehearsal", "recorded-toy-stale"])  # no "latest"
         self.assertTrue(all(f["cache"] == "no-store" for f in snap["fetches"]))
         self.assertEqual(snap["els"]["picker"]["children"][0]["attrs"]["aria-pressed"], "true")
         self.assertEqual(snap["els"]["verdict"]["text"], "Not conformant")
@@ -581,6 +593,287 @@ class PageRendered(unittest.TestCase):
         self.assertEqual(nums, [str(len(ev["citations"])), str(len(ev["tests"])),
                                 f"{ev['mutants_killed']}/{ev['mutants_total']}", str(ev["oracle_cases"])])
         self.assertIn(proven["gloss_en"], "".join(parse(row).text))
+
+
+
+# --------------------------------------------------------------------------------- TK-5c: data + stale card
+SLICE = json.loads((C.ROOT / "data/spec/slice.json").read_text(encoding="utf-8"))
+SLICE_IDS = {it["id"] for it in SLICE["items"]}
+GOLDEN_KEY = b"tekigo golden test key, not a secret"
+STALE_FX = "verdict-recorded-toy-stale.json"
+TOY_V11 = "docs/evidence/toy-v1.1-verdict.json"
+
+
+class PipelineData(unittest.TestCase):
+    def test_spec_numbers_are_the_claims_values(self):
+        # CLAIMS.md: "Pitch says 383 → 406" and "+65 / −42". 386 and −45 are the raw extraction, never the headline.
+        spec = data_file("pipeline.json")["spec"]
+        self.assertEqual((spec["from"]["live"], spec["from"]["rows"], spec["from"]["struck"]), (383, 386, 3))
+        self.assertEqual((spec["to"]["live"], spec["to"]["rows"]), (406, 406))
+        self.assertEqual((spec["diff"]["added"], spec["diff"]["removed_live"]), (65, 42))
+        self.assertEqual(spec["diff"]["removed_extracted"], 45)
+        claims = (C.ROOT / "CLAIMS.md").read_text(encoding="utf-8")
+        self.assertIn("Pitch says **383 → 406**", claims)
+        self.assertIn("Pitch says **+65 / −42**", claims)
+        self.assertEqual(spec["struck_ids"], ["0270023", "0270074", "0270321"])
+
+    def test_spec_sources_are_the_hashed_workbooks(self):
+        spec = data_file("pipeline.json")["spec"]
+        sums = dict(reversed(l.split()) for l in (C.ROOT / "data/raw/SHA256SUMS").read_text().splitlines() if l)
+        for side in ("from", "to"):
+            src = spec[side]
+            self.assertEqual(sums[src["file"]], src["sha256"])
+            self.assertEqual(src["sha256_short"], src["sha256"][:12])
+
+    def test_plan_revise_and_slice_come_from_the_factory_files(self):
+        doc = data_file("pipeline.json")
+        plan = json.loads((C.ROOT / "factory/plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(doc["plan"]["work_items"], [{"key": w["key"], "label": w["label"], "ids": len(w["ids"])}
+                                                     for w in plan["work_items"]])
+        self.assertEqual((doc["plan"]["ids"], doc["plan"]["must_not"], doc["plan"]["municipality_type"]),
+                         (41, ["0270063"], "general"))
+        rev = doc["revise"]
+        self.assertEqual((rev["affected"], rev["carried_forward"]), (31, 23))
+        self.assertEqual(len(rev["affected_ids"]), 31)
+        s201, s284 = rev["showcase"]
+        self.assertEqual((s201["id"], s201["text_changed"], s201["expect_state"]), ("0270201", False, "STALE"))
+        self.assertIn("eligible_child_age_cap", s201["law_params_changed"])
+        self.assertEqual((s284["id"], s284["class_from"], s284["class_to"]), ("0270284", "required", "optional"))
+        self.assertEqual((s284["abolished"], s284["expect_state"]), (["income_limit"], "OPTIONAL_ABSENT"))
+        self.assertEqual(doc["slice"]["count"], 71)
+        self.assertEqual(set(doc["slice"]["roles"]), SLICE_IDS)
+        self.assertEqual(doc["slice"]["counts"], {"build": 63, "forbidden": 1, "audit": 7})
+        self.assertEqual(doc["citation_rule"], "# 機能ID: 0270xxx")
+
+    def test_pipeline_check_fails_when_an_input_changes(self):
+        with tempfile.TemporaryDirectory() as d:
+            for f in FIXTURES.glob("*.json"):
+                shutil.copy(f, Path(d) / f.name)
+            doc = json.loads((Path(d) / "pipeline.json").read_text(encoding="utf-8"))
+            doc["spec"]["from"]["live"] = 386
+            (Path(d) / "pipeline.json").write_text(json.dumps(doc), encoding="utf-8")
+            with mock.patch.object(MF, "FIXTURES", Path(d)), contextlib.redirect_stdout(io.StringIO()) as out, \
+                    contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(MF.main(["--check"]), 1)
+            self.assertIn("DIFF  pipeline.json", out.getvalue())
+
+    def test_gloss_file_covers_exactly_the_slice(self):
+        doc = data_file("gloss_en.json")
+        self.assertIn("model-written", doc["note"])
+        self.assertEqual(set(doc["glosses"]), SLICE_IDS)
+        for id_, g in doc["glosses"].items():
+            self.assertTrue(g.strip() and len(g) <= 160, id_)
+            self.assertNotRegex(g, r"[<>&]", id_)
+        bad = dict(doc, glosses=dict(doc["glosses"], **{"0270999": "not in the slice"}))
+        with self.assertRaises(C.ContractError):
+            MF.validate_gloss(bad)
+
+    def test_data_files_pass_the_serve_check_and_are_not_picked(self):
+        res = dict(S.check())
+        for name in DATA_FILES:
+            self.assertIsNone(res[name], name)
+        fx = re.search(r"const FX = window\.FIXTURES \|\| (\[[^\]]*\]);", script()).group(1)
+        self.assertFalse(any(n.endswith(DATA_FILES) for n in json.loads(fx)))
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "pipeline.json").write_text('{"kind": "nope"}', encoding="utf-8")
+            self.assertIsNotNone(dict(S.check(d))["pipeline.json"])
+
+
+class StaleCard(unittest.TestCase):
+    def test_stale_fixture_is_mark_stale_on_the_recorded_v11_toy(self):
+        self.assertEqual(MF.RECORDED_STALE, {STALE_FX: TOY_V11})
+        raw = (C.ROOT / TOY_V11).read_bytes()
+        source, doc = json.loads(raw), fixtures()[STALE_FX]
+        self.assertEqual((source["method"], source["spec_version"]), ("live", "v1.1"))
+        self.assertEqual((doc["method"], doc["spec_version"]), ("recorded", "v2.0"))
+        self.assertEqual(doc["recorded_from"], TOY_V11)
+        self.assertEqual(doc["recorded_sha256"], hashlib.sha256(raw).hexdigest())
+        self.assertIn("--mark-stale", doc["recorded_via"])
+        from app import prover as P
+        again = P.invalidate(source, C.load(C.ROOT / "data/spec/v2.0.json"),
+                             C.load(C.ROOT / "params/jidouteate_law.json"), GOLDEN_KEY)
+        rest = {k: v for k, v in doc.items() if k not in ("method", "recorded_from", "recorded_sha256", "recorded_via")}
+        self.assertEqual(rest, {k: v for k, v in again.items() if k != "method"})
+        items = {it["id"]: it for it in doc["items"]}
+        self.assertEqual((items["0270201"]["state"], items["0270201"]["stale_reason"]), ("STALE", "law_params changed"))
+
+    def test_cli_mark_stale_gives_the_same_verdict(self):
+        # = prove --spec v2.0 --previous <toy v1.1> --since v1.1 --mark-stale (no SUT code runs)
+        with tempfile.TemporaryDirectory() as d:
+            key = Path(d) / "key"
+            key.write_bytes(GOLDEN_KEY)
+            r = subprocess.run([sys.executable, "-m", "app.prover", "--spec", "v2.0", "--sut", "examples/toy-sut",
+                                "--previous", TOY_V11, "--since", "v1.1", "--mark-stale", "--reuse-key-file",
+                                str(key)], cwd=C.ROOT, capture_output=True, text=True, timeout=120,
+                               env=dict(os.environ, HOME=d))
+        self.assertEqual(r.returncode, 1, r.stderr)                         # not conformant
+        cli = json.loads(r.stdout)
+        doc = fixtures()[STALE_FX]
+        self.assertEqual({k: v for k, v in cli.items() if k != "method"},
+                         {k: v for k, v in doc.items()
+                          if k not in ("method", "recorded_from", "recorded_sha256", "recorded_via")})
+
+
+class ToyV11Golden(unittest.TestCase):
+    def test_v11_source_is_the_seeded_toy_proof(self):
+        from app import prover as P
+        got = P.prove(C.load(C.ROOT / "data/spec/v1.1.json"), C.load(C.ROOT / "params/jidouteate_law.json"),
+                      C.ROOT / "examples/toy-sut", seed=20241001, reuse_key=GOLDEN_KEY)
+        self.assertEqual(P.dumps(got), (C.ROOT / TOY_V11).read_text(encoding="utf-8"))
+
+
+@unittest.skipUnless(NODE, "node not on PATH: rendered-page checks skipped (static checks still run)")
+class HowItWorks(unittest.TestCase):
+    TOY = "?fixtures/verdict-recorded-toy.json"
+    run_card = PageRendered.run_card
+
+    def rows(self, snap):
+        return re.findall(r'<td class="id"><button[^>]*>(\d{7})</button>', snap["els"]["rows"]["html"])
+
+    def test_verdict_view_is_the_default_and_how_is_a_toggle(self):
+        snaps = self.run_card(self.TOY, "--click-in", "views:1", "--click-in", "views:0")
+        first, how, back = (s["els"] for s in snaps)
+        self.assertEqual([c["text"] for c in first["views"]["children"]], ["Verdict", "How it works"])
+        self.assertEqual((first["verdictview"]["hidden"], first["how"]["hidden"]), (False, True))
+        self.assertEqual(first["views"]["children"][0]["attrs"]["aria-pressed"], "true")
+        self.assertEqual((how["verdictview"]["hidden"], how["how"]["hidden"]), (True, False))
+        self.assertEqual((back["verdictview"]["hidden"], back["how"]["hidden"]), (False, True))
+        self.assertEqual(how["method"]["text"], "recorded")                       # chip stays visible
+
+    def test_how_view_shows_the_pipeline_numbers(self):
+        how = self.run_card(self.TOY, "--click-in", "views:1")[1]["els"]["how"]
+        steps = [c for c in how["children"][0]["children"]]
+        self.assertEqual([s["children"][0]["text"] for s in steps],
+                         ["1Spec", "2Plan", "3Build", "4Prove", "5Revise"])
+        spec, plan, build, prove, revise = (s["text"] for s in steps)
+        for t in ("383 live", "386 rows, 3 struck through", "406", "+65 / −42", "jidouteate_kinou_v1.1.xlsx",
+                  "73f264fa9fbb", "732271189c8b"):
+            self.assertIn(t, spec)
+        self.assertNotIn("−45", spec)
+        for t in ("6 work items", "41 IDs", "027-1.1", "0270063", "general municipality"):
+            self.assertIn(t, plan)
+        doc = fixtures()["verdict-recorded-toy.json"]
+        items = doc["items"]
+        cited = sum(1 for it in items if it["evidence"]["citations"])
+        tested = sum(1 for it in items if it["evidence"]["tests"])
+        self.assertIn(f"{cited} / {len(items)}", build)
+        self.assertIn(f"{tested} / {len(items)}", build)
+        self.assertIn("# 機能ID: 0270xxx", build)
+        killed = sum(it["evidence"]["mutants_killed"] for it in items)
+        total = sum(it["evidence"]["mutants_total"] for it in items)
+        oracle = sum(it["evidence"]["oracle_cases"] for it in items)
+        self.assertIn(f"{killed}/{total}", prove)
+        self.assertIn(f"{oracle} oracle cases", prove)
+        self.assertIn("Not conformant", prove)
+        for s, n in doc["summary"]["by_state"].items():
+            if n:
+                self.assertIn(f"{s} {n}", prove)
+        for t in ("citations", "behaviour + oracle", "sabotage", "whitelist", "class rules"):
+            self.assertIn(t, prove)
+        for t in ("31 affected IDs", "0270201", "law_params changed", "STALE", "0270284", "◎ → ○",
+                  "not_adopted", "OPTIONAL_ABSENT"):
+            self.assertIn(t, revise)
+
+    def test_prove_and_revise_jump_to_filtered_rows(self):
+        snaps = self.run_card("?fixtures/verdict-recorded-toy-stale.json", "--click-in", "views:1",
+                              "--click-in", "how:0", "--click-in", "views:1", "--click-in", "how:1",
+                              "--click-in", "scope:1")
+        doc = fixtures()[STALE_FX]
+        prove, revise, revise_all = snaps[2]["els"], snaps[4]["els"], snaps[5]["els"]
+        self.assertEqual((prove["verdictview"]["hidden"], prove["how"]["hidden"]), (False, True))
+        pressed = [c["text"] for c in prove["filters"]["children"] if c.get("attrs", {}).get("aria-pressed") == "true"]
+        self.assertTrue(pressed and pressed[0].startswith("Not conformant"), pressed)
+        shown = self.rows(snaps[2])
+        self.assertTrue(shown and all(i in SLICE_IDS for i in shown))
+        self.assertTrue(all(next(it for it in doc["items"] if it["id"] == i)["state"] not in C.CONFORMANT_STATES
+                            for i in shown))
+        affected = set(data_file("pipeline.json")["revise"]["affected_ids"])
+        got = self.rows(snaps[4])
+        self.assertEqual(set(got), affected & {it["id"] for it in doc["items"]})
+        self.assertIn("0270201", got)
+        self.assertEqual(set(self.rows(snaps[5])), set(got))                 # all scope: still the same set
+        self.assertIn("Revise", "".join(c["text"] for c in revise["filters"]["children"]
+                                        if c.get("attrs", {}).get("aria-pressed") == "true"))
+
+    def test_pinned_timestamp_shows_provenance_not_1970(self):
+        meta = self.run_card(self.TOY)[0]["els"]["meta"]["text"]
+        doc = fixtures()["verdict-recorded-toy.json"]
+        self.assertNotIn("1970", meta)
+        self.assertIn("generated: pinned for reproducibility", meta)
+        self.assertIn("recorded_from " + doc["recorded_from"], meta)
+        self.assertIn(doc["recorded_sha256"][:12], meta)
+        self.assertNotIn(doc["recorded_sha256"], meta)                       # short form only
+        meta = self.run_card("?fixtures/verdict-contract.json")[0]["els"]["meta"]["text"]
+        self.assertIn("generated 2026-11-30T00:00:00Z", meta)                 # a real timestamp renders unchanged
+
+    def test_scope_defaults_to_the_demo_slice_and_never_changes_the_verdict(self):
+        snaps = self.run_card(self.TOY, "--click-in", "scope:1", "--click-in", "scope:0")
+        doc = fixtures()["verdict-recorded-toy.json"]
+        by, total = doc["summary"]["by_state"], doc["summary"]["total"]
+        ok = sum(by[s] for s in C.CONFORMANT_STATES)
+        in_slice = [it["id"] for it in doc["items"] if it["id"] in SLICE_IDS]
+        sl, al, back = snaps
+        self.assertEqual([c["text"] for c in sl["els"]["scope"]["children"] if c["tag"] == "button"],
+                         ["Demo slice (71)", "All IDs"])
+        self.assertEqual(self.rows(sl), in_slice)
+        self.assertEqual(len(self.rows(al)), total)
+        self.assertEqual(self.rows(back), in_slice)
+        for snap in snaps:
+            self.assertTrue(snap["els"]["ratio"]["text"].startswith(f"{ok} / {total}"))
+            self.assertEqual(snap["els"]["verdict"]["text"], "Not conformant")
+        note = sl["els"]["scope"]["text"]
+        self.assertIn(f"{len(in_slice)} of {total}", note)
+        self.assertIn("not the verdict", note)
+        all_btn = [c for c in sl["els"]["filters"]["children"] if c["tag"] == "button"][0]
+        self.assertEqual(all_btn["text"], f"All{len(in_slice)}")              # filter counts follow the view
+
+    def test_scope_toggle_is_absent_for_verdicts_outside_the_slice(self):
+        for q in ("?fixtures/verdict-mock-slice.json", "?fixtures/verdict-recorded-rehearsal.json"):
+            els = self.run_card(q)[0]["els"]
+            self.assertEqual(els["scope"]["children"], [], q)
+
+    def test_gloss_file_fills_the_en_column_labelled_model_written(self):
+        snaps = self.run_card(self.TOY, "--click-in", "scope:1")
+        glosses = data_file("gloss_en.json")["glosses"]
+        html = snaps[0]["els"]["rows"]["html"]
+        row = re.search(r"<tr>\s*<td class=\"id\"><button[^>]*>0270201</button>[\s\S]*?</tr>", html).group(0)
+        text = "".join(parse(row).text)
+        self.assertIn(glosses["0270201"], text)
+        self.assertIn("model-written gloss", text)
+        html = snaps[1]["els"]["rows"]["html"]
+        row = re.search(r"<tr>\s*<td class=\"id\"><button[^>]*>0270001</button>[\s\S]*?</tr>", html).group(0)
+        self.assertNotIn("model-written gloss", row)
+        self.assertRegex(row, r'<td class="gl nil">—</td>')
+
+    def test_stale_card_shows_0270201_stale(self):
+        els = self.run_card("?fixtures/verdict-recorded-toy-stale.json")[0]["els"]
+        self.assertEqual(els["method"]["text"], "recorded")
+        html = els["rows"]["html"]
+        row = re.search(r"<tr>\s*<td class=\"id\"><button[^>]*>0270201</button>[\s\S]*?</tr>", html).group(0)
+        self.assertIn('<span class="st STALE">STALE</span>', row)
+        self.assertIn("law_params changed", row)
+
+    def test_recorded_chip_on_every_recorded_fixture(self):
+        for name in sorted(recorded_names()):
+            els = self.run_card("?fixtures/" + name, "--click-in", "views:1")[1]["els"]
+            self.assertEqual(els["method"]["text"], "recorded", name)
+
+    def test_missing_pipeline_file_degrades_to_a_message(self):
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copy(FIXTURES / "verdict-recorded-toy.json", Path(d) / "verdict-recorded-toy.json")
+            snaps = self.run_card("", "--click-in", "views:1", fixtures_dir=d)
+        els = snaps[1]["els"]
+        self.assertIn("pipeline.json", els["how"]["text"])
+        self.assertEqual(els["scope"]["children"], [])                       # no slice roles → no scope toggle
+        self.assertEqual(len(self.rows(snaps[0])), fixtures()["verdict-recorded-toy.json"]["summary"]["total"])
+
+    def test_how_view_is_cleared_with_the_card(self):
+        snaps = self.run_card("", "--click", "5", "--click-in", "views:1", "--fail",
+                              "fixtures/verdict-mock-slice.json", "--click", "1")
+        doc = fixtures()["verdict-recorded-toy.json"]
+        self.assertIn(f"{doc['summary']['total']}", snaps[2]["els"]["how"]["text"])
+        self.assertNotIn("Not conformant", snaps[3]["els"]["how"]["text"])
+        self.assertIn("no card", snaps[3]["els"]["how"]["text"])
 
 
 if __name__ == "__main__":
