@@ -3,6 +3,7 @@
 #
 #   ./run.sh selftest          contract selftest (app/contracts.py) + the app/ unit tests
 #   ./run.sh diff A B [--out F] diff two spec versions (v1.1, v2.0, … or paths); prints the summary
+#   ./run.sh factory plan|revise|replay ...   factory driver (TK-6, app/factory.py)
 #   ./run.sh prove ...         prover (TK-4)        — stub, exits 3
 #   ./run.sh serve             result card (TK-5)   — stub, exits 3
 set -euo pipefail
@@ -32,7 +33,8 @@ stub() { echo "$1: not implemented yet ($2). A stub is never a pass." >&2; exit 
 case "$CMD" in
   selftest) selftest ;;
   diff)     diff_cmd "$@" ;;
+  factory)  "$PY" -m app.factory "$@" ;;
   prove)    stub prove TK-4 ;;
   serve)    stub serve TK-5 ;;
-  *)        echo "unknown command: $CMD (selftest|diff|prove|serve)" >&2; exit 2 ;;
+  *)        echo "unknown command: $CMD (selftest|diff|factory|prove|serve)" >&2; exit 2 ;;
 esac
