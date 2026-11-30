@@ -23,7 +23,9 @@
   .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 64px}
   .mono,.id,.num,.cl{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
 
-  header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  /* Sticky: the method chip stays on screen however far the rows scroll (a recorded card must always say so). */
+  header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:2;
+    background:var(--bg);padding:10px 0;margin-top:-10px}
   h1{font-size:18px;margin:0;letter-spacing:-.02em}
   .meta{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--muted);font:400 12px var(--mono);margin:6px 0 20px}
   .meta span:empty{display:none}

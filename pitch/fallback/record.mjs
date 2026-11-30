@@ -19,6 +19,8 @@ const view = async (page, name) => {
   await page.waitForFunction(n => [...document.querySelectorAll("#views button")]
     .some(b => b.textContent === n && b.getAttribute("aria-pressed") === "true"), name);
 };
+const toId = async (page, id) => page.evaluate(id => [...document.querySelectorAll("#rows td.id button")]
+  .find(b => b.textContent === id).scrollIntoView({ block: "center", behavior: "smooth" }), id);
 const scroll = async (page, y) => page.evaluate(y => window.scrollTo({ top: y, behavior: "smooth" }), y);
 
 // 1) the recording
@@ -38,7 +40,8 @@ await pick(page, "recorded-rehearsal"); await hold(4000); // 児童扶養手当,
 await scroll(page, 400); await hold(3000);
 await scroll(page, 0); await hold(1500);
 await pick(page, "recorded-toy-stale"); await hold(2000); // v1.1 toy proof, --mark-stale onto v2.0
-await filter(page, "Revise"); await hold(5000);           // 0270201 STALE: law_params changed
+await filter(page, "Revise"); await hold(2500);           // the 31 IDs factory revise marks affected
+await toId(page, "0270201"); await hold(5000);            // 0270201 STALE: law_params changed
 await ctx.close();
 const v = fs.readdirSync(vidDir).find(f => f.endsWith(".webm"));
 fs.copyFileSync(vidDir + "/" + v, outDir + "/card-walkthrough.webm");
@@ -62,6 +65,7 @@ await p2.screenshot({ path: `${outDir}/card-how-it-works.png`, fullPage: true })
 await p2.goto(base + "/?fixtures/verdict-recorded-toy-stale.json");
 await p2.waitForSelector("#rows tr td.id");
 await filter(p2, "Revise"); await p2.waitForTimeout(300);
+await toId(p2, "0270201"); await p2.waitForTimeout(800);
 await p2.screenshot({ path: `${outDir}/card-recorded-toy-stale.png`, fullPage: false });
 await ctx2.close();
 await browser.close();
