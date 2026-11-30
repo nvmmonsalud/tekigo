@@ -19,3 +19,10 @@ Every number in the pitch must have a row here. **Pre** = known before the event
 | Oct 2024 amounts | under 3: 15,000; 3 to high-school age: 10,000; 3rd child on: 30,000 (per month) | cfa mottoouen page | Pre, primary |
 | Fujitsu 3 person-months → 4 h | 1 of ~300 change items, own packages | Fujitsu PR 2026-02-17 | Pre, vendor claim |
 | _Re-certification time / IDs re-proved / mutants killed_ | _blank_ | Day verdicts | **Day**, never estimate |
+
+Prover trust boundary (TK-4b): `PROVEN` is sampled evidence against the committed reference model, under a
+cooperative SUT/trusted-host assumption. The supervisor's report pipe and oracle run outside the SUT process;
+untrusted tests still supply their own call/assertion observations. This is not certification or an OS sandbox.
+The toy now implements its own rules with cited parameter data; its hand-derived test tables remain public,
+and fresh seeded probes can expose gaps in those tests. Existing legal-model concerns (TK-8 F8/F14/F15) are
+outside this prover lane. Interpreter and stdlib bytes are not included in `engine_hash` (F16).

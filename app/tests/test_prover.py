@@ -52,14 +52,15 @@ class ProverTests(unittest.TestCase):
         (self.sut / "mapping.json").write_text(json.dumps(validate_mapping(self.mapping)), encoding="utf-8")
 
     def run_proof(self, document=None, **kwargs):
+        kwargs.setdefault("seed", 20241001)
         return P.prove(document or spec(), PARAMS, self.sut, count=2, **kwargs)
 
     def item(self, document=None, **kwargs):
         return next(i for i in self.run_proof(document, **kwargs)["items"] if i["id"] == FID)
 
-    def test_capability_is_located(self):
+    def test_code_with_assertion_is_proven(self):
         item = self.item()
-        self.assertEqual(item["state"], "LOCATED")
+        self.assertEqual(item["state"], "PROVEN")
         self.assertEqual(item["evidence"]["test_result"]["target_calls"], 1)
 
     def test_missing_required(self):
@@ -151,13 +152,13 @@ class ProverTests(unittest.TestCase):
         self.write(code=("import ssl, socket\n# 機能ID: " + FID + "\ndef feature():\n"
                          "    try:\n        socket.socket().connect(('127.0.0.1', 9))\n"
                          "    except OSError:\n        return 7\n    return 0\n"))
-        self.assertEqual(self.item()["state"], "LOCATED")
+        self.assertEqual(self.item()["state"], "PROVEN")
 
     def test_empty_home_and_no_credentials(self):
         self.write(code=("import os\nfrom pathlib import Path\n# 機能ID: " + FID + "\ndef feature():\n"
                          "    return 7 if not list(Path.home().iterdir()) and 'SECRET_TEST' not in os.environ else 0\n"))
         with patch.dict(os.environ, {"SECRET_TEST": "test-only"}):
-            self.assertEqual(self.item()["state"], "LOCATED")
+            self.assertEqual(self.item()["state"], "PROVEN")
 
     def test_unmapped_handler_detected(self):
         code = (self.sut / "sut.py").read_text() + "\ndef hidden_handler():\n    return 1\n"
@@ -207,7 +208,7 @@ class ProverTests(unittest.TestCase):
         target["requirements"][0]["text"] += " changed"
         result = self.item(target, previous=previous)
         self.assertNotEqual(result["evidence"]["evidence_hash"], previous["items"][0]["evidence"]["evidence_hash"])
-        self.assertEqual(result["state"], "LOCATED")
+        self.assertEqual(result["state"], "PROVEN")
 
     def test_only_affected_id_runs_on_revision(self):
         other = "0270902"
@@ -235,7 +236,7 @@ class ProverTests(unittest.TestCase):
     def test_unverified_evidence_retried(self):
         previous = self.run_proof(timeout=0.001)
         self.assertEqual(previous["items"][0]["state"], "UNVERIFIED")
-        self.assertEqual(self.item(previous=previous)["state"], "LOCATED")
+        self.assertEqual(self.item(previous=previous)["state"], "PROVEN")
 
     def test_text_and_class_stale(self):
         previous = self.run_proof()
@@ -277,12 +278,13 @@ class ProverTests(unittest.TestCase):
     def test_weak_law_tests_do_not_kill_mutants(self):
         self.mapping = {"0270201": {"kind": "code", "ref": "sut.py:feature", "oracle_method": "monthly_amount",
                                     "tests": ["test_sut.py:Tests.test_feature"]}}
-        self.write(code=("from oracle.jidouteate import ORACLE\n# 機能ID: 0270201\n"
-                         "def feature(h, d):\n    return ORACLE.monthly_amount(h, d)\n"),
-                   test=("import unittest, sut\nfrom oracle.cases import AMOUNT_CASES\n"
-                         "class Tests(unittest.TestCase):\n    # 機能ID: 0270201\n"
-                         "    def test_feature(self):\n"
-                         "        c = AMOUNT_CASES[0]\n        sut.feature(c['household'], c['as_of'])\n"))
+        from app.tests.test_prover_hardening import HardeningTests
+        fixture = HardeningTests()
+        fixture.sut = self.sut
+        fixture.law_sut(test_body="sut.feature({'children': []}, '2024-10-15')")
+        # A real assertion on unrelated metadata must not kill identity-preserving mutants.
+        text = (self.sut / "test_sut.py").read_text() + "        self.assertEqual(sut.feature.__name__, 'feature')\n"
+        (self.sut / "test_sut.py").write_text(text)
         item = self.run_proof(spec({"0270201": "required"}))["items"][0]
         self.assertEqual(item["state"], "MISSING")
         self.assertGreater(item["evidence"]["mutants_total"], 0)
@@ -310,7 +312,8 @@ class ProverTests(unittest.TestCase):
 class ToyGoldenTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.verdict = P.prove(REAL_SPEC, PARAMS, ROOT / "examples/toy-sut")
+        cls.verdict = P.prove(REAL_SPEC, PARAMS, ROOT / "examples/toy-sut",
+                              seed=20241001, reuse_key=b"tekigo golden test key, not a secret")
 
     def test_golden(self):
         self.assertEqual(self.verdict, validate_verdict(load(ROOT / "app/tests/golden/toy-verdict.json")))
@@ -331,7 +334,7 @@ class ToyGoldenTests(unittest.TestCase):
 
     def test_oracle_excludes_out_of_domain(self):
         for item in self.verdict["items"]:
-            if item["state"] == "PROVEN":
+            if item["state"] == "PROVEN" and item["evidence"].get("basis", {}).get("law_params"):
                 self.assertGreater(item["evidence"]["oracle_excluded"], 0)
                 self.assertGreater(item["evidence"]["oracle_cases"], 0)
 
