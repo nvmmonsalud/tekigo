@@ -53,6 +53,10 @@ but its law params (`amount_by_age_and_order`, `eligible_child_age_cap`, `third_
 - `Verdict` = `{schema_version, spec_version, municipality_type, method, generated_at, items: [{id, state, class,
   evidence: {citations, tests, mutants_killed, mutants_total, oracle_cases}, gloss_en, stale_reason}], summary}`.
 
+Frozen in TK-1: `app/contracts.py` is authoritative and `app/README.md` has the per-field rules. Two decisions
+made while freezing: `Mapping.kind` also takes `not_adopted` (a ○ ID declared not adopted → `OPTIONAL_ABSENT`),
+and `summary = summarize(items)` = `{total, by_state, conformant}`.
+
 ## The factory is Paperclip (the "How")
 
 | Factory stage | Who does it | Evidence a judge can open |

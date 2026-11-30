@@ -1,0 +1,46 @@
+{
+ "note": "contract fixture",
+ "count": 3,
+ "counts": {
+  "build": 1,
+  "forbidden": 1,
+  "audit": 1
+ },
+ "build_sections": [
+  "1.1認定請求受付"
+ ],
+ "items": [
+  {
+   "id": "0270901",
+   "role": "build",
+   "law_params": [
+    "required_documents"
+   ],
+   "path": [
+    "1.認定請求",
+    "1.1認定請求受付",
+    null
+   ]
+  },
+  {
+   "id": "0270905",
+   "role": "forbidden",
+   "law_params": [],
+   "path": [
+    "1.認定請求",
+    "1.1認定請求受付",
+    null
+   ]
+  },
+  {
+   "id": "0270023",
+   "role": "audit",
+   "law_params": [],
+   "path": [
+    "0.共通",
+    "0.1.他システム連携",
+    null
+   ]
+  }
+ ]
+}

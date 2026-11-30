@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "eligible_child_age_cap": [
+  {
+   "effective_from": "2012-04-01",
+   "value": "end of FY in which the child turns 15",
+   "source_url": "UNVERIFIED",
+   "quote": "UNVERIFIED"
+  },
+  {
+   "effective_from": "2024-10-01",
+   "value": "end of FY in which the child turns 18",
+   "source_url": "https://example.invalid/fixture",
+   "quote": "fixture quote, not a legal source"
+  }
+ ],
+ "income_limit": [
+  {
+   "effective_from": "2012-06-01",
+   "value": {
+    "exists": true
+   },
+   "source_url": "UNVERIFIED",
+   "quote": "UNVERIFIED"
+  },
+  {
+   "effective_from": "2024-10-01",
+   "value": null,
+   "source_url": "https://example.invalid/fixture",
+   "quote": "fixture quote",
+   "note": "null = abolished"
+  }
+ ],
+ "required_documents": [
+  {
+   "effective_from": "2024-10-01",
+   "value": [
+    "認定請求書",
+    "監護相当・生計費の負担についての確認書"
+   ],
+   "source_url": "UNVERIFIED",
+   "quote": "UNVERIFIED"
+  }
+ ]
+}

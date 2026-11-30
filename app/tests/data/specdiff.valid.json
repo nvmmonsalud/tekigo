@@ -1,0 +1,26 @@
+{
+ "from": "v0.0",
+ "to": "v0.1",
+ "from_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "to_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+ "summary": {
+  "from_count": 1,
+  "to_count": 2,
+  "added": 1,
+  "removed": 0,
+  "renumbered": 0,
+  "text_changed": 0,
+  "class_changed": 0,
+  "unchanged": 1
+ },
+ "added": [
+  "0270902"
+ ],
+ "removed": [],
+ "renumbered": [],
+ "text_changed": [],
+ "class_changed": [],
+ "unchanged": [
+  "0270901"
+ ]
+}
