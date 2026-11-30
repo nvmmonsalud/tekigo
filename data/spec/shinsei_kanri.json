@@ -1,0 +1,654 @@
+{
+ "kind": "tekigo.spec.common",
+ "schema_version": 1,
+ "generator": "tools/extract_common.py",
+ "area": "029",
+ "area_name": "申請管理機能",
+ "group": {
+  "id": "029 001",
+  "name": "申請管理",
+  "description": "ぴったりサービスから連携される、手続名称や形式審査年月日等の情報"
+ },
+ "sources": [
+  {
+   "file": "kyoutsuu_kinou_v2.8.xlsx",
+   "sha256": "f2520f5f70a229cb4775c0c7d6fbba7c9fea9378e8d49e216639bf21b1aafae9",
+   "sheet": "共通機能",
+   "title": "共通機能 機能要件【第2.8版】",
+   "version": "第2.8版",
+   "revised": "2026-09-30",
+   "revised_from": "改定履歴シート 改定日"
+  },
+  {
+   "file": "shinsei_kanri_koumoku_v1.3.xlsx",
+   "sha256": "1b4e46063e40d4217b5f950ca3b97a517717d5519d9065bdc05853f7590faac2",
+   "sheet": "項目定義書（申請管理）",
+   "title": "■地方公共団体情報システム_項目定義書（申請管理）【第1.3版】",
+   "version": "第1.3版",
+   "revised": null,
+   "revised_from": "not in the workbook (no 改定履歴 sheet); publication date in data/SOURCES.md"
+  }
+ ],
+ "counts": {
+  "functions": 30,
+  "items": 14,
+  "statuses": 5
+ },
+ "functions": [
+  {
+   "id": "0290001",
+   "major": "029 申請管理機能",
+   "middle": "1.1 データ取込",
+   "minor": null,
+   "name": "申請データ取込",
+   "revision_kind": null,
+   "text": "・マイナポータルから申請ZIPファイルをダウンロードできること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 5
+  },
+  {
+   "id": "0290002",
+   "major": "029 申請管理機能",
+   "middle": "1.1 データ取込",
+   "minor": null,
+   "name": "申請データ取込",
+   "revision_kind": null,
+   "text": "・圧縮された申請ZIPファイルを解凍できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 6
+  },
+  {
+   "id": "0290003",
+   "major": "029 申請管理機能",
+   "middle": "1.1 データ取込",
+   "minor": null,
+   "name": "申請データ取込",
+   "revision_kind": null,
+   "text": "・申請データをデータベースもしくはサーバに格納できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 7
+  },
+  {
+   "id": "0290004",
+   "major": "029 申請管理機能",
+   "middle": "1.2 番号紐付",
+   "minor": null,
+   "name": "宛名番号変換",
+   "revision_kind": "訂正",
+   "text": "・申請管理機能で保持している番号紐付情報により、申請データのシリアル番号を住民宛名番号に変換できること。\n※シリアル番号の形式（桁数や前ゼロ有無等）が申請データと番号紐付情報で異なる場合はシリアル番号の形式をそろえた上で宛名番号に変換すること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 8
+  },
+  {
+   "id": "0290005",
+   "major": "029 申請管理機能",
+   "middle": "1.3 審査結果登録",
+   "minor": null,
+   "name": "申請内容照会・登録",
+   "revision_kind": null,
+   "text": "・申請データの一覧を表示できること。一覧表示は申請日や手続、申請状況ステータス等の条件で検索や抽出ができること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 9
+  },
+  {
+   "id": "0290006",
+   "major": "029 申請管理機能",
+   "middle": "1.3 審査結果登録",
+   "minor": null,
+   "name": "申請内容照会・登録",
+   "revision_kind": null,
+   "text": "・個別申請データを選択し、申請内容や添付ファイル等を表示できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 10
+  },
+  {
+   "id": "0290007",
+   "major": "029 申請管理機能",
+   "middle": "1.3 審査結果登録",
+   "minor": null,
+   "name": "申請内容照会・登録",
+   "revision_kind": "訂正",
+   "text": "・シリアル番号から住民宛名番号に変換できなかった申請データに対して、宛名番号を手動で入力し、宛名番号を登録できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 11
+  },
+  {
+   "id": "0290008",
+   "major": "029 申請管理機能",
+   "middle": "1.3 審査結果登録",
+   "minor": null,
+   "name": "申請内容照会・登録",
+   "revision_kind": null,
+   "text": "・個別申請データを表示し、ステータスの更新（「処理中」、「要再申請」、「完了」、「却下」、「取下げ」）、形式審査結果（形式審査年月日、形式審査時刻）の登録、申請者への連絡事項を自治体コメントとして入力できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 12
+  },
+  {
+   "id": "0290009",
+   "major": "029 申請管理機能",
+   "middle": "1.4 データ出力",
+   "minor": null,
+   "name": "申請内容照会・登録",
+   "revision_kind": null,
+   "text": "・基幹業務システムに申請データ（申請ZIP）および審査結果（形式審査年月日、形式審査時刻）を送信できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 13
+  },
+  {
+   "id": "0290010",
+   "major": "029 申請管理機能",
+   "middle": "1.4 データ出力",
+   "minor": null,
+   "name": "申請内容照会・登録",
+   "revision_kind": null,
+   "text": "・手続ごとに基幹業務システムに連携する申請データのステータス条件（ステータスが「完了」のみ連携する、ステータスに関係なく全て連携する等）が設定できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 14
+  },
+  {
+   "id": "0290011",
+   "major": "029 申請管理機能",
+   "middle": "1.4 データ出力",
+   "minor": null,
+   "name": "審査結果連携",
+   "revision_kind": null,
+   "text": "・申請者に通知が必要な申請ステータスが変更された際、マイナポータルに申請処理状況データとして、申請ステータスおよび自治体コメントを連携できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 15
+  },
+  {
+   "id": "0290012",
+   "major": "029 申請管理機能",
+   "middle": "1.5 番号紐付情報管理",
+   "minor": null,
+   "name": "番号紐付情報取得",
+   "revision_kind": null,
+   "text": "・住民記録システムから番号紐付情報を受信できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 16
+  },
+  {
+   "id": "0290013",
+   "major": "029 申請管理機能",
+   "middle": "1.5 番号紐付情報管理",
+   "minor": null,
+   "name": "番号紐付情報取得",
+   "revision_kind": null,
+   "text": "・番号紐付情報の登録・更新・削除ができること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 17
+  },
+  {
+   "id": "0290014",
+   "major": "029 申請管理機能",
+   "middle": "1.6 手続マスタ管理",
+   "minor": null,
+   "name": "手続マスタ管理機能",
+   "revision_kind": "訂正",
+   "text": "・手続ごとに連携する基幹業務システムを管理できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 18
+  },
+  {
+   "id": "0290015",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "操作権限管理",
+   "revision_kind": null,
+   "text": "・システムの利用者及び管理者に対して、個人単位でID及びパスワード、利用者名称、所属部署名称、操作権限（異動情報や表示・閲覧等の権限）、利用範囲及び期間が管理できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 19
+  },
+  {
+   "id": "0290016",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "操作権限管理",
+   "revision_kind": null,
+   "text": "・職員のシステム利用権限管理ができ、利用者とパスワードを登録し利用権限レベルが設定できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 20
+  },
+  {
+   "id": "0290017",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "操作権限管理",
+   "revision_kind": null,
+   "text": "・操作者IDとパスワードにより認証ができ、パスワードは利用者による変更、システム管理者による初期化ができること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 21
+  },
+  {
+   "id": "0290018",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "操作権限管理",
+   "revision_kind": null,
+   "text": "・アクセス権限の付与は利用者単位で設定できること。\n・政令指定都市については行政区単位で設定できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 22
+  },
+  {
+   "id": "0290019",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "操作権限管理",
+   "revision_kind": null,
+   "text": "・アクセス権限の設定はシステム管理者により設定できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 23
+  },
+  {
+   "id": "0290020",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "操作権限管理",
+   "revision_kind": null,
+   "text": "・アクセス権限の付与も含めたユーザ情報の登録・変更・削除はスケジューラーに設定する等、事前に準備ができること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 24
+  },
+  {
+   "id": "0290021",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "操作権限管理",
+   "revision_kind": null,
+   "text": "・事務分掌による利用者ごとの表示・閲覧項目及び実施処理の制御ができること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 25
+  },
+  {
+   "id": "0290022",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "操作権限管理",
+   "revision_kind": null,
+   "text": "・他の職員が異動処理を行っている間は、同一住民の情報について、閲覧以外の作業ができないよう、排他制御ができること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 26
+  },
+  {
+   "id": "0290023",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "操作権限管理",
+   "revision_kind": null,
+   "text": "・IDパスワードによる認証に加え、ICカードや静脈認証等の生体認証を用いた二要素認証に対応すること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 27
+  },
+  {
+   "id": "0290024",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "操作権限管理",
+   "revision_kind": null,
+   "text": "・複数回の認証の失敗に対して、アカウントロック状態にできること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 28
+  },
+  {
+   "id": "0290025",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "アクセスログ管理",
+   "revision_kind": null,
+   "text": "・個人情報や機密情報の漏えいを防ぐために、システムの利用者及び管理者に対してログを管理（取得・検索・抽出・参照・ファイル出力を指す。）できること（IaaS事業者がログについての責任を負っている場合等、パッケージベンダ自体がログを提供できない場合は、IaaS事業者と協議する等により、何らかの形で本機能が地方自治体に提供されるようにすること。）。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 29
+  },
+  {
+   "id": "0290026",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "アクセスログ管理",
+   "revision_kind": null,
+   "text": "・ログイン認証ログを管理できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 30
+  },
+  {
+   "id": "0290027",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "アクセスログ管理",
+   "revision_kind": null,
+   "text": "・操作ログを管理できること。\n※個人番号（マイナンバー）の出力は禁止とする。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 31
+  },
+  {
+   "id": "0290028",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "アクセスログ管理",
+   "revision_kind": null,
+   "text": "・イベントログ、通信ログ、印刷ログ、エラーログを管理できること。\n（申請管理機能が動作するOS、運用管理ツール、DB等におけるログでよい。）\n※個人番号（マイナンバー）の出力は禁止とする。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 32
+  },
+  {
+   "id": "0290029",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "アクセスログ管理",
+   "revision_kind": null,
+   "text": "・取得した各種ログは、地方自治体が定める期間保管でき、書き込み禁止等の改ざん防止措置をとること。保管期間は手続ごとに設定できること。\n例）保管期間は、イベントログは直近１年間、操作ログは５年間とする等。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 33
+  },
+  {
+   "id": "0290030",
+   "major": "029 申請管理機能",
+   "middle": "1.7 操作権限管理",
+   "minor": null,
+   "name": "保存期間を経過した情報の削除機能",
+   "revision_kind": null,
+   "text": "・法令年限及び業務上必要な期間（保存期間）を経過した情報について、物理削除できること。\n・個人番号利用事務においては、保存期間を経過した場合には、個人番号及び関連情報を標準準拠システムからできるだけ速やかに物理削除できること。\n・保存期間は、各地方公共団体が任意で指定できること。\n・設定した保存期間に基づき手続ごとに削除できること。",
+   "implementation": "実装必須機能",
+   "conformance_date": "2026-04-01",
+   "source_row": 34
+  }
+ ],
+ "items": [
+  {
+   "id": "029-00001",
+   "name": "市区町村コード",
+   "type": "X",
+   "type_raw": "X",
+   "length": 6,
+   "required": true,
+   "output_condition": "必須",
+   "definition": "市区町村を一意に識別するコード（指定都市においては区までを特定）",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "131016",
+   "implementation": "◎",
+   "source_row": 7
+  },
+  {
+   "id": "029-00002",
+   "name": "受付番号",
+   "type": "X",
+   "type_raw": "X",
+   "length": 15,
+   "required": true,
+   "output_condition": "必須",
+   "definition": "ぴったりサービス連携データの受付番号",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "170401000000010",
+   "implementation": "◎",
+   "source_row": 8
+  },
+  {
+   "id": "029-00003",
+   "name": "最新フラグ",
+   "type": "X",
+   "type_raw": "X",
+   "length": 1,
+   "required": true,
+   "output_condition": "必須",
+   "definition": "当該データが最新かどうかを現すフラグ（0：最新ではない、1：最新である）",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "1",
+   "implementation": "◎",
+   "source_row": 9
+  },
+  {
+   "id": "029-00004",
+   "name": "手続コード",
+   "type": "X",
+   "type_raw": "X",
+   "length": 54,
+   "required": true,
+   "output_condition": "必須",
+   "definition": "ぴったりサービス連携データの手続コード",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "0090000200110025b150795-b42e-431c-bbb1-13f66060cb9a001",
+   "implementation": "◎",
+   "source_row": 10
+  },
+  {
+   "id": "029-00005",
+   "name": "手続名称",
+   "type": "N",
+   "type_raw": "Ｎ",
+   "length": 80,
+   "required": true,
+   "output_condition": "必須",
+   "definition": "ぴったりサービス連携データの手続名称",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "児童手当等の受給資格及び児童手当の額についての認定請求",
+   "implementation": "◎",
+   "source_row": 11
+  },
+  {
+   "id": "029-00006",
+   "name": "手続名称通称",
+   "type": "N",
+   "type_raw": "Ｎ",
+   "length": 80,
+   "required": false,
+   "output_condition": "任意",
+   "definition": "ぴったりサービス連携データの地方公共団体の申請様式における手続の名称",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "児童手当の認定請求",
+   "implementation": "◎",
+   "source_row": 12
+  },
+  {
+   "id": "029-00007",
+   "name": "宛名番号",
+   "type": "X",
+   "type_raw": "X",
+   "length": 15,
+   "required": false,
+   "output_condition": "任意",
+   "definition": "申請者の住民宛名番号",
+   "function_ids": [
+    "0290004",
+    "0290007"
+   ],
+   "sample": "123456789123456",
+   "implementation": "◎",
+   "source_row": 13
+  },
+  {
+   "id": "029-00008",
+   "name": "指定都市_行政区等コード",
+   "type": "X",
+   "type_raw": "X",
+   "length": 12,
+   "required": false,
+   "output_condition": "任意",
+   "definition": "自治体ごとに定める任意の行政範囲を示すコード",
+   "function_ids": [
+    "0290004",
+    "0290007"
+   ],
+   "sample": "001",
+   "implementation": "◎",
+   "source_row": 14
+  },
+  {
+   "id": "029-00009",
+   "name": "形式審査年月日",
+   "type": "DATE",
+   "type_raw": "DATE",
+   "length": 10,
+   "required": false,
+   "output_condition": "任意",
+   "definition": "申請管理機能で形式審査を行った年月日",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "2021-11-01",
+   "implementation": "◎",
+   "source_row": 15
+  },
+  {
+   "id": "029-00010",
+   "name": "形式審査時刻",
+   "type": "TIME",
+   "type_raw": "TIME",
+   "length": 8,
+   "required": false,
+   "output_condition": "任意",
+   "definition": "申請管理機能で形式審査を行った時刻",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "09:00:00",
+   "implementation": "◎",
+   "source_row": 16
+  },
+  {
+   "id": "029-00011",
+   "name": "削除フラグ",
+   "type": "X",
+   "type_raw": "X",
+   "length": 1,
+   "required": true,
+   "output_condition": "必須",
+   "definition": "当該データが削除されたかどうかを現すフラグ（0：未削除、1：削除済）",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "0",
+   "implementation": "◎",
+   "source_row": 17
+  },
+  {
+   "id": "029-00012",
+   "name": "操作者ID",
+   "type": "X",
+   "type_raw": "X",
+   "length": 10,
+   "required": true,
+   "output_condition": "必須",
+   "definition": "操作者を一意に識別するコード",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "123456",
+   "implementation": "◎",
+   "source_row": 18
+  },
+  {
+   "id": "029-00013",
+   "name": "操作年月日",
+   "type": "DATE",
+   "type_raw": "DATE",
+   "length": 10,
+   "required": true,
+   "output_condition": "必須",
+   "definition": "操作を行った年月日",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "2021-11-01",
+   "implementation": "◎",
+   "source_row": 19
+  },
+  {
+   "id": "029-00014",
+   "name": "操作時刻",
+   "type": "TIME",
+   "type_raw": "TIME",
+   "length": 8,
+   "required": true,
+   "output_condition": "必須",
+   "definition": "操作を行った時刻",
+   "function_ids": [
+    "0290008"
+   ],
+   "sample": "09:00:00",
+   "implementation": "◎",
+   "source_row": 20
+  }
+ ],
+ "statuses": [
+  {
+   "status": "処理中",
+   "quote": "「処理中」",
+   "source_id": "0290008"
+  },
+  {
+   "status": "要再申請",
+   "quote": "「要再申請」",
+   "source_id": "0290008"
+  },
+  {
+   "status": "完了",
+   "quote": "「完了」",
+   "source_id": "0290008"
+  },
+  {
+   "status": "却下",
+   "quote": "「却下」",
+   "source_id": "0290008"
+  },
+  {
+   "status": "取下げ",
+   "quote": "「取下げ」",
+   "source_id": "0290008"
+  }
+ ]
+}

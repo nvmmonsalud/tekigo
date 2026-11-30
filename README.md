@@ -28,6 +28,11 @@ QA → review → maintenance.
 python3 tools/diff_spec.py data/spec/v1.1.json data/spec/v2.0.json --out /tmp/d.json   # prints the summary above
 ```
 
+It also holds デジタル庁's 共通機能 workbooks for **029 申請管理**, the front door every online application passes
+through (機能要件 第2.8版, 項目定義書 第1.3版). `tools/extract_common.py` reads them with the stdlib only into
+`data/spec/shinsei_kanri.json`. The intake checker's input envelope uses those official item names and statuses
+(`docs/contracts/SHINSEI-ENVELOPE.md`, with synthetic samples in `data/fixtures/applications/`).
+
 ## Built before Dec 5 / built on Dec 5
 
 The event page doesn't say whether code written before the event is allowed. We assumed it is, and we list exactly
