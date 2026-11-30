@@ -256,8 +256,9 @@ function render(v){
     "the EN gloss is the only model-written field" + (v.method === "mock" ? " · mock: fixture data, not a prover run" : "");
 }
 
-// A failed load must never leave the previous card's rows under a new label: clear everything.
-function clearCard(msg){
+// A failed or still-pending load must never leave the previous card's rows under a new label: clear everything.
+// tone "err" marks a failure; "dim" is the loading state shown while a pick is in flight.
+function clearCard(msg, tone = "err"){
   current = null; filter = "all";
   $("method").textContent = ""; $("method").className = "chip"; $("method").title = "method";
   $("verdict").textContent = "—"; $("verdict").className = "verdict";
@@ -265,13 +266,14 @@ function clearCard(msg){
   $("filters").replaceChildren(); $("foot").textContent = "";
   $("h-class").textContent = "Class";
   $("rows").innerHTML = `<tr><td colspan="9" class="dim">no card</td></tr>`;
-  const e = document.createElement("span"); e.className = "err"; e.textContent = msg;
+  const e = document.createElement("span"); e.className = tone === "dim" ? "dim" : "err"; e.textContent = msg;
   $("meta").replaceChildren(e);
 }
 
 async function pick(url, btn){
   [...$("picker").children].forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
   const mine = ++seq;                     // a slow earlier load must not overwrite a later pick
+  clearCard("loading " + url + " …", "dim");   // even if this fetch never settles, no earlier number stays shown
   // Always re-fetch (no-store): a prover re-run while the tab is open must show the new verdict.
   try { const v = await load(url); if(mine === seq) render(v); }
   catch(e){ if(mine === seq) clearCard(e.message); }

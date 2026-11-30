@@ -7,6 +7,7 @@
 //   --click-nowait N               press picker button N without waiting (to race a second click)
 //   --fail URL                     every later fetch of URL answers HTTP 500 (broke while the tab was open)
 //   --delay URL:MS                 every later fetch of URL answers after MS milliseconds (a slow load)
+//   --stall URL                    every later fetch of URL never settles (a load that hangs forever)
 //   --wait MS                      sleep, then snapshot
 //
 // innerHTML is stored as the raw string the card built; the Python test parses it, so an escaping bug shows up as a
@@ -17,7 +18,7 @@ const [indexPath, fixturesDir, ...rest] = process.argv.slice(2);
 const query = rest[0] && !rest[0].startsWith("--") ? rest.shift() : "";
 const actions = [];
 for (let i = 0; i < rest.length; i++) actions.push([rest[i], rest[++i]]);
-const failing = new Set(), delays = {};
+const failing = new Set(), stalled = new Set(), delays = {};
 
 const escText = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/ /g, "&nbsp;");
 
@@ -48,6 +49,7 @@ const document = { getElementById: id => byId[id] || null, createElement: tag =>
 const fetchLog = [];
 async function fetch(url, opts) {
   fetchLog.push({ url, cache: opts && opts.cache });
+  if (stalled.has(url)) return new Promise(() => {});      // no timer: node still exits once the actions are done
   if (delays[url]) await new Promise(r => setTimeout(r, delays[url]));
   if (failing.has(url)) return { ok: false, status: 500, json: async () => { throw new Error("500"); } };
   const rel = String(url).replace(/^fixtures\//, "");
@@ -71,6 +73,7 @@ const settle = () => new Promise(r => setTimeout(r, 30));
   snaps.push(snap());
   for (const [kind, arg] of actions) {
     if (kind === "--fail") { failing.add(arg); continue; }
+    if (kind === "--stall") { stalled.add(arg); continue; }
     if (kind === "--delay") { const i = arg.lastIndexOf(":"); delays[arg.slice(0, i)] = Number(arg.slice(i + 1)); continue; }
     if (kind === "--wait") { await new Promise(r => setTimeout(r, Number(arg))); snaps.push(snap()); continue; }
     const parent = kind === "--click" || kind === "--click-nowait" ? byId.picker : kind === "--click-filter" ? byId.filters : null;

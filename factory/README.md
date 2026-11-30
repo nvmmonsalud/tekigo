@@ -61,6 +61,8 @@ factory/recorded/
 `mapping.json` (validated), and writes `replay.json` (method `recorded`, layers, per-record file sha256s, warnings).
 In one layer, two records may not map the same ID or write the same path with different bytes. A later `--from`
 layer overrides earlier files and mapping entries, and its `retire` list drops mapping entries (the v2.0 overlay).
-Symlinks and recorded `mapping.json` / `replay.json` are refused. With `--plan`, replay warns about what the prover
+Symlinks and recorded `mapping.json` / `replay.json` are refused, and so is an `--out` that is a symlink or
+contains `..`. Existing ancestors of `--out` are resolved once (so `/tmp` is fine); every write stays inside that
+resolved directory and never follows a link. With `--plan`, replay warns about what the prover
 will flag: must-NOT IDs mapped, IDs outside their work item, planned IDs nobody mapped, retired IDs still mapped.
 Replay never filters a recording. The prover makes the call.

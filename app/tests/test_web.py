@@ -105,6 +105,28 @@ class Fixtures(unittest.TestCase):
             for it in doc["items"]:
                 self.assertTrue(it["id"].startswith("02709"), f"{name}: {it['id']}")
 
+    def test_a_committed_fixture_without_a_builder_fails_the_check(self):
+        # NVM-314 #4: dropping a builder left its committed file behind and --check still said ok.
+        fewer = {k: v for k, v in MF.BUILDERS.items() if k != "verdict-injection.json"}
+        out = io.StringIO()
+        with mock.patch.object(MF, "BUILDERS", fewer), contextlib.redirect_stdout(out), \
+                contextlib.redirect_stderr(out):
+            self.assertEqual(MF.main(["--check"]), 1, out.getvalue())
+        self.assertIn("verdict-injection.json", out.getvalue())
+
+    def test_committed_fixtures_are_exactly_the_builders(self):
+        self.assertEqual(set(fixtures()) - {MF.PUBLISHED}, set(MF.BUILDERS))
+
+    def test_published_latest_verdict_is_not_an_orphan(self):
+        # TK-4 publishes fixtures/verdict-latest.json itself; the generator neither builds nor objects to it.
+        with tempfile.TemporaryDirectory() as d:
+            for f in FIXTURES.glob("*.json"):
+                shutil.copy(f, Path(d) / f.name)
+            shutil.copy(FIXTURES / "verdict-contract.json", Path(d) / "verdict-latest.json")
+            with mock.patch.object(MF, "FIXTURES", Path(d)), contextlib.redirect_stdout(io.StringIO()) as out, \
+                    contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(MF.main(["--check"]), 0, out.getvalue())
+
     def test_generator_refuses_an_invalid_fixture(self):
         bad = dict(MF.BUILDERS, **{"verdict-bad.json": lambda: dict(MF.empty(), method="replay")})
         with mock.patch.object(MF, "BUILDERS", bad), contextlib.redirect_stderr(io.StringIO()) as err, \
@@ -114,6 +136,40 @@ class Fixtures(unittest.TestCase):
 
 
 # -------------------------------------------------------------------------------------------------- server
+# The test process has no sockets (app/tests/__init__.py); a child process talks to the loopback server.
+_CLIENT = ("import json, sys, urllib.request, urllib.error\n"
+           "o = urllib.request.build_opener(urllib.request.ProxyHandler({}))\n"
+           "out = {}\n"
+           "for p in sys.argv[2:]:\n"
+           "    try:\n"
+           "        r = o.open('http://127.0.0.1:' + sys.argv[1] + p, timeout=10)\n"
+           "        b = r.read()\n"
+           "        out[p] = [r.status, r.headers.get('Cache-Control'), len(b), b.decode('utf-8', 'replace')]\n"
+           "    except urllib.error.HTTPError as e:\n"
+           "        out[p] = [e.code, e.headers.get('Cache-Control'), 0, '']\n"
+           "print(json.dumps(out))\n")
+
+
+def serve_and_get(test, paths, web=None, before=None):
+    """Start a loopback card server (on `web` if given), run `before()` once it is up, then GET each path."""
+    quiet = mock.patch.object(S.CardHandler, "log_message")
+    quiet.start()
+    test.addCleanup(quiet.stop)
+    httpd = S.make_server("127.0.0.1", 0) if web is None else S.make_server("127.0.0.1", 0, web=web)
+    t = threading.Thread(target=httpd.serve_forever, daemon=True)
+    t.start()
+    try:
+        if before:
+            before()
+        r = subprocess.run([sys.executable, "-I", "-c", _CLIENT, str(httpd.server_address[1])] + list(paths),
+                           capture_output=True, text=True, timeout=60)
+        test.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
 class Server(unittest.TestCase):
     def test_committed_fixtures_pass_the_serve_check(self):
         self.assertEqual([e for _, e in S.check() if e], [])
@@ -158,39 +214,79 @@ class Server(unittest.TestCase):
             ms.assert_called_once_with("127.0.0.1", 8766)
 
     def test_live_server_serves_card_and_fixtures_no_store(self):
-        quiet = mock.patch.object(S.CardHandler, "log_message")
-        quiet.start()
-        self.addCleanup(quiet.stop)
-        httpd = S.make_server("127.0.0.1", 0)
-        port = httpd.server_address[1]
-        t = threading.Thread(target=httpd.serve_forever, daemon=True)
-        t.start()
-        try:
-            # The test process has no sockets (app/tests/__init__.py); a child process talks to the loopback server.
-            client = ("import json, sys, urllib.request, urllib.error\n"
-                      "o = urllib.request.build_opener(urllib.request.ProxyHandler({}))\n"
-                      "out = {}\n"
-                      "for p in sys.argv[2:]:\n"
-                      "    try:\n"
-                      "        r = o.open('http://127.0.0.1:' + sys.argv[1] + p, timeout=10)\n"
-                      "        out[p] = [r.status, r.headers.get('Cache-Control'), len(r.read())]\n"
-                      "    except urllib.error.HTTPError as e:\n"
-                      "        out[p] = [e.code, e.headers.get('Cache-Control'), 0]\n"
-                      "print(json.dumps(out))\n")
-            paths = ["/", "/fixtures/verdict-contract.json", "/serve.py", "/fixtures/verdict-latest.json"]
-            r = subprocess.run([sys.executable, "-I", "-c", client, str(port)] + paths,
-                               capture_output=True, text=True, timeout=60)
-            self.assertEqual(r.returncode, 0, r.stderr)
-            got = json.loads(r.stdout)
-        finally:
-            httpd.shutdown()
-            httpd.server_close()
+        paths = ["/", "/fixtures/verdict-contract.json", "/serve.py", "/fixtures/verdict-latest.json"]
+        got = serve_and_get(self, paths)
         self.assertEqual(got["/"][:2], [200, "no-store"])
         self.assertEqual(got["/fixtures/verdict-contract.json"][:2], [200, "no-store"])
         self.assertEqual(got["/fixtures/verdict-contract.json"][2],
                          (FIXTURES / "verdict-contract.json").stat().st_size)
         self.assertEqual(got["/serve.py"][0], 404)
         self.assertEqual(got["/fixtures/verdict-latest.json"][0], 404)    # absent until TK-4 publishes one
+
+    def test_preflight_rejects_a_symlinked_fixture(self):
+        # NVM-314 #1: a fixture that is a symlink to a file outside fixtures/ passed preflight.
+        with tempfile.TemporaryDirectory() as d:
+            fx = Path(d) / "fixtures"
+            fx.mkdir()
+            shutil.copy(FIXTURES / "verdict-empty.json", fx / "verdict-empty.json")
+            outside = Path(d) / "outside.json"
+            shutil.copy(FIXTURES / "verdict-contract.json", outside)
+            (fx / "escape.json").symlink_to(outside)
+            (fx / "inner.json").symlink_to(fx / "verdict-empty.json")      # even a link that stays inside
+            res = dict(S.check(fx))
+            self.assertIsNone(res["verdict-empty.json"])
+            self.assertIn("regular file", res["escape.json"] or "")
+            self.assertIn("regular file", res["inner.json"] or "")
+
+    def test_symlinked_fixtures_dir_blocks_serving(self):
+        with tempfile.TemporaryDirectory() as d:
+            real = Path(d) / "real"
+            real.mkdir()
+            shutil.copy(FIXTURES / "verdict-empty.json", real / "verdict-empty.json")
+            (Path(d) / "fixtures").symlink_to(real, target_is_directory=True)
+            with mock.patch.object(S, "FIXTURES", Path(d) / "fixtures"), mock.patch.object(S, "make_server") as ms, \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(S.main([]), 2)
+            ms.assert_not_called()
+            self.assertIn("symlink", err.getvalue())
+
+    def test_live_server_never_serves_through_a_symlink(self):
+        # NVM-314 #1, checked at request time: links planted after preflight (and after the server started).
+        with tempfile.TemporaryDirectory() as d:
+            t = Path(d)
+            web, fx = t / "web", t / "web" / "fixtures"
+            fx.mkdir(parents=True)
+            (web / "index.html").write_text("card", encoding="utf-8")
+            shutil.copy(FIXTURES / "verdict-empty.json", fx / "ok.json")
+            shutil.copy(FIXTURES / "verdict-empty.json", fx / "swapped.json")
+            secret = t / "outside.json"
+            secret.write_text("OUTSIDE_SECRET", encoding="utf-8")
+            other = t / "other"                                   # a second web root whose fixtures/ is a link
+            other.mkdir()
+            (other / "index.html").symlink_to(secret)
+            outdir = t / "outdir"
+            outdir.mkdir()
+            (outdir / "ok.json").write_text("OUTSIDE_SECRET", encoding="utf-8")
+            (other / "fixtures").symlink_to(outdir, target_is_directory=True)
+            self.assertEqual([e for _, e in S.check(fx)], [None, None])
+
+            def plant():
+                (fx / "escape.json").symlink_to(secret)
+                (fx / "swapped.json").unlink()
+                (fx / "swapped.json").symlink_to(secret)
+                (fx / "dir.json").mkdir()
+
+            got = serve_and_get(self, ["/", "/fixtures/ok.json", "/fixtures/escape.json", "/fixtures/swapped.json",
+                                       "/fixtures/dir.json"], web=web, before=plant)
+            got_other = serve_and_get(self, ["/", "/index.html", "/fixtures/ok.json"], web=other)
+        self.assertEqual(got["/"][:2], [200, "no-store"])
+        self.assertEqual(got["/fixtures/ok.json"][0], 200)
+        for p in ("/fixtures/escape.json", "/fixtures/swapped.json", "/fixtures/dir.json"):
+            self.assertEqual(got[p][0], 404, p)
+        for p, r in got_other.items():
+            self.assertEqual(r[0], 404, p)
+        for r in list(got.values()) + list(got_other.values()):
+            self.assertNotIn("OUTSIDE_SECRET", r[3])
 
     def test_run_sh_serve_check(self):
         env = dict(os.environ, HOME=tempfile.mkdtemp(), PYTHON=sys.executable)
@@ -247,7 +343,7 @@ class PageStatic(unittest.TestCase):
             self.assertTrue(rhs.startswith(("`", "shown.map(row)")), rhs)
 
     def test_load_errors_are_written_as_text(self):
-        body = re.search(r"function clearCard\(msg\)\{([\s\S]*?)\n\}", script()).group(1)
+        body = re.search(r"function clearCard\(msg(?:, tone = \"err\")?\)\{([\s\S]*?)\n\}", script()).group(1)
         self.assertIn("e.textContent = msg", body)
         for el in ("method", "verdict", "ratio", "bar", "note", "filters", "foot", "rows", "meta"):
             self.assertIn(f'$("{el}")', body, f"clearCard leaves #{el} from the previous card")
@@ -360,6 +456,33 @@ class PageRendered(unittest.TestCase):
             self.assertIn("designated city", snap["els"]["h-class"]["text"])
             pressed = [c["text"] for c in snap["els"]["picker"]["children"] if c["attrs"]["aria-pressed"] == "true"]
             self.assertEqual(pressed, ["conformant"])
+
+    def pressed(self, snap):
+        return [c["text"] for c in snap["els"]["picker"]["children"] if c["attrs"]["aria-pressed"] == "true"]
+
+    def test_a_pending_load_clears_the_previous_card(self):
+        # NVM-314 #2: while the new pick was in flight, the old card's numbers sat under the new label.
+        snaps = self.run_card("", "--click", "2", "--delay", "fixtures/verdict-mock-slice.json:250",
+                              "--fail", "fixtures/verdict-mock-slice.json", "--click-nowait", "1",
+                              "--wait", "40", "--wait", "300")
+        self.assertEqual(snaps[1]["els"]["verdict"]["text"], "Conformant")            # the earlier card was real
+        pending, failed = snaps[2], snaps[3]
+        self.assertEqual(self.pressed(pending), ["mock-slice"])
+        self.assertCleared(pending["els"])
+        self.assertIn("loading fixtures/verdict-mock-slice.json", pending["els"]["meta"]["text"])
+        self.assertNotEqual(pending["els"]["meta"]["children"][0]["className"], "err")
+        self.assertCleared(failed["els"])
+        self.assertIn("HTTP 500", failed["els"]["meta"]["text"])
+        self.assertEqual(failed["els"]["meta"]["children"][0]["className"], "err")
+
+    def test_a_load_that_never_settles_never_shows_the_previous_card(self):
+        snaps = self.run_card("", "--click", "2", "--stall", "fixtures/verdict-mock-slice.json",
+                              "--click", "1", "--wait", "100")
+        for snap in snaps[2:]:
+            self.assertEqual(self.pressed(snap), ["mock-slice"])
+            self.assertCleared(snap["els"])
+            self.assertNotIn("designated city", json.dumps(snap["els"]))
+            self.assertIn("loading", snap["els"]["meta"]["text"])
 
     def test_load_error_clears_the_whole_card(self):
         snaps = self.run_card("", "--fail", "fixtures/verdict-mock-slice.json", "--click", "1")

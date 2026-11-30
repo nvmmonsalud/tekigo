@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from app import factory as F
 from app.contracts import ContractError, validate_mapping
@@ -332,6 +333,51 @@ class Replay(unittest.TestCase):
         make_record(self.layer, "027-5.2", {}, {"intake.py": "different\n"})
         with self.assertRaises(F.FactoryError):
             F.replay([self.layer], self.t / "sut")
+
+    def test_refuses_a_symlinked_out(self):
+        # NVM-314 #3: `--out sut` with sut -> outside/ (empty) passed the freshness gate; replay wrote outside/.
+        outside = self.t / "outside"
+        outside.mkdir()
+        out = self.t / "sut"
+        out.symlink_to(outside, target_is_directory=True)
+        with self.assertRaisesRegex(F.FactoryError, "symlink"):
+            F.replay([self.layer], out)
+        self.assertEqual(list(outside.iterdir()), [])
+        dangling = self.t / "dangling"
+        dangling.symlink_to(self.t / "nowhere", target_is_directory=True)
+        with self.assertRaisesRegex(F.FactoryError, "symlink"):
+            F.replay([self.layer], dangling)
+        self.assertFalse((self.t / "nowhere").exists())
+        with self.assertRaises(F.FactoryError):                    # sut/.. resolves through the link
+            F.replay([self.layer], self.t / "sut" / ".." / "x")
+        self.assertEqual(list(outside.iterdir()), [])
+        self.assertFalse((self.t / "x").exists())
+
+    def test_cli_refuses_a_symlinked_out(self):
+        outside = self.t / "outside"
+        outside.mkdir()
+        (self.t / "sut").symlink_to(outside, target_is_directory=True)
+        r = subprocess.run([sys.executable, "-m", "app.factory", "replay", "--from", str(self.layer),
+                            "--out", str(self.t / "sut")], cwd=ROOT, capture_output=True, text=True, timeout=60,
+                           env=dict(os.environ, HOME=self.tmp.name))
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertEqual(list(outside.iterdir()), [])
+
+    def test_never_writes_through_a_link_planted_inside_out(self):
+        # Containment at write time: a link that appears inside the fresh out dir is refused, not followed.
+        outside = self.t / "outside"
+        outside.mkdir()
+        out = self.t / "sut"
+        real_mkdir = Path.mkdir
+
+        def mkdir(p, *a, **kw):
+            real_mkdir(p, *a, **kw)
+            if p == out.resolve():
+                (p / "tests").symlink_to(outside, target_is_directory=True)
+
+        with mock.patch.object(Path, "mkdir", mkdir), self.assertRaises(F.FactoryError):
+            F.replay([self.layer], out)
+        self.assertEqual(list(outside.iterdir()), [])
 
     def test_rejects_symlink_reserved_and_bad_mapping(self):
         bad = self.t / "bad1"

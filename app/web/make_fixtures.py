@@ -1,7 +1,8 @@
 """Build the result card's mock fixtures (TK-5). Deterministic; every file is validated with app.contracts.
 
     python3 -m app.web.make_fixtures            # (re)write app/web/fixtures/verdict-*.json
-    python3 -m app.web.make_fixtures --check    # exit 1 if a committed fixture differs from what this builds
+    python3 -m app.web.make_fixtures --check    # exit 1 if a committed fixture differs from what this builds,
+                                                # or is committed with no builder (an orphan)
 
 All fixtures are `method: "mock"`: they are not runs, and the card says so. IDs stay in the unused 02709xx range
 (as in app/tests/data/), so no fixture can be mistaken for a real 児童手当 verdict. TK-4's prover publishes real
@@ -14,6 +15,7 @@ from pathlib import Path
 from app.contracts import CONTRACT_FIXTURES, ContractError, SCHEMA_VERSION, STATES, summarize, validate_verdict
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
+PUBLISHED = "verdict-latest.json"            # written by TK-4's prover, not by this generator
 GENERATED_AT = "2026-11-30T00:00:00Z"
 SPEC = "v0.0-fixture"
 
@@ -196,9 +198,16 @@ def main(argv=None):
             FIXTURES.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
             print(f"wrote {path.relative_to(FIXTURES.parent.parent.parent)}")
+    # The committed set must be exactly the built set: a fixture whose builder was removed is never left behind
+    # looking pinned. This script never deletes a file, so an orphan fails in both modes until someone does.
+    orphans = sorted({p.name for p in FIXTURES.glob("*.json")} - set(out) - {PUBLISHED})
+    for name in orphans:
+        print(f"{'ORPHAN':5} {name}: committed but no builder makes it")
     if bad:
         print(f"{bad} fixture(s) differ; run: python3 -m app.web.make_fixtures", file=sys.stderr)
-    return 1 if bad else 0
+    if orphans:
+        print(f"{len(orphans)} orphan fixture(s) {orphans}: restore the builder or delete the file", file=sys.stderr)
+    return 1 if bad or orphans else 0
 
 
 if __name__ == "__main__":
