@@ -31,7 +31,7 @@ python3 -m app.contracts Verdict path/to.json   # validate one file (Spec|LawPar
 | `Spec` | `data/spec/v*.json` (written by `tools/extract_spec.py` only) | 7-digit IDs, unique, prefixed by `business_id`; `class` per municipality type ∈ `required optional forbidden na` or the extractor's `raw:…`/`mixed:…` escapes (never guess those); `count == len(requirements)`; `text` may be `""` (blank rows in the official v1.0/v1.1 workbooks). No `schema_version`: versioned by `version`. |
 | `LawParams` | `params/jidouteate_law.json` | `{param: [{effective_from, value, source_url, quote}]}`, snake_case names, entries strictly ascending by `effective_from`. `value` is any JSON: number, string, **list** (e.g. `required_documents`), object, or `null` (abolished). `source_url` is http(s) or `"UNVERIFIED"`; `quote` is non-empty (verbatim or `"UNVERIFIED"`). Optional top-level `schema_version` (must be 1). `law_param_at(doc, name, as_of)` returns the entry in force. |
 | `Mapping` | `mapping.json` in the system under test | `{機能ID: {kind, ref, tests: [str]}}`, `kind ∈ code route screen not_adopted`. `not_adopted` declares that a ○ ID is not adopted: `ref` is the reason and `tests` is `[]`. Optional `schema_version` (must be 1). |
-| `Verdict` | prover output, `fixtures/*.json` for the card | Required `schema_version: 1`; `municipality_type ∈ prefecture designated_city core_city general`; `method ∈ recorded mock live`; ISO 8601 `generated_at`; unique item IDs; `state ∈ STATES` (8); `stale_reason` is non-empty iff `STALE`, otherwise `null`; `PROVEN` needs ≥1 citation, ≥1 test and `mutants_killed == mutants_total`; `mutants_killed ≤ mutants_total`. **`summary` must equal `summarize(items)`**: `{total, by_state: {all 8 states}, conformant}`. |
+| `Verdict` | prover output, `fixtures/*.json` for the card | Required `schema_version: 1`; `municipality_type ∈ prefecture designated_city core_city general`; `method ∈ recorded mock live`; ISO 8601 `generated_at`; unique item IDs; `state ∈ STATES` (8); `stale_reason` is non-empty iff `STALE`, otherwise `null`; `state` must be allowed for the item's `class` (matrix below); `PROVEN`, `LOCATED` and `OPTIONAL_DECLARED` need ≥1 citation, ≥1 test and `mutants_killed == mutants_total`; `mutants_killed ≤ mutants_total`. **`summary` must equal `summarize(items)` in value and JSON type**: `{total: int, by_state: {all 8 states: int}, conformant: bool}`. |
 | `Slice` | `data/spec/slice.json` (`tools/make_slice.py` only) | `role ∈ build forbidden audit`; `counts` and `count` match the items. Auxiliary: the selftest warns, never fails. |
 | `SpecDiff` | `data/spec/diff_*.json` (`tools/diff_spec.py`) | sha256 fields, and the six bucket lengths equal `summary`. Auxiliary: the selftest warns, never fails. |
 
@@ -39,6 +39,28 @@ python3 -m app.contracts Verdict path/to.json   # validate one file (Spec|LawPar
 STALE, UNVERIFIED` are not. `summary.conformant` is true only when every item is conformant and there is at
 least one item: an empty verdict is not a pass. An infrastructure failure is `UNVERIFIED` and never a pass.
 `./run.sh prove` uses these states; `./run.sh serve` (TK-5) shows them on the result card.
+
+**State/class matrix** (TK-1b, NVM-313; `STATE_CLASSES` in `app/contracts.py`, from `docs/ARCHITECTURE.md` §Verdict
+states). `class` is the item's class for the Verdict's `municipality_type`. `raw:`/`mixed:` are the extractor's
+unresolved classes. Any other pair fails validation with `… is not allowed for class …`.
+
+| State | ◎ `required` | ○ `optional` | × `forbidden` | ー `na` | `raw:`/`mixed:` | Evidence |
+|---|---|---|---|---|---|---|
+| `PROVEN` | ✓ | ✓ | – | – | – | ≥1 citation, ≥1 test, every mutant killed |
+| `LOCATED` | ✓ | ✓ | – | – | – | ≥1 citation, ≥1 test, every mutant killed |
+| `OPTIONAL_DECLARED` | – | ✓ | – | – | – | ≥1 citation, ≥1 test, every mutant killed |
+| `OPTIONAL_ABSENT` | – | ✓ | – | – | – | – |
+| `MISSING` | ✓ | ✓ ¹ | – | – | ✓ ² | – |
+| `FORBIDDEN_PRESENT` | – | – | ✓ ³ | ✓ ⁴ | – | – |
+| `STALE` | ✓ | ✓ | ✓ | ✓ | ✓ | `stale_reason` |
+| `UNVERIFIED` | ✓ | ✓ | ✓ | ✓ | ✓ | – |
+
+¹ An adopted ○ ID (mapped `code`/`route`/`screen`) whose evidence failed. Declaring it adopted makes it owed.
+² The prover fails an unresolved class closed as `MISSING` pending spec adjudication, and never guesses it.
+³ Includes the whitelist rule's synthetic rows (`evidence.synthetic_id: true`) and mapped IDs absent from the spec.
+⁴ A mapped ー ID is outside this municipality's whitelist, so it is treated like ×.
+A conformant state never appears on ×, ー or an unresolved class. `STALE` and `UNVERIFIED` are never a pass, so
+they may carry any class (for example, a re-classified or removed ID).
 
 ## Fixtures
 
