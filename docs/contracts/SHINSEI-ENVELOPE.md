@@ -128,3 +128,14 @@ Green means: the schema is built from the extracted official items, every sample
 `expected` equals the reference oracle plus the mapping above. It does **not** prove that the oracle's legal model is
 right (TK-2 and TK-8 cover that), that any municipality maps statuses this way, or that a real ぴったりサービス export
 looks like this.
+
+## Board ruling (2026-11-30, merged at 47dc3e7)
+
+1. **accept → 完了, hold → 要再申請: kept.** 完了 is the status 申請管理 uses to release an application to the core
+   system (`0290010`: 「完了」のみ連携する is the configurable default), so 完了 here means *formal review passed and
+   handed off*, not *benefit approved*; the card and the voice-over must never say "approved". 要再申請 is the one
+   official status that tells the applicant to act, and `0290011` pushes it to マイナポータル with the comment,
+   which is the point of the demo. 処理中 stays a valid alternative a city could choose; it is not used on Dec 5.
+2. **as_of = 形式審査年月日: kept for Dec 5.** It is the only date among the 14 official items. The legal date is
+   the 請求日 inside the application data; moving to it is post-event work, and the demo never shows a case where
+   the two dates straddle 2024-10-01.
