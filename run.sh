@@ -4,7 +4,7 @@
 #   ./run.sh selftest          contract selftest (app/contracts.py) + the app/ unit tests
 #   ./run.sh diff A B [--out F] diff two spec versions (v1.1, v2.0, … or paths); prints the summary
 #   ./run.sh prove ...         prover (TK-4)
-#   ./run.sh serve             result card (TK-5)   — stub, exits 3
+#   ./run.sh serve             result card (TK-5) on http://127.0.0.1:8766 (PORT=… to change); validates fixtures first
 set -euo pipefail
 cd "$(dirname "$0")"
 PY="${PYTHON:-python3}"
@@ -33,6 +33,6 @@ case "$CMD" in
   selftest) selftest ;;
   diff)     diff_cmd "$@" ;;
   prove)    "$PY" -m app.prover "$@" ;;
-  serve)    stub serve TK-5 ;;
+  serve)    exec "$PY" -m app.web.serve "$@" ;;
   *)        echo "unknown command: $CMD (selftest|diff|prove|serve)" >&2; exit 2 ;;
 esac

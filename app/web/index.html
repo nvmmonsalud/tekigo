@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tekigō — result card</title>
+<style>
+  /* Restraint: one blue accent, background stepping, 1px hairlines, weight <= 600. No shadows, no gradients. */
+  :root{
+    --bg:#f5f5f6; --bg2:#ececee; --card:#ffffff; --fg:#18181b; --muted:#6b6b73; --line:#e3e3e7;
+    --accent:#1f5fd6; --on-accent:#ffffff;
+    --ui:Inter,"Hiragino Sans","Hiragino Kaku Gothic ProN",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0f0f11;--bg2:#18181b;--card:#141416;--fg:#ededf0;--muted:#9a9aa3;--line:#2a2a2f;--accent:#5b8ef0;--on-accent:#0f0f11;}
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{margin:0;color:var(--fg);font:400 14px/1.5 var(--ui);letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased}
+  h1,h2,th,b,strong{font-weight:600}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 64px}
+  .mono,.id,.num,.cl{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+  header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  h1{font-size:18px;margin:0;letter-spacing:-.02em}
+  .meta{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--muted);font:400 12px var(--mono);margin:6px 0 20px}
+  .meta span:empty{display:none}
+  .chip{font:500 11px/18px var(--mono);letter-spacing:.04em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--muted);white-space:nowrap}
+  .chip.live{border-color:var(--accent);color:var(--accent)}
+  .chip.mock{border-style:dashed}
+  .chip:empty{display:none}
+
+  .picker{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .picker button,.filters button{font:500 12px/26px var(--ui);padding:0 10px;border-radius:6px;
+    border:1px solid var(--line);background:var(--card);color:var(--fg)}
+  .picker button[aria-pressed=true],.filters button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+  .filters button:disabled{color:var(--muted);opacity:.5;cursor:default}
+  .filters .n{font-family:var(--mono);color:var(--muted);margin-left:6px}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:8px}
+  .summary{padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 28px;align-items:center}
+  .verdict{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+  .verdict.yes{color:var(--accent)}
+  .ratio{color:var(--muted);font-size:13px}
+  .ratio .num{color:var(--fg)}
+  .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--bg2);gap:1px}
+  .bar i{display:block;height:100%}
+  .bar i.ok{background:var(--accent)} .bar i.no{background:var(--fg)}
+  .note{grid-column:1/-1;color:var(--muted);font-size:12px}
+  .note:empty{display:none}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line);background:var(--bg2);
+    border-radius:0 0 8px 8px}
+  .filters .sep{width:1px;background:var(--line);margin:0 4px}
+
+  .tablewrap{margin-top:16px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse}
+  thead th{font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+    text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--bg2);white-space:nowrap}
+  thead th:first-child{border-top-left-radius:8px} thead th:last-child{border-top-right-radius:8px}
+  th.r,td.r{text-align:right}
+  tbody td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr.ev td{background:var(--bg);font:400 12px/1.6 var(--mono);color:var(--muted);padding:8px 12px 10px 40px}
+  tbody tr.ev td span{color:var(--fg);word-break:break-all}
+  td.id button{font:500 13px var(--mono);color:var(--fg);letter-spacing:0}
+  td.id button::before{content:"›";display:inline-block;width:12px;color:var(--muted);transition:transform .12s}
+  td.id button[aria-expanded=true]::before{transform:rotate(90deg)}
+  td.id{white-space:nowrap}
+  td.gl,td.cl,td.sr{overflow-wrap:anywhere}
+  td.gl{max-width:380px}
+  td.gl.nil,td.sr.nil,.dim{color:var(--muted)}
+  td.sr{font-size:12px;min-width:180px;max-width:260px}
+  td.num{font-size:13px;white-space:nowrap}
+
+  /* State chips. Conformant = blue; not conformant = ink. Solid = decided; outline = weaker claim; dashed = re-check. */
+  .st{display:inline-block;font:500 11px/18px var(--mono);letter-spacing:.02em;padding:0 6px;border-radius:4px;
+    border:1px solid var(--line);white-space:nowrap;color:var(--fg)}
+  .st.PROVEN{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .st.LOCATED,.st.OPTIONAL_DECLARED{border-color:var(--accent);color:var(--accent)}
+  .st.OPTIONAL_ABSENT{color:var(--accent)}
+  .st.MISSING,.st.FORBIDDEN_PRESENT{background:var(--fg);border-color:var(--fg);color:var(--card)}
+  .st.STALE,.st.UNVERIFIED{border:1px dashed var(--fg)}
+
+  .err{font-family:var(--mono);color:var(--fg);border-left:2px solid var(--fg);padding-left:8px}
+  footer{color:var(--muted);font:400 12px/1.6 var(--mono);margin-top:18px}
+  @media(max-width:720px){.summary{grid-template-columns:1fr}.wrap{padding:20px 14px 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tekigō</h1>
+    <span class="chip" id="method" title="method"></span>
+  </header>
+  <div class="meta" id="meta"><span id="sub">loading…</span></div>
+
+  <nav class="picker" id="picker" aria-label="Verdict fixture"></nav>
+
+  <section class="panel" aria-label="Summary">
+    <div class="summary">
+      <div class="verdict" id="verdict">—</div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="ratio" id="ratio"></div>
+      <div></div>
+      <div class="note" id="note"></div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by state"></div>
+  </section>
+
+  <div class="panel tablewrap">
+    <table>
+      <thead><tr>
+        <th>機能ID</th><th>State</th><th id="h-class">Class</th><th>EN gloss · model-written</th>
+        <th class="r">Cites</th><th class="r">Tests</th><th class="r">Mutants</th><th class="r">Oracle</th>
+        <th>Stale reason</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="9" class="dim">loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+"use strict";
+// Pinned to app/contracts.py by app/tests/test_web.py: STATES (order), CONFORMANT_STATES, METHODS.
+const STATES = ["PROVEN","LOCATED","OPTIONAL_DECLARED","OPTIONAL_ABSENT","MISSING","FORBIDDEN_PRESENT","STALE","UNVERIFIED"];
+const CONFORMANT = ["PROVEN","LOCATED","OPTIONAL_DECLARED","OPTIONAL_ABSENT"];
+const METHODS = ["recorded","mock","live"];
+const MUNICIPALITY = {prefecture:"prefecture", designated_city:"designated city", core_city:"core city", general:"general municipality"};
+const CLASS_MARK = {required:"◎ required", optional:"○ optional", forbidden:"× forbidden", na:"ー n/a"};
+// verdict-latest.json is TK-4's published prover output; it only gets a button when it exists.
+const FX = window.FIXTURES || ["fixtures/verdict-latest.json","fixtures/verdict-contract.json",
+  "fixtures/verdict-mock-slice.json","fixtures/verdict-conformant.json","fixtures/verdict-empty.json",
+  "fixtures/verdict-injection.json"];
+const FIXTURE_URL = /^fixtures\/[A-Za-z0-9_.-]+\.json$/;
+
+const $ = id => document.getElementById(id);
+// Escape via the DOM (no entity literals in source). Text context only: attribute values go through cls().
+const esc = t => { const d = document.createElement("div"); d.textContent = String(t == null ? "" : t); return d.innerHTML; };
+// An attribute/class value is either one of a known list or empty. Never a fixture string.
+const cls = (v, allowed) => allowed.includes(v) ? v : "";
+const count = v => Number.isInteger(v) && v > 0 ? String(v) : "—";
+
+let current = null, filter = "all", seq = 0;
+
+async function load(url){
+  if(!FIXTURE_URL.test(url)) throw new Error(url + " → not a fixtures/*.json path");
+  // no-store: a re-run prover must never show the previous run's cached verdict.
+  const r = await fetch(url, {cache: "no-store"});
+  if(!r.ok) throw new Error(url + " → HTTP " + r.status);
+  let v;
+  try { v = await r.json(); } catch(e){ throw new Error(url + " → not JSON"); }
+  // Shape gate only; the full contract is app/contracts.py, run by ./run.sh serve before serving.
+  if(!v || v.schema_version !== 1) throw new Error(url + " → unsupported schema_version " + (v ? v.schema_version : v));
+  if(!Array.isArray(v.items) || !v.summary || typeof v.summary.by_state !== "object")
+    throw new Error(url + " → not a Verdict (items/summary missing)");
+  return v;
+}
+
+
+function mutants(ev){ return ev.mutants_total > 0 ? ev.mutants_killed + "/" + ev.mutants_total : "—"; }
+const label = (map, k) => Object.prototype.hasOwnProperty.call(map, k) ? map[k] : String(k);
+function len(a){ return Array.isArray(a) ? a.length : 0; }
+
+function row(it){
+  const ev = it.evidence || {};
+  const gloss = it.gloss_en == null ? "—" : it.gloss_en;
+  const stale = it.stale_reason == null ? "" : it.stale_reason;
+  return `<tr>
+      <td class="id"><button type="button" aria-expanded="false">${esc(it.id)}</button></td>
+      <td><span class="st ${cls(it.state, STATES)}">${esc(it.state)}</span></td>
+      <td class="cl">${esc(label(CLASS_MARK, it.class))}</td>
+      <td class="gl ${cls(it.gloss_en == null ? "nil" : "", ["nil"])}">${esc(gloss)}</td>
+      <td class="num r">${esc(count(len(ev.citations)))}</td>
+      <td class="num r">${esc(count(len(ev.tests)))}</td>
+      <td class="num r">${esc(mutants(ev))}</td>
+      <td class="num r">${esc(count(ev.oracle_cases))}</td>
+      <td class="sr">${esc(stale)}</td>
+    </tr>
+    <tr class="ev" hidden><td colspan="9">citations: <span>${esc((ev.citations || []).join("  ·  ") || "none")}</span><br>tests: <span>${esc((ev.tests || []).join("  ·  ") || "none")}</span></td></tr>`;
+}
+
+function renderRows(){
+  const v = current, tb = $("rows");
+  const shown = v.items.filter(it => filter === "all" ? true
+    : filter === "nonconformant" ? !CONFORMANT.includes(it.state) : it.state === filter);
+  if(!v.items.length){ tb.innerHTML = `<tr><td colspan="9" class="dim">No IDs in this verdict. An empty verdict is not a pass.</td></tr>`; return; }
+  if(!shown.length){ tb.innerHTML = `<tr><td colspan="9" class="dim">No IDs in this state.</td></tr>`; return; }
+  tb.innerHTML = shown.map(row).join("");
+}
+
+function filterButton(key, text, n){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(filter === key));
+  b.disabled = n === 0 && key !== "all";
+  b.append(text);
+  const s = document.createElement("span"); s.className = "n"; s.textContent = String(n); b.append(s);
+  b.onclick = () => { filter = key; renderFilters(); renderRows(); };
+  return b;
+}
+
+function renderFilters(){
+  const v = current, f = $("filters"), by = v.summary.by_state;
+  const non = v.items.filter(it => !CONFORMANT.includes(it.state)).length;
+  f.replaceChildren(filterButton("all", "All", v.items.length), filterButton("nonconformant", "Not conformant", non));
+  const sep = document.createElement("span"); sep.className = "sep"; f.append(sep);
+  STATES.forEach(s => f.append(filterButton(s, s, Number(by[s]) || 0)));
+}
+
+function render(v){
+  current = v; filter = "all";
+  const m = $("method");
+  m.textContent = String(v.method); m.className = "chip " + cls(v.method, METHODS);
+  m.title = v.method === "mock" ? "mock: fixture data, not a prover run" : "method: " + v.method;
+  const meta = $("meta");
+  const span = t => { const s = document.createElement("span"); s.textContent = t; return s; };
+  meta.replaceChildren(
+    span("spec " + v.spec_version),
+    span(label(MUNICIPALITY, v.municipality_type)),
+    span("generated " + v.generated_at),
+    span("schema v" + v.schema_version));
+  $("h-class").textContent = "Class · " + label(MUNICIPALITY, v.municipality_type);
+
+  const s = v.summary, total = Number(s.total) || 0;
+  const ok = CONFORMANT.reduce((a, k) => a + (Number(s.by_state[k]) || 0), 0);
+  const vd = $("verdict");
+  vd.textContent = s.conformant === true ? "Conformant" : "Not conformant";
+  vd.className = "verdict " + (s.conformant === true ? "yes" : "no");
+  const r = $("ratio");
+  r.replaceChildren();
+  const n = document.createElement("span"); n.className = "num"; n.textContent = ok + " / " + total;
+  r.append(n, " IDs conformant for this municipality type");
+  const bar = $("bar"); bar.replaceChildren();
+  if(total > 0){
+    [["ok", ok], ["no", total - ok]].forEach(([k, c]) => {
+      if(!c) return;
+      const i = document.createElement("i"); i.className = k; i.style.flex = String(c); bar.append(i);
+    });
+  }
+  const notes = [];
+  if(total === 0) notes.push("An empty verdict is not a pass.");
+  if(s.by_state.LOCATED) notes.push("LOCATED = mapped and smoke-tested, no behavioural claim.");
+  if(s.by_state.STALE) notes.push("STALE = the ID's text, class or law params changed since its evidence; must re-prove.");
+  if(s.by_state.UNVERIFIED) notes.push("UNVERIFIED = infrastructure failure, never a pass.");
+  $("note").textContent = notes.join("  ");
+
+  renderFilters(); renderRows();
+  $("foot").textContent = "method=" + v.method + " · " + total + " IDs · models stay off the verdict path; " +
+    "the EN gloss is the only model-written field" + (v.method === "mock" ? " · mock: fixture data, not a prover run" : "");
+}
+
+// A failed load must never leave the previous card's rows under a new label: clear everything.
+function clearCard(msg){
+  current = null; filter = "all";
+  $("method").textContent = ""; $("method").className = "chip"; $("method").title = "method";
+  $("verdict").textContent = "—"; $("verdict").className = "verdict";
+  $("ratio").replaceChildren(); $("bar").replaceChildren(); $("note").textContent = "";
+  $("filters").replaceChildren(); $("foot").textContent = "";
+  $("h-class").textContent = "Class";
+  $("rows").innerHTML = `<tr><td colspan="9" class="dim">no card</td></tr>`;
+  const e = document.createElement("span"); e.className = "err"; e.textContent = msg;
+  $("meta").replaceChildren(e);
+}
+
+async function pick(url, btn){
+  [...$("picker").children].forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  const mine = ++seq;                     // a slow earlier load must not overwrite a later pick
+  // Always re-fetch (no-store): a prover re-run while the tab is open must show the new verdict.
+  try { const v = await load(url); if(mine === seq) render(v); }
+  catch(e){ if(mine === seq) clearCard(e.message); }
+}
+
+$("rows").addEventListener("click", e => {
+  const b = e.target.closest("td.id button"); if(!b) return;
+  const ev = b.closest("tr").nextElementSibling;
+  const open = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", String(open));
+  if(ev && ev.classList.contains("ev")) ev.hidden = !open;
+});
+
+(async () => {
+  let q = location.search.slice(1);
+  try { q = decodeURIComponent(q); } catch(e){ /* keep it raw; load() rejects anything not fixtures/*.json */ }
+  const explicit = q.length > 0;
+  const wanted = explicit ? [q] : FX;
+  // Only offer fixtures that load. An explicit ?fixtures/x.json is kept so its error is shown.
+  const urls = [];
+  for(const u of wanted){
+    try { await load(u); urls.push(u); }
+    catch(e){ if(explicit) urls.push(u); }
+  }
+  $("picker").replaceChildren(...urls.map(u => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = u.split("/").pop().replace(/^verdict-/, "").replace(/\.json$/, "");
+    b.onclick = () => pick(u, b);
+    return b;
+  }));
+  if(!urls.length){ clearCard("no fixtures found: run python3 -m app.web.make_fixtures"); return; }
+  await pick(urls[0], $("picker").firstChild);
+})();
+</script>
+</body>
+</html>

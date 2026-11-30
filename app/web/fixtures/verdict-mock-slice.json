@@ -1,0 +1,823 @@
+{
+ "schema_version": 1,
+ "spec_version": "v0.0-fixture",
+ "municipality_type": "general",
+ "method": "mock",
+ "generated_at": "2026-11-30T00:00:00Z",
+ "items": [
+  {
+   "id": "0270910",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod0.py:10",
+     "jidou_kit/mod0.py:11",
+     "jidou_kit/mod0.py:12",
+     "jidou_kit/mod0.py:13"
+    ],
+    "tests": [
+     "test_slice.T10.test_0",
+     "test_slice.T10.test_1",
+     "test_slice.T10.test_2",
+     "test_slice.T10.test_3"
+    ],
+    "mutants_killed": 6,
+    "mutants_total": 6,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Register a new 認定請求 (claim for certification) (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270911",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod1.py:20",
+     "jidou_kit/mod1.py:21",
+     "jidou_kit/mod1.py:22",
+     "jidou_kit/mod1.py:23",
+     "jidou_kit/mod1.py:24",
+     "jidou_kit/mod1.py:25"
+    ],
+    "tests": [
+     "test_slice.T11.test_0",
+     "test_slice.T11.test_1",
+     "test_slice.T11.test_2",
+     "test_slice.T11.test_3",
+     "test_slice.T11.test_4",
+     "test_slice.T11.test_5"
+    ],
+    "mutants_killed": 9,
+    "mutants_total": 9,
+    "oracle_cases": 40
+   },
+   "gloss_en": "Hold an application with missing documents and record the missing type (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270912",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod2.py:30",
+     "jidou_kit/mod2.py:31",
+     "jidou_kit/mod2.py:32"
+    ],
+    "tests": [
+     "test_slice.T12.test_0",
+     "test_slice.T12.test_1",
+     "test_slice.T12.test_2"
+    ],
+    "mutants_killed": 5,
+    "mutants_total": 5,
+    "oracle_cases": 12
+   },
+   "gloss_en": "Block approval while any defect remains on the review data (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270913",
+   "state": "LOCATED",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod3.py:40"
+    ],
+    "tests": [
+     "test_slice.T13.test_0"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Search, correct and delete registered claims (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270914",
+   "state": "LOCATED",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod4.py:50"
+    ],
+    "tests": [
+     "test_slice.T14.test_0"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Show the claim history for a recipient (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270915",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod0.py:60",
+     "jidou_kit/mod0.py:61",
+     "jidou_kit/mod0.py:62",
+     "jidou_kit/mod0.py:63",
+     "jidou_kit/mod0.py:64"
+    ],
+    "tests": [
+     "test_slice.T15.test_0",
+     "test_slice.T15.test_1",
+     "test_slice.T15.test_2",
+     "test_slice.T15.test_3",
+     "test_slice.T15.test_4"
+    ],
+    "mutants_killed": 7,
+    "mutants_total": 7,
+    "oracle_cases": 24
+   },
+   "gloss_en": "Judge the 15-day rule from the event date and the submission date (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270916",
+   "state": "OPTIONAL_DECLARED",
+   "class": "optional",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod1.py:70",
+     "jidou_kit/mod1.py:71"
+    ],
+    "tests": [
+     "test_slice.T16.test_0",
+     "test_slice.T16.test_1"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Print a reminder letter for held applications (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270917",
+   "state": "OPTIONAL_ABSENT",
+   "class": "optional",
+   "evidence": {
+    "citations": [],
+    "tests": [],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Count reminder letters sent per application (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270918",
+   "state": "STALE",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod3.py:90",
+     "jidou_kit/mod3.py:91",
+     "jidou_kit/mod3.py:92",
+     "jidou_kit/mod3.py:93",
+     "jidou_kit/mod3.py:94",
+     "jidou_kit/mod3.py:95",
+     "jidou_kit/mod3.py:96"
+    ],
+    "tests": [
+     "test_slice.T18.test_0",
+     "test_slice.T18.test_1",
+     "test_slice.T18.test_2",
+     "test_slice.T18.test_3",
+     "test_slice.T18.test_4",
+     "test_slice.T18.test_5",
+     "test_slice.T18.test_6"
+    ],
+    "mutants_killed": 8,
+    "mutants_total": 8,
+    "oracle_cases": 40
+   },
+   "gloss_en": "Compute the monthly amount by child age and birth order (mock gloss)",
+   "stale_reason": "law params changed 2024-10-01: amount_by_age_and_order, third_child_sibling_rule"
+  },
+  {
+   "id": "0270919",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod4.py:100",
+     "jidou_kit/mod4.py:101",
+     "jidou_kit/mod4.py:102"
+    ],
+    "tests": [
+     "test_slice.T19.test_0",
+     "test_slice.T19.test_1",
+     "test_slice.T19.test_2"
+    ],
+    "mutants_killed": 4,
+    "mutants_total": 4,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Print the 返戻・保留 notice with the missing document type (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270920",
+   "state": "MISSING",
+   "class": "required",
+   "evidence": {
+    "citations": [],
+    "tests": [],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Register the 監護相当・生計費の負担についての確認書 (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270921",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod1.py:120",
+     "jidou_kit/mod1.py:121",
+     "jidou_kit/mod1.py:122",
+     "jidou_kit/mod1.py:123"
+    ],
+    "tests": [
+     "test_slice.T21.test_0",
+     "test_slice.T21.test_1",
+     "test_slice.T21.test_2",
+     "test_slice.T21.test_3"
+    ],
+    "mutants_killed": 5,
+    "mutants_total": 5,
+    "oracle_cases": 16
+   },
+   "gloss_en": "Accept a 現況届 (annual status report) (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270922",
+   "state": "LOCATED",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod2.py:130"
+    ],
+    "tests": [
+     "test_slice.T22.test_0"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "List 現況届 not yet returned (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270923",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod3.py:140",
+     "jidou_kit/mod3.py:141"
+    ],
+    "tests": [
+     "test_slice.T23.test_0",
+     "test_slice.T23.test_1"
+    ],
+    "mutants_killed": 3,
+    "mutants_total": 3,
+    "oracle_cases": 8
+   },
+   "gloss_en": "Flag a household whose income data is missing (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270924",
+   "state": "FORBIDDEN_PRESENT",
+   "class": "forbidden",
+   "evidence": {
+    "citations": [
+     "jidou_kit/admin.py:3"
+    ],
+    "tests": [],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Edit the national eligibility master by hand (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270925",
+   "state": "UNVERIFIED",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod0.py:160",
+     "jidou_kit/mod0.py:161"
+    ],
+    "tests": [
+     "test_slice.T25.test_0",
+     "test_slice.T25.test_1"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 4,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Recalculate arrears after a correction (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270926",
+   "state": "OPTIONAL_DECLARED",
+   "class": "optional",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod1.py:170"
+    ],
+    "tests": [
+     "test_slice.T26.test_0"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Export the hold list as CSV (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270927",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod2.py:180",
+     "jidou_kit/mod2.py:181",
+     "jidou_kit/mod2.py:182",
+     "jidou_kit/mod2.py:183",
+     "jidou_kit/mod2.py:184"
+    ],
+    "tests": [
+     "test_slice.T27.test_0",
+     "test_slice.T27.test_1",
+     "test_slice.T27.test_2",
+     "test_slice.T27.test_3",
+     "test_slice.T27.test_4"
+    ],
+    "mutants_killed": 6,
+    "mutants_total": 6,
+    "oracle_cases": 40
+   },
+   "gloss_en": "Count siblings aged 18-22 toward the third child (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270928",
+   "state": "STALE",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod3.py:190",
+     "jidou_kit/mod3.py:191",
+     "jidou_kit/mod3.py:192"
+    ],
+    "tests": [
+     "test_slice.T28.test_0",
+     "test_slice.T28.test_1",
+     "test_slice.T28.test_2"
+    ],
+    "mutants_killed": 4,
+    "mutants_total": 4,
+    "oracle_cases": 40
+   },
+   "gloss_en": "Apply the eligible-child age cap (mock gloss)",
+   "stale_reason": "law params changed 2024-10-01: eligible_child_age_cap"
+  },
+  {
+   "id": "0270929",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod4.py:200",
+     "jidou_kit/mod4.py:201",
+     "jidou_kit/mod4.py:202"
+    ],
+    "tests": [
+     "test_slice.T29.test_0",
+     "test_slice.T29.test_1",
+     "test_slice.T29.test_2"
+    ],
+    "mutants_killed": 4,
+    "mutants_total": 4,
+    "oracle_cases": 12
+   },
+   "gloss_en": "Stop payment when the child leaves the household (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270930",
+   "state": "LOCATED",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod0.py:210"
+    ],
+    "tests": [
+     "test_slice.T30.test_0"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Register the bank account for payment (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270931",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod1.py:220",
+     "jidou_kit/mod1.py:221",
+     "jidou_kit/mod1.py:222"
+    ],
+    "tests": [
+     "test_slice.T31.test_0",
+     "test_slice.T31.test_1",
+     "test_slice.T31.test_2"
+    ],
+    "mutants_killed": 3,
+    "mutants_total": 3,
+    "oracle_cases": 10
+   },
+   "gloss_en": "Reject an application filed for a child not in the household (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270932",
+   "state": "OPTIONAL_ABSENT",
+   "class": "optional",
+   "evidence": {
+    "citations": [],
+    "tests": [],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Send an SMS when a document is missing (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270933",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod3.py:240",
+     "jidou_kit/mod3.py:241"
+    ],
+    "tests": [
+     "test_slice.T33.test_0",
+     "test_slice.T33.test_1"
+    ],
+    "mutants_killed": 2,
+    "mutants_total": 2,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Record the date the application was received (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270934",
+   "state": "MISSING",
+   "class": "required",
+   "evidence": {
+    "citations": [],
+    "tests": [],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Print the certification notice (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270935",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod0.py:260",
+     "jidou_kit/mod0.py:261",
+     "jidou_kit/mod0.py:262"
+    ],
+    "tests": [
+     "test_slice.T35.test_0",
+     "test_slice.T35.test_1",
+     "test_slice.T35.test_2"
+    ],
+    "mutants_killed": 5,
+    "mutants_total": 5,
+    "oracle_cases": 20
+   },
+   "gloss_en": "Determine the payment months (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270936",
+   "state": "LOCATED",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod1.py:270"
+    ],
+    "tests": [
+     "test_slice.T36.test_0"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Attach scanned documents to a claim (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270937",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod2.py:280",
+     "jidou_kit/mod2.py:281",
+     "jidou_kit/mod2.py:282",
+     "jidou_kit/mod2.py:283"
+    ],
+    "tests": [
+     "test_slice.T37.test_0",
+     "test_slice.T37.test_1",
+     "test_slice.T37.test_2",
+     "test_slice.T37.test_3"
+    ],
+    "mutants_killed": 4,
+    "mutants_total": 4,
+    "oracle_cases": 6
+   },
+   "gloss_en": "Move a recipient who changes address within the city (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270938",
+   "state": "OPTIONAL_DECLARED",
+   "class": "optional",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod3.py:290"
+    ],
+    "tests": [
+     "test_slice.T38.test_0"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Show a dashboard of open holds (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270939",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod4.py:300",
+     "jidou_kit/mod4.py:301"
+    ],
+    "tests": [
+     "test_slice.T39.test_0",
+     "test_slice.T39.test_1"
+    ],
+    "mutants_killed": 3,
+    "mutants_total": 3,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Close a claim when the recipient withdraws it (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270940",
+   "state": "STALE",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod0.py:310",
+     "jidou_kit/mod0.py:311",
+     "jidou_kit/mod0.py:312",
+     "jidou_kit/mod0.py:313"
+    ],
+    "tests": [
+     "test_slice.T40.test_0",
+     "test_slice.T40.test_1",
+     "test_slice.T40.test_2",
+     "test_slice.T40.test_3"
+    ],
+    "mutants_killed": 5,
+    "mutants_total": 5,
+    "oracle_cases": 40
+   },
+   "gloss_en": "Stop applying the income limit after the reform (mock gloss)",
+   "stale_reason": "law params changed 2024-10-01: income_limit (abolished)"
+  },
+  {
+   "id": "0270941",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod1.py:320",
+     "jidou_kit/mod1.py:321",
+     "jidou_kit/mod1.py:322",
+     "jidou_kit/mod1.py:323"
+    ],
+    "tests": [
+     "test_slice.T41.test_0",
+     "test_slice.T41.test_1",
+     "test_slice.T41.test_2",
+     "test_slice.T41.test_3"
+    ],
+    "mutants_killed": 6,
+    "mutants_total": 6,
+    "oracle_cases": 30
+   },
+   "gloss_en": "Recompute the amount when a child is born (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270942",
+   "state": "LOCATED",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod2.py:330"
+    ],
+    "tests": [
+     "test_slice.T42.test_0"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Search recipients by name or number (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270943",
+   "state": "OPTIONAL_ABSENT",
+   "class": "optional",
+   "evidence": {
+    "citations": [],
+    "tests": [],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": null,
+   "stale_reason": null
+  },
+  {
+   "id": "0270944",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod4.py:350",
+     "jidou_kit/mod4.py:351"
+    ],
+    "tests": [
+     "test_slice.T44.test_0",
+     "test_slice.T44.test_1"
+    ],
+    "mutants_killed": 2,
+    "mutants_total": 2,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Keep an audit log of every review decision (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270945",
+   "state": "OPTIONAL_ABSENT",
+   "class": "optional",
+   "evidence": {
+    "citations": [],
+    "tests": [],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Offer a bulk-approval screen (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270946",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod1.py:370",
+     "jidou_kit/mod1.py:371"
+    ],
+    "tests": [
+     "test_slice.T46.test_0",
+     "test_slice.T46.test_1"
+    ],
+    "mutants_killed": 2,
+    "mutants_total": 2,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Carry the reviewer's name on each decision (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270947",
+   "state": "LOCATED",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod2.py:380"
+    ],
+    "tests": [
+     "test_slice.T47.test_0"
+    ],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Print the recipient ledger (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270948",
+   "state": "PROVEN",
+   "class": "required",
+   "evidence": {
+    "citations": [
+     "jidou_kit/mod3.py:390",
+     "jidou_kit/mod3.py:391",
+     "jidou_kit/mod3.py:392"
+    ],
+    "tests": [
+     "test_slice.T48.test_0",
+     "test_slice.T48.test_1",
+     "test_slice.T48.test_2"
+    ],
+    "mutants_killed": 4,
+    "mutants_total": 4,
+    "oracle_cases": 18
+   },
+   "gloss_en": "Validate the submitted 個人番号 digit check (mock gloss)",
+   "stale_reason": null
+  },
+  {
+   "id": "0270949",
+   "state": "MISSING",
+   "class": "required",
+   "evidence": {
+    "citations": [],
+    "tests": [],
+    "mutants_killed": 0,
+    "mutants_total": 0,
+    "oracle_cases": 0
+   },
+   "gloss_en": "Notify the recipient of a change in amount (mock gloss)",
+   "stale_reason": null
+  }
+ ],
+ "summary": {
+  "total": 40,
+  "by_state": {
+   "PROVEN": 18,
+   "LOCATED": 7,
+   "OPTIONAL_DECLARED": 3,
+   "OPTIONAL_ABSENT": 4,
+   "MISSING": 3,
+   "FORBIDDEN_PRESENT": 1,
+   "STALE": 3,
+   "UNVERIFIED": 1
+  },
+  "conformant": false
+ }
+}
