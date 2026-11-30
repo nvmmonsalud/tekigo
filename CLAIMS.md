@@ -14,7 +14,7 @@ Every number in the pitch must have a row here. **Pre** = known before the event
 | 児童手当 v2.0 has 406 IDs; v1.1 has 386 | 406 / 386 | `tools/extract_spec.py` on `data/raw/*` | Pre, measured |
 | v1.1 → v2.0 diff | +65 / −45 (37 renumbered) / 53 text / 12 class / 277 unchanged | `tools/diff_spec.py` | Pre, measured |
 | Official revision log for v2.0 | 65 新規付番 / 40 削除 | 改定履歴シート in v2.0 xlsx | Pre, primary |
-| Unlogged removals | 6 IDs removed v1.1→v2.0 with no 削除 entry and absent from the redline; 0270311 logged 削除 but present | board script 2026-11-28 | **Pre, UNCONFIRMED**: check against 別紙2 PDFs (TK-3) before saying it on stage |
+| Unlogged removals | 6 IDs removed v1.1→v2.0 with no 削除 entry and absent from the redline; 0270311 logged 削除 but present | board script 2026-11-28 | **WRONG** |
 | Oct 2024 amounts | under 3: 15,000; 3 to high-school age: 10,000; 3rd child on: 30,000 (per month) | cfa mottoouen page | Pre, primary |
 | Fujitsu 3 person-months → 4 h | 1 of ~300 change items, own packages | Fujitsu PR 2026-02-17 | Pre, vendor claim |
 | _Re-certification time / IDs re-proved / mutants killed_ | _blank_ | Day verdicts | **Day**, never estimate |
