@@ -27,8 +27,8 @@ cp /tmp/v11.json app/web/fixtures/verdict-latest.json && ./run.sh serve --port 8
   --reuse-key-file $KEY --out app/web/fixtures/verdict-latest.json                             # after the fixes
 ```
 
-Prove-time gotchas, checked on the toy on 2026-11-30: `0270410` (the 確認書) is **× forbidden in v1.1**, so the
-v1.1 build must not implement it (it becomes ◎ in v2.0); `0270063` is on every work item's must-NOT list.
+Prove-time gotchas, checked on the toy on 2026-11-30: `0270410` (the 確認書) **does not exist in v1.1** (it is added as ◎ in v2.0).
+Under the whitelist rule (基本方針 §5.1.4, CLAIMS) a mapped ID outside the spec counts as FORBIDDEN_PRESENT, so the v1.1 build must not implement it; `0270063` is on every work item's must-NOT list.
 
 ## Before Dec 5 (board, by Dec 4)
 

@@ -9,7 +9,7 @@
 ## The problem
 - 34,366 municipal systems had to move to one national spec; **10,013 missed the deadline**, mostly because
   vendors ran out of engineers.
-- The specs keep moving: **115 revisions** so far. The 児童手当 spec alone went from 383 to 406 IDs in one revision
+- The specs keep moving: **115 revisions** so far (secondary source, CLAIMS). The 児童手当 spec alone went from 383 to 406 IDs in one revision
   (+65 / −42).
 - The **city is legally responsible** for proving each required ID is implemented and nothing else is. The
   national test tool checks data formats only. Functional conformance is checked by hand, ID by ID.
@@ -23,13 +23,13 @@
 5. A planted violation (a forbidden × function, a dropped ◎) turns red with its exact ID.
 
 ## Why us
-- We already built Aftershock (27 tests, a preregistered real-repo result): contracts as code, a fixtures-only
+- We already built Aftershock (a preregistered real-repo result): contracts as code, a fixtures-only
   result card, an offline replay agent.
 - We run a 10-agent software factory on Paperclip; the "How" is a real org chart, not a slide.
 - The data is in the repo, from the government, with checksums.
 
 ## Who pays
-Vendors short of SEs (the same 187 vendors the government is surveying this month), then cities.
+Vendors short of SEs (the same vendors the government is surveying this month), then cities.
 
 ## Contact
 `<add>`
