@@ -23,7 +23,9 @@
   .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 64px}
   .mono,.id,.num,.cl{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
 
-  header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  /* Sticky: the method chip stays on screen however far the rows scroll (a recorded card must always say so). */
+  header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:2;
+    background:var(--bg);padding:10px 0;margin-top:-10px}
   h1{font-size:18px;margin:0;letter-spacing:-.02em}
   .meta{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--muted);font:400 12px var(--mono);margin:6px 0 20px}
   .meta span:empty{display:none}
@@ -86,6 +88,52 @@
   .st.MISSING,.st.FORBIDDEN_PRESENT{background:var(--fg);border-color:var(--fg);color:var(--card)}
   .st.STALE,.st.UNVERIFIED{border:1px dashed var(--fg)}
 
+  /* Views (TK-5c): Verdict | How it works. */
+  .views{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .views button{font:500 12px/26px var(--ui);padding:0 12px;background:var(--card);color:var(--muted)}
+  .views button+button{border-left:1px solid var(--line)}
+  .views button[aria-pressed=true]{color:var(--accent);background:var(--bg2)}
+
+  /* Scope: demo slice | all IDs. A view filter only; the summary above is always the full verdict. */
+  .scope{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:12px 20px;border-top:1px solid var(--line)}
+  .scope:empty{display:none}
+  .scope button{font:500 12px/26px var(--ui);padding:0 10px;border-radius:6px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg)}
+  .scope button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+  .scope .sn{color:var(--muted);font-size:12px;margin-left:6px;flex:1 1 320px}
+  .mw{display:inline-block;margin-left:6px;font:500 10px/16px var(--mono);letter-spacing:.04em;text-transform:uppercase;
+    color:var(--muted);border:1px dashed var(--line);border-radius:4px;padding:0 4px;white-space:nowrap}
+
+  /* How it works: a 5-step strip. Hairlines come from the 1px grid gap over --line. */
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .step{background:var(--card);padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .step h2{font-size:14px;margin:0;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+  .step h2 .n{font:500 11px/18px var(--mono);color:var(--accent);border:1px solid var(--accent);border-radius:4px;
+    padding:0 6px;letter-spacing:0}
+  .step:not(:last-child) h2::after{content:"→";margin-left:auto;color:var(--muted);font-weight:400}
+  .cap{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+  .kv{margin:0;display:grid;gap:10px}
+  .kv dt{font:400 11px/1.4 var(--mono);color:var(--muted)}
+  .kv dd{margin:2px 0 0;font:500 15px/1.35 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0;
+    overflow-wrap:anywhere}
+  .kv dd small{display:block;font:400 11px/1.5 var(--mono);color:var(--muted)}
+  .kv dd.t{font:400 12px/1.5 var(--ui);letter-spacing:-.005em}
+  .ls{list-style:none;margin:0;padding:0;font:400 12px/1.7 var(--mono);color:var(--fg)}
+  .ls li{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line)}
+  .ls li:first-child{border-top:0}
+  .ls .k{color:var(--muted)}
+  .ls.wrap li{display:block}
+  .ls.bs{font-size:11px;line-height:1.6}
+  .ls.bs li span{color:var(--muted)} .ls.bs li.hot span{color:var(--fg)}
+  .jump{margin-top:auto;font:500 12px/1.4 var(--ui);padding:6px 10px;border-radius:6px;border:1px solid var(--accent);
+    color:var(--accent);background:var(--card);text-align:left}
+  .jump:disabled{border-color:var(--line);color:var(--muted);cursor:default}
+  .howfoot{color:var(--muted);font:400 12px/1.6 var(--mono);margin:12px 0 0}
+  .howmsg{padding:18px 20px}
+  @media(max-width:1080px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:620px){.steps{grid-template-columns:1fr}}
+
   .err{font-family:var(--mono);color:var(--fg);border-left:2px solid var(--fg);padding-left:8px}
   footer{color:var(--muted);font:400 12px/1.6 var(--mono);margin-top:18px}
   @media(max-width:720px){.summary{grid-template-columns:1fr}.wrap{padding:20px 14px 48px}}
@@ -96,11 +144,13 @@
   <header>
     <h1>Tekigō</h1>
     <span class="chip" id="method" title="method"></span>
+    <nav class="views" id="views" aria-label="View"></nav>
   </header>
   <div class="meta" id="meta"><span id="sub">loading…</span></div>
 
   <nav class="picker" id="picker" aria-label="Verdict fixture"></nav>
 
+  <div id="verdictview">
   <section class="panel" aria-label="Summary">
     <div class="summary">
       <div class="verdict" id="verdict">—</div>
@@ -109,6 +159,7 @@
       <div></div>
       <div class="note" id="note"></div>
     </div>
+    <div class="scope" id="scope" role="group" aria-label="Scope"></div>
     <div class="filters" id="filters" role="group" aria-label="Filter by state"></div>
   </section>
 
@@ -122,6 +173,9 @@
       <tbody id="rows"><tr><td colspan="9" class="dim">loading…</td></tr></tbody>
     </table>
   </div>
+  </div>
+
+  <section id="how" aria-label="How it works" hidden></section>
 
   <footer id="foot"></footer>
 </div>
@@ -138,7 +192,7 @@ const CLASS_MARK = {required:"◎ required", optional:"○ optional", forbidden:
 const FX = window.FIXTURES || ["fixtures/verdict-latest.json","fixtures/verdict-contract.json",
   "fixtures/verdict-mock-slice.json","fixtures/verdict-conformant.json","fixtures/verdict-empty.json",
   "fixtures/verdict-injection.json","fixtures/verdict-recorded-toy.json","fixtures/verdict-recorded-f8-caught.json",
-  "fixtures/verdict-recorded-rehearsal.json"];
+  "fixtures/verdict-recorded-rehearsal.json","fixtures/verdict-recorded-toy-stale.json"];
 const FIXTURE_URL = /^fixtures\/[A-Za-z0-9_.-]+\.json$/;
 
 const $ = id => document.getElementById(id);
@@ -148,15 +202,26 @@ const esc = t => { const d = document.createElement("div"); d.textContent = Stri
 const cls = (v, allowed) => allowed.includes(v) ? v : "";
 const count = v => Number.isInteger(v) && v > 0 ? String(v) : "—";
 
-let current = null, filter = "all", seq = 0;
+const has = (o, k) => o != null && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, k);
+// The prover's reproducible default timestamp is the Unix epoch (app/README.md): not a claim of when it ran.
+const PINNED = /^1970-01-01T00:00:00(\.0+)?(Z|[+-]00:?00)?$/;
+// The one piece of fixed markup a row may add: the label on a gloss that came from fixtures/gloss_en.json.
+const MW_TAG = '<span class="mw">model-written gloss</span>';
 
-async function load(url){
+let current = null, filter = "all", seq = 0, view = "verdict", scope = "all";
+// fixtures/pipeline.json (built by make_fixtures from committed files) and fixtures/gloss_en.json (hand-written).
+let PIPE = null, PIPE_ERR = "not loaded yet", GLOSS = {}, auxP = null;
+
+async function getJSON(url){
   if(!FIXTURE_URL.test(url)) throw new Error(url + " → not a fixtures/*.json path");
   // no-store: a re-run prover must never show the previous run's cached verdict.
   const r = await fetch(url, {cache: "no-store"});
   if(!r.ok) throw new Error(url + " → HTTP " + r.status);
-  let v;
-  try { v = await r.json(); } catch(e){ throw new Error(url + " → not JSON"); }
+  try { return await r.json(); } catch(e){ throw new Error(url + " → not JSON"); }
+}
+
+async function load(url){
+  const v = await getJSON(url);
   // Shape gate only; the full contract is app/contracts.py, run by ./run.sh serve before serving.
   if(!v || v.schema_version !== 1) throw new Error(url + " → unsupported schema_version " + (v ? v.schema_version : v));
   if(!Array.isArray(v.items) || !v.summary || typeof v.summary.by_state !== "object")
@@ -165,19 +230,48 @@ async function load(url){
 }
 
 
+// Fetched once, after the first verdict loads (a refused or failed pick fetches nothing else). Never throws.
+function aux(){
+  return auxP || (auxP = (async () => {
+    try {
+      const p = await getJSON("fixtures/pipeline.json");
+      const ok = p && p.kind === "tekigo.web.pipeline" && p.version === 1 && p.spec && p.plan && p.revise && p.slice
+        && has(p.slice, "roles") && Array.isArray(p.revise.affected_ids);
+      if(ok){ PIPE = p; PIPE_ERR = ""; } else PIPE_ERR = "fixtures/pipeline.json → not a pipeline file";
+    } catch(e){ PIPE_ERR = e.message; }
+    try {
+      const g = await getJSON("fixtures/gloss_en.json");
+      if(g && has(g, "glosses")) GLOSS = g.glosses;
+    } catch(e){ /* no glosses: the EN column keeps the verdict's own gloss_en, or — */ }
+  })());
+}
+
+const inSlice = it => PIPE !== null && has(PIPE.slice.roles, it.id);
+const affected = () => new Set(PIPE ? PIPE.revise.affected_ids : []);
+// The scope toggle exists only for a verdict that has IDs both in and outside the demo slice (a full-spec run).
+function scopeable(v){
+  if(!v || !PIPE) return false;
+  const n = v.items.filter(inSlice).length;
+  return n > 0 && n < v.items.length;
+}
+const scoped = () => scope === "slice" ? current.items.filter(inSlice) : current.items;
+
 function mutants(ev){ return ev.mutants_total > 0 ? ev.mutants_killed + "/" + ev.mutants_total : "—"; }
 const label = (map, k) => Object.prototype.hasOwnProperty.call(map, k) ? map[k] : String(k);
 function len(a){ return Array.isArray(a) ? a.length : 0; }
 
 function row(it){
   const ev = it.evidence || {};
-  const gloss = it.gloss_en == null ? "—" : it.gloss_en;
+  // A verdict's own gloss_en wins; else the hand-written slice gloss, labelled; else —.
+  const own = it.gloss_en != null;
+  const file = !own && has(GLOSS, it.id) && typeof GLOSS[it.id] === "string";
+  const gloss = own ? it.gloss_en : file ? GLOSS[it.id] : "—";
   const stale = it.stale_reason == null ? "" : it.stale_reason;
   return `<tr>
       <td class="id"><button type="button" aria-expanded="false">${esc(it.id)}</button></td>
       <td><span class="st ${cls(it.state, STATES)}">${esc(it.state)}</span></td>
       <td class="cl">${esc(label(CLASS_MARK, it.class))}</td>
-      <td class="gl ${cls(it.gloss_en == null ? "nil" : "", ["nil"])}">${esc(gloss)}</td>
+      <td class="gl ${cls(own || file ? "" : "nil", ["nil"])}">${esc(gloss)}${cls(file ? MW_TAG : "", [MW_TAG])}</td>
       <td class="num r">${esc(count(len(ev.citations)))}</td>
       <td class="num r">${esc(count(len(ev.tests)))}</td>
       <td class="num r">${esc(mutants(ev))}</td>
@@ -188,9 +282,10 @@ function row(it){
 }
 
 function renderRows(){
-  const v = current, tb = $("rows");
-  const shown = v.items.filter(it => filter === "all" ? true
-    : filter === "nonconformant" ? !CONFORMANT.includes(it.state) : it.state === filter);
+  const v = current, tb = $("rows"), rev = affected();
+  const shown = scoped().filter(it => filter === "all" ? true
+    : filter === "nonconformant" ? !CONFORMANT.includes(it.state)
+    : filter === "revise" ? rev.has(it.id) : it.state === filter);
   if(!v.items.length){ tb.innerHTML = `<tr><td colspan="9" class="dim">No IDs in this verdict. An empty verdict is not a pass.</td></tr>`; return; }
   if(!shown.length){ tb.innerHTML = `<tr><td colspan="9" class="dim">No IDs in this state.</td></tr>`; return; }
   tb.innerHTML = shown.map(row).join("");
@@ -207,25 +302,181 @@ function filterButton(key, text, n){
   return b;
 }
 
+// Filter counts follow the scope. With "All IDs" they are the verdict's own summary.by_state.
 function renderFilters(){
-  const v = current, f = $("filters"), by = v.summary.by_state;
-  const non = v.items.filter(it => !CONFORMANT.includes(it.state)).length;
-  f.replaceChildren(filterButton("all", "All", v.items.length), filterButton("nonconformant", "Not conformant", non));
-  const sep = document.createElement("span"); sep.className = "sep"; f.append(sep);
+  const v = current, f = $("filters"), items = scoped();
+  const by = scope === "all" ? v.summary.by_state
+    : Object.fromEntries(STATES.map(s => [s, items.filter(it => it.state === s).length]));
+  const non = items.filter(it => !CONFORMANT.includes(it.state)).length;
+  f.replaceChildren(filterButton("all", "All", items.length), filterButton("nonconformant", "Not conformant", non));
+  const sep = () => { const e = document.createElement("span"); e.className = "sep"; return e; };
+  f.append(sep());
   STATES.forEach(s => f.append(filterButton(s, s, Number(by[s]) || 0)));
+  const rev = affected();
+  if(PIPE && v.items.some(it => rev.has(it.id))){
+    f.append(sep(), filterButton("revise", "Revise " + PIPE.revise.from + "→" + PIPE.revise.to,
+                                 items.filter(it => rev.has(it.id)).length));
+  }
+}
+
+function renderScope(){
+  const v = current, box = $("scope");
+  if(!scopeable(v)){ box.replaceChildren(); return; }
+  const mk = (key, text) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", String(scope === key)); b.append(text);
+    b.onclick = () => { scope = key; renderScope(); renderFilters(); renderRows(); };
+    return b;
+  };
+  const n = v.items.filter(inSlice).length, note = document.createElement("span");
+  note.className = "sn";
+  note.textContent = scope === "slice"
+    ? "Filtered view, not the verdict: the " + n + " of " + v.items.length + " IDs in this verdict that are in the " +
+      PIPE.slice.count + "-ID demo slice (data/spec/slice.json). The summary above is the full verdict."
+    : "All " + v.items.length + " IDs of this verdict.";
+  box.replaceChildren(mk("slice", "Demo slice (" + PIPE.slice.count + ")"), mk("all", "All IDs"), note);
+}
+
+function renderViews(){
+  const mk = (key, text) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", String(view === key)); b.append(text);
+    b.onclick = () => setView(key);
+    return b;
+  };
+  $("views").replaceChildren(mk("verdict", "Verdict"), mk("how", "How it works"));
+}
+
+function setView(key){
+  view = key;
+  $("verdictview").hidden = key !== "verdict";
+  $("how").hidden = key !== "how";
+  renderViews();
+}
+
+// From the How-it-works view to the verdict rows a step is about.
+function jump(key){
+  if(!current) return;
+  filter = key; setView("verdict"); renderFilters(); renderRows();
+}
+
+// ----------------------------------------------------------------- How it works (DOM only, text via append)
+function el(tag, className, ...kids){
+  const e = document.createElement(tag);
+  if(className) e.className = className;
+  kids.forEach(k => e.append(k));
+  return e;
+}
+const kv = (k, v, sub, t) => {
+  const dd = el("dd", t ? "t" : "", v);
+  if(sub) dd.append(el("small", "", sub));
+  return [el("dt", "", k), dd];
+};
+const dl = (...pairs) => el("dl", "kv", ...pairs.flat());
+const MARK = {required:"◎", optional:"○", forbidden:"×", na:"ー"};
+const n = x => Number(x) || 0;
+
+function step(i, name, caption, ...body){
+  return el("li", "step", el("h2", "", el("span", "n", String(i)), name), el("p", "cap", caption), ...body);
+}
+
+function jumpButton(text, key, enabled){
+  const b = el("button", "jump", text);
+  b.type = "button"; b.disabled = !enabled;
+  b.onclick = () => jump(key);
+  return b;
+}
+
+function renderHow(){
+  const v = current, P = PIPE, miss = () => el("p", "cap", "fixtures/pipeline.json: " + PIPE_ERR +
+    " (run python3 -m app.web.make_fixtures)");
+  const noCard = () => el("p", "cap", "no card: pick a verdict");
+
+  let spec = [miss()], plan = [miss()], revise = [miss()];
+  if(P){
+    const S = P.spec, D = S.diff;
+    spec = [dl(
+      kv(S.from.version, S.from.live + " live", S.from.rows + " rows, " + S.from.struck + " struck through"),
+      kv(S.to.version, String(S.to.live)),
+      kv("diff " + S.from.version + " → " + S.to.version, "+" + D.added + " / −" + D.removed_live,
+         D.text_changed + " text · " + D.class_changed + " class · " + D.unchanged + " unchanged"),
+      [el("dt", "", "source workbooks"),
+       el("dd", "t", ...[S.from, S.to].map(w => el("div", "", w.file, el("small", "", "sha256 " + w.sha256_short))))])];
+    const L = P.plan;
+    plan = [dl(
+      kv("for " + label(MUNICIPALITY, L.municipality_type) + ", spec " + L.spec_version,
+         L.work_items.length + " work items", L.ids + " IDs (" + L.required + " ◎ / " + L.optional + " ○)")),
+      el("ul", "ls", ...L.work_items.map(w => el("li", "", el("span", "", w.key + " ", el("span", "k", w.label)),
+                                                 el("span", "", String(w.ids))))),
+      dl(kv("must NOT implement", L.must_not.join(" "), "in every work item; implementing it is FORBIDDEN_PRESENT"))];
+    const R = P.revise, [a, b] = R.showcase, A = R.by_action;
+    revise = [dl(
+      kv(R.from + " → " + R.to, R.affected + " affected IDs",
+         n(A.implement) + " implement · " + n(A["re-prove"]) + " re-prove · " + n(A.retire) + " retire · " +
+         R.carried_forward + " carried forward"),
+      kv(a.id, (a.text_changed ? "text changed" : "text identical") + ", " + a.expect_reason + " → " + a.expect_state,
+         a.law_params_changed.join(", "), true),
+      kv(b.id, label(MARK, b.class_from) + " → " + label(MARK, b.class_to) + " for " +
+         label(MUNICIPALITY, P.plan.municipality_type) + "; law abolished → a city may declare it " + b.mapping_kind +
+         " → " + b.expect_state,
+         b.abolished.join(", ") + " abolished " + b.abolished_from.join(", "), true)),
+      jumpButton("Show the affected rows →", "revise", !!v && v.items.some(it => affected().has(it.id)))];
+  }
+
+  let build = [noCard()], prove = [noCard(), jumpButton("Show the not-conformant rows →", "nonconformant", false)];
+  if(v){
+    const items = v.items, total = items.length, ev = it => it.evidence || {};
+    const cited = items.filter(it => len(ev(it).citations) > 0).length;
+    const tested = items.filter(it => len(ev(it).tests) > 0).length;
+    const sum = k => items.reduce((acc, it) => acc + n(ev(it)[k]), 0);
+    const by = v.summary.by_state;
+    const classes = ["required", "optional", "forbidden", "na"].map(c =>
+      MARK[c] + " " + items.filter(it => it.class === c).length).join(" · ");
+    build = [dl(
+      kv("citation rule", P ? P.citation_rule : "# 機能ID: 0270xxx", "on the code and on every test that proves it"),
+      kv("IDs with citations", cited + " / " + total, "mapping coverage in this verdict"),
+      kv("IDs with tests", tested + " / " + total))];
+    prove = [dl(
+      kv("verdict · full, " + total + " IDs", v.summary.conformant === true ? "Conformant" : "Not conformant")),
+      el("ul", "ls bs", ...STATES.map(s => el("li", n(by[s]) ? "hot" : "", el("span", "", s + " " + n(by[s]))))),
+      el("ol", "ls wrap",
+        el("li", "", el("span", "k", "1 citations · "), cited + " IDs cited"),
+        el("li", "", el("span", "k", "2 behaviour + oracle · "), tested + " IDs tested, " + sum("oracle_cases") +
+           " oracle cases"),
+        el("li", "", el("span", "k", "3 sabotage / mutants · "), sum("mutants_killed") + "/" + sum("mutants_total") +
+           " killed"),
+        el("li", "", el("span", "k", "4 whitelist · "), n(by.FORBIDDEN_PRESENT) + " FORBIDDEN_PRESENT"),
+        el("li", "", el("span", "k", "5 class rules · "), classes + " for " + label(MUNICIPALITY, v.municipality_type))),
+      jumpButton("Show the not-conformant rows →", "nonconformant", true)];
+  }
+
+  $("how").replaceChildren(
+    el("ol", "steps",
+      step(1, "Spec", "The official workbooks, extracted to JSON by a tool. No model.", ...spec),
+      step(2, "Plan", "The factory driver turns the demo slice into one work item per spec section.", ...plan),
+      step(3, "Build", "Agent lanes write the code. Every function and test cites the ID it implements.", ...build),
+      step(4, "Prove", "Five deterministic checks per ID. No model on the verdict path.", ...prove),
+      step(5, "Revise", "A new spec version re-issues only the IDs it touches; the rest keep their evidence.",
+           ...revise)),
+    el("p", "howfoot", "Spec, Plan, Revise: fixtures/pipeline.json, built by app/web/make_fixtures.py from committed " +
+       "files. Build, Prove: the selected verdict" + (v ? " (" + v.spec_version + ", method " + v.method + ")" : "") +
+       "."));
 }
 
 function render(v){
-  current = v; filter = "all";
+  current = v; filter = "all"; scope = scopeable(v) ? "slice" : "all";
   const m = $("method");
   m.textContent = String(v.method); m.className = "chip " + cls(v.method, METHODS);
   m.title = v.method === "mock" ? "mock: fixture data, not a prover run" : "method: " + v.method;
   const meta = $("meta");
   const span = t => { const s = document.createElement("span"); s.textContent = t; return s; };
+  const pinned = PINNED.test(String(v.generated_at));
   meta.replaceChildren(
     span("spec " + v.spec_version),
     span(label(MUNICIPALITY, v.municipality_type)),
-    span("generated " + v.generated_at),
+    span(pinned ? "generated: pinned for reproducibility" : "generated " + v.generated_at),
+    span(typeof v.recorded_from === "string" ? "recorded_from " + v.recorded_from : ""),
+    span(typeof v.recorded_sha256 === "string" ? "sha256 " + v.recorded_sha256.slice(0, 12) : ""),
     span("schema v" + v.schema_version));
   $("h-class").textContent = "Class · " + label(MUNICIPALITY, v.municipality_type);
 
@@ -252,15 +503,17 @@ function render(v){
   if(s.by_state.UNVERIFIED) notes.push("UNVERIFIED = infrastructure failure, never a pass.");
   $("note").textContent = notes.join("  ");
 
-  renderFilters(); renderRows();
+  renderScope(); renderFilters(); renderRows(); renderHow();
   $("foot").textContent = "method=" + v.method + " · " + total + " IDs · models stay off the verdict path; " +
-    "the EN gloss is the only model-written field" + (v.method === "mock" ? " · mock: fixture data, not a prover run" : "");
+    "the EN gloss is the only model-written field" + (v.method === "mock" ? " · mock: fixture data, not a prover run" : "") +
+    (typeof v.recorded_via === "string" ? " · recorded via: " + v.recorded_via : "");
 }
 
 // A failed or still-pending load must never leave the previous card's rows under a new label: clear everything.
 // tone "err" marks a failure; "dim" is the loading state shown while a pick is in flight.
 function clearCard(msg, tone = "err"){
-  current = null; filter = "all";
+  current = null; filter = "all"; scope = "all";
+  $("scope").replaceChildren(); renderHow();
   $("method").textContent = ""; $("method").className = "chip"; $("method").title = "method";
   $("verdict").textContent = "—"; $("verdict").className = "verdict";
   $("ratio").replaceChildren(); $("bar").replaceChildren(); $("note").textContent = "";
@@ -276,7 +529,7 @@ async function pick(url, btn){
   const mine = ++seq;                     // a slow earlier load must not overwrite a later pick
   clearCard("loading " + url + " …", "dim");   // even if this fetch never settles, no earlier number stays shown
   // Always re-fetch (no-store): a prover re-run while the tab is open must show the new verdict.
-  try { const v = await load(url); if(mine === seq) render(v); }
+  try { const v = await load(url); await aux(); if(mine === seq) render(v); }
   catch(e){ if(mine === seq) clearCard(e.message); }
 }
 
@@ -289,6 +542,7 @@ $("rows").addEventListener("click", e => {
 });
 
 (async () => {
+  setView("verdict");                     // the verdict view is always the default
   let q = location.search.slice(1);
   try { q = decodeURIComponent(q); } catch(e){ /* keep it raw; load() rejects anything not fixtures/*.json */ }
   const explicit = q.length > 0;

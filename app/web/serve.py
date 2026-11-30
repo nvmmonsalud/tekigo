@@ -6,7 +6,8 @@
 
 Only `/`, `/index.html` and `/fixtures/<name>.json` are served, always with `Cache-Control: no-store`. Everything
 else is 404, so the card can read nothing but Verdict fixtures. An invalid fixture stops the server before it
-starts: a card must never show a document the contract rejects.
+starts: a card must never show a document the contract rejects. `pipeline.json` and `gloss_en.json` (TK-5c) are
+not Verdicts and pass their own gates in app/web/make_fixtures.py instead.
 
 A served file must be a regular file reached from the resolved web root with no symlink at any step (the file,
 `fixtures/`, or `index.html`). That is checked at preflight and again, race-free, when each request opens the file.
@@ -63,9 +64,16 @@ def open_regular(root, *parts):
     return os.fdopen(ffd, "rb"), st
 
 
+def _validator(name):
+    """Every fixtures/*.json is a Verdict, except the card's two data files (TK-5c), which have their own gate."""
+    from app.web import make_fixtures as MF
+    data = {"pipeline.json": MF.validate_pipeline, **MF.HANDWRITTEN}
+    return data.get(name, validate_verdict)
+
+
 def check(fixtures=FIXTURES):
     """[(name, error or None)] for every fixtures/*.json. Valid means a regular file (no symlink) that
-    validate_verdict accepts."""
+    validate_verdict accepts (or, for pipeline.json / gloss_en.json, their own validator)."""
     out = []
     for f in sorted(Path(fixtures).glob("*.json")):
         try:
@@ -75,7 +83,7 @@ def check(fixtures=FIXTURES):
             continue
         try:
             with fh:
-                validate_verdict(json.loads(fh.read().decode("utf-8")))
+                _validator(f.name)(json.loads(fh.read().decode("utf-8")))
             out.append((f.name, None))
         except (ContractError, OSError, ValueError) as e:
             out.append((f.name, str(e) or type(e).__name__))
