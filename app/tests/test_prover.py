@@ -1,0 +1,340 @@
+"""Offline end-to-end prover tests. All temporary legal IDs use committed TK-2 inputs."""
+import copy
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from app import prover as P
+from app.contracts import load, validate_mapping, validate_spec, validate_verdict
+
+ROOT = Path(__file__).resolve().parents[2]
+PARAMS = load(ROOT / "params/jidouteate_law.json")
+REAL_SPEC = load(ROOT / "data/spec/v2.0.json")
+FID = "0270901"
+
+
+def spec(classes=None, version="v2.0"):
+    doc = copy.deepcopy(REAL_SPEC)
+    doc["version"] = version
+    doc["requirements"] = []
+    for fid, classification in (classes or {FID: "required"}).items():
+        row = copy.deepcopy(REAL_SPEC["requirements"][0])
+        row.update(id=fid, text="Synthetic test capability", name="test fixture")
+        row["class"] = {m: classification for m in P.MUNICIPALITY_TYPES}
+        doc["requirements"].append(row)
+    doc["count"] = len(doc["requirements"])
+    return validate_spec(doc)
+
+
+class ProverTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="tekigo-test-")
+        self.addCleanup(self.temp.cleanup)
+        self.sut = Path(self.temp.name)
+        self.mapping = {FID: {"kind": "code", "ref": "sut.py:feature",
+                              "tests": ["test_sut.py:Tests.test_feature"]}}
+        self.write()
+
+    def write(self, code=None, test=None):
+        if code is None:
+            code = "# 機能ID: " + FID + "\ndef feature():\n    return 7\n"
+        if test is None:
+            test = ("import unittest\nimport sut\nclass Tests(unittest.TestCase):\n"
+                    "    # 機能ID: " + FID + "\n    def test_feature(self):\n"
+                    "        self.assertEqual(sut.feature(), 7)\n")
+        (self.sut / "sut.py").write_text(code, encoding="utf-8")
+        (self.sut / "test_sut.py").write_text(test, encoding="utf-8")
+        (self.sut / "mapping.json").write_text(json.dumps(validate_mapping(self.mapping)), encoding="utf-8")
+
+    def run_proof(self, document=None, **kwargs):
+        return P.prove(document or spec(), PARAMS, self.sut, count=2, **kwargs)
+
+    def item(self, document=None, **kwargs):
+        return next(i for i in self.run_proof(document, **kwargs)["items"] if i["id"] == FID)
+
+    def test_capability_is_located(self):
+        item = self.item()
+        self.assertEqual(item["state"], "LOCATED")
+        self.assertEqual(item["evidence"]["test_result"]["target_calls"], 1)
+
+    def test_missing_required(self):
+        self.mapping = {}
+        self.write()
+        self.assertEqual(self.item()["state"], "MISSING")
+
+    def test_absent_optional(self):
+        self.mapping = {}
+        self.write()
+        self.assertEqual(self.item(spec({FID: "optional"}))["state"], "OPTIONAL_ABSENT")
+
+    def test_declared_optional(self):
+        self.assertEqual(self.item(spec({FID: "optional"}))["state"], "OPTIONAL_DECLARED")
+
+    def test_not_adopted_optional(self):
+        self.mapping[FID] = {"kind": "not_adopted", "ref": "Not adopted", "tests": []}
+        self.write()
+        self.assertEqual(self.item(spec({FID: "optional"}))["state"], "OPTIONAL_ABSENT")
+
+    def test_required_cannot_be_not_adopted(self):
+        self.mapping[FID] = {"kind": "not_adopted", "ref": "Not adopted", "tests": []}
+        self.write()
+        self.assertEqual(self.item()["state"], "MISSING")
+
+    def test_forbidden_mapped(self):
+        self.assertEqual(self.item(spec({FID: "forbidden"}))["state"], "FORBIDDEN_PRESENT")
+
+    def test_ambiguous_class_fails_without_claiming_infrastructure_failure(self):
+        item = self.item(spec({FID: "mixed:required+optional"}))
+        self.assertEqual(item["state"], "MISSING")
+        self.assertEqual(item["class"], "mixed:required+optional")
+
+    def test_forbidden_absent_has_no_row(self):
+        self.mapping = {}
+        self.write()
+        result = self.run_proof(spec({FID: "forbidden"}))
+        self.assertEqual(result["items"], [])
+        self.assertFalse(result["summary"]["conformant"])
+
+    def test_unknown_mapped_id_forbidden(self):
+        result = self.run_proof(spec({"0270902": "required"}))
+        self.assertEqual(next(i for i in result["items"] if i["id"] == FID)["state"], "FORBIDDEN_PRESENT")
+
+    def test_failing_tests_are_missing(self):
+        text = (self.sut / "test_sut.py").read_text().replace("sut.feature(), 7", "sut.feature(), 8")
+        self.write(test=text)
+        self.assertEqual(self.item()["state"], "MISSING")
+
+    def test_test_errors_are_not_infrastructure_pass(self):
+        text = (self.sut / "test_sut.py").read_text().replace("self.assertEqual(sut.feature(), 7)",
+                                                             "sut.feature(); raise RuntimeError('bug')")
+        self.write(test=text)
+        self.assertEqual(self.item()["state"], "MISSING")
+
+    def test_skipped_test_is_missing(self):
+        text = (self.sut / "test_sut.py").read_text().replace("self.assertEqual(sut.feature(), 7)",
+                                                             "self.skipTest('not implemented')")
+        self.write(test=text)
+        self.assertEqual(self.item()["state"], "MISSING")
+
+    def test_test_must_call_function(self):
+        text = (self.sut / "test_sut.py").read_text().replace("self.assertEqual(sut.feature(), 7)", "pass")
+        self.write(test=text)
+        self.assertEqual(self.item()["state"], "MISSING")
+
+    def test_comment_only_citation_cannot_prove(self):
+        self.write(code="# 機能ID: " + FID + "\nVALUE = 1\ndef feature():\n    return 7\n")
+        self.assertEqual(self.item()["state"], "MISSING")
+
+    def test_test_citation_is_required(self):
+        text = (self.sut / "test_sut.py").read_text().replace("機能ID: " + FID, "not a citation")
+        self.write(test=text)
+        self.assertEqual(self.item()["state"], "MISSING")
+
+    def test_timeout_is_unverified(self):
+        self.write(code="# 機能ID: " + FID + "\ndef feature():\n    while True: pass\n")
+        self.assertEqual(self.item(timeout=0.3)["state"], "UNVERIFIED")
+
+    def test_runner_crash_is_unverified(self):
+        self.write(code="import os\nos._exit(5)\n# 機能ID: " + FID + "\ndef feature():\n    return 7\n")
+        self.assertEqual(self.item()["state"], "UNVERIFIED")
+
+    def test_syntax_error_is_unverified(self):
+        self.write(code="def broken(\n")
+        self.assertEqual(self.item()["state"], "UNVERIFIED")
+
+    def test_network_blocked_and_ssl_import_works(self):
+        self.write(code=("import ssl, socket\n# 機能ID: " + FID + "\ndef feature():\n"
+                         "    try:\n        socket.socket().connect(('127.0.0.1', 9))\n"
+                         "    except OSError:\n        return 7\n    return 0\n"))
+        self.assertEqual(self.item()["state"], "LOCATED")
+
+    def test_empty_home_and_no_credentials(self):
+        self.write(code=("import os\nfrom pathlib import Path\n# 機能ID: " + FID + "\ndef feature():\n"
+                         "    return 7 if not list(Path.home().iterdir()) and 'SECRET_TEST' not in os.environ else 0\n"))
+        with patch.dict(os.environ, {"SECRET_TEST": "test-only"}):
+            self.assertEqual(self.item()["state"], "LOCATED")
+
+    def test_unmapped_handler_detected(self):
+        code = (self.sut / "sut.py").read_text() + "\ndef hidden_handler():\n    return 1\n"
+        self.write(code=code)
+        violations = [i for i in self.run_proof()["items"] if i["state"] == "FORBIDDEN_PRESENT"]
+        self.assertEqual(len(violations), 1)
+        self.assertEqual(violations[0]["evidence"]["whitelist_ref"], "sut.py:hidden_handler")
+
+    def test_decorated_and_registered_routes_detected_statically(self):
+        code = "@app.get('/secret')\ndef secret():\n    pass\napp.add_url_rule('/x', view_func=other)\n"
+        self.write(code=code)
+        _, handlers, _, _ = P.scan(self.sut)
+        self.assertEqual(handlers, {"sut.py:secret", "sut.py:other"})
+
+    def test_dynamic_registry_fails_closed(self):
+        code = (self.sut / "sut.py").read_text() + "\nROUTES = make_routes()\n"
+        self.write(code=code)
+        self.assertIn("sut.py:<dynamic handler registry>", P.scan(self.sut)[1])
+
+    def test_route_entrypoint_and_mapped_handler(self):
+        code = (self.sut / "sut.py").read_text().replace("feature", "feature_handler")
+        test = (self.sut / "test_sut.py").read_text().replace("sut.feature()", "sut.feature_handler()")
+        self.mapping[FID].update(kind="route", ref="/feature", entrypoint="sut.py:feature_handler")
+        self.write(code=code, test=test)
+        result = self.run_proof()
+        self.assertEqual(len(result["items"]), 1)
+        self.assertEqual(result["items"][0]["state"], "LOCATED")
+
+    def test_path_escape_rejected(self):
+        self.mapping[FID]["ref"] = "../elsewhere.py:feature"
+        self.write()
+        self.assertEqual(self.item()["state"], "MISSING")
+
+    def test_deterministic_full_json(self):
+        self.assertEqual(P.dumps(self.run_proof()), P.dumps(self.run_proof()))
+
+    def test_unchanged_carries_hash_without_running(self):
+        previous = self.run_proof(spec(version="v1.1"))
+        with patch.object(P, "worker", side_effect=AssertionError("must carry")):
+            result = self.run_proof(previous=previous)
+        self.assertEqual(result["items"][0]["evidence"], previous["items"][0]["evidence"])
+        self.assertEqual(result["spec_version"], "v2.0")
+
+    def test_changed_text_reproved(self):
+        previous = self.run_proof()
+        target = spec()
+        target["requirements"][0]["text"] += " changed"
+        result = self.item(target, previous=previous)
+        self.assertNotEqual(result["evidence"]["evidence_hash"], previous["items"][0]["evidence"]["evidence_hash"])
+        self.assertEqual(result["state"], "LOCATED")
+
+    def test_only_affected_id_runs_on_revision(self):
+        other = "0270902"
+        self.mapping[other] = copy.deepcopy(self.mapping[FID])
+        code = (self.sut / "sut.py").read_text().replace("# 機能ID: " + FID,
+                 "# 機能ID: " + other + "\n# 機能ID: " + FID)
+        test = (self.sut / "test_sut.py").read_text().replace("    # 機能ID: " + FID,
+                 "    # 機能ID: " + other + "\n    # 機能ID: " + FID)
+        self.write(code=code, test=test)
+        document = spec({FID: "required", other: "required"}, version="v1.1")
+        previous = self.run_proof(document)
+        document["version"] = "v2.0"
+        document["requirements"][0]["text"] += " revised"
+        with patch.object(P, "worker", wraps=P.worker) as runner:
+            result = self.run_proof(document, previous=previous)
+        self.assertEqual([call.args[3] for call in runner.call_args_list], [FID])
+        self.assertEqual(result["items"][1]["evidence"], previous["items"][1]["evidence"])
+
+    def test_implementation_change_invalidates_evidence(self):
+        previous = self.run_proof()
+        code = (self.sut / "sut.py").read_text().replace("return 7", "return 8")
+        self.write(code=code)
+        self.assertEqual(self.item(previous=previous)["state"], "MISSING")
+
+    def test_unverified_evidence_retried(self):
+        previous = self.run_proof(timeout=0.001)
+        self.assertEqual(previous["items"][0]["state"], "UNVERIFIED")
+        self.assertEqual(self.item(previous=previous)["state"], "LOCATED")
+
+    def test_text_and_class_stale(self):
+        previous = self.run_proof()
+        target = spec({FID: "optional"})
+        target["requirements"][0]["text"] = "Changed"
+        item = P.invalidate(previous, target, PARAMS)["items"][0]
+        self.assertEqual(item["state"], "STALE")
+        self.assertIn("text changed", item["stale_reason"])
+        self.assertIn("class changed", item["stale_reason"])
+
+    def test_law_only_change_stales_identical_text(self):
+        target = spec({"0270201": "required"})
+        old = spec({"0270201": "required"}, version="v1.1")
+        self.mapping = {}
+        self.write()
+        previous = self.run_proof(old)
+        result = P.invalidate(previous, target, PARAMS)["items"][0]
+        self.assertEqual(result["state"], "STALE")
+        self.assertEqual(result["stale_reason"], "law_params changed")
+
+    def test_removed_requirement_stale(self):
+        previous = self.run_proof()
+        target = spec({"0270902": "required"})
+        self.assertEqual(P.invalidate(previous, target, PARAMS)["items"][0]["state"], "STALE")
+
+    def test_previous_wrong_municipality_rejected(self):
+        previous = self.run_proof()
+        previous["municipality_type"] = "core_city"
+        with self.assertRaisesRegex(ValueError, "municipality"):
+            self.run_proof(previous=previous)
+
+    def test_law_no_adapter_is_missing(self):
+        self.mapping["0270201"] = self.mapping.pop(FID)
+        code = (self.sut / "sut.py").read_text().replace(FID, "0270201")
+        test = (self.sut / "test_sut.py").read_text().replace(FID, "0270201")
+        self.write(code=code, test=test)
+        self.assertEqual(self.run_proof(spec({"0270201": "required"}))["items"][0]["state"], "MISSING")
+
+    def test_weak_law_tests_do_not_kill_mutants(self):
+        self.mapping = {"0270201": {"kind": "code", "ref": "sut.py:feature", "oracle_method": "monthly_amount",
+                                    "tests": ["test_sut.py:Tests.test_feature"]}}
+        self.write(code=("from oracle.jidouteate import ORACLE\n# 機能ID: 0270201\n"
+                         "def feature(h, d):\n    return ORACLE.monthly_amount(h, d)\n"),
+                   test=("import unittest, sut\nfrom oracle.cases import AMOUNT_CASES\n"
+                         "class Tests(unittest.TestCase):\n    # 機能ID: 0270201\n"
+                         "    def test_feature(self):\n"
+                         "        c = AMOUNT_CASES[0]\n        sut.feature(c['household'], c['as_of'])\n"))
+        item = self.run_proof(spec({"0270201": "required"}))["items"][0]
+        self.assertEqual(item["state"], "MISSING")
+        self.assertGreater(item["evidence"]["mutants_total"], 0)
+        self.assertEqual(item["evidence"]["mutants_killed"], 0)
+
+    def test_oracle_mismatch_is_missing(self):
+        self.mapping = {"0270201": {"kind": "code", "ref": "sut.py:feature", "oracle_method": "monthly_amount",
+                                    "tests": ["test_sut.py:Tests.test_feature"]}}
+        self.write(code="# 機能ID: 0270201\ndef feature(*args):\n    return 7\n",
+                   test=("import unittest, sut\nclass Tests(unittest.TestCase):\n    # 機能ID: 0270201\n"
+                         "    def test_feature(self):\n        self.assertEqual(sut.feature(), 7)\n"))
+        item = self.run_proof(spec({"0270201": "required"}))["items"][0]
+        self.assertEqual(item["state"], "MISSING")
+        self.assertGreater(item["evidence"]["oracle_mismatches"], 0)
+
+    def test_cli_exit_and_json(self):
+        path = self.sut / "target.json"
+        path.write_text(json.dumps(validate_spec(spec())), encoding="utf-8")
+        result = subprocess.run([sys.executable, "-m", "app.prover", "--spec", str(path), "--sut", str(self.sut)],
+                                cwd=ROOT, capture_output=True, text=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(validate_verdict(json.loads(result.stdout))["summary"]["conformant"])
+
+
+class ToyGoldenTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.verdict = P.prove(REAL_SPEC, PARAMS, ROOT / "examples/toy-sut")
+
+    def test_golden(self):
+        self.assertEqual(self.verdict, validate_verdict(load(ROOT / "app/tests/golden/toy-verdict.json")))
+
+    def test_toy_deliberately_fails(self):
+        items = {i["id"]: i for i in self.verdict["items"]}
+        self.assertFalse(self.verdict["summary"]["conformant"])
+        self.assertEqual(items["0270063"]["state"], "FORBIDDEN_PRESENT")
+        self.assertEqual(items["0270396"]["state"], "MISSING")
+        self.assertEqual(items["0270201"]["state"], "PROVEN")
+
+    def test_nonapplicable_mutants_never_count_as_killed(self):
+        item = next(i for i in self.verdict["items"] if i["id"] == "0270217")
+        mutants = item["evidence"]["mutations"]
+        self.assertEqual(mutants["age_cap_minus_one"]["mutation"], "not_applicable")
+        self.assertEqual(mutants["age_cap_minus_one"]["applied"], False)
+        self.assertEqual(item["evidence"]["mutants_total"], 2)
+
+    def test_oracle_excludes_out_of_domain(self):
+        for item in self.verdict["items"]:
+            if item["state"] == "PROVEN":
+                self.assertGreater(item["evidence"]["oracle_excluded"], 0)
+                self.assertGreater(item["evidence"]["oracle_cases"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

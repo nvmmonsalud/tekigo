@@ -38,7 +38,7 @@ python3 -m app.contracts Verdict path/to.json   # validate one file (Spec|LawPar
 **States.** `PROVEN, LOCATED, OPTIONAL_DECLARED, OPTIONAL_ABSENT` are conformant. `MISSING, FORBIDDEN_PRESENT,
 STALE, UNVERIFIED` are not. `summary.conformant` is true only when every item is conformant and there is at
 least one item: an empty verdict is not a pass. An infrastructure failure is `UNVERIFIED` and never a pass.
-The same goes for `./run.sh prove` and `serve` while they are stubs: both exit 3.
+`./run.sh prove` uses these states; the `serve` stub exits 3.
 
 ## Fixtures
 
@@ -46,3 +46,74 @@ The same goes for `./run.sh prove` and `serve` while they are stubs: both exit 3
 for the reason given in `INVALID_EXPECT`. If it fails for any other reason, the selftest counts that as a
 failure. The fixture IDs are in the unused `02709xx` range and the law values are placeholders, not legal
 sources. Copy their shape, never their numbers.
+
+## Prover (TK-4)
+
+```sh
+./run.sh prove --spec v2.0 --sut examples/toy-sut --out /tmp/verdict.json
+./run.sh prove --spec v2.0 --sut examples/toy-sut --since v1.1 --previous /tmp/old.json
+./run.sh prove --spec v2.0 --sut examples/toy-sut --previous /tmp/old.json --mark-stale
+```
+
+Exit codes: **0** conformant, **1** valid nonconformant Verdict, **2** invalid input / CLI error.
+Output defaults to stdout; `--out` publishes by atomic rename. All Spec, LawParams, Mapping and Verdict inputs
+and outputs, including private worker responses, use the frozen validators. No dependency was added.
+The stub warning above now applies only to `serve`.
+
+Python SUT ABI:
+
+- `mapping.json` entries use `relative/file.py:function` references. Tests use
+  `relative/test_file.py:TestCase.test_method` and must be real `unittest.TestCase` methods.
+  Python path components must be identifiers. `kind: route|screen` adds `entrypoint` with the concrete Python
+  function reference; `ref` stays the route or screen name. No shell commands are accepted as tests.
+- Each cited function and test needs its own `# 機能ID: 0270xxx` immediately before its definition/decorators,
+  or inside the function (including its docstring). A free-standing comment cannot supply function evidence.
+  Cited tests must execute the mapped function. Skips, expected failures, assertion failures and test errors
+  fail evidence (`MISSING`); runner crashes, timeouts and unreadable Python are `UNVERIFIED`.
+- Law links come from the `ids` on LawParams entries, not a second handwritten map. A law-linked mapping adds
+  `oracle_method`: `monthly_amount`, `explain`, `payment_months`, `required_documents` or `check_application`.
+  The concrete function has the same arguments and result shape as that oracle method. Use a module-level
+  adapter for instance methods, asynchronous functions or other application interfaces.
+- The prover compares fixed-seed generated households (default 24, configurable with `--households`) plus
+  TK-2's hand-derived boundary inputs on dates spanning both regimes. It tests complete, empty and individually
+  incomplete document sets. Oracle `OutOfDomain` cases are counted as excluded; SUT exceptions inside the
+  verified domain count as mismatches. This is sampled evidence, not a proof for all possible inputs.
+- For each matching TK-2 mutant, the prover first checks whether its selected method differs from the reference
+  on an in-domain probe. Otherwise it records `not_applicable` and does not include it in killed/total counts.
+  Applicable behavior replaces the SUT's cited function in a fresh subprocess **before tests import it**.
+  A kill needs an executed replacement and an assertion failure, with no errors, skips or expected failures.
+  A law-linked ID needs at least one applicable mutant and every applicable mutant killed to reach `PROVEN`.
+  Capability IDs reach `LOCATED` after an executed smoke test; adopted optional IDs reach `OPTIONAL_DECLARED`
+  only after the same checks appropriate to their law links. Optional absence is `OPTIONAL_ABSENT`.
+
+Whitelist inventory recognizes Python route decorators (`.route`, `.get`, `.post`, `.put`, `.patch`, `.delete`,
+`.websocket`), `add_route`, keyword `add_url_rule`/`register_handler`, `ROUTES`/`HANDLERS` dictionaries, and
+functions named `handle_*`, `handler_*`, `*_handler`, `do_*`. Unresolved supported registrations fail closed.
+An unmapped handler emits a `FORBIDDEN_PRESENT` row with a deterministic unused seven-digit synthetic ID
+(starting at `9999999`), `evidence.synthetic_id: true` and the actual `whitelist_ref`. A mapped forbidden/NA or
+unknown ID also fails, without duplicating its handler violation. Absent forbidden/NA IDs have no row.
+Unresolved extractor classes (`raw:`/`mixed:`) fail as `MISSING` pending spec adjudication; the original
+class is preserved and never guessed.
+This inventory is static: arbitrary metaprogramming, non-Python endpoints and framework-specific dynamic
+registration need an explicit inventory extension before use. It is not a general application discovery tool.
+
+Each execution uses the selected interpreter, a fresh empty HOME, a minimal environment, a socket subclass
+loaded by `sitecustomize` (compatible with `ssl`), a timeout and process-group cleanup. The guard blocks Python
+socket connections, DNS and datagram sends. **This is accidental-network prevention, not an OS sandbox for
+hostile code**: native extensions, external binaries, raw system calls or deliberate guard removal are outside
+its boundary. Use an OS-level offline sandbox for adversarial SUTs. SUT output is redirected and worker output
+is bounded on read. The parent never imports the SUT. Implementation edits during proof invalidate evidence.
+
+Incremental evidence stores `basis` (text, all municipality classes, linked law values/source entries in force at
+the spec release), `evidence_spec_version`, `inputs_hash` and `evidence_hash`. `--since` creates a baseline if no
+`--previous` is supplied, then reuses unchanged rows byte-for-byte, including the old evidence hash. Reuse also
+requires the same SUT source/mapping, prover/oracle implementation, law inputs, household count and municipality.
+Changes to those execution inputs conservatively invalidate reuse; `UNVERIFIED` and `STALE` are always retried.
+`--mark-stale` performs no execution and labels text/class/law differences (or removals) `STALE`; normal `prove`
+refreshes affected rows instead. Evidence hashes are deterministic content fingerprints, not signed attestations.
+All required IDs and all optional IDs in the target spec are evaluated; the toy is intentionally far smaller.
+
+Official spec dates are taken from `data/SOURCES.md`; custom Specs need an extra `as_of: YYYY-MM-DD`.
+`generated_at` defaults to `SOURCE_DATE_EPOCH` (Unix epoch when unset), so repeated identical inputs emit identical
+JSON. Set `--generated-at` to an explicit ISO timestamp when a wall-clock label is desired. `method` is `live`:
+these tests execute now; a reproducible timestamp is not a claim of historical execution.
