@@ -4,6 +4,7 @@ import ast
 import copy
 from datetime import datetime, timezone
 import hashlib
+import hmac
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,8 @@ CITATION = re.compile(r"機能ID\s*[:：]\s*(\d{7})(?!\d)")
 SPEC_DATES = {"v1.0": "2022-08-31", "v1.1": "2023-03-31", "v2.0": "2024-10-31",
               "v2.0-errata-2026-02": "2026-02-05"}
 ROUTE_METHODS = {"route", "get", "post", "put", "patch", "delete", "websocket"}
+_REUSE_KEY = os.urandom(32)  # Never sent to a worker or SUT. CLI persistence requires an operator key.
+
 REGISTRATIONS = {"add_route", "add_url_rule", "register_handler"}
 
 
@@ -63,21 +66,47 @@ def stale_reasons(old, new):
     return [name + " changed" for name in ("text", "class", "law_params") if old.get(name) != new.get(name)]
 
 
-def invalidate(previous, spec, params):
+def invalidate(previous, spec, params, reuse_key=None):
     """Mark existing evidence STALE without executing it. A later prove refreshes affected IDs."""
     validate_verdict(previous)
     validate_spec(spec)
     validate_law_params(params)
+    reuse_key = _REUSE_KEY if reuse_key is None else reuse_key
     result = copy.deepcopy(previous)
     reqs = {r["id"]: r for r in spec["requirements"]}
     for item in result["items"]:
+        trusted = trusted_previous(item, reuse_key)
+        if item["evidence"].get("synthetic_id"):
+            if not trusted:
+                item.update(state="UNVERIFIED", stale_reason=None)
+                item["evidence"]["reason"] = "previous item authentication failed; re-run proof"
+            else:
+                item.update(carried_forward=True, carried_from_spec_version=previous["spec_version"])
+            continue
         req = reqs.get(item["id"])
         reasons = (["removed from target spec"] if req is None else
                    stale_reasons(item["evidence"].get("basis", {}), basis(req, params, spec_date(spec))))
         if reasons:
             item.update(state="STALE", stale_reason="; ".join(reasons))
+        elif not trusted:
+            item.update(state="UNVERIFIED", stale_reason=None)
+            item["evidence"]["reason"] = "previous item authentication failed; re-run proof"
+        else:
+            item.update(carried_forward=True, carried_from_spec_version=previous["spec_version"])
         if req:
             item["class"] = req["class"][previous["municipality_type"]]
+    present = {i["id"] for i in result["items"]}
+    for fid, req in sorted(reqs.items()):
+        classification = req["class"][previous["municipality_type"]]
+        if fid in present or classification in ("forbidden", "na"):
+            continue
+        item = new_item(fid, classification)
+        if classification == "optional":
+            item["state"] = "OPTIONAL_ABSENT"
+        item["evidence"].update(reason="new in target spec; no execution evidence",
+                                basis=basis(req, params, spec_date(spec)))
+        result["items"].append(item)
+    result["items"].sort(key=lambda i: i["id"])
     result["spec_version"] = spec["version"]
     result["summary"] = summarize(result["items"])
     return validate_verdict(result)
@@ -100,7 +129,7 @@ def scan(sut):
     sut = Path(sut).resolve()
     functions, handlers, files, errors = {}, set(), {}, []
     for path in sorted(sut.rglob("*.py")):
-        if "__pycache__" in path.parts:
+        if "__pycache__" in path.relative_to(sut).parts:
             continue
         relative = path.relative_to(sut).as_posix()
         if sut not in path.resolve().parents:
@@ -174,14 +203,61 @@ def citation_refs(fid, entry, functions):
     return sorted(set(refs))
 
 
-def worker(sut, mapping_file, params_file, fid, mode, mutant="-", timeout=10, count=24):
+def implementation_files(sut):
+    """Every SUT file, as bytes; caches are never copied or executed."""
+    files = {}
+    for path in sorted(Path(sut).rglob("*")):
+        relative = path.relative_to(sut)
+        if "__pycache__" in relative.parts:
+            continue
+        if path.is_symlink() and Path(sut) not in path.resolve().parents:
+            raise ValueError("symlink outside SUT: " + relative.as_posix())
+        if path.is_file():
+            files[relative.as_posix()] = path.read_bytes()
+    return files
+
+
+def implementation_digest(files):
+    return digest({name: hashlib.sha256(value).hexdigest() for name, value in files.items()})
+
+
+def item_signature(item, key):
+    value = {k: v for k, v in item.items()
+             if k not in ("attestation", "carried_forward", "carried_from_spec_version")}
+    return hmac.new(key, digest(value).encode("ascii"), hashlib.sha256).hexdigest()
+
+
+def trusted_previous(item, key):
+    signature = item.get("attestation")
+    return isinstance(signature, str) and hmac.compare_digest(signature, item_signature(item, key))
+
+
+def engine_digest():
+    return digest({p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                   for p in engine_files()})
+
+
+def worker(sut, mapping_file, params_file, fid, mode, mutant="-", timeout=10, count=24, seed=0):
     with tempfile.TemporaryDirectory(prefix="tekigo-worker-") as temporary:
+        snapshot = Path(temporary) / "sut"
+        snapshot.mkdir()
+        source_files = implementation_files(sut)
+        for name, content in source_files.items():
+            target = snapshot / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+        # HOME is separate from the snapshot and stays empty on entry.
+        home = Path(temporary) / "home"
+        home.mkdir()
         # An explicit environment keeps developer credentials, USER site packages and startup hooks out.
-        env = {"HOME": temporary, "TMPDIR": temporary, "PATH": os.defpath, "PYTHONHASHSEED": "0",
-               "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1", "LC_ALL": "C",
-               "PYTHONPATH": os.pathsep.join((str(ROOT / "app/guard"), str(ROOT)))}
-        args = [sys.executable, "-B", str(ROOT / "app/_prover_worker.py"), str(sut), fid,
-                str(mapping_file), str(params_file), mode, mutant, str(count)]
+        env = {"HOME": str(home), "TMPDIR": temporary, "PATH": os.defpath, "PYTHONHASHSEED": "0",
+               "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1", "LC_ALL": "C"}
+        # -I -S keeps script dir, PYTHONPATH and site hooks out; stdlib precedes ROOT.
+        # A fresh bytecode prefix prevents reading stale trusted-repo caches as well.
+        bootstrap = "import sys; sys.path.append(sys.argv.pop(1)); from app._prover_worker import main; main()"
+        args = [sys.executable, "-I", "-S", "-B", "-X", "pycache_prefix=" + str(Path(temporary) / "cache"),
+                "-c", bootstrap, str(ROOT), str(snapshot), fid, str(mapping_file), str(params_file),
+                mode, mutant, str(count), str(seed)]
         # Bound output on disk instead of retaining unbounded SUT output in memory.
         with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
             process = subprocess.Popen(args, cwd=temporary, env=env, stdout=stdout, stderr=stderr,
@@ -200,12 +276,19 @@ def worker(sut, mapping_file, params_file, fid, mode, mutant="-", timeout=10, co
                     pass
             if process.returncode:
                 return {"infrastructure_error": "runner exit " + str(process.returncode)}
+            if implementation_files(snapshot) != source_files:
+                return {"infrastructure_error": "SUT snapshot changed during execution"}
             stdout.seek(0)
             try:
                 doc = validate_verdict(json.loads(stdout.read(2_000_000).decode("utf-8")))
                 if len(doc["items"]) != 1 or doc["items"][0]["id"] != fid:
                     raise ValueError("wrong worker ID")
-                return doc["items"][0]["evidence"]["worker_report"]
+                report = doc["items"][0]["evidence"]["worker_report"]
+                loaded = report.pop("_engine_modules")
+                allowed = {p.relative_to(ROOT).as_posix() for p in engine_files()}
+                if not isinstance(loaded, list) or not set(loaded) <= allowed:
+                    return {"infrastructure_error": "worker loaded repository code outside engine_hash"}
+                return report
             except (ValueError, KeyError, UnicodeError, ContractError):
                 return {"infrastructure_error": "invalid worker report"}
 
@@ -214,12 +297,12 @@ def worker(sut, mapping_file, params_file, fid, mode, mutant="-", timeout=10, co
 # oracle). Hashing every app/ module made unrelated code (the result card, the factory driver) invalidate every
 # verdict's evidence and the golden. Board fix at integration, 2026-11-30.
 ENGINE_APP_FILES = ("app/__init__.py", "app/contracts.py", "app/prover.py", "app/_prover_worker.py",
-                    "app/guard/sitecustomize.py")
+                    "app/guard/sitecustomize.py", "app/_sut_runner.py")
 
 
 def engine_files():
     files = [ROOT / f for f in ENGINE_APP_FILES]
-    files += [p for p in sorted((ROOT / "oracle").rglob("*.py")) if "tests" not in p.parts]
+    files += [p for p in sorted((ROOT / "oracle").rglob("*.py")) if "tests" not in p.relative_to(ROOT).parts]
     return sorted(files)
 
 
@@ -228,18 +311,26 @@ def new_item(fid, classification):
             "evidence": {"citations": [], "tests": [], "mutants_killed": 0, "mutants_total": 0, "oracle_cases": 0}}
 
 
-def prove(spec, params, sut, municipality="general", previous=None, timeout=10, count=24, generated_at=None):
+def prove(spec, params, sut, municipality="general", previous=None, timeout=10, count=24,
+          generated_at=None, seed=None, reuse_key=None):
     validate_spec(spec)
     validate_law_params(params)
     if municipality not in MUNICIPALITY_TYPES:
         raise ValueError("unknown municipality type")
     if timeout <= 0 or count < 1:
         raise ValueError("timeout and household count must be positive")
+    seed = int.from_bytes(os.urandom(8), "big") if seed is None else seed
+    if type(seed) is not int or seed < 0:
+        raise ValueError("probe seed must be a nonnegative integer")
+    reuse_key = _REUSE_KEY if reuse_key is None else reuse_key
+    if not isinstance(reuse_key, bytes) or len(reuse_key) < 32:
+        raise ValueError("reuse key must contain at least 32 bytes")
     sut = Path(sut).resolve()
     mapping = validate_mapping(load(sut / "mapping.json"))
     functions, handlers, files, errors = scan(sut)
-    implementation_hash = digest({"files": files, "mapping": mapping})
-    engine_hash = digest({p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in engine_files()})
+    source_files = implementation_files(sut)
+    implementation_hash = implementation_digest(source_files)
+    engine_hash = engine_digest()
     on = spec_date(spec)
     reqs = {r["id"]: r for r in spec["requirements"]}
     old = {}
@@ -268,11 +359,14 @@ def prove(spec, params, sut, municipality="general", previous=None, timeout=10, 
                                   "law_inputs": params if current_basis.get("law_params") else None})
             prior = old.get(fid)
             if (prior and prior["evidence"].get("inputs_hash") == inputs_hash
-                    and prior["state"] not in ("STALE", "UNVERIFIED") and not errors):
-                items.append(copy.deepcopy(prior))
+                    and prior["state"] not in ("STALE", "UNVERIFIED") and not errors
+                    and trusted_previous(prior, reuse_key)):
+                carried = copy.deepcopy(prior)
+                carried.update(carried_forward=True, carried_from_spec_version=previous["spec_version"])
+                items.append(carried)
                 continue
             ev.update(basis=current_basis, inputs_hash=inputs_hash, implementation_hash=implementation_hash,
-                      evidence_spec_version=spec["version"])
+                      evidence_spec_version=spec["version"], engine_hash=engine_hash, probe_seed=seed)
             if classification not in ("required", "optional", "forbidden", "na"):
                 ev["reason"] = "unresolved municipality classification; needs spec adjudication"
             elif entry is not None and classification in ("forbidden", "na"):
@@ -294,7 +388,7 @@ def prove(spec, params, sut, municipality="general", previous=None, timeout=10, 
                     reports = []
 
                     def run(mode, mutant="-"):
-                        report = worker(sut, mapping_file, params_file, fid, mode, mutant, timeout, count)
+                        report = worker(sut, mapping_file, params_file, fid, mode, mutant, timeout, count, seed)
                         reports.append(report)
                         return report
 
@@ -304,12 +398,16 @@ def prove(spec, params, sut, municipality="general", previous=None, timeout=10, 
                         item["state"] = "UNVERIFIED"
                     elif (baseline["tests_run"] < 1 or baseline["failures"] or baseline["errors"]
                           or baseline["skipped"] or baseline["expected_failures"]
-                          or baseline["unexpected_successes"] or baseline["target_calls"] < 1):
-                        ev["reason"] = "cited tests failed, skipped, or never called the cited function"
+                          or baseline["unexpected_successes"] or baseline["target_calls"] < 1
+                          or any(r["target_calls"] < 1 for r in baseline["per_test"])
+                          or (entry["kind"] == "code" and
+                              any(r["assertions"] < 1 for r in baseline["per_test"]))):
+                        ev["reason"] = "cited tests failed, skipped, never called the cited function, or code test lacks an assertion"
                     else:
                         ev["tests"] = list(entry["tests"])
                         if not current_basis.get("law_params"):
-                            item["state"] = "OPTIONAL_DECLARED" if classification == "optional" else "LOCATED"
+                            item["state"] = ("OPTIONAL_DECLARED" if classification == "optional" else
+                                             "PROVEN" if entry["kind"] == "code" else "LOCATED")
                         elif not entry.get("oracle_method"):
                             ev["reason"] = "law-linked mapping needs oracle_method"
                         else:
@@ -358,14 +456,23 @@ def prove(spec, params, sut, municipality="general", previous=None, timeout=10, 
         item["evidence"]["evidence_hash"] = digest(item["evidence"])
         items.append(item)
     # Detect writes to the implementation during execution; never attest a moving target.
-    _, _, final_files, final_errors = scan(sut)
-    if final_files != files or final_errors != errors or validate_mapping(load(sut / "mapping.json")) != mapping:
+    try:
+        changed_implementation = implementation_digest(implementation_files(sut)) != implementation_hash
+    except (OSError, ValueError):
+        changed_implementation = True
+    try:
+        changed_engine = engine_digest() != engine_hash
+    except OSError:
+        changed_engine = True
+    if changed_implementation or changed_engine:
         for item in items:
-            if item["state"] != "FORBIDDEN_PRESENT":
+            if changed_engine or item["state"] != "FORBIDDEN_PRESENT":
                 item.update(state="UNVERIFIED", stale_reason=None)
-                item["evidence"]["reason"] = "SUT changed during proof"
+                item["evidence"]["reason"] = "engine changed during proof" if changed_engine else "SUT changed during proof"
                 item["evidence"].pop("evidence_hash", None)
                 item["evidence"]["evidence_hash"] = digest(item["evidence"])
+    for item in items:
+        item["attestation"] = item_signature(item, reuse_key)
     items.sort(key=lambda i: i["id"])
     generated_at = generated_at or datetime.fromtimestamp(int(os.environ.get("SOURCE_DATE_EPOCH", "0")),
                                                          timezone.utc).isoformat()
@@ -389,12 +496,23 @@ def main(argv=None):
     parser.add_argument("--out", help="atomic output file; default stdout")
     parser.add_argument("--timeout", type=float, default=10)
     parser.add_argument("--households", type=int, default=24)
+    parser.add_argument("--seed", type=int, help="replay a recorded probe seed; omit for fresh random probes")
+    parser.add_argument("--reuse-key-file", help="operator-owned key outside SUT (32+ bytes) for authenticated reuse")
     parser.add_argument("--generated-at", help="explicit ISO timestamp; default SOURCE_DATE_EPOCH or Unix epoch")
     parser.add_argument("--mark-stale", action="store_true", help="invalidate --previous without running tests")
     args = parser.parse_args(argv)
     try:
         spec = validate_spec(load(spec_path(args.spec)))
         params = validate_law_params(load(args.law_params))
+        reuse_key = None
+        if args.reuse_key_file:
+            key_path = Path(args.reuse_key_file).resolve()
+            sut_path = Path(args.sut).resolve()
+            if key_path == sut_path or sut_path in key_path.parents:
+                raise ValueError("reuse key must be outside the SUT")
+            reuse_key = key_path.read_bytes()
+            if len(reuse_key) < 32:
+                raise ValueError("reuse key must contain at least 32 bytes")
         previous = validate_verdict(load(args.previous)) if args.previous else None
         if args.since:
             since_spec = validate_spec(load(spec_path(args.since)))
@@ -402,14 +520,15 @@ def main(argv=None):
                 raise ValueError("--previous spec_version does not match --since")
             if previous is None:
                 previous = prove(since_spec, params, args.sut, args.municipality,
-                                 timeout=args.timeout, count=args.households, generated_at=args.generated_at)
+                                 timeout=args.timeout, count=args.households, generated_at=args.generated_at,
+                                 seed=args.seed, reuse_key=reuse_key)
         if args.mark_stale:
             if previous is None:
                 raise ValueError("--mark-stale needs --previous or --since")
-            result = invalidate(previous, spec, params)
+            result = invalidate(previous, spec, params, reuse_key)
         else:
             result = prove(spec, params, args.sut, args.municipality, previous,
-                           args.timeout, args.households, args.generated_at)
+                           args.timeout, args.households, args.generated_at, args.seed, reuse_key)
         content = dumps(result)
         if args.out:
             destination = Path(args.out).resolve()

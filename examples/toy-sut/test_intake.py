@@ -1,6 +1,11 @@
 import unittest
 import intake
-from oracle.cases import AMOUNT_CASES, INTAKE_CASES
+import json
+from pathlib import Path
+
+# Frozen hand-derived TK-2 tables, not executable oracle code.
+CASES = json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf-8"))
+AMOUNT_CASES, INTAKE_CASES = CASES["amount"], CASES["intake"]
 
 
 class IntakeTests(unittest.TestCase):
