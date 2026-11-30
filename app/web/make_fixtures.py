@@ -4,10 +4,15 @@
     python3 -m app.web.make_fixtures --check    # exit 1 if a committed fixture differs from what this builds,
                                                 # or is committed with no builder (an orphan)
 
-All fixtures are `method: "mock"`: they are not runs, and the card says so. IDs stay in the unused 02709xx range
-(as in app/tests/data/), so no fixture can be mistaken for a real 児童手当 verdict. TK-4's prover publishes real
-verdicts as `fixtures/verdict-latest.json`; this script never writes or deletes that file.
+The `mock` fixtures are not runs, and the card says so. Their IDs stay in the unused 02709xx range (as in
+app/tests/data/), so no mock can be mistaken for a real 児童手当 verdict. TK-4's prover publishes real verdicts as
+`fixtures/verdict-latest.json`; this script never writes or deletes that file.
+
+The `recorded-*` fixtures (TK-9, the pitch fallback) are earlier real prover outputs, copied from committed files
+with only `method` changed from `live` to `recorded` plus provenance keys (`recorded_from`, `recorded_sha256`). They
+carry real IDs because they are real verdicts; nothing in them is re-run, so the chip must not say `live`.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -15,6 +20,7 @@ from pathlib import Path
 from app.contracts import CONTRACT_FIXTURES, ContractError, SCHEMA_VERSION, STATES, summarize, validate_verdict
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
+ROOT = Path(__file__).resolve().parent.parent.parent
 PUBLISHED = "verdict-latest.json"            # written by TK-4's prover, not by this generator
 GENERATED_AT = "2026-11-30T00:00:00Z"
 SPEC = "v0.0-fixture"
@@ -153,12 +159,37 @@ def contract_copy():
     return json.loads((CONTRACT_FIXTURES / "verdict.valid.json").read_text(encoding="utf-8"))
 
 
+# Recorded fixtures: fixture name -> committed prover output (repo-relative). Every source is a `live` Verdict that
+# a prover run wrote; the fixture is that file with `method: "recorded"`, so the card never calls a replay live.
+RECORDED = {
+    # TK-4b golden: P.prove(REAL_SPEC, PARAMS, examples/toy-sut, seed=20241001, reuse_key=<public test key>)
+    "verdict-recorded-toy.json": "app/tests/golden/toy-verdict.json",
+    # F8 catch: the same toy re-proved against the corrected oracle, before the toy was fixed (CLAIMS.md)
+    "verdict-recorded-f8-caught.json": "docs/evidence/f8-toy-caught-verdict.json",
+    # TK-7 dress rehearsal on 児童扶養手当 (10 IDs, not conformant; docs/REHEARSAL.md)
+    "verdict-recorded-rehearsal.json": "docs/rehearsal/verdict.json",
+}
+
+
+def recorded(source):
+    """A committed live Verdict, relabelled `recorded`. Fails if the source is not a valid live prover output."""
+    raw = (ROOT / source).read_bytes()
+    doc = validate_verdict(json.loads(raw.decode("utf-8")))
+    if doc["method"] != "live":
+        raise ContractError(f"{source}: method is {doc['method']!r}, a recorded fixture needs a live prover output")
+    doc["method"] = "recorded"
+    doc["recorded_from"] = source
+    doc["recorded_sha256"] = hashlib.sha256(raw).hexdigest()
+    return doc
+
+
 BUILDERS = {
     "verdict-contract.json": contract_copy,
     "verdict-mock-slice.json": mock_slice,
     "verdict-conformant.json": conformant,
     "verdict-empty.json": empty,
     "verdict-injection.json": injection,
+    **{name: (lambda src=src: recorded(src)) for name, src in RECORDED.items()},
 }
 
 

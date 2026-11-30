@@ -5,6 +5,7 @@ before serving, allow-list, no-store), and the page itself. The page is checked 
 is on PATH, by running its own <script> against a fake DOM (app/tests/web_harness.js) and parsing what it renders.
 """
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -95,15 +96,41 @@ class Fixtures(unittest.TestCase):
         self.assertTrue(any(d["summary"]["conformant"] for d in fixtures().values()))
 
     def test_fixtures_are_honestly_mock(self):
-        # No prover has run yet: a fixture claiming recorded/live would be a lie on the method chip.
+        # A generated fixture claiming recorded/live would be a lie on the method chip.
         for name, doc in fixtures().items():
+            if name in MF.RECORDED:
+                continue
             with self.subTest(name):
                 self.assertEqual(doc["method"], "mock")
 
     def test_fixture_ids_stay_out_of_the_real_id_space(self):
         for name, doc in fixtures().items():
+            if name in MF.RECORDED:
+                continue                                            # real verdicts carry real IDs
             for it in doc["items"]:
                 self.assertTrue(it["id"].startswith("02709"), f"{name}: {it['id']}")
+
+    def test_recorded_fixtures_are_their_source_relabelled_recorded(self):
+        # TK-9: a recorded fixture is a committed live prover output with only the method changed. Never `live`
+        # (nothing re-ran) and never edited (states, counts and evidence are the source's, byte for byte in value).
+        self.assertEqual(len(MF.RECORDED), 3)
+        for name, src in MF.RECORDED.items():
+            with self.subTest(name):
+                raw = (C.ROOT / src).read_bytes()
+                source, doc = json.loads(raw), fixtures()[name]
+                self.assertEqual(source["method"], "live")
+                self.assertEqual(doc["method"], "recorded")
+                self.assertEqual(doc["recorded_from"], src)
+                self.assertEqual(doc["recorded_sha256"], hashlib.sha256(raw).hexdigest())
+                rest = {k: v for k, v in doc.items() if k not in ("method", "recorded_from", "recorded_sha256")}
+                self.assertEqual(rest, {k: v for k, v in source.items() if k != "method"})
+
+    def test_recorded_builder_refuses_a_non_live_source(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "v.json").write_bytes((FIXTURES / "verdict-empty.json").read_bytes())    # method: mock
+            with mock.patch.object(MF, "ROOT", Path(d)):
+                with self.assertRaisesRegex(C.ContractError, "live prover output"):
+                    MF.recorded("v.json")
 
     def test_a_committed_fixture_without_a_builder_fails_the_check(self):
         # NVM-314 #4: dropping a builder left its committed file behind and --check still said ok.
@@ -435,7 +462,8 @@ class PageRendered(unittest.TestCase):
     def test_default_picker_offers_only_fixtures_that_load(self):
         snap = self.run_card()[0]
         names = [c["text"] for c in snap["els"]["picker"]["children"]]
-        self.assertEqual(names, ["contract", "mock-slice", "conformant", "empty", "injection"])  # no "latest"
+        self.assertEqual(names, ["contract", "mock-slice", "conformant", "empty", "injection", "recorded-toy",
+                                 "recorded-f8-caught", "recorded-rehearsal"])                    # no "latest"
         self.assertTrue(all(f["cache"] == "no-store" for f in snap["fetches"]))
         self.assertEqual(snap["els"]["picker"]["children"][0]["attrs"]["aria-pressed"], "true")
         self.assertEqual(snap["els"]["verdict"]["text"], "Not conformant")
