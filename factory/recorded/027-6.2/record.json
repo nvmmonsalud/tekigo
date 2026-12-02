@@ -1,0 +1,18 @@
+{
+  "kind": "tekigo.factory.record",
+  "record_version": 1,
+  "key": "027-6.2",
+  "builder": "hermes subagent mock builder (deepseek-v4.1-flash), 2026-12-02; synthetic fixture output for the offline replay fallback, NOT a Paperclip lane",
+  "note": "mock/replay only: the files are a synthetic stand-in written for factory replay, not a product build",
+  "plan_item_sha256": "8180a4646870ddfa15155cae3c5a03c09bc0df543c44a896c000b8252f3b7548",
+  "mapping": {
+    "0270304": {
+      "kind": "code",
+      "ref": "jidou_kit/payment.py:payment_amount",
+      "tests": [
+        "tests/test_payment.py:PaymentTests.test_payment_amount"
+      ],
+      "oracle_method": "monthly_amount"
+    }
+  }
+}

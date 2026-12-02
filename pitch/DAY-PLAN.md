@@ -32,8 +32,9 @@ Under the whitelist rule (基本方針 §5.1.4, CLAIMS) a mapped ID outside the 
 
 ## Before Dec 5 (board, by Dec 4)
 
-- [ ] `factory/recorded/` holds at least one recorded builder layer (it is **empty** on 2026-11-30). Without it the
-      17:00 "replay builder" fallback has nothing to replay, and the fallback becomes the recorded toy card.
+- [x] `factory/recorded/` holds six recorded builder layers (2026-12-02, 41 IDs, one per v1.1 work item; labelled
+      **mock/replay** — see `factory/recorded/README.md`). The 17:00 "replay builder" fallback now has something to replay;
+      it is a synthetic stand-in, not a product build, so the chip is `mock`.
 - [ ] `pre-event` tag on the last pre-event commit; fresh clone → `./run.sh selftest` green.
 - [ ] `pitch/fallback/` opens on the stage laptop (VP9 webm plays; PNGs open offline).
 - [ ] The デジタル庁 table screenshot (0:00 beat) is on disk, not a live web page.

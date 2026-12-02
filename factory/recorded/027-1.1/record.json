@@ -1,0 +1,152 @@
+{
+  "kind": "tekigo.factory.record",
+  "record_version": 1,
+  "key": "027-1.1",
+  "builder": "hermes subagent mock builder (deepseek-v4.1-flash), 2026-12-02; synthetic fixture output for the offline replay fallback, NOT a Paperclip lane",
+  "note": "mock/replay only: the files are a synthetic stand-in written for factory replay, not a product build",
+  "plan_item_sha256": "8dfb0935fd924df5d546ff0ad7683dd73e5e9bd693aefef2ac31698bba14debf",
+  "mapping": {
+    "0270195": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:export_claim_form",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_export_claim_form"
+      ]
+    },
+    "0270196": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:register_claim",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_register_claim"
+      ]
+    },
+    "0270197": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:list_claimants",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_list_claimants"
+      ]
+    },
+    "0270198": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:claim_statuses",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_claim_statuses"
+      ]
+    },
+    "0270199": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:special_15day",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_special_15day"
+      ]
+    },
+    "0270200": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:backdate_claim",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_backdate_claim"
+      ]
+    },
+    "0270201": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:amount",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_amount"
+      ],
+      "oracle_method": "monthly_amount"
+    },
+    "0270202": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:ingest_online",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_ingest_online"
+      ]
+    },
+    "0270203": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:hold",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_hold"
+      ],
+      "oracle_method": "check_application"
+    },
+    "0270204": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:hold_notice",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_hold_notice"
+      ]
+    },
+    "0270205": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:hold_list",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_hold_list"
+      ]
+    },
+    "0270206": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:missing_notice",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_missing_notice"
+      ]
+    },
+    "0270207": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:repeat_notice",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_repeat_notice"
+      ]
+    },
+    "0270208": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:reminder_count",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_reminder_count"
+      ]
+    },
+    "0270209": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:hold_info",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_hold_info"
+      ]
+    },
+    "0270210": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:withdraw_claim",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_withdraw_claim"
+      ]
+    },
+    "0270365": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:transfer_out_info",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_transfer_out_info"
+      ]
+    },
+    "0270368": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:search_transfer",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_search_transfer"
+      ]
+    },
+    "0270369": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:print_transfer_section",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_print_transfer_section"
+      ]
+    },
+    "0270370": {
+      "kind": "code",
+      "ref": "jidou_kit/intake.py:accept_cancel",
+      "tests": [
+        "tests/test_intake.py:IntakeTests.test_accept_cancel"
+      ]
+    }
+  }
+}
