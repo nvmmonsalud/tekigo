@@ -1,0 +1,46 @@
+{
+  "kind": "tekigo.factory.record",
+  "record_version": 1,
+  "key": "027-5.3",
+  "builder": "hermes subagent mock builder (deepseek-v4.1-flash), 2026-12-02; synthetic fixture output for the offline replay fallback, NOT a Paperclip lane",
+  "note": "mock/replay only: the files are a synthetic stand-in written for factory replay, not a product build",
+  "plan_item_sha256": "e92938326807b60c7eb7404393c99033a3e039837d547de2c630d27aa7be5886",
+  "mapping": {
+    "0270280": {
+      "kind": "code",
+      "ref": "jidou_kit/status_review.py:auto_review",
+      "tests": [
+        "tests/test_status_review.py:StatusReviewTests.test_auto_review"
+      ]
+    },
+    "0270281": {
+      "kind": "code",
+      "ref": "jidou_kit/status_review.py:changed_list",
+      "tests": [
+        "tests/test_status_review.py:StatusReviewTests.test_changed_list"
+      ]
+    },
+    "0270282": {
+      "kind": "code",
+      "ref": "jidou_kit/status_review.py:higher_spouse_list",
+      "tests": [
+        "tests/test_status_review.py:StatusReviewTests.test_higher_spouse_list"
+      ]
+    },
+    "0270283": {
+      "kind": "code",
+      "ref": "jidou_kit/status_review.py:bulk_review",
+      "tests": [
+        "tests/test_status_review.py:StatusReviewTests.test_bulk_review"
+      ]
+    },
+    "0270284": {
+      "kind": "code",
+      "ref": "jidou_kit/status_review.py:revoke_over_limit",
+      "tests": [
+        "tests/test_status_review.py:StatusReviewTests.test_revoke_over_limit"
+      ],
+      "oracle_method": "monthly_amount"
+    }
+  }
+}

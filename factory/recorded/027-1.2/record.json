@@ -1,0 +1,60 @@
+{
+  "kind": "tekigo.factory.record",
+  "record_version": 1,
+  "key": "027-1.2",
+  "builder": "hermes subagent mock builder (deepseek-v4.1-flash), 2026-12-02; synthetic fixture output for the offline replay fallback, NOT a Paperclip lane",
+  "note": "mock/replay only: the files are a synthetic stand-in written for factory replay, not a product build",
+  "plan_item_sha256": "ee2077f63234bcffb37cac7b5cba7e8650df67a80ae41b506b35b7217af096ae",
+  "mapping": {
+    "0270211": {
+      "kind": "code",
+      "ref": "jidou_kit/review.py:register_review",
+      "tests": [
+        "tests/test_review.py:ReviewTests.test_register_review"
+      ]
+    },
+    "0270213": {
+      "kind": "code",
+      "ref": "jidou_kit/review.py:missing_tax_info",
+      "tests": [
+        "tests/test_review.py:ReviewTests.test_missing_tax_info"
+      ]
+    },
+    "0270214": {
+      "kind": "code",
+      "ref": "jidou_kit/review.py:assign_cert_number",
+      "tests": [
+        "tests/test_review.py:ReviewTests.test_assign_cert_number"
+      ]
+    },
+    "0270215": {
+      "kind": "code",
+      "ref": "jidou_kit/review.py:manual_cert_number",
+      "tests": [
+        "tests/test_review.py:ReviewTests.test_manual_cert_number"
+      ]
+    },
+    "0270216": {
+      "kind": "code",
+      "ref": "jidou_kit/review.py:review_history",
+      "tests": [
+        "tests/test_review.py:ReviewTests.test_review_history"
+      ]
+    },
+    "0270217": {
+      "kind": "code",
+      "ref": "jidou_kit/review.py:review",
+      "tests": [
+        "tests/test_review.py:ReviewTests.test_review"
+      ],
+      "oracle_method": "check_application"
+    },
+    "0270218": {
+      "kind": "code",
+      "ref": "jidou_kit/review.py:income_warning",
+      "tests": [
+        "tests/test_review.py:ReviewTests.test_income_warning"
+      ]
+    }
+  }
+}

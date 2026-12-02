@@ -1,0 +1,3125 @@
+{
+  "amount": [
+    {
+      "id": "A01",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A01",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2023-03-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 15000,
+      "why": "pre: under 3"
+    },
+    {
+      "id": "A02",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A02",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2023-03-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 15000,
+      "why": "post: under 3"
+    },
+    {
+      "id": "A03",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A03",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "pre: primary, 1st"
+    },
+    {
+      "id": "A04",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A04",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "post: 3+, 1st"
+    },
+    {
+      "id": "A05",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A05",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2010-07-01"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "pre: lower secondary"
+    },
+    {
+      "id": "A06",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A06",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2010-07-01"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "post: 3+"
+    },
+    {
+      "id": "A07",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A07",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2008-06-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 0,
+      "why": "pre: upper secondary only, not 支給要件"
+    },
+    {
+      "id": "A08",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A08",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2008-06-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "post: upper secondary paid"
+    },
+    {
+      "id": "A09",
+      "as_of": "2024-09-30",
+      "household": {
+        "id": "A09",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2008-06-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 0,
+      "why": "last pre-reform day"
+    },
+    {
+      "id": "A10",
+      "as_of": "2024-10-01",
+      "household": {
+        "id": "A10",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2008-06-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "first post-reform day"
+    },
+    {
+      "id": "A11",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A11",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 2,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "pre: H1 counted 1st (0), P1 2nd"
+    },
+    {
+      "id": "A12",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A12",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 2,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 20000,
+      "why": "post: 10,000 + 10,000"
+    },
+    {
+      "id": "A13",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A13",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2006-06-10"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 15000,
+      "why": "pre: P1 is 3rd among 児童 (to 18), primary 3rd child 15,000"
+    },
+    {
+      "id": "A14",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A14",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2006-06-10"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 50000,
+      "why": "post: 10,000+10,000+30,000"
+    },
+    {
+      "id": "A15",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A15",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2006-06-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "post: age 18, still a 児童 to FY end"
+    },
+    {
+      "id": "A16",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A16",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2005-06-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 0,
+      "why": "post: age 19 alone, not a 児童"
+    },
+    {
+      "id": "A17",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A17",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2006-04-01"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 0,
+      "why": "post: born 1 April, FY end of 18 = 2024-03-31, no longer a 児童"
+    },
+    {
+      "id": "A18",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A18",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2006-04-02"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "post: born 2 April, FY end of 18 = 2025-03-31, still a 児童"
+    },
+    {
+      "id": "A19",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A19",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2005-06-10",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "pre: older siblings never count; H1 1st, P1 2nd"
+    },
+    {
+      "id": "A20",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A20",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2005-06-10",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 40000,
+      "why": "post: S19 supported counts 1st; H1 2nd 10,000; P1 3rd 30,000"
+    },
+    {
+      "id": "A21",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A21",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2005-06-10"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 20000,
+      "why": "post: S19 not supported, not counted"
+    },
+    {
+      "id": "A22",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A22",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2002-06-10",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 40000,
+      "why": "post: S22 within FY end of 22 (2025-03-31)"
+    },
+    {
+      "id": "A23",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A23",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2001-06-10",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 20000,
+      "why": "post: S23 past FY end of 22"
+    },
+    {
+      "id": "A24",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A24",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2002-04-01",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 20000,
+      "why": "post: born 1 April, FY end of 22 = 2024-03-31, not counted"
+    },
+    {
+      "id": "A25",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A25",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2002-04-02",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 40000,
+      "why": "post: born 2 April, FY end of 22 = 2025-03-31, counted"
+    },
+    {
+      "id": "A26",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A26",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2006-04-01",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 40000,
+      "why": "post: 18-year-old 兄姉等 (born 1 April) supported, counted 1st"
+    },
+    {
+      "id": "A27",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A27",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2002-06-10",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2006-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          },
+          {
+            "id": "c4",
+            "birth_date": "2023-03-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 4,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 70000,
+      "why": "post: S22 1st; H3 10,000; P1 3rd 30,000; U3 4th 30,000"
+    },
+    {
+      "id": "A28",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A28",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2002-06-10",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2005-06-10",
+            "supported": true
+          },
+          {
+            "id": "c3",
+            "birth_date": "2023-03-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 30000,
+      "why": "post: U3 is 3rd: 30,000"
+    },
+    {
+      "id": "A29",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A29",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2002-06-10",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2005-06-10",
+            "supported": true
+          },
+          {
+            "id": "c3",
+            "birth_date": "2023-03-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 15000,
+      "why": "pre: siblings ignored; U3 1st 15,000"
+    },
+    {
+      "id": "A30",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A30",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2005-06-10",
+            "supported": true
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 0,
+      "why": "post: sibling but no 児童"
+    },
+    {
+      "id": "A31",
+      "as_of": "2025-04-15",
+      "household": {
+        "id": "A31",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2002-06-10",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 20000,
+      "why": "post: S22 passed FY end of 22 on 2025-03-31 (額改定, 0270412)"
+    },
+    {
+      "id": "A32",
+      "as_of": "2025-03-15",
+      "household": {
+        "id": "A32",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2002-06-10",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 40000,
+      "why": "post: March 2025 is the last month S22 counts"
+    },
+    {
+      "id": "A33",
+      "as_of": "2028-03-15",
+      "household": {
+        "id": "A33",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2005-06-10",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10",
+            "supported": true
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 30000,
+      "why": "post, March 2028: S19 (FY end of 22 = 2028-03-31) 1st; H1 past FY end of 18 (2027-03-31), a supported 兄姉等 now, 2nd and not paid; P1 3rd: 30,000"
+    },
+    {
+      "id": "A34",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A34",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2015-08-20"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2023-03-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 35000,
+      "why": "pre: 10,000+10,000+15,000"
+    },
+    {
+      "id": "A35",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A35",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2015-08-20"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2023-03-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 50000,
+      "why": "post: 10,000+10,000+30,000"
+    },
+    {
+      "id": "A36",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A36",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2010-07-01"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2015-08-20"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 35000,
+      "why": "pre: J1 10,000, P2 10,000, P1 3rd primary 15,000"
+    },
+    {
+      "id": "A37",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A37",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2010-07-01"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2016-01-05"
+          },
+          {
+            "id": "c4",
+            "birth_date": "2016-01-05"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 4,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 50000,
+      "why": "pre: twins born 2016-01-05 are 3rd and 4th, both primary: 15,000 each"
+    },
+    {
+      "id": "A38",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A38",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2021-10-20"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 15000,
+      "why": "Sep 2024: under 3"
+    },
+    {
+      "id": "A39",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A39",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2021-10-20"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 15000,
+      "why": "Oct 2024: reaches 3 on 10-19, still under-3 rate"
+    },
+    {
+      "id": "A40",
+      "as_of": "2024-11-10",
+      "household": {
+        "id": "A40",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2021-10-20"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "Nov 2024: 3歳以上"
+    },
+    {
+      "id": "A41",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A41",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2021-10-01"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 15000,
+      "why": "born on the 1st: reaches 3 on 09-30"
+    },
+    {
+      "id": "A42",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A42",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2021-10-01"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 1,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "born on the 1st: 3歳以上 in its birthday month (第6条 月の初日)"
+    },
+    {
+      "id": "A43",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A43",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2015-08-20"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2021-10-20"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 35000,
+      "why": "pre: U3T 3rd, under 3: 15,000"
+    },
+    {
+      "id": "A44",
+      "as_of": "2024-11-10",
+      "household": {
+        "id": "A44",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2015-08-20"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2021-10-20"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 50000,
+      "why": "post: U3T 3rd: 30,000"
+    },
+    {
+      "id": "A45",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A45",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2010-07-01"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2023": 6979999
+        },
+        "dependents": 2,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 20000,
+      "why": "pre: one yen under the limit"
+    },
+    {
+      "id": "A46",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A46",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2010-07-01"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2023": 6980000
+        },
+        "dependents": 2,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "pre: at the limit (以上 → not paid): 特例給付 5,000 × 2"
+    },
+    {
+      "id": "A47",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A47",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2010-07-01"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2023": 9339999
+        },
+        "dependents": 2,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "pre: just under the upper limit: 特例給付"
+    },
+    {
+      "id": "A48",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A48",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2010-07-01"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2023": 9340000
+        },
+        "dependents": 2,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 0,
+      "why": "pre: at the upper limit: nothing"
+    },
+    {
+      "id": "A49",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A49",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2010-07-01"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2023": 9340000
+        },
+        "dependents": 2,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 20000,
+      "why": "post: income limit abolished"
+    },
+    {
+      "id": "A50",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A50",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2010-07-01"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2023": 7000000
+        },
+        "dependents": 2,
+        "elderly_dependents": 1,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 20000,
+      "why": "pre: limit 6,220,000 + 380,000 + 440,000 = 7,040,000 > 7,000,000"
+    },
+    {
+      "id": "A51",
+      "as_of": "2024-05-15",
+      "household": {
+        "id": "A51",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2022": 3000000,
+          "2023": 9500000
+        },
+        "dependents": 0,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "May uses 前々年 (2022): under the limit"
+    },
+    {
+      "id": "A52",
+      "as_of": "2024-06-15",
+      "household": {
+        "id": "A52",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2022": 3000000,
+          "2023": 9500000
+        },
+        "dependents": 0,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 0,
+      "why": "June uses 前年 (2023): over the upper limit 8,580,000"
+    },
+    {
+      "id": "A53",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A53",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2010-07-01"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2023": 9719999
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "pre: 特例給付 5,000 × 2 中学校修了前 (H1 not paid)"
+    },
+    {
+      "id": "A54",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A54",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2017-05-10",
+            "in_care": false
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 2,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "P1 not in care: neither paid nor counted"
+    },
+    {
+      "id": "A55",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A55",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2017-05-10"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2024-10-03"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 2,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "born this month: not yet"
+    },
+    {
+      "id": "A56",
+      "as_of": "2024-11-15",
+      "household": {
+        "id": "A56",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2017-05-10"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2024-10-03"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 2,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 25000,
+      "why": "next month: 15,000 added"
+    },
+    {
+      "id": "A57",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A57",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2015-08-20"
+          },
+          {
+            "id": "c2",
+            "birth_date": "2020-01-05"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2020-01-05"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 50000,
+      "why": "post: twins 2nd and 3rd: 10,000 + 30,000"
+    },
+    {
+      "id": "A58",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "B",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2005-06-10",
+            "supported": true,
+            "in_care": false
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 40000,
+      "why": "F8: 法6条2項2号 / 規則1条の3の2第2項: supported covers 監護相当 and 生計費負担; a 兄姉等 need not meet the separate 児童 in_care condition. S19 counts, unpaid; H1 10,000 + P1 30,000"
+    },
+    {
+      "id": "A59",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A59",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2005-06-10",
+            "supported": false,
+            "in_care": false
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 20000,
+      "why": "F8 control: without 監護相当・生計費負担 the 兄姉等 does not count; two payable children at 10,000"
+    },
+    {
+      "id": "A60",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A60",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2005-06-10",
+            "supported": true
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10",
+            "supported": true,
+            "in_care": false
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "F8 control: supported does not replace in_care for a 児童; H1 neither counts nor is paid; P1 is 2nd"
+    },
+    {
+      "id": "A61",
+      "as_of": "2024-09-15",
+      "household": {
+        "id": "A61",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2005-06-10",
+            "supported": true,
+            "in_care": false
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 10000,
+      "why": "F8 control before reform: S19 does not count; H1 counts but is unpaid; P1 is 2nd at 10,000"
+    },
+    {
+      "id": "A62",
+      "as_of": "2024-10-15",
+      "household": {
+        "id": "A62",
+        "children": [
+          {
+            "id": "c1",
+            "birth_date": "2002-06-10",
+            "supported": true,
+            "in_care": false
+          },
+          {
+            "id": "c2",
+            "birth_date": "2008-06-10"
+          },
+          {
+            "id": "c3",
+            "birth_date": "2017-05-10"
+          }
+        ],
+        "income": {
+          "2020": 3000000,
+          "2021": 3000000,
+          "2022": 3000000,
+          "2023": 3000000,
+          "2024": 3000000,
+          "2025": 3000000,
+          "2026": 3000000
+        },
+        "dependents": 3,
+        "elderly_dependents": 0,
+        "claimant": {
+          "employee": false,
+          "jan1_resident_here": {}
+        }
+      },
+      "expected": 40000,
+      "why": "F8 at age 22: supported 兄姉等 still within FY cap counts without in_care; 10,000 + 30,000"
+    }
+  ],
+  "intake": [
+    {
+      "id": "I01",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I01",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c2",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 2,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": true,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho",
+          "health_insurance_proof"
+        ]
+      },
+      "required": [
+        "health_insurance_proof",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "accept",
+        "missing": []
+      },
+      "why": "employee: 認定請求書 + health-insurance document"
+    },
+    {
+      "id": "I02",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I02",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c2",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 2,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": true,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "health_insurance_proof",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "hold",
+        "missing": [
+          "health_insurance_proof"
+        ]
+      },
+      "why": "employee without the health-insurance document: 返戻・保留 (0270203)"
+    },
+    {
+      "id": "I03",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I03",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2005-06-10",
+              "supported": true
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "kakuninsho",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "hold",
+        "missing": [
+          "kakuninsho"
+        ]
+      },
+      "why": "post: counted 19-year-old sibling needs the 確認書 (0270410)"
+    },
+    {
+      "id": "I04",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I04",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2005-06-10",
+              "supported": true
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho",
+          "kakuninsho"
+        ]
+      },
+      "required": [
+        "kakuninsho",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "accept",
+        "missing": []
+      },
+      "why": "post: 確認書 attached"
+    },
+    {
+      "id": "I05",
+      "as_of": "2024-09-15",
+      "application": {
+        "household": {
+          "id": "I05",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2005-06-10",
+              "supported": true
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "accept",
+        "missing": []
+      },
+      "why": "pre: no 確認書 before 2024-10-01"
+    },
+    {
+      "id": "I06",
+      "as_of": "2024-09-30",
+      "application": {
+        "household": {
+          "id": "I06",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2005-06-10",
+              "supported": true
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "accept",
+        "missing": []
+      },
+      "why": "last pre-reform day"
+    },
+    {
+      "id": "I07",
+      "as_of": "2024-10-01",
+      "application": {
+        "household": {
+          "id": "I07",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2005-06-10",
+              "supported": true
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "kakuninsho",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "hold",
+        "missing": [
+          "kakuninsho"
+        ]
+      },
+      "why": "first post-reform day"
+    },
+    {
+      "id": "I08",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I08",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2002-06-10",
+              "supported": true
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "kakuninsho",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "hold",
+        "missing": [
+          "kakuninsho"
+        ]
+      },
+      "why": "post: counted 22-year-old sibling"
+    },
+    {
+      "id": "I09",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I09",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2005-06-10"
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "accept",
+        "missing": []
+      },
+      "why": "post: sibling not supported, not counted, no 確認書"
+    },
+    {
+      "id": "I10",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I10",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2006-04-01",
+              "supported": true
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "kakuninsho",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "hold",
+        "missing": [
+          "kakuninsho"
+        ]
+      },
+      "why": "post: 18-year-old sibling past the FY end of 18 counts"
+    },
+    {
+      "id": "I11",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I11",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2001-06-10",
+              "supported": true
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "accept",
+        "missing": []
+      },
+      "why": "post: 23-year-old, past FY end of 22"
+    },
+    {
+      "id": "I12",
+      "as_of": "2025-02-10",
+      "application": {
+        "household": {
+          "id": "I12",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 1,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {
+              "2024": false,
+              "2025": true
+            }
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "income_certificate",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "hold",
+        "missing": [
+          "income_certificate"
+        ]
+      },
+      "why": "February: judged on 1 Jan of the previous year (2024)"
+    },
+    {
+      "id": "I13",
+      "as_of": "2025-06-10",
+      "application": {
+        "household": {
+          "id": "I13",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 1,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {
+              "2024": false,
+              "2025": true
+            }
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "accept",
+        "missing": []
+      },
+      "why": "June: judged on 1 Jan 2025, resident"
+    },
+    {
+      "id": "I14",
+      "as_of": "2024-06-15",
+      "application": {
+        "household": {
+          "id": "I14",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 1,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {
+              "2024": false
+            }
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "income_certificate",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "hold",
+        "missing": [
+          "income_certificate"
+        ]
+      },
+      "why": "pre: income certificate rule applies too"
+    },
+    {
+      "id": "I15",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I15",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2005-06-10",
+              "supported": true
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": true,
+            "jan1_resident_here": {
+              "2024": false
+            }
+          }
+        },
+        "submitted": []
+      },
+      "required": [
+        "health_insurance_proof",
+        "income_certificate",
+        "kakuninsho",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "hold",
+        "missing": [
+          "health_insurance_proof",
+          "income_certificate",
+          "kakuninsho",
+          "ninteiseikyusho"
+        ]
+      },
+      "why": "everything missing, sorted"
+    },
+    {
+      "id": "I16",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I16",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2005-06-10",
+              "supported": true
+            },
+            {
+              "id": "c2",
+              "birth_date": "2023-03-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 2,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "kakuninsho",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "hold",
+        "missing": [
+          "kakuninsho"
+        ]
+      },
+      "why": "post: the guidance asks for the 確認書 from anyone supporting a 兄姉等; it does not require a 3rd child"
+    },
+    {
+      "id": "I17",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I17",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 1,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": true,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho",
+          "health_insurance_proof",
+          "bank_account"
+        ]
+      },
+      "required": [
+        "health_insurance_proof",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "accept",
+        "missing": []
+      },
+      "why": "extra documents are ignored"
+    },
+    {
+      "id": "I18",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I18",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2005-06-10",
+              "supported": true,
+              "in_care": false
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "kakuninsho",
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "hold",
+        "missing": [
+          "kakuninsho"
+        ]
+      },
+      "why": "F8: supported 兄姉等 counts independently of in_care, so CFA guidance requires the 確認書"
+    },
+    {
+      "id": "I19",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I19",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2005-06-10",
+              "supported": false,
+              "in_care": false
+            },
+            {
+              "id": "c2",
+              "birth_date": "2008-06-10"
+            },
+            {
+              "id": "c3",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 3,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "accept",
+        "missing": []
+      },
+      "why": "F8 control: unsupported 兄姉等 needs no 確認書"
+    },
+    {
+      "id": "I20",
+      "as_of": "2024-10-15",
+      "application": {
+        "household": {
+          "id": "I20",
+          "children": [
+            {
+              "id": "c1",
+              "birth_date": "2006-06-10",
+              "supported": true,
+              "in_care": false
+            },
+            {
+              "id": "c2",
+              "birth_date": "2017-05-10"
+            }
+          ],
+          "income": {
+            "2020": 3000000,
+            "2021": 3000000,
+            "2022": 3000000,
+            "2023": 3000000,
+            "2024": 3000000,
+            "2025": 3000000,
+            "2026": 3000000
+          },
+          "dependents": 2,
+          "elderly_dependents": 0,
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        },
+        "submitted": [
+          "ninteiseikyusho"
+        ]
+      },
+      "required": [
+        "ninteiseikyusho"
+      ],
+      "expected": {
+        "status": "accept",
+        "missing": []
+      },
+      "why": "F8 age-boundary control: still a 児童 through FY end of 18, not a 兄姉等; supported alone requires no 確認書"
+    }
+  ]
+}

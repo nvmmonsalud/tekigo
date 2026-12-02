@@ -1,0 +1,414 @@
+{
+ "schema_version": 1,
+ "age_reckoning": [
+  {
+   "effective_from": "1902-12-22",
+   "value": {
+    "age_n_reached_on": "the day before the Nth birthday",
+    "no_matching_day": "if the birthday has no matching day in the target year (29 Feb), the last day of that month (民法第143条第2項 ただし書)"
+   },
+   "source_url": "https://laws.e-gov.go.jp/law/135AC1000000050",
+   "quote": "年齢ハ出生ノ日ヨリ之ヲ起算ス\n民法第百四十三条ノ規定ハ年齢ノ計算ニ之ヲ準用ス",
+   "also": [
+    {
+     "source_url": "https://laws.e-gov.go.jp/law/129AC0000000089",
+     "quote": "週、月又は年の初めから期間を起算しないときは、その期間は、最後の週、月又は年においてその起算日に応当する日の前日に満了する。ただし、月又は年によって期間を定めた場合において、最後の月に応当する日がないときは、その月の末日に満了する。"
+    }
+   ],
+   "ids": [
+    "0270201",
+    "0270217",
+    "0270238",
+    "0270412",
+    "0270413"
+   ],
+   "note": "Every 「N歳に達する日」 in 児童手当法 is this date. e-Gov 法令API v2 text of the revision named in source_url; the API returns item titles (イ, （ｉ）…) joined to their sentences without the display space, and paragraphs as separate lines.",
+   "retrieved": "2026-11-30"
+  }
+ ],
+ "amount_by_age_and_order": [
+  {
+   "effective_from": "2022-10-01",
+   "value": {
+    "under_3": 15000,
+    "age_3_to_primary_end": 10000,
+    "age_3_to_primary_end_third_plus": 15000,
+    "lower_secondary": 10000,
+    "upper_secondary": 0,
+    "third_plus_from_order": 3,
+    "primary_end_fy_age": 12,
+    "lower_secondary_end_fy_age": 15
+   },
+   "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20240612_506AC0000000047",
+   "quote": "三歳以上の児童（月の初日に生まれた児童については、出生の日から三年を経過した児童とする。）であつて十二歳に達する日以後の最初の三月三十一日までの間にある者（施設入所等児童を除く。以下この号において「三歳以上小学校修了前の児童」という。）又は十二歳に達する日以後の最初の三月三十一日を経過した児童であつて十五歳に達する日以後の最初の三月三十一日までの間にある者（施設入所等児童を除く。以下この号において「小学校修了後中学校修了前の児童」という。）である場合（ハに掲げる場合に該当する場合を除く。）次の（１）から（３）までに掲げる場合の区分に応じ、それぞれ（１）から（３）までに定める額（１）当該支給要件児童の全てが三歳に満たない児童又は三歳以上小学校修了前の児童である場合次の（ｉ）から（ｉｉｉ）までに掲げる場合の区分に応じ、それぞれ（ｉ）から（ｉｉｉ）までに定める額（ｉ）当該支給要件児童の全てが三歳に満たない児童である場合一万五千円に当該三歳に満たない児童の数を乗じて得た額（ｉｉ）当該三歳以上小学校修了前の児童が一人又は二人いる場合一万五千円に当該三歳に満たない児童の数を乗じて得た額と、一万円に当該三歳以上小学校修了前の児童の数を乗じて得た額とを合算した額（ｉｉｉ）当該三歳以上小学校修了前の児童が三人以上いる場合一万五千円に当該三歳に満たない児童の数を乗じて得た額と、一万五千円に当該三歳以上小学校修了前の児童の数を乗じて得た額から一万円を控除して得た額とを合算した額",
+   "also": [
+    {
+     "source_url": "https://web.archive.org/web/20231204125125/https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+     "quote": "3歳未満\n一律15,000円\n3歳以上 小学校修了前\n10,000円 （第3子以降は15,000円）\n中学生\n一律10,000円"
+    }
+   ],
+   "ids": [
+    "0270201",
+    "0270238",
+    "0270304"
+   ],
+   "note": "Pre-reform 児童手当法第6条第1項第1号. The statute states the total per household; per child this is 15,000 under 3, 10,000 from 3 to the end of primary school (15,000 for the 3rd child on, counting 児童 oldest first), 10,000 in lower secondary, 0 for upper secondary (counted for order, not paid). The per-child reading was checked by hand against every branch of イ and ロ. effective_from is the earliest date this lane verified (law text identical on 2022-10-01 and 2024-09-30); the provision is older. e-Gov 法令API v2 text of the revision named in source_url; the API returns item titles (イ, （ｉ）…) joined to their sentences without the display space, and paragraphs as separate lines.",
+   "retrieved": "2026-11-30"
+  },
+  {
+   "effective_from": "2024-10-01",
+   "value": {
+    "under_3": 15000,
+    "age_3_plus": 10000,
+    "third_plus": 30000,
+    "third_plus_from_order": 3
+   },
+   "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20241001_506AC0000000047",
+   "quote": "第一項の「三歳未満児童算定額」は一万五千円とし、「三歳以上児童算定額」は一万円とし、「第三子以降算定額」は三万円とする。",
+   "also": [
+    {
+     "source_url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/mottoouen",
+     "quote": "3歳未満\n15,000円（第3子以降は30,000円）\n3歳以上高校生年代まで\n10,000円（第3子以降は30,000円）"
+    }
+   ],
+   "ids": [
+    "0270201",
+    "0270238",
+    "0270304"
+   ],
+   "note": "児童手当法第6条第3項 (令和6年法律第47号, in force 2024-10-01). e-Gov 法令API v2 text of the revision named in source_url; the API returns item titles (イ, （ｉ）…) joined to their sentences without the display space, and paragraphs as separate lines.",
+   "retrieved": "2026-11-30"
+  }
+ ],
+ "eligible_child_age_cap": [
+  {
+   "effective_from": "2022-10-01",
+   "value": {
+    "payable_until_fy_end_of_age": 15,
+    "child_until_fy_end_of_age": 18
+   },
+   "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20240612_506AC0000000047",
+   "quote": "十五歳に達する日以後の最初の三月三十一日までの間にある児童（施設入所等児童を除く。以下この章及び附則第二条第二項において「中学校修了前の児童」という。）\nロ中学校修了前の児童を含む二人以上の児童（施設入所等児童を除く。）",
+   "also": [
+    {
+     "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20240612_506AC0000000047",
+     "quote": "この法律において「児童」とは、十八歳に達する日以後の最初の三月三十一日までの間にある者"
+    }
+   ],
+   "ids": [
+    "0270201",
+    "0270217",
+    "0270413"
+   ],
+   "note": "Pre-reform 第4条第1項第1号イ・ロ: paid for 中学校修了前 (FY end of age 15); 児童 (FY end of age 18, 第3条) count as 支給要件児童 when a 中学校修了前の児童 is also in care. e-Gov 法令API v2 text of the revision named in source_url; the API returns item titles (イ, （ｉ）…) joined to their sentences without the display space, and paragraphs as separate lines.",
+   "retrieved": "2026-11-30"
+  },
+  {
+   "effective_from": "2024-10-01",
+   "value": {
+    "payable_until_fy_end_of_age": 18,
+    "child_until_fy_end_of_age": 18
+   },
+   "source_url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/mottoouen",
+   "quote": "児童（0歳から18歳に達する日以後の最初の3月31日までの間にある子をいいます。以下同じ。）を養育している方",
+   "also": [
+    {
+     "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20241001_506AC0000000047",
+     "quote": "施設入所等児童以外の児童（以下「支給要件児童」という。）"
+    }
+   ],
+   "ids": [
+    "0270201",
+    "0270217",
+    "0270413"
+   ],
+   "note": "Post-reform 第4条第1項第1号: every 児童 (第3条, FY end of age 18) is a 支給要件児童.",
+   "retrieved": "2026-11-30"
+  }
+ ],
+ "third_child_sibling_rule": [
+  {
+   "effective_from": "2022-10-01",
+   "value": {
+    "counted": [
+     "child_in_care"
+    ],
+    "order": "oldest_first",
+    "older_siblings_counted": false
+   },
+   "source_url": "https://web.archive.org/web/20231204125125/https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "quote": "※「第3子以降」とは、高校卒業まで（18歳の誕生日後の最初の3月31日まで）の養育している児童のうち、3番目以降をいいます。",
+   "ids": [
+    "0270201",
+    "0270238",
+    "0270410"
+   ],
+   "note": "FINDING: this plain-language page says 「18歳の誕生日後」, but the statute (第3条) says 「十八歳に達する日以後」, and 年齢計算ニ関スル法律 makes that the day before the birthday. The two disagree only for children born on 1 April. The oracle follows the statute. web.archive.org capture of the こども家庭庁 page (the live page now shows the post-reform text). Quote is the page text with HTML tags removed; table cells and list items become separate lines.",
+   "retrieved": "2026-11-30"
+  },
+  {
+   "effective_from": "2024-10-01",
+   "value": {
+    "counted": [
+     "child_in_care",
+     "older_sibling_supported"
+    ],
+    "order": "oldest_first",
+    "older_siblings_counted": true,
+    "older_sibling_window": "after the FY end of age 18, through the FY end of age 22",
+    "older_sibling_requires": "監護相当・生計費の負担 (supported)"
+   },
+   "source_url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/mottoouen",
+   "quote": "※「第3子以降」とは、児童及び児童の兄姉等のうち、年齢が上の子から数えて3人目以降の子のことをいいます。",
+   "also": [
+    {
+     "source_url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/mottoouen",
+     "quote": "児童の兄姉等（18歳に達する日以後の最初の3月31日を経過した後の22歳に達する日以後の最初の3月31日までの間にあって親等に経済的負担のある子をいいます。以下同じ。）について監護に相当する世話等をし、その生計費を負担している方（「監護相当・生計費の負担についての確認書」等の提出が必要となります。）"
+    },
+    {
+     "source_url": "https://laws.e-gov.go.jp/law/346M50000100033/20241001_506M60000002072",
+     "quote": "法第六条第二項第二号の個人受給資格者（同項第一号に規定する個人受給資格者をいう。以下この項において同じ。）によつて監護に相当する日常生活上の世話及び必要な保護並びにその生計費の相当部分の負担が行われている者として内閣府令で定めるものは、次に掲げる要件のいずれにも該当する者とする。\n一個人受給資格者によつて監護に相当する日常生活上の世話及び必要な保護が行われていること。\n二個人受給資格者の収入によつて日常生活の全部又は一部を営んでおり、かつ、これを欠くとその水準を維持することができないこと。"
+    }
+   ],
+   "ids": [
+    "0270201",
+    "0270238",
+    "0270410"
+   ],
+   "note": "延長者等 (児童福祉法第31条第4項) and 施設入所等児童 are not modelled. 規則第1条の3の2第2項: supported asserts BOTH 監護相当 and 生計費負担; a 兄姉等 does not additionally need the 児童 in_care condition. This is not a co-residence flag. e-Gov 法令API v2 text of the cited 2024-10-01 revision; item titles are joined to their sentences.",
+   "retrieved": "2026-11-30"
+  }
+ ],
+ "third_child_sibling_age_cap": [
+  {
+   "effective_from": "2024-10-01",
+   "value": {
+    "counted_until_fy_end_of_age": 22
+   },
+   "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20241001_506AC0000000047",
+   "quote": "二十二歳に達する日以後の最初の三月三十一日までの間にある者（児童及び延長者等（児童福祉法第三十一条第四項に規定する延長者及びこれに類する者として内閣府令で定めるものをいい、十八歳に達する日以後の最初の三月三十一日を経過した者に限る。）を除く。）のうち、個人受給資格者によつて監護に相当する日常生活上の世話及び必要な保護並びにその生計費の相当部分の負担が行われている者として内閣府令で定めるもの",
+   "ids": [
+    "0270412"
+   ],
+   "note": "第6条第2項第2号 「第三子以降算定額算定対象者」. No entry before 2024-10-01: older siblings did not count. e-Gov 法令API v2 text of the revision named in source_url; the API returns item titles (イ, （ｉ）…) joined to their sentences without the display space, and paragraphs as separate lines.",
+   "retrieved": "2026-11-30"
+  }
+ ],
+ "income_limit": [
+  {
+   "effective_from": "2022-10-01",
+   "value": {
+    "base": 6220000,
+    "per_dependent": 380000,
+    "per_elderly_dependent": 440000,
+    "not_paid_when": "income >= limit",
+    "income_year": "previous calendar year; for the January-May months, the year before that"
+   },
+   "source_url": "https://laws.e-gov.go.jp/law/346CO0000000281/20240601_506CO0000000184",
+   "quote": "児童手当法（以下「法」という。）第五条第一項に規定する政令で定める額は、同項に規定する扶養親族等（以下この条及び第七条において「扶養親族等」という。）及び同項に規定する児童（以下この条において「児童」という。）がないときは六百二十二万円とし、扶養親族等又は児童があるときは六百二十二万円に当該扶養親族等（三十歳以上七十歳未満の所得税法（昭和四十年法律第三十三号）に規定する扶養親族（第七条において「特定年齢扶養親族」という。）にあつては、同法に規定する控除対象扶養親族（第七条において「控除対象扶養親族」という。）に限る。）又は児童一人につき三十八万円（当該扶養親族等が所得税法に規定する同一生計配偶者（七十歳以上の者に限る。）又は老人扶養親族であるときは、当該同一生計配偶者又は老人扶養親族一人につき四十四万円）を加算した額とする。",
+   "also": [
+    {
+     "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20240612_506AC0000000047",
+     "quote": "前条第一項第一号から第三号までのいずれかに該当する者の前年の所得（一月から五月までの月分の児童手当については、前々年の所得とする。）が、その者の所得税法（昭和四十年法律第三十三号）に規定する同一生計配偶者及び扶養親族（施設入所等児童を除く。以下「扶養親族等」という。）並びに同項第一号から第三号までのいずれかに該当する者の扶養親族等でない児童で同項第一号から第三号までのいずれかに該当する者が前年の十二月三十一日において生計を維持したものの有無及び数に応じて、政令で定める額以上であるときは、支給しない。"
+    }
+   ],
+   "ids": [
+    "0270212",
+    "0270284",
+    "0270217"
+   ],
+   "note": "児童手当法施行令第1条 (revision in force 2024-06-01..09-30) and 法第5条第1項. The 622万/38万/44万 amounts are also in the 2022-10-01 revision (checked); the 30-70 特定年齢扶養親族 wording is not modelled. `dependents` and `elderly_dependents` are taken as already counted per the 施行令. e-Gov 法令API v2 text of the revision named in source_url; the API returns item titles (イ, （ｉ）…) joined to their sentences without the display space, and paragraphs as separate lines.",
+   "retrieved": "2026-11-30"
+  },
+  {
+   "effective_from": "2024-10-01",
+   "value": null,
+   "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20241001_506AC0000000047",
+   "quote": "第五条\n削除",
+   "ids": [
+    "0270212",
+    "0270284"
+   ],
+   "note": "null = abolished: 第5条 (所得制限) deleted from 2024-10-01. e-Gov 法令API v2 text of the revision named in source_url; the API returns item titles (イ, （ｉ）…) joined to their sentences without the display space, and paragraphs as separate lines.",
+   "retrieved": "2026-11-30"
+  }
+ ],
+ "income_upper_limit": [
+  {
+   "effective_from": "2022-10-01",
+   "value": {
+    "base": 8580000,
+    "per_dependent": 380000,
+    "per_elderly_dependent": 440000,
+    "tokurei_kyufu_when": "limit <= income < upper limit"
+   },
+   "source_url": "https://laws.e-gov.go.jp/law/346CO0000000281/20240601_506CO0000000184",
+   "quote": "法附則第二条第一項に規定する政令で定める額は、扶養親族等及び同項に規定する児童（以下この条において「児童」という。）がないときは八百五十八万円とし、扶養親族等又は児童があるときは八百五十八万円に当該扶養親族等（特定年齢扶養親族にあつては、控除対象扶養親族に限る。）又は児童一人につき三十八万円（当該扶養親族等が所得税法に規定する同一生計配偶者（七十歳以上の者に限る。）又は老人扶養親族であるときは、当該同一生計配偶者又は老人扶養親族一人につき四十四万円）を加算した額とする。",
+   "also": [
+    {
+     "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20240612_506AC0000000047",
+     "quote": "政令で定める額未満であるものに限る。）"
+    }
+   ],
+   "ids": [
+    "0270284"
+   ],
+   "note": "児童手当法施行令第7条. Not in the slice's law_params (board decision): the slice maps 0270284 (所得上限額を超過 → 受給資格消滅) to income_limit, but the 上限 is this parameter. e-Gov 法令API v2 text of the revision named in source_url; the API returns item titles (イ, （ｉ）…) joined to their sentences without the display space, and paragraphs as separate lines.",
+   "retrieved": "2026-11-30"
+  },
+  {
+   "effective_from": "2024-10-01",
+   "value": null,
+   "source_url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/mottoouen",
+   "quote": "中学生以下の児童を養育しているが、所得上限限度額を超過し、児童手当も特例給付も受給していない方",
+   "ids": [
+    "0270284"
+   ],
+   "note": "null = abolished. The quote lists these households among those who must newly apply after the reform.",
+   "retrieved": "2026-11-30"
+  }
+ ],
+ "tokurei_kyufu": [
+  {
+   "effective_from": "2022-10-01",
+   "value": {
+    "per_payable_child": 5000
+   },
+   "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20240612_506AC0000000047",
+   "quote": "前項の給付は、月を単位として支給するものとし、その額は、一月につき、五千円に第四項において準用する第七条第一項又は第三項の認定を受けた受給資格に係る中学校修了前の児童の数を乗じて得た額とする。",
+   "also": [
+    {
+     "source_url": "https://web.archive.org/web/20231204125125/https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+     "quote": "※児童を養育している方の所得が所得制限限度額以上、所得上限限度額未満の場合は、特例給付として月額一律5,000円を支給します。"
+    }
+   ],
+   "ids": [
+    "0270212",
+    "0270304"
+   ],
+   "note": "法附則第2条第2項 (pre-reform). Income year assumed the same as 第5条 (附則第2条第3項 delegates it to 政令; not read). e-Gov 法令API v2 text of the revision named in source_url; the API returns item titles (イ, （ｉ）…) joined to their sentences without the display space, and paragraphs as separate lines.",
+   "retrieved": "2026-11-30"
+  },
+  {
+   "effective_from": "2024-10-01",
+   "value": null,
+   "source_url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/mottoouen",
+   "quote": "中学生以下の児童を養育しているが、所得上限限度額を超過し、児童手当も特例給付も受給していない方",
+   "ids": [
+    "0270212",
+    "0270304"
+   ],
+   "note": "null = abolished with the income limit.",
+   "retrieved": "2026-11-30"
+  }
+ ],
+ "payment_months": [
+  {
+   "effective_from": "2022-10-01",
+   "value": [
+    2,
+    6,
+    10
+   ],
+   "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20240612_506AC0000000047",
+   "quote": "児童手当は、毎年二月、六月及び十月の三期に、それぞれの前月までの分を支払う。",
+   "ids": [
+    "0270304"
+   ],
+   "note": "法第8条第4項 (pre-reform). e-Gov 法令API v2 text of the revision named in source_url; the API returns item titles (イ, （ｉ）…) joined to their sentences without the display space, and paragraphs as separate lines.",
+   "retrieved": "2026-11-30"
+  },
+  {
+   "effective_from": "2024-10-01",
+   "value": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+   ],
+   "source_url": "https://laws.e-gov.go.jp/law/346AC0000000073/20241001_506AC0000000047",
+   "quote": "児童手当は、毎年二月、四月、六月、八月、十月及び十二月の六期に、それぞれの前月までの分を支払う。",
+   "also": [
+    {
+     "source_url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/mottoouen",
+     "quote": "児童手当は、毎年2月、4月、6月、8月、10月、12月（偶数月）に、それぞれの前月分まで（2か月分）を支給します。"
+    }
+   ],
+   "ids": [
+    "0270304"
+   ],
+   "note": "法第8条第4項 (post-reform). Which months the October 2024 payment covered (the switch-over) is NOT modelled. e-Gov 法令API v2 text of the revision named in source_url; the API returns item titles (イ, （ｉ）…) joined to their sentences without the display space, and paragraphs as separate lines.",
+   "retrieved": "2026-11-30"
+  }
+ ],
+ "required_documents": [
+  {
+   "effective_from": "2023-12-04",
+   "value": [
+    {
+     "type": "ninteiseikyusho",
+     "label_ja": "認定請求書",
+     "when": "always"
+    },
+    {
+     "type": "health_insurance_proof",
+     "label_ja": "健康保険被保険者証の写しなど",
+     "when": "claimant_employee"
+    },
+    {
+     "type": "income_certificate",
+     "label_ja": "前住所地の市区町村長が発行する児童手当用所得証明書",
+     "when": "no_jan1_residence_here",
+     "reference_jan1": "1 January of the application year; for applications in January-April, 1 January of the previous year"
+    }
+   ],
+   "source_url": "https://web.archive.org/web/20231204125125/https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "quote": "お子さんが生まれたり、他の市区町村から転入したときは、現住所の市区町村に「認定請求書」を提出すること（申請）が必要です（公務員の場合は勤務先に）。\n市区町村の認定を受ければ、原則として、申請した月の翌月分の手当から支給します。申請はお早めにお願いします。\n【認定請求に必要な添付書類】\n○請求者が被用者（会社員など）の場合\n→ 健康保険被保険者証の写しなど\n○令和5年5月以降令和6年4月までに認定請求をする方で、令和5年1月1日に今の市区町村に住民票のない方\n→ 前住所地の市区町村長が発行する児童手当用所得証明書（令和4年分）\n※この他にも、請求者名義の金融機関の口座番号がわかるものなど、必要に応じて提出していただく書類があります。",
+   "ids": [
+    "0270203",
+    "0270217",
+    "0270396"
+   ],
+   "note": "認定請求 attachments before the reform. effective_from is the earliest capture this lane read (2023-12-04); the 2024-09-26 capture has the same block. Earlier dates are UNVERIFIED and the oracle refuses them. 口座 documents are 「必要に応じて」 (city discretion) and are not modelled. 公務員 apply at their employer and are out of scope. web.archive.org capture of the こども家庭庁 page (the live page now shows the post-reform text). Quote is the page text with HTML tags removed; table cells and list items become separate lines.",
+   "retrieved": "2026-11-30"
+  },
+  {
+   "effective_from": "2024-10-01",
+   "value": [
+    {
+     "type": "ninteiseikyusho",
+     "label_ja": "認定請求書",
+     "when": "always"
+    },
+    {
+     "type": "health_insurance_proof",
+     "label_ja": "健康保険証利用登録がされたマイナンバーカード、健康保険の資格証明書、年金加入証明書の写しなど",
+     "when": "claimant_employee"
+    },
+    {
+     "type": "income_certificate",
+     "label_ja": "前住所地の市区町村長が発行する児童手当用所得証明書",
+     "when": "no_jan1_residence_here",
+     "reference_jan1": "1 January of the application year; for applications in January-April, 1 January of the previous year"
+    },
+    {
+     "type": "kakuninsho",
+     "label_ja": "監護相当・生計費の負担についての確認書",
+     "when": "counted_older_sibling"
+    }
+   ],
+   "source_url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+   "quote": "お子さんが生まれたり、他の市区町村から転入したときは、現住所の市区町村に「認定請求書」を提出すること（申請）が必要です（公務員の場合は勤務先に申請する必要があります。）。\n市区町村の認定を受ければ、原則として、申請した月の翌月分の手当から支給します。申請はお早めにお願いします。\n※制度改正に伴う申請については、令和7年3月までに申請をすれば令和6年10月分からお受け取りいただけます。詳しくは [/policies/kokoseido/jidouteate/mottoouen] こちら（もっと子育て応援！児童手当）をご確認いただくか、市区町村にお問い合わせください。\n【認定請求に必要な添付書類】\n○請求者が被用者（会社員など）の場合\n→健康保険証利用登録がされたマイナンバーカード、健康保険の資格証明書、年金加入証明書の写しなど\n〇当該年又は前年（1月から4月までに認定請求する方に限る。以下この文において同じ）に認定請求をする方で当該年又は前年の1月1日に今の市区町村に住民票のない方\n→ 前住所地の市区町村長が発行する児童手当用所得証明書\n例）令和6年5月以降令和7年4月までに認定請求をする方で、令和6年1月1日に今の市区町村に住民票のない方\n→ 前住所地の市区町村長が発行する児童手当用所得証明書（令和5年分）\n〇児童の兄姉等（18歳に達する日以後の最初の3月31日を経過した後の22歳に達する日以後の最初の3月31日までの間にあって親等に経済的負担のある子をいいます。以下同じ。）について監護に相当する世話等をし、その生計費を負担している方\n→監護相当・生計費の負担についての確認書\n※この他にも、請求者名義の金融機関の口座番号がわかるものなど、必要に応じて提出していただく書類があります。",
+   "ids": [
+    "0270203",
+    "0270217",
+    "0270396",
+    "0270410"
+   ],
+   "note": "Live page, retrieved 2026-11-30. The attachment block is identical in the first post-reform capture (web.archive.org 20241007020606); the last pre-reform capture (20240926134613) has no 確認書 line. The 被用者 document wording changed between those captures; the document type is the same. `counted_older_sibling` = a supported 兄姉等 in the 18-22 window on the application date. The page does not condition the 確認書 on there being a 3rd child, so neither does the oracle. Text of the こども家庭庁 page",
+   "retrieved": "2026-11-30"
+  }
+ ]
+}

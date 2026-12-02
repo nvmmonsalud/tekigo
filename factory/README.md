@@ -15,7 +15,7 @@ python3 -m app.factory plan --check && python3 -m app.factory revise --check    
 |---|---|---|
 | `plan.json` | v1.1, 一般市区町村: 6 work items, 41 IDs (23 ◎ / 18 ○), must-NOT `0270063` | `app/tests/test_factory.py` |
 | `revise_v1.1_v2.0.json` | the affected IDs only: 31 (13 implement, 10 re-prove, 8 retire), 23 carried forward | same |
-| `recorded/` | recorded builder outputs for `replay` (empty until a builder run is recorded) | — |
+| `recorded/` | six recorded mock builder layers for `replay`, one per v1.1 work item (41 IDs; see `recorded/README.md`) | — |
 
 ## What goes into a work item
 
