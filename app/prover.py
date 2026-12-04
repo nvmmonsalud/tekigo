@@ -15,7 +15,8 @@ import sys
 import tempfile
 
 from app.contracts import (ContractError, MUNICIPALITY_TYPES, SCHEMA_VERSION, load, summarize,
-                           validate_spec, validate_law_params, validate_mapping, validate_verdict)
+                           validate_generated_at, validate_law_params, validate_mapping,
+                           validate_spec, validate_verdict)
 from oracle.mutants import MUTANTS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +24,7 @@ CITATION = re.compile(r"機能ID\s*[:：]\s*(\d{7})(?!\d)")
 SPEC_DATES = {"v1.0": "2022-08-31", "v1.1": "2023-03-31", "v2.0": "2024-10-31",
               "v2.0-errata-2026-02": "2026-02-05"}
 ROUTE_METHODS = {"route", "get", "post", "put", "patch", "delete", "websocket"}
+SUT_IGNORED = frozenset({"__pycache__", ".DS_Store", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".git"})
 _REUSE_KEY = os.urandom(32)  # Never sent to a worker or SUT. CLI persistence requires an operator key.
 
 REGISTRATIONS = {"add_route", "add_url_rule", "register_handler"}
@@ -66,38 +68,84 @@ def stale_reasons(old, new):
     return [name + " changed" for name in ("text", "class", "law_params") if old.get(name) != new.get(name)]
 
 
-def invalidate(previous, spec, params, reuse_key=None):
+def input_digest(current_basis, implementation_hash, engine_hash, municipality, count, params):
+    return digest({"basis": current_basis, "implementation": implementation_hash,
+                   "engine": engine_hash, "municipality": municipality, "households": count,
+                   "law_inputs": params if current_basis.get("law_params") else None})
+
+
+def input_change_reasons(evidence, current_basis, implementation_hash, engine_hash, municipality, count, params):
+    expected = input_digest(current_basis, implementation_hash, engine_hash, municipality, count, params)
+    if evidence.get("inputs_hash") == expected:
+        return []
+    if not evidence.get("inputs_hash"):
+        return ["evidence inputs unavailable"]
+    reasons = []
+    if evidence.get("implementation_hash") != implementation_hash:
+        reasons.append("implementation changed")
+    if evidence.get("engine_hash") != engine_hash:
+        reasons.append("engine changed")
+    if (current_basis.get("law_params") and evidence.get("law_inputs_hash")
+            and evidence["law_inputs_hash"] != digest(params)):
+        reasons.append("law inputs changed")
+    if evidence.get("municipality_hash") and evidence["municipality_hash"] != digest(municipality):
+        reasons.append("municipality changed")
+    if evidence.get("household_count_hash") and evidence["household_count_hash"] != digest(count):
+        reasons.append("household count changed")
+    if not reasons and not evidence.get("municipality_hash"):
+        for candidate in MUNICIPALITY_TYPES:
+            if evidence["inputs_hash"] == input_digest(current_basis, implementation_hash, engine_hash,
+                                                        candidate, count, params):
+                return ["municipality changed"]
+    if not reasons:
+        reasons.append("law inputs, municipality or household count changed" if current_basis.get("law_params")
+                       else "municipality or household count changed")
+    return reasons
+
+
+def invalidate(previous, spec, params, sut, reuse_key=None, count=24):
     """Mark existing evidence STALE without executing it. A later prove refreshes affected IDs."""
     validate_verdict(previous)
     validate_spec(spec)
     validate_law_params(params)
+    municipality = previous["municipality_type"]
+    sut = Path(sut).resolve()
+    if not sut.is_dir() or not os.access(sut, os.R_OK | os.X_OK):
+        raise ValueError("SUT must be an existing readable directory")
+    if count < 1:
+        raise ValueError("household count must be positive")
+    implementation_hash = implementation_digest(implementation_files(sut))
+    engine_hash = engine_digest()
     reuse_key = _REUSE_KEY if reuse_key is None else reuse_key
     result = copy.deepcopy(previous)
     reqs = {r["id"]: r for r in spec["requirements"]}
     for item in result["items"]:
         trusted = trusted_previous(item, reuse_key)
-        if item["evidence"].get("synthetic_id"):
-            if not trusted:
-                item.update(state="UNVERIFIED", stale_reason=None)
-                item["evidence"]["reason"] = "previous item authentication failed; re-run proof"
-            else:
-                item.update(carried_forward=True, carried_from_spec_version=previous["spec_version"])
-            continue
+        evidence = item["evidence"]
+        synthetic = evidence.get("synthetic_id")
         req = reqs.get(item["id"])
-        reasons = (["removed from target spec"] if req is None else
-                   stale_reasons(item["evidence"].get("basis", {}), basis(req, params, spec_date(spec))))
+        current_basis = basis(req, params, spec_date(spec)) if req and not synthetic else {}
+        reasons = ([] if synthetic else ["removed from target spec"] if req is None else
+                   stale_reasons(evidence.get("basis", {}), current_basis))
+        if not reasons and trusted:
+            reasons = input_change_reasons(evidence, current_basis, implementation_hash, engine_hash,
+                                           municipality, count, params)
         if reasons:
             item.update(state="STALE", stale_reason="; ".join(reasons))
+            item.pop("carried_forward", None)
+            item.pop("carried_from_spec_version", None)
         elif not trusted:
             item.update(state="UNVERIFIED", stale_reason=None)
             item["evidence"]["reason"] = "previous item authentication failed; re-run proof"
+            item.pop("carried_forward", None)
+            item.pop("carried_from_spec_version", None)
         else:
             item.update(carried_forward=True, carried_from_spec_version=previous["spec_version"])
-        if req:
-            item["class"] = req["class"][previous["municipality_type"]]
+        if req and not synthetic:
+            item["class"] = req["class"][municipality]
     present = {i["id"] for i in result["items"]}
     for fid, req in sorted(reqs.items()):
-        classification = req["class"][previous["municipality_type"]]
+        classification = req["class"][municipality]
         if fid in present or classification in ("forbidden", "na"):
             continue
         item = new_item(fid, classification)
@@ -129,7 +177,7 @@ def scan(sut):
     sut = Path(sut).resolve()
     functions, handlers, files, errors = {}, set(), {}, []
     for path in sorted(sut.rglob("*.py")):
-        if "__pycache__" in path.relative_to(sut).parts:
+        if not SUT_IGNORED.isdisjoint(path.relative_to(sut).parts):
             continue
         relative = path.relative_to(sut).as_posix()
         if sut not in path.resolve().parents:
@@ -204,11 +252,11 @@ def citation_refs(fid, entry, functions):
 
 
 def implementation_files(sut):
-    """Every SUT file, as bytes; caches are never copied or executed."""
+    """Relative paths and bytes shared by the implementation digest and worker snapshot."""
     files = {}
     for path in sorted(Path(sut).rglob("*")):
         relative = path.relative_to(sut)
-        if "__pycache__" in relative.parts:
+        if not SUT_IGNORED.isdisjoint(relative.parts):
             continue
         if path.is_symlink() and Path(sut) not in path.resolve().parents:
             raise ValueError("symlink outside SUT: " + relative.as_posix())
@@ -354,9 +402,7 @@ def prove(spec, params, sut, municipality="general", previous=None, timeout=10, 
             item = new_item(fid, classification)
             ev = item["evidence"]
             current_basis = basis(req, params, on) if req else {}
-            inputs_hash = digest({"basis": current_basis, "implementation": implementation_hash,
-                                  "engine": engine_hash, "municipality": municipality, "households": count,
-                                  "law_inputs": params if current_basis.get("law_params") else None})
+            inputs_hash = input_digest(current_basis, implementation_hash, engine_hash, municipality, count, params)
             prior = old.get(fid)
             if (prior and prior["evidence"].get("inputs_hash") == inputs_hash
                     and prior["state"] not in ("STALE", "UNVERIFIED") and not errors
@@ -366,7 +412,10 @@ def prove(spec, params, sut, municipality="general", previous=None, timeout=10, 
                 items.append(carried)
                 continue
             ev.update(basis=current_basis, inputs_hash=inputs_hash, implementation_hash=implementation_hash,
-                      evidence_spec_version=spec["version"], engine_hash=engine_hash, probe_seed=seed)
+                      evidence_spec_version=spec["version"], engine_hash=engine_hash, probe_seed=seed,
+                      household_count_hash=digest(count), municipality_hash=digest(municipality))
+            if current_basis.get("law_params"):
+                ev["law_inputs_hash"] = digest(params)
             if classification not in ("required", "optional", "forbidden", "na"):
                 ev["reason"] = "unresolved municipality classification; needs spec adjudication"
             elif entry is not None and classification in ("forbidden", "na"):
@@ -452,7 +501,9 @@ def prove(spec, params, sut, municipality="general", previous=None, timeout=10, 
         item = new_item(fid, "forbidden")
         item["state"] = "FORBIDDEN_PRESENT"
         item["evidence"].update(whitelist_ref=ref, reason="handler has no allowed mapped ID",
-                               synthetic_id=True)
+                               synthetic_id=True, implementation_hash=implementation_hash, engine_hash=engine_hash,
+                               inputs_hash=input_digest({}, implementation_hash, engine_hash, municipality, count, params),
+                               household_count_hash=digest(count), municipality_hash=digest(municipality))
         item["evidence"]["evidence_hash"] = digest(item["evidence"])
         items.append(item)
     # Detect writes to the implementation during execution; never attest a moving target.
@@ -498,10 +549,12 @@ def main(argv=None):
     parser.add_argument("--households", type=int, default=24)
     parser.add_argument("--seed", type=int, help="replay a recorded probe seed; omit for fresh random probes")
     parser.add_argument("--reuse-key-file", help="operator-owned key outside SUT (32+ bytes) for authenticated reuse")
-    parser.add_argument("--generated-at", help="explicit ISO timestamp; default SOURCE_DATE_EPOCH or Unix epoch")
-    parser.add_argument("--mark-stale", action="store_true", help="invalidate --previous without running tests")
+    parser.add_argument("--generated-at", help="explicit RFC 3339 timestamp; default SOURCE_DATE_EPOCH or Unix epoch")
+    parser.add_argument("--mark-stale", action="store_true", help="mark changes after loading --previous or proving --since")
     args = parser.parse_args(argv)
     try:
+        if args.generated_at is not None:
+            validate_generated_at(args.generated_at, "--generated-at")
         spec = validate_spec(load(spec_path(args.spec)))
         params = validate_law_params(load(args.law_params))
         reuse_key = None
@@ -525,7 +578,9 @@ def main(argv=None):
         if args.mark_stale:
             if previous is None:
                 raise ValueError("--mark-stale needs --previous or --since")
-            result = invalidate(previous, spec, params, reuse_key)
+            if previous["method"] != "live":
+                raise ValueError("previous evidence must be live")
+            result = invalidate(previous, spec, params, args.sut, reuse_key, count=args.households)
         else:
             result = prove(spec, params, args.sut, args.municipality, previous,
                            args.timeout, args.households, args.generated_at, args.seed, reuse_key)

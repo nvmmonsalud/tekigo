@@ -46,10 +46,10 @@ unresolved classes. Any other pair fails validation with `… is not allowed for
 
 | State | ◎ `required` | ○ `optional` | × `forbidden` | ー `na` | `raw:`/`mixed:` | Evidence |
 |---|---|---|---|---|---|---|
-| `PROVEN` | ✓ | ✓ | – | – | – | ≥1 citation, ≥1 test, every mutant killed |
-| `LOCATED` | ✓ | ✓ | – | – | – | ≥1 citation, ≥1 test, every mutant killed |
+| `PROVEN` | ✓ | – | – | – | – | ≥1 citation, ≥1 test, every mutant killed |
+| `LOCATED` | ✓ | – | – | – | – | ≥1 citation, ≥1 test, every mutant killed |
 | `OPTIONAL_DECLARED` | – | ✓ | – | – | – | ≥1 citation, ≥1 test, every mutant killed |
-| `OPTIONAL_ABSENT` | – | ✓ | – | – | – | – |
+| `OPTIONAL_ABSENT` | – | ✓ | – | – | – | no tests, mutants or oracle cases |
 | `MISSING` | ✓ | ✓ ¹ | – | – | ✓ ² | – |
 | `FORBIDDEN_PRESENT` | – | – | ✓ ³ | ✓ ⁴ | – | – |
 | `STALE` | ✓ | ✓ | ✓ | ✓ | ✓ | `stale_reason` |
@@ -137,9 +137,10 @@ answers, including wrong nested JSON types, produce `MISSING`. Every cited test 
 mappings also need an observed unittest assertion. Mutants preserve `__name__`, `__qualname__`, `__module__`,
 annotations and docstrings via `functools.wraps`, so the reviewed metadata tripwire no longer kills mutants.
 
-`implementation_hash` covers every file's relative name and exact bytes, except `__pycache__`. Every executor
-gets a fresh snapshot without those caches, with bytecode writing disabled; neither stale nor unchecked cached
-SUT bytecode can run. A fresh trusted bytecode prefix also avoids repository engine caches. The parent hashes
+`implementation_hash` covers each file's relative name and exact bytes, including README files. The prover
+skips paths with any component named `__pycache__`, `.DS_Store`, `.pytest_cache`, `.mypy_cache`,
+`.ruff_cache` or `.git` when it hashes the SUT, scans Python files and copies the worker snapshot.
+Bytecode writing is disabled. A fresh trusted bytecode prefix also avoids repository engine caches. The parent hashes
 SUT inputs and engine files again after execution; a changed engine makes every row `UNVERIFIED`, while a
 changed SUT invalidates execution evidence. Edits inside a worker snapshot also fail as infrastructure.
 
@@ -170,7 +171,8 @@ re-proof. HMAC detects edits without the key, but cannot prevent replay of authe
 compromise of the operator/host/key, or a dishonest test runner inside the SUT. `evidence_hash` alone is a public
 content fingerprint, not authentication. The test-only golden key is public and must never be an operator key.
 
-`--mark-stale` performs no execution: changed text/class/law or removed genuine IDs become `STALE`; new
+`--mark-stale --previous` checks the saved verdict's municipality without running tests. With only `--since`,
+the CLI proves that baseline first. Changed text/class/law or removed genuine IDs become `STALE`; new
 required/unresolved IDs get `MISSING`, new optional IDs `OPTIONAL_ABSENT`, and absent forbidden/NA IDs no row,
 matching the state/class matrix. Authenticated synthetic whitelist violations remain `FORBIDDEN_PRESENT`.
 All required and optional target IDs are represented, so adding an unimplemented required ID cannot leave
@@ -179,7 +181,8 @@ All required and optional target IDs are represented, so adding an unimplemented
 Official spec dates are taken from `data/SOURCES.md`; custom Specs need an extra `as_of: YYYY-MM-DD`.
 Fresh probe seeds make default evidence vary between runs. With an explicit seed and operator key,
 `generated_at` defaults to `SOURCE_DATE_EPOCH` (Unix epoch when unset), so repeated identical inputs emit identical
-JSON. Set `--generated-at` to an explicit ISO timestamp when a wall-clock label is desired. `method` is `live`:
+JSON. Set `--generated-at` to an RFC 3339 timestamp such as `2026-12-05T10:00:00+09:00` for a wall-clock label.
+The CLI validates it before loading the proof inputs. `method` is `live`:
 these tests execute now; a reproducible timestamp is not a claim of historical execution.
 
 ## Evidence fingerprint and the toy golden (board, 2026-11-30)

@@ -224,6 +224,34 @@ class HealthInsuranceProofSkipped(Oracle):
         return super().document_needed(rule, household, as_of)
 
 
+class SubmittedDictKeys(Oracle):
+    """Treat dictionary keys as submitted documents even when their values are false."""
+    def check_application(self, application, as_of):
+        application = copy.deepcopy(application)
+        if isinstance(application.get("submitted"), dict):
+            application["submitted"] = list(application["submitted"])
+        return super().check_application(application, as_of)
+
+
+class TruthyResidenceString(Oracle):
+    """Treat a nonempty reference-year string as a true residence value."""
+    def required_documents(self, household, as_of):
+        household = copy.deepcopy(household)
+        residence = household["claimant"]["jan1_resident_here"]
+        year = str(self.income_reference_year(as_of))
+        if isinstance(residence.get(year), str):
+            residence[year] = bool(residence[year])
+        return super().required_documents(household, as_of)
+
+
+# These malformed-input mutants are exercised by the boundary tests, not the
+# valid household probes used for the prover's law-behaviour mutant counts.
+MALFORMED_INPUT_MUTANTS = {
+    "submitted_dict_keys": SubmittedDictKeys,
+    "truthy_residence_string": TruthyResidenceString,
+}
+
+
 # name -> (class, 機能IDs whose evidence this mutant attacks, the issue's wording where it names one)
 MUTANTS = {
     "age_cap_plus_one": (AgeCapPlusOne, ["0270201", "0270413", "0270217"]),

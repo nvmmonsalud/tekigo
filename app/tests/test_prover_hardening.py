@@ -116,7 +116,7 @@ def feature(*args):
         previous = self.run_proof(spec(version="v1.1"))
         target = spec({FID: "required", "0270902": "required", "0270903": "optional",
                        "0270904": "forbidden", "0270905": "na", "0270906": "raw:unknown"})
-        result = validate_verdict(P.invalidate(previous, target, PARAMS))
+        result = validate_verdict(P.invalidate(previous, target, PARAMS, self.sut, count=2))
         rows = {i["id"]: i for i in result["items"]}
         self.assertIn("0270902", rows)
         self.assertEqual(rows["0270902"]["state"], "MISSING")
@@ -159,7 +159,7 @@ def feature(*args):
         self.assertEqual(result["items"][0]["state"], "MISSING")
         carried = self.run_proof(document, previous=result)["items"][0]
         self.assertTrue(carried["carried_forward"])
-        invalidated = P.invalidate(forged, document, PARAMS)
+        invalidated = P.invalidate(forged, document, PARAMS, self.sut, count=2)
         self.assertEqual(invalidated["items"][0]["state"], "UNVERIFIED")
 
     def test_f9_probe_month_overfit_is_rejected_and_seed_recorded(self):
@@ -198,10 +198,22 @@ def feature(*args):
     def test_f13_synthetic_violation_is_not_removed_requirement(self):
         self.write(code=(self.sut / "sut.py").read_text() + "\ndef handle_export():\n    pass\n")
         previous = self.run_proof()
-        result = P.invalidate(previous, spec(), PARAMS)
+        result = P.invalidate(previous, spec(), PARAMS, self.sut, count=2)
         item = next(i for i in result["items"] if i["evidence"].get("synthetic_id"))
         self.assertEqual(item["state"], "FORBIDDEN_PRESENT")
         self.assertIsNone(item["stale_reason"])
+        legacy = copy.deepcopy(previous)
+        old_item = next(i for i in legacy["items"] if i["evidence"].get("synthetic_id"))
+        for field in ("inputs_hash", "implementation_hash", "engine_hash"):
+            old_item["evidence"].pop(field)
+        old_item["attestation"] = P.item_signature(old_item, P._REUSE_KEY)
+        invalidated = P.invalidate(legacy, spec(), PARAMS, self.sut, count=2)
+        old_item = next(i for i in invalidated["items"] if i["evidence"].get("synthetic_id"))
+        self.assertEqual((old_item["state"], old_item["stale_reason"]), ("STALE", "evidence inputs unavailable"))
+        (self.sut / "extra.txt").write_text("changed", encoding="utf-8")
+        invalidated = P.invalidate(previous, spec(), PARAMS, self.sut, count=2)
+        item = next(i for i in invalidated["items"] if i["evidence"].get("synthetic_id"))
+        self.assertEqual((item["state"], item["stale_reason"]), ("STALE", "implementation changed"))
 
     def test_persistent_reuse_key_and_rotation(self):
         key = b"operator test key, at least 32 bytes long"
@@ -236,7 +248,7 @@ def feature(*args):
         old = json.loads((ROOT / "data/spec/v1.1.json").read_text())
         target = json.loads((ROOT / "data/spec/v2.0.json").read_text())
         previous = self.run_proof(old)
-        result = validate_verdict(P.invalidate(previous, target, PARAMS))
+        result = validate_verdict(P.invalidate(previous, target, PARAMS, self.sut, count=2))
         ids = {i["id"] for i in result["items"]}
         required = {r["id"] for r in target["requirements"] if r["class"]["general"] == "required"}
         self.assertFalse(required - ids)

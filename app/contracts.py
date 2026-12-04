@@ -28,6 +28,10 @@ CONTRACT_FIXTURES = Path(__file__).resolve().parent / "tests" / "data"
 ID_RE = re.compile(r"[0-9]{7}")                      # 機能ID, e.g. 0270201
 PARAM_RE = re.compile(r"[a-z][a-z0-9_]*")            # law parameter name, e.g. eligible_child_age_cap
 DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+TIMESTAMP_RE = re.compile(
+    r"(?P<stamp>[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})"
+    r"(?:\.(?P<fraction>[0-9]{1,6}))?(?P<offset>Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])"
+)
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
 UNVERIFIED = "UNVERIFIED"                            # allowed for source_url / quote when the source wasn't read
 
@@ -44,8 +48,8 @@ CONFORMANT_STATES = frozenset({"PROVEN", "LOCATED", "OPTIONAL_DECLARED", "OPTION
 # the extractor's unresolved raw:/mixed: classes, which the prover fails closed as MISSING. TK-1b, NVM-313.
 ANY_CLASS = frozenset(CLASSES) | {"escape"}
 STATE_CLASSES = {
-    "PROVEN": frozenset({"required", "optional"}),
-    "LOCATED": frozenset({"required", "optional"}),
+    "PROVEN": frozenset({"required"}),
+    "LOCATED": frozenset({"required"}),
     "OPTIONAL_DECLARED": frozenset({"optional"}),
     "OPTIONAL_ABSENT": frozenset({"optional"}),
     "MISSING": frozenset({"required", "optional", "escape"}),   # optional: adopted, but its evidence failed
@@ -276,6 +280,21 @@ def _same_json(a, b):
     return a == b
 
 
+def validate_generated_at(value, where):
+    _str(value, where, nonempty=True)
+    match = TIMESTAMP_RE.fullmatch(value)
+    _need(match is not None, where, f"not RFC 3339: {value!r}")
+    fraction = match.group("fraction")
+    timestamp = match.group("stamp")
+    if fraction:
+        timestamp += "." + fraction.ljust(6, "0")
+    timestamp += "+00:00" if match.group("offset") == "Z" else match.group("offset")
+    try:
+        datetime.fromisoformat(timestamp)
+    except ValueError:
+        _fail(where, f"not ISO 8601: {value!r}")
+
+
 def validate_verdict(doc):
     _keys(doc, VERDICT_KEYS, "verdict")
     _schema_version(doc, "verdict", required=True)
@@ -283,11 +302,7 @@ def validate_verdict(doc):
     _need(doc["municipality_type"] in MUNICIPALITY_TYPES, "verdict.municipality_type",
           f"expected one of {MUNICIPALITY_TYPES}, got {doc['municipality_type']!r}")
     _need(doc["method"] in METHODS, "verdict.method", f"expected one of {METHODS}, got {doc['method']!r}")
-    _str(doc["generated_at"], "verdict.generated_at", nonempty=True)
-    try:
-        datetime.fromisoformat(doc["generated_at"].replace("Z", "+00:00"))
-    except ValueError:
-        _fail("verdict.generated_at", f"not ISO 8601: {doc['generated_at']!r}")
+    validate_generated_at(doc["generated_at"], "verdict.generated_at")
     items = _list(doc["items"], "verdict.items")
     seen = set()
     for i, it in enumerate(items):
@@ -319,6 +334,10 @@ def validate_verdict(doc):
             _need(ev["citations"] and ev["tests"], f"{w}.evidence", f"{it['state']} needs citations and tests")
             _need(ev["mutants_killed"] == ev["mutants_total"], f"{w}.evidence",
                   f"{it['state']} needs every mutant killed")
+        if it["state"] == "OPTIONAL_ABSENT":
+            _need(not ev["tests"] and ev["mutants_killed"] == 0 and ev["mutants_total"] == 0
+                  and ev["oracle_cases"] == 0, f"{w}.evidence",
+                  "OPTIONAL_ABSENT needs no tests, mutants, or oracle cases")
     _need(_same_json(doc["summary"], summarize(items)), "verdict.summary",
           "does not match items (values and JSON types); build it with summarize()")
     return doc

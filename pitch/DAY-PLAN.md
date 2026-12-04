@@ -21,6 +21,9 @@ KEY=~/.tekigo/operator.key          # once: mkdir -p ~/.tekigo && head -c 32 /de
 ./run.sh prove --spec v1.1 --sut jidou-kit --reuse-key-file $KEY --out /tmp/v11.json
 cp /tmp/v11.json app/web/fixtures/verdict-latest.json && ./run.sh serve --port 8766            # card: "latest"
 ./run.sh factory revise --from v1.1 --to v2.0                                                  # -> factory/revise_v1.1_v2.0.json
+# Guard, 3 s: --mark-stale now re-fingerprints jidou-kit, so ANY edit since the v1.1 proof (even a README) flips every
+# carried row to "implementation changed". Must print "unchanged"; if not, re-run the v1.1 proof first. Same --households.
+python3 -c "import json,sys;from pathlib import Path;from app import prover as P;h=P.implementation_digest(P.implementation_files(Path('jidou-kit').resolve()));o={i['evidence'].get('implementation_hash') for i in json.load(open('/tmp/v11.json'))['items']}-{None};print('jidou-kit unchanged since v1.1 proof' if o=={h} else 'jidou-kit CHANGED since v1.1 proof: re-run the v1.1 proof before --mark-stale')"
 ./run.sh prove --spec v2.0 --sut jidou-kit --previous /tmp/v11.json --since v1.1 --mark-stale \
   --reuse-key-file $KEY --out app/web/fixtures/verdict-latest.json                             # STALE card, no tests run
 ./run.sh prove --spec v2.0 --sut jidou-kit --previous /tmp/v11.json --since v1.1 \

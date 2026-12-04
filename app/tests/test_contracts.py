@@ -189,8 +189,8 @@ class ReviewNVM312(unittest.TestCase):
 
     # The ARCHITECTURE §Verdict states matrix, written out by hand so the code's table can't grade itself.
     ALLOWED = {
-        "PROVEN": {"required", "optional"},
-        "LOCATED": {"required", "optional"},
+        "PROVEN": {"required"},
+        "LOCATED": {"required"},
         "OPTIONAL_DECLARED": {"optional"},
         "OPTIONAL_ABSENT": {"optional"},
         "MISSING": {"required", "optional", "raw:◎?", "mixed:required+optional"},
@@ -296,6 +296,55 @@ class ReviewNVM312(unittest.TestCase):
                     doc["schema_version"] = bad
                     with self.assertRaisesRegex(C.ContractError, "schema_version mismatch"):
                         C.VALIDATORS[kind](doc)
+
+
+class ReviewFix9(unittest.TestCase):
+    def test_optional_proven_and_located_are_rejected(self):
+        for idx in (0, 2):
+            with self.subTest(state=fixture("verdict.valid.json")["items"][idx]["state"]):
+                doc = one_item_verdict(idx, **{"class": "optional"})
+                with self.assertRaisesRegex(C.ContractError, "not allowed for class"):
+                    C.validate_verdict(doc)
+
+    def test_optional_absent_cannot_carry_test_or_mutant_evidence(self):
+        doc = one_item_verdict(1)
+        doc["items"][0]["evidence"].update(tests=["test_example"], mutants_killed=0, mutants_total=5)
+        self.assertTrue(doc["summary"]["conformant"])
+        with self.assertRaisesRegex(C.ContractError, "OPTIONAL_ABSENT"):
+            C.validate_verdict(doc)
+
+    def test_optional_absent_each_evidence_field_must_be_empty(self):
+        for key, value in (("tests", ["test_example"]), ("mutants_total", 1),
+                           ("mutants_killed", 1), ("oracle_cases", 1)):
+            with self.subTest(key=key):
+                doc = one_item_verdict(1)
+                doc["items"][0]["evidence"][key] = value
+                if key == "mutants_killed":
+                    doc["items"][0]["evidence"]["mutants_total"] = 1
+                with self.assertRaisesRegex(C.ContractError, "OPTIONAL_ABSENT"):
+                    C.validate_verdict(doc)
+
+    def test_optional_absent_allows_citations(self):
+        doc = one_item_verdict(1)
+        doc["items"][0]["evidence"]["citations"] = ["reason.txt:1"]
+        C.validate_verdict(doc)
+
+    def test_generated_at_rejects_non_rfc3339_forms(self):
+        for timestamp in ("2026-12-04T12:27:16+0900", "2026-11-30\n00:00:00",
+                          "2026-11-30T00:00:00.1234567Z", "2026-11-30T00:00:00"):
+            with self.subTest(timestamp=timestamp):
+                doc = one_item_verdict(0)
+                doc["generated_at"] = timestamp
+                with self.assertRaisesRegex(C.ContractError, "generated_at"):
+                    C.validate_verdict(doc)
+
+    def test_generated_at_accepts_fractional_z_and_colon_offset(self):
+        for timestamp in ("2026-11-30T00:00:00.5Z", "2026-12-04T12:27:16+09:00",
+                          "2026-11-30T00:00:00.123456-01:30"):
+            with self.subTest(timestamp=timestamp):
+                doc = one_item_verdict(0)
+                doc["generated_at"] = timestamp
+                C.validate_verdict(doc)
 
 
 class SelftestBehaviour(unittest.TestCase):

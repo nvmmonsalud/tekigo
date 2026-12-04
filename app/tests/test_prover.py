@@ -1,5 +1,7 @@
 """Offline end-to-end prover tests. All temporary legal IDs use committed TK-2 inputs."""
 import copy
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
@@ -233,6 +235,167 @@ class ProverTests(unittest.TestCase):
         self.write(code=code)
         self.assertEqual(self.item(previous=previous)["state"], "MISSING")
 
+    def test_mark_stale_detects_changed_implementation_without_running_tests(self):
+        previous = self.run_proof()
+        self.write(code=(self.sut / "sut.py").read_text().replace("return 7", "return 8"))
+        with patch.object(P, "worker", side_effect=AssertionError("must not execute")):
+            item = P.invalidate(previous, spec(), PARAMS, self.sut, count=2)["items"][0]
+        self.assertEqual((item["state"], item["stale_reason"]), ("STALE", "implementation changed"))
+
+    def test_mark_stale_detects_changed_engine(self):
+        previous = self.run_proof()
+        with patch.object(P, "engine_digest", return_value="changed"):
+            item = P.invalidate(previous, spec(), PARAMS, self.sut, count=2)["items"][0]
+        self.assertEqual((item["state"], item["stale_reason"]), ("STALE", "engine changed"))
+
+    def test_mark_stale_detects_household_count_and_clears_carry_metadata(self):
+        previous = self.run_proof()
+        carried = P.invalidate(previous, spec(), PARAMS, self.sut, count=2)
+        self.assertTrue(carried["items"][0]["carried_forward"])
+        item = P.invalidate(carried, spec(), PARAMS, self.sut, count=3)["items"][0]
+        self.assertEqual(item["state"], "STALE")
+        self.assertEqual(item["stale_reason"], "household count changed")
+        self.assertNotIn("carried_forward", item)
+        self.assertNotIn("carried_from_spec_version", item)
+
+    def test_mark_stale_detects_full_law_inputs_change(self):
+        document = spec({"0270201": "required"})
+        previous = self.run_proof(document)
+        changed = copy.deepcopy(PARAMS)
+        name = next(name for name, entries in changed.items() if isinstance(entries, list)
+                    and entries and "ids" in entries[0])
+        changed[name][0]["unrelated_test_metadata"] = "changed"
+        item = P.invalidate(previous, document, changed, self.sut, count=2)["items"][0]
+        self.assertEqual(item["state"], "STALE")
+        self.assertEqual(item["stale_reason"], "law inputs changed")
+        item = P.invalidate(previous, document, PARAMS, self.sut, count=3)["items"][0]
+        self.assertEqual(item["stale_reason"], "household count changed")
+
+    def test_mark_stale_cli_rejects_missing_sut_without_writing(self):
+        key = b"operator test key, at least 32 bytes long"
+        previous = self.run_proof(reuse_key=key)
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            (directory / "key").write_bytes(key)
+            (directory / "previous.json").write_text(json.dumps(previous), encoding="utf-8")
+            (directory / "spec.json").write_text(json.dumps(spec()), encoding="utf-8")
+            output = directory / "output.json"
+            result = subprocess.run([sys.executable, "-m", "app.prover", "--spec", str(directory / "spec.json"),
+                                     "--sut", str(directory / "missing"), "--previous", str(directory / "previous.json"),
+                                     "--reuse-key-file", str(directory / "key"), "--mark-stale", "--out", str(output)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertFalse(output.exists())
+            self.assertIn("SUT", result.stderr)
+
+    def test_mark_stale_since_without_previous_proves_baseline_then_invalidates(self):
+        previous = self.run_proof(spec(version="v1.1"))
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "output.json"
+            with patch.object(P, "prove", return_value=previous) as prove, \
+                 patch.object(P, "invalidate", wraps=P.invalidate) as invalidate:
+                rc = P.main(["--spec", "v2.0", "--since", "v1.1", "--sut", str(self.sut),
+                             "--households", "2", "--mark-stale", "--out", str(output)])
+            self.assertIn(rc, (0, 1))
+            self.assertEqual(prove.call_count, 1)
+            self.assertEqual(prove.call_args.args[0]["version"], "v1.1")
+            self.assertEqual(prove.call_args.args[3], "general")
+            self.assertEqual(invalidate.call_count, 1)
+            self.assertEqual(invalidate.call_args.args[0], previous)
+            self.assertTrue(output.exists())
+
+    def test_mark_stale_cli_does_not_retarget_municipality(self):
+        key = b"operator test key, at least 32 bytes long"
+        previous = self.run_proof(reuse_key=key)
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            (directory / "key").write_bytes(key)
+            (directory / "previous.json").write_text(json.dumps(previous), encoding="utf-8")
+            (directory / "spec.json").write_text(json.dumps(spec()), encoding="utf-8")
+            output = directory / "output.json"
+            result = subprocess.run([sys.executable, "-m", "app.prover", "--spec", str(directory / "spec.json"),
+                                     "--sut", str(self.sut), "--previous", str(directory / "previous.json"),
+                                     "--reuse-key-file", str(directory / "key"), "--mark-stale", "--households", "2",
+                                     "--municipality", "core_city", "--out", str(output)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            verdict = json.loads(output.read_text())
+            self.assertEqual(verdict["municipality_type"], "general")
+            self.assertEqual(verdict["items"][0]["state"], "PROVEN")
+
+    def test_generated_at_invalid_rejected_before_proof(self):
+        for value in ("2026-12-05T10:00:00", "2026-02-30T00:00:00Z", "", "garbage"):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as temporary:
+                output = Path(temporary) / "output.json"
+                errors = io.StringIO()
+                with patch.object(P, "prove", side_effect=AssertionError("proof must not run")), \
+                     contextlib.redirect_stderr(errors):
+                    rc = P.main(["--spec", "v2.0", "--sut", str(self.sut),
+                                 "--generated-at", value, "--out", str(output)])
+                self.assertEqual(rc, 2)
+                self.assertIn("--generated-at", errors.getvalue())
+                self.assertFalse(output.exists())
+
+    def test_cli_proof_defaults_to_general(self):
+        verdict = self.run_proof()
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "output.json"
+            with patch.object(P, "prove", return_value=verdict) as prove:
+                P.main(["--spec", "v2.0", "--sut", str(self.sut), "--out", str(output)])
+            self.assertEqual(prove.call_args.args[3], "general")
+
+    def test_ignored_artifacts_do_not_change_digest_or_stale_count(self):
+        key = b"operator test key, at least 32 bytes long"
+        previous = self.run_proof(reuse_key=key)
+        baseline_digest = P.implementation_digest(P.implementation_files(self.sut))
+        baseline = P.invalidate(previous, spec(), PARAMS, self.sut, reuse_key=key, count=2)
+        stale_count = sum(item["state"] == "STALE" for item in baseline["items"])
+        for relative in (".DS_Store", ".pytest_cache/x", ".git/HEAD"):
+            with self.subTest(path=relative):
+                path = self.sut / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("artifact", encoding="utf-8")
+                try:
+                    self.assertEqual(P.implementation_digest(P.implementation_files(self.sut)), baseline_digest)
+                    result = P.invalidate(previous, spec(), PARAMS, self.sut, reuse_key=key, count=2)
+                    self.assertEqual(sum(item["state"] == "STALE" for item in result["items"]), stale_count)
+                finally:
+                    path.unlink()
+        with (self.sut / "sut.py").open("a", encoding="utf-8") as f:
+            f.write("# one-line edit\n")
+        result = P.invalidate(previous, spec(), PARAMS, self.sut, reuse_key=key, count=2)
+        self.assertTrue(all((item["state"], item["stale_reason"]) ==
+                            ("STALE", "implementation changed") for item in result["items"]))
+
+    def test_mark_stale_cli_defaults_to_previous_municipality(self):
+        key = b"operator test key, at least 32 bytes long"
+        previous = self.run_proof(municipality="core_city", reuse_key=key)
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            (directory / "key").write_bytes(key)
+            (directory / "previous.json").write_text(json.dumps(previous), encoding="utf-8")
+            (directory / "spec.json").write_text(json.dumps(spec()), encoding="utf-8")
+            output = directory / "output.json"
+            result = subprocess.run([sys.executable, "-m", "app.prover", "--spec", str(directory / "spec.json"),
+                                     "--sut", str(self.sut), "--previous", str(directory / "previous.json"),
+                                     "--reuse-key-file", str(directory / "key"), "--mark-stale", "--households", "2",
+                                     "--out", str(output)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            verdict = json.loads(output.read_text())
+            self.assertEqual(verdict["municipality_type"], "core_city")
+            self.assertTrue(verdict["items"][0]["carried_forward"])
+
+    def test_mark_stale_detects_changed_top_level_municipality_including_legacy(self):
+        previous = self.run_proof()
+        previous["municipality_type"] = "core_city"
+        item = P.invalidate(previous, spec(), PARAMS, self.sut, count=2)["items"][0]
+        self.assertEqual((item["state"], item["stale_reason"]), ("STALE", "municipality changed"))
+        legacy = copy.deepcopy(previous)
+        old_item = legacy["items"][0]
+        old_item["evidence"].pop("municipality_hash")
+        old_item["attestation"] = P.item_signature(old_item, P._REUSE_KEY)
+        item = P.invalidate(legacy, spec(), PARAMS, self.sut, count=2)["items"][0]
+        self.assertEqual((item["state"], item["stale_reason"]), ("STALE", "municipality changed"))
+
     def test_unverified_evidence_retried(self):
         previous = self.run_proof(timeout=0.001)
         self.assertEqual(previous["items"][0]["state"], "UNVERIFIED")
@@ -242,7 +405,7 @@ class ProverTests(unittest.TestCase):
         previous = self.run_proof()
         target = spec({FID: "optional"})
         target["requirements"][0]["text"] = "Changed"
-        item = P.invalidate(previous, target, PARAMS)["items"][0]
+        item = P.invalidate(previous, target, PARAMS, self.sut, count=2)["items"][0]
         self.assertEqual(item["state"], "STALE")
         self.assertIn("text changed", item["stale_reason"])
         self.assertIn("class changed", item["stale_reason"])
@@ -253,14 +416,14 @@ class ProverTests(unittest.TestCase):
         self.mapping = {}
         self.write()
         previous = self.run_proof(old)
-        result = P.invalidate(previous, target, PARAMS)["items"][0]
+        result = P.invalidate(previous, target, PARAMS, self.sut, count=2)["items"][0]
         self.assertEqual(result["state"], "STALE")
         self.assertEqual(result["stale_reason"], "law_params changed")
 
     def test_removed_requirement_stale(self):
         previous = self.run_proof()
         target = spec({"0270902": "required"})
-        self.assertEqual(P.invalidate(previous, target, PARAMS)["items"][0]["state"], "STALE")
+        self.assertEqual(P.invalidate(previous, target, PARAMS, self.sut, count=2)["items"][0]["state"], "STALE")
 
     def test_previous_wrong_municipality_rejected(self):
         previous = self.run_proof()

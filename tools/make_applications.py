@@ -94,11 +94,15 @@ def shinsei_schema(items):
 
 def build_schema(common):
     child = {"type": "object", "required": ["id", "birth_date"],
-             "properties": {"id": {"type": "string"}, "birth_date": {"type": "string", "pattern": DATE}}}
+             "properties": {"id": {"type": "string"}, "birth_date": {"type": "string", "pattern": DATE},
+                            "supported": {"type": "boolean"}, "in_care": {"type": "boolean"}}}
     household = {"type": "object", "required": ["id", "children", "claimant"],
                  "description": "oracle/jidouteate.py household shape, unchanged; synthetic ids only",
                  "properties": {"id": {"type": "string"}, "children": {"type": "array", "items": child},
-                                "claimant": {"type": "object"}}}
+                                "claimant": {"type": "object", "required": ["employee", "jan1_resident_here"],
+                                             "properties": {"employee": {"type": "boolean"},
+                                                            "jan1_resident_here": {"type": "object",
+                                                                                   "additionalProperties": {"type": "boolean"}}}}}}
     application = {"type": "object", "additionalProperties": False, "required": ["household", "submitted"],
                    "description": "oracle.check_application input, unchanged (no names, addresses, My Number, images)",
                    "properties": {"household": household,
@@ -183,6 +187,8 @@ def validate(instance, schema, ref=None):
                     walk(v, props[k], f"{path}/{k}")
                 elif s.get("additionalProperties") is False:
                     errors.append(f"{path}: unexpected key {k!r}")
+                elif isinstance(s.get("additionalProperties"), dict):
+                    walk(v, s["additionalProperties"], f"{path}/{k}")
         if isinstance(x, list):
             if "minItems" in s and len(x) < s["minItems"]:
                 errors.append(f"{path}: fewer than {s['minItems']} items")

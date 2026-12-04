@@ -95,6 +95,19 @@ class Schema(unittest.TestCase):
             mutate(doc)
             self.assertNotEqual(self.errors(doc), [])
 
+    def test_intake_boolean_shapes_are_checked(self):
+        for mutate in (lambda d: d['application'].update({'submitted': {'ninteiseikyusho': True}}),
+                       lambda d: d['application']['household']['claimant'].pop('employee'),
+                       lambda d: d['application']['household']['claimant'].update({'employee': 'false'}),
+                       lambda d: d['application']['household']['claimant'].pop('jan1_resident_here'),
+                       lambda d: d['application']['household']['claimant'].update({'jan1_resident_here': {'2024': 'false'}}),
+                       lambda d: d['application']['household']['children'][0].update({'supported': 'false'}),
+                       lambda d: d['application']['household']['children'][0].update({'in_care': 'false'})):
+            doc = copy.deepcopy(self.good)
+            mutate(doc)
+            with self.subTest(application=doc['application']):
+                self.assertNotEqual(self.errors(doc), [])
+
     def test_response_status_pairs(self):
         ok = {"status": "hold", "missing": ["kakuninsho"], "shinsei_status": "要再申請", "jichitai_comment": "x"}
         self.assertEqual(self.errors(ok, "response"), [])

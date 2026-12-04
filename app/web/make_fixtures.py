@@ -209,7 +209,7 @@ def recorded_stale(source):
     for k in ("recorded_from", "recorded_sha256"):
         previous.pop(k)
     stale = prover.invalidate(previous, load(ROOT / "data/spec/v2.0.json"),
-                              load(ROOT / "params/jidouteate_law.json"), GOLDEN_KEY)
+                              load(ROOT / "params/jidouteate_law.json"), ROOT / "examples/toy-sut", GOLDEN_KEY)
     stale.update(method="recorded", recorded_from=doc["recorded_from"], recorded_sha256=doc["recorded_sha256"],
                  recorded_via=STALE_VIA.format(src=source))
     return stale

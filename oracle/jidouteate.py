@@ -244,12 +244,37 @@ class Oracle:
         raise ValueError(f"unknown document rule {when!r}")
 
     def required_documents(self, household, as_of):
+        if not isinstance(household, dict):
+            raise ValueError("household must be a dict")
+        claimant = household.get("claimant")
+        if not isinstance(claimant, dict):
+            raise ValueError("household.claimant must be a dict")
+        if type(claimant.get("employee")) is not bool:
+            raise ValueError("household.claimant.employee must be a bool")
+        residence = claimant.get("jan1_resident_here")
+        if not isinstance(residence, dict):
+            raise ValueError("household.claimant.jan1_resident_here must be a dict")
+        year = str(self.income_reference_year(as_of))
+        if year in residence and type(residence[year]) is not bool:
+            raise ValueError(f"household.claimant.jan1_resident_here.{year} must be a bool")
+        children = household.get("children")
+        if not isinstance(children, list):
+            raise ValueError("household.children must be a list")
+        for child in children:
+            if not isinstance(child, dict):
+                raise ValueError("household.children entries must be dicts")
+            for flag in ("supported", "in_care"):
+                if flag in child and type(child[flag]) is not bool:
+                    raise ValueError(f"household.children.{flag} must be a bool")
         rules = self.param("required_documents", to_date(as_of))
         return sorted(r["type"] for r in rules if self.document_needed(r, household, as_of))
 
     def check_application(self, application, as_of):
-        need = self.required_documents(application["household"], as_of)
-        have = set(application.get("submitted", []))
+        submitted = application.get("submitted")
+        if not isinstance(submitted, list) or not all(isinstance(doc, str) for doc in submitted):
+            raise ValueError("application.submitted must be a list of strings")
+        need = self.required_documents(application.get("household"), as_of)
+        have = set(submitted)
         missing = sorted(t for t in need if t not in have)
         return {"status": "hold" if missing else "accept", "missing": missing}
 

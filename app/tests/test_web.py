@@ -692,7 +692,7 @@ class StaleCard(unittest.TestCase):
         self.assertIn("--mark-stale", doc["recorded_via"])
         from app import prover as P
         again = P.invalidate(source, C.load(C.ROOT / "data/spec/v2.0.json"),
-                             C.load(C.ROOT / "params/jidouteate_law.json"), GOLDEN_KEY)
+                             C.load(C.ROOT / "params/jidouteate_law.json"), C.ROOT / "examples/toy-sut", GOLDEN_KEY)
         rest = {k: v for k, v in doc.items() if k not in ("method", "recorded_from", "recorded_sha256", "recorded_via")}
         self.assertEqual(rest, {k: v for k, v in again.items() if k != "method"})
         items = {it["id"]: it for it in doc["items"]}
