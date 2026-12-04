@@ -11,15 +11,17 @@ then the evidence. If the honest answer is "no" or "not yet", say it first.
    agree with an independent reference model of the law on fresh seeded households and dates the tests never saw,
    and (b) every applicable planted bug (mutant) to make the vendor's own tests fail. A suite that passes but
    would not notice the rule broken does not prove the ID. It is still **sampled evidence against the committed
-   reference model**, not a proof for all inputs [Prover trust boundary paragraph]. Capability IDs
-   (登録・修正・削除・照会) are only ever `LOCATED`.
+   reference model**, not a proof for all inputs [Prover trust boundary paragraph]. Say the other half too: an ID
+   with **no** law parameter is `PROVEN` on its cited tests alone (they pass, call the cited function and assert),
+   and its card row shows **0 mutants, 0 oracle cases**. Mapped to a route or screen instead, it is `LOCATED`. So
+   quote the law-linked count separately: of _N_ PROVEN, _K_ carry an oracle and mutants [Day row].
 
 2. **"Your agents wrote the oracle AND the code. Isn't that circular?"**
    Partly, and we say so. Three things break the circle: the oracle's law numbers each carry a `source_url` and a
    verbatim quote (`params/jidouteate_law.json`); the oracle's contested rules were adjudicated by a different model
    family (TK-2b, NVM-318; the TK-8 review in `docs/reviews/` was same-family and says so); and the comparison runs in the prover's trusted supervisor, outside the
    system under test, whose executor is denied `oracle` imports [Prover trust boundary paragraph]. The F8 catch shows the mechanism: when the corrected
-   oracle landed, it flagged our example system, **4 PROVEN → MISSING, 37 oracle mismatches**; fixed, **4 PROVEN,
+   oracle landed, it flagged our example system, **4 PROVEN → MISSING, 5 oracle mismatches**; fixed, **4 PROVEN,
    0 mismatches**. Caveat, always said with it: our agents wrote both sides, so it is not a third-party catch
    [Prover caught a real legal bug].
 
@@ -83,8 +85,9 @@ then the evidence. If the honest answer is "no" or "not yet", say it first.
     and the Paperclip board are public.
 
 12. **"Does it work on anything but your one benefit?"**
-    Not yet, and we measured that. The dress rehearsal on 児童扶養手当 (442 IDs, 10-ID intake slice) went plan →
-    build → prove → card in **340 s**, and the verdict is **NOT conformant, 0 PROVEN**: there is no 児童扶養手当
+    Not yet, and we measured that. The dress rehearsal on 児童扶養手当 (442 IDs, 10-ID intake slice) went from
+    downloading the official spec to a verified card in **340 s** (plan → card alone: **94 s**), on a recorded
+    synthetic build, not an agent-built one, and the verdict is **NOT conformant, 0 PROVEN**: there is no 児童扶養手当
     oracle yet, and the card shows that instead of a pass. It also found **8** portability gaps (NVM-319)
     [Second-benefit dress rehearsal].
 

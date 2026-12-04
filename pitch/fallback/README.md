@@ -32,7 +32,7 @@ the meta line reads `generated: pinned for reproducibility` plus `recorded_from`
 | Fixture (in `app/web/fixtures/`) | Source (committed live prover output) | CLAIMS.md row |
 |---|---|---|
 | `verdict-recorded-toy.json` | `app/tests/golden/toy-verdict.json` (TK-4b golden: `P.prove(..., seed=20241001, reuse_key=<public test key>)`) | "Prover caught a real legal bug" (after the fix: 4 PROVEN, 0 mismatches) |
-| `verdict-recorded-f8-caught.json` | `docs/evidence/f8-toy-caught-verdict.json` | "Prover caught a real legal bug" (4 PROVEN → MISSING, 37 oracle mismatches) |
+| `verdict-recorded-f8-caught.json` | `docs/evidence/f8-toy-caught-verdict.json` | "Prover caught a real legal bug" (4 PROVEN → MISSING, 5 oracle mismatches) |
 | `verdict-recorded-rehearsal.json` | `docs/rehearsal/verdict.json` | "Second-benefit dress rehearsal" |
 | `verdict-recorded-toy-stale.json` | `docs/evidence/toy-v1.1-verdict.json` (the toy proved on **v1.1**, same seed and public key), put through `prove --spec v2.0 --previous <that> --since v1.1 --mark-stale` (`recorded_via`) | "児童手当 v2.0 has 406 IDs" / "v1.1 → v2.0 diff" (the revision story); no Day number |
 

@@ -32,7 +32,7 @@
 
 | State | Meaning | Counts as conformant? |
 |---|---|---|
-| `PROVEN` | Cited code + passing test, and every sabotage mutant killed. Law-linked IDs also match the oracle | yes |
+| `PROVEN` | Cited code + passing test that calls the cited function and asserts. Law-linked IDs also need ≥ 1 oracle case with 0 mismatches and ≥ 1 applicable sabotage mutant, every one killed. An ID with no law parameter has no oracle and no mutants (0/0), so its `PROVEN` is test evidence only (`app/prover.py:408-427`) | yes |
 | `LOCATED` | Capability ID mapped to a concrete route or screen and a smoke test hits it; no behavioural claim | yes, labelled |
 | `OPTIONAL_DECLARED` / `OPTIONAL_ABSENT` | ○ ID: implemented, or declared not adopted | yes |
 | `MISSING` | ◎ for this municipality type, with no citation or a failing test | **no** |

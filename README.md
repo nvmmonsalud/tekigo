@@ -60,7 +60,9 @@ adjudicated cross-family in TK-2b, NVM-318). The evidence for each pitch claim i
 - The mechanism (prove each requirement ID with tests) isn't new; speccheck, KomAInu and SoloTrace do it
   generically. Tekigō's work is the Japanese regime: ◎/○/× per municipality type, the whitelist rule,
   per-ID 適合基準日, and the link between each ID and the law's parameters.
-- Many IDs are capability statements (登録・修正・削除・照会ができること). Those are *located*, not *proven*.
+- Many IDs are capability statements (登録・修正・削除・照会ができること). Mapped to a route or screen they are
+  *located*. Mapped to code, they are `PROVEN` on their cited tests alone: no law parameter means no oracle and no
+  mutants, and the card shows 0/0 on those rows. Only law-linked IDs carry an oracle and mutants.
 
 More: [`docs/ONE-PAGER.md`](docs/ONE-PAGER.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) ·
 [`docs/TIMELINE.md`](docs/TIMELINE.md) · [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) ·
