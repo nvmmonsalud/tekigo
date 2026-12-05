@@ -1,4 +1,6 @@
-"""6.2 支払額算定 (児童手当 v1.1, general): payment amounts, computed and then registered or looked up.
+"""6.2 支払額算定 (児童手当 v2.0, general): payment amounts, computed and then registered or looked up.
+
+The pre-2024-10 law remains available for historical calculation, including 特例給付.
 
 Every legal number comes from `law.json` through `jidou_kit.core`: `amount_by_age_and_order`, `tokurei_kyufu`
 (both applied by `core.explain_month`) and `payment_months`. Stdlib only. Synthetic structured JSON only.

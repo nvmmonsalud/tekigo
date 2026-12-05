@@ -333,6 +333,8 @@
       "tests/test_payment.py:MonthlyAmountTest.test_hand_derived_monthly_amounts",
       "tests/test_payment.py:MonthlyAmountTest.test_per_child_amounts_by_order_and_regime",
       "tests/test_payment.py:MonthlyAmountTest.test_tokurei_kyufu_per_child_before_reform",
+      "tests/test_payment.py:MonthlyAmountTest.test_effective_day_amounts_and_tokurei",
+      "tests/test_payment.py:PaymentPeriodTest.test_effective_day_payment_schedule_and_amount",
       "tests/test_payment.py:PaymentAmountTest.test_payment_amount_across_the_reform",
       "tests/test_payment.py:PaymentAmountTest.test_tokurei_payment_before_reform",
       "tests/test_payment.py:PaymentLedgerTest.test_register_and_inquire",
