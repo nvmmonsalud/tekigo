@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; overflow: hidden; background: #F4F5F2; color: #17201E; font-family: "Inter", sans-serif; }
+        #s6-win { position: absolute; left: 840px; top: 80px; width: 1000px; height: 920px; overflow: hidden; border-radius: 22px; box-shadow: 0 18px 50px rgba(20, 32, 28, 0.12); background: #F4F5F2; }
+        #s6-img { position: absolute; left: -929px; top: -170px; width: 2857px; height: 1786px; }
+        #s6-title { position: absolute; left: 120px; top: 170px; font-size: 96px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; }
+        #s6-title span { display: inline-block; }
+        #s6-sub { position: absolute; left: 124px; top: 400px; width: 640px; font-size: 38px; font-weight: 700; line-height: 1.3; color: #3A4541; }
+        #s6-sub b { color: #1D5546; }
+        #s6-dev { position: absolute; left: 124px; top: 590px; font-size: 30px; font-weight: 900; color: #875709; padding: 8px 18px; border: 3px dashed #E0A53A; border-radius: 10px; }
+        #s6-folder { position: absolute; left: 0; top: 0; width: 360px; }
+        .s6-fhead { display: flex; align-items: center; gap: 16px; background: #FFFFFF; border: 2px solid #9FD0B4; border-radius: 16px; padding: 18px 22px; box-shadow: 0 14px 34px rgba(20, 32, 28, 0.16); }
+        .s6-ficon { width: 54px; height: 42px; background: #3F9A6B; border-radius: 6px 6px 8px 8px; position: relative; }
+        .s6-ficon::before { content: ""; position: absolute; left: 0; top: -9px; width: 24px; height: 12px; background: #3F9A6B; border-radius: 4px 4px 0 0; }
+        .s6-fname { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 34px; }
+        .s6-files { margin-top: 10px; padding-left: 26px; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.45; color: #3A4541; }
+        .s6-files div { opacity: 0; }
+        #s6-chip { position: absolute; left: 1188px; top: 486px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 30px; color: #FFFFFF; background: #3F9A6B; border-radius: 10px; padding: 6px 16px; }
+        #s6-drop { position: absolute; left: 919px; top: 301px; width: 837px; height: 308px; border: 5px solid #3F9A6B; border-radius: 20px; }
+        #s6-cur { position: absolute; left: 0; top: 0; width: 64px; height: 64px; }
+      </style>
+      <div id="root" data-composition-id="s06-import" data-width="1920" data-height="1080">
+        <div id="s6-win"><img id="s6-img" src="assets/screens/import-ready.png" alt="Tekigō Read source screen" /></div>
+        <div id="s6-drop"></div>
+        <div id="s6-chip">jidou-kit/</div>
+        <div id="s6-title"><span>Import</span> <span>the</span><br /><span>whole</span> <span>source.</span></div>
+        <div id="s6-sub">The <b>児童手当</b> (Child Allowance) system, built by Paperclip AI agents.</div>
+        <div id="s6-dev">In development</div>
+        <div id="s6-folder">
+          <div class="s6-fhead"><div class="s6-ficon"></div><div class="s6-fname">jidou-kit/</div></div>
+          <div class="s6-files">
+            <div>app.py</div><div>intake.py</div><div>review.py</div><div>casework.py</div><div>settlement.py</div><div>declarations.py</div><div>tests/</div>
+          </div>
+        </div>
+        <svg id="s6-cur" viewBox="0 0 64 64"><path d="M14 6 L14 52 L25 41 L33 58 L41 54 L33 38 L49 38 Z" fill="#17201E" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" /></svg>
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          // arrive out of the portal's paper
+          tl.fromTo("#s6-win", { scale: 1.12, filter: "blur(10px)", opacity: 0.4 }, { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.6, ease: "expo.out" }, 0);
+          tl.fromTo("#s6-title span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 0.25);
+          tl.fromTo("#s6-sub", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.8);
+          tl.fromTo("#s6-dev", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.3);
+          // the folder is carried in by the cursor
+          tl.fromTo("#s6-folder", { x: -420, y: 640, rotation: -8 }, { x: 980, y: 330, rotation: 3, duration: 1.1, ease: "power3.inOut" }, 0.5);
+          tl.fromTo("#s6-cur", { x: -140, y: 700 }, { x: 1300, y: 370, duration: 1.1, ease: "power3.inOut" }, 0.5);
+          tl.fromTo("#s6-folder .s6-files div", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.2, ease: "expo.out", stagger: 0.07 }, 0.75);
+          // drop
+          tl.to("#s6-folder", { scale: 0.3, opacity: 0, x: 1150, y: 420, rotation: 0, duration: 0.35, ease: "power3.in" }, 1.9);
+          tl.to("#s6-cur", { scale: 0.85, duration: 0.08 }, 1.95);
+          tl.to("#s6-cur", { scale: 1, duration: 0.15 }, 2.05);
+          tl.fromTo("#s6-drop", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 2.2);
+          tl.fromTo("#s6-chip", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 2.25);
+          // to the Read button, click
+          tl.to("#s6-cur", { x: 1010, y: 880, duration: 0.8, ease: "power3.inOut" }, 3.3);
+          tl.to("#s6-cur", { scale: 0.82, duration: 0.07, ease: "power2.in" }, 4.5);
+          tl.to("#s6-cur", { scale: 1, duration: 0.18, ease: "power2.out" }, 4.57);
+          tl.to("#s6-win", { scale: 1.04, duration: 0.6, ease: "power2.in", transformOrigin: "20% 88%" }, 4.5);
+          var outer = gsap.timeline({ paused: true });
+          tl.paused(false).timeScale(1.083333);
+          outer.add(tl, 0);
+          window.__timelines["s06-import"] = outer;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

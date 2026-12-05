@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#F4F4F4;color:#111418;font-family:"Inter",sans-serif}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#E2E5E9 2px,transparent 2px),linear-gradient(90deg,#E2E5E9 2px,transparent 2px);background-size:96px 48px}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+.abs{position:absolute}
+.h1{position:absolute;left:144px;top:150px;font-size:68px;font-weight:900;letter-spacing:-0.03em;line-height:1.1}
+.rail{position:absolute;left:144px;top:64px;display:flex;gap:44px;font-size:30px;font-weight:700;color:#6F7884}
+.rail span{padding-bottom:8px;border-bottom:4px solid transparent}
+.rail span.on{color:#1F5BD6;border-bottom-color:#1F5BD6}
+.ring{position:absolute;border:5px solid #1F5BD6;border-radius:12px;opacity:0}
+.ch{opacity:0}
+.shot{position:absolute;box-shadow:0 10px 30px rgba(17,20,24,0.12);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:100%}
+
+#s2-table{left:120px;top:110px;width:1680px;height:920px;background:#fff;border:2px solid #DADEE3;border-radius:10px;overflow:hidden}
+#s2-head{position:absolute;left:0;top:0;width:100%;height:62px;background:#EEF0F3;border-bottom:2px solid #DADEE3;font-size:28px;font-weight:700;color:#5E6873}
+#s2-head span{position:absolute;top:13px}
+.s2-row{position:absolute;left:0;width:100%;height:58px;border-bottom:2px solid #ECEEF1;opacity:0}
+.s2-id{position:absolute;left:28px;top:9px;font-size:32px;font-weight:600}
+.s2-tx{position:absolute;left:300px;top:10px;width:1180px;font-size:29px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s2-mk{position:absolute;left:1560px;top:8px;font-size:32px;font-weight:700}
+#s2-sel{left:128px;top:178px;width:250px;height:60px;border:5px solid #1F5BD6;opacity:0}
+#s2-big{left:144px;top:250px;font-size:250px;font-weight:600;letter-spacing:-0.03em;line-height:1;color:#1F5BD6;opacity:0}
+#s2-l1,#s2-l2{left:144px;top:560px;font-size:84px;font-weight:900;letter-spacing:-0.03em;opacity:0}
+#s2-jp{left:144px;top:700px;width:1640px;font-size:36px;font-weight:700;color:#5E6873;line-height:1.45;opacity:0}
+</style>
+      <div id="root" data-composition-id="s02-number" data-width="1920" data-height="1080">
+
+        <div class="grid"></div>
+        <div class="abs" id="s2-table" data-layout-allow-overlap>
+          <div id="s2-head"><span style="left:28px">機能ID</span><span style="left:300px">機能要件 · 児童手当 v1.1 (こども家庭庁)</span><span style="left:1530px">一般市</span></div>
+          <div class="s2-row" data-layout-ignore id="s2-row0" style="top:70px"><span class="mono s2-id">0270195</span><span class="jp s2-tx">児童手当等支給に関する「認定請求書」を出力できること。</span><span class="jp s2-mk">〇</span></div><div class="s2-row" data-layout-ignore id="s2-row1" style="top:128px"><span class="mono s2-id">0270196</span><span class="jp s2-tx">児童手当・特例給付（以降、児童手当等とする）支給に関する新規認定請求について請求情報の登録・修正・削除・照会ができること。</span><span class="jp s2-mk">◎</span></div><div class="s2-row" data-layout-ignore id="s2-row2" style="top:186px"><span class="mono s2-id">0270197</span><span class="jp s2-tx">請求申請者を対象とした「児童手当認定請求者一覧」を出力できること。</span><span class="jp s2-mk">〇</span></div><div class="s2-row" data-layout-ignore id="s2-row3" style="top:244px"><span class="mono s2-id">0270198</span><span class="jp s2-tx">請求者の審査の状況（審査中、認定済み、認定保留、却下等）を一覧で確認・出力ができること。</span><span class="jp s2-mk">〇</span></div><div class="s2-row" data-layout-ignore id="s2-row4" style="top:302px"><span class="mono s2-id">0270199</span><span class="jp s2-tx">事由発生日、申請書類提出日から児童が15日特例に該当するかを自動で判定できること。また手動での修正も可能であること。</span><span class="jp s2-mk">◎</span></div><div class="s2-row" data-layout-ignore id="s2-row5" style="top:360px"><span class="mono s2-id">0270200</span><span class="jp s2-tx">事由発生日、申請書類提出日については、遡っての登録ができること。</span><span class="jp s2-mk">◎</span></div><div class="s2-row" data-layout-ignore id="s2-row6" style="top:418px"><span class="mono s2-id">0270201</span><span class="jp s2-tx">児童の年齢区分・出生順位に応じて、支給対象児童・算定対象児童の判定・支給額の判定が自動で行えること</span><span class="jp s2-mk">◎</span></div><div class="s2-row" data-layout-ignore id="s2-row7" style="top:476px"><span class="mono s2-id">0270202</span><span class="jp s2-tx">オンライン申請の情報を連携し、児童手当等支給に関する申請情報を自動で取り込みができること。</span><span class="jp s2-mk">◎</span></div><div class="s2-row" data-layout-ignore id="s2-row8" style="top:534px"><span class="mono s2-id">0270203</span><span class="jp s2-tx">申請書類に不備があった場合、申請の返戻・保留の登録・解除ができること。</span><span class="jp s2-mk">◎</span></div><div class="s2-row" data-layout-ignore id="s2-row9" style="top:592px"><span class="mono s2-id">0270204</span><span class="jp s2-tx">児童手当等支給に関する申請書類不備の対象者について、「児童手当・特例給付　関係書類 返戻・保留 通知書」を出力できること。</span><span class="jp s2-mk">◎</span></div><div class="s2-row" data-layout-ignore id="s2-row10" style="top:650px"><span class="mono s2-id">0270205</span><span class="jp s2-tx">児童手当等支給に関する申請書類不備の対象者について、「返戻・保留対象者一覧」を出力できること。</span><span class="jp s2-mk">〇</span></div><div class="s2-row" data-layout-ignore id="s2-row11" style="top:708px"><span class="mono s2-id">0270206</span><span class="jp s2-tx">書類不備等で申請が保留となっている申請者に対して、「不足書類等の提出について」を出力できること。</span><span class="jp s2-mk">〇</span></div><div class="s2-row" data-layout-ignore id="s2-row12" style="top:766px"><span class="mono s2-id">0270207</span><span class="jp s2-tx">「不足書類等の提出について」の出力後も書類の提出がない場合は、再度、任意の回数「不足書類等の提出について」を出力できること。</span><span class="jp s2-mk">〇</span></div><div class="s2-row" data-layout-ignore id="s2-row13" style="top:824px"><span class="mono s2-id">0270208</span><span class="jp s2-tx">書類不備等で請求が保留になっている請求者の保留となっている期間、通知を行った回数を管理・確認できること。</span><span class="jp s2-mk">〇</span></div>
+        </div>
+        <div class="abs" id="s2-sel"></div>
+        <div class="abs mono" id="s2-big">0270201</div>
+        <div class="abs" id="s2-l1">Every function has a number</div>
+        <div class="abs" id="s2-l2">The city must prove every one</div>
+        <div class="abs jp" id="s2-jp">「児童の年齢区分・出生順位に応じて、支給対象児童・算定対象児童の判定・支給額の判定が自動で行えること」</div>
+
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          tl.to(".s2-row", { opacity: 1, duration: 0.18, stagger: 0.05 }, 0);
+          tl.to("#s2-sel", { opacity: 1, duration: 0.1 }, 0.55);
+          for (var k = 1; k <= 6; k++) tl.to("#s2-sel", { y: 58 * k, duration: 0.12, ease: "power2.out" }, 0.7 + k * 0.17);
+          tl.to("#s2-row6", { backgroundColor: "#EAF1FD", duration: 0.2 }, 1.85);
+          tl.to("#s2-table", { opacity: 0, duration: 0.4 }, 2.25);
+          tl.to("#s2-sel", { opacity: 0, duration: 0.2 }, 2.25);
+          tl.fromTo("#s2-big", { opacity: 0, scale: 0.4, transformOrigin: "0% 0%", x: 10, y: 140 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.6, ease: "expo.out" }, 2.25);
+          tl.fromTo("#s2-l1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 2.6);
+          tl.to("#s2-jp", { opacity: 1, duration: 0.4 }, 2.9);
+          tl.to("#s2-l1", { opacity: 0, duration: 0.2 }, 4.45);
+          tl.fromTo("#s2-l2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 4.6);
+
+          window.__timelines["s02-number"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

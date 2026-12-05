@@ -21,6 +21,13 @@ import workflow_agent
 
 DOCS = analyzer.ROOT / "docs"
 DEFAULT_STORE = Path(os.environ.get("TEKIGO_WORKSPACE", Path.home() / "Tekigo" / "imports"))
+WORKFLOW_ASSETS = {
+    "workflow-language.js": "text/javascript; charset=utf-8",
+    "workflow-requirements.js": "text/javascript; charset=utf-8",
+    "workflow/typography.css": "text/css; charset=utf-8",
+    "workflow/fonts/inter-latin.woff2": "font/woff2",
+    "workflow/fonts/OFL.txt": "text/plain; charset=utf-8",
+}
 FILE_LIMIT = 5000
 BYTE_LIMIT = 64 * 1024 * 1024
 IGNORED = {"node_modules", "__pycache__", "venv", "dist", "build", "coverage"}
@@ -149,7 +156,8 @@ def import_source(store, source, package=None, execute=None, source_label=None, 
             pkg = analysis_root / pkg.relative_to(run)
         report = analyzer.build(catalog, kit, pkg, analysis_root, inventory, "manual import", execute, meta, profile=profile, baseline=baseline, checklist=saved["requirements"], agent_run=agent_run)
         (target / "coverage.js").write_text(report, encoding="utf-8")
-        for name in ("workflow-dashboard.html", "workflow-dashboard.md"):
+        for name in ("workflow-dashboard.html", "workflow-dashboard.md", *WORKFLOW_ASSETS):
+            (docs / name).parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(DOCS / name, docs / name)
         (run / "import.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
         run.rename(store / run_id)
@@ -204,6 +212,11 @@ def serve(store, port):
             if self.headers.get("Host") not in {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}:
                 return self.send_error(403)
             path = unquote(urlsplit(self.path).path)
+            if path in {"/tekigo-logo.png", "/documents/tekigo-logo.png"}:
+                return self.send_bytes((DOCS / "tekigo-logo.png").read_bytes(), "image/png")
+            asset = path.removeprefix("/documents/") if path.startswith("/documents/") else path[1:]
+            if asset in WORKFLOW_ASSETS:
+                return self.send_bytes((DOCS / asset).read_bytes(), WORKFLOW_ASSETS[asset])
             if path == "/workflow-api.js":
                 return self.send_bytes((DOCS / "workflow-api.js").read_bytes(), "text/javascript; charset=utf-8")
             if path == "/api/import-session":
@@ -232,6 +245,9 @@ def serve(store, port):
                 return self.json_reply(review)
             if path.startswith("/example/"):
                 name = path.removeprefix("/example/")
+                asset = name.removeprefix("docs/")
+                if name.startswith("docs/") and asset in WORKFLOW_ASSETS:
+                    return self.send_bytes((DOCS / asset).read_bytes(), WORKFLOW_ASSETS[asset])
                 allowed = {"docs/workflow-dashboard.html": "text/html", "docs/workflow-dashboard.md": "text/plain",
                            "docs/workflow/coverage.js": "text/javascript", "docs/workflow/catalog.json": "application/json"}
                 target = analyzer.ROOT / name
@@ -264,6 +280,10 @@ def serve(store, port):
                 relative = clean_path("/".join(parts[2:]))
             except ValueError:
                 return self.send_error(404)
+            if relative.parts[0] == "docs":
+                asset = relative.relative_to("docs").as_posix()
+                if asset in WORKFLOW_ASSETS and (store / parts[1] / "docs/workflow-dashboard.html").is_file():
+                    return self.send_bytes((DOCS / asset).read_bytes(), WORKFLOW_ASSETS[asset])
             mime = {"docs/workflow-dashboard.html": "text/html", "docs/workflow/coverage.js": "text/javascript",
                     "docs/workflow-dashboard.md": "text/plain", "docs/workflow/catalog.json": "application/json"}.get(str(relative))
             if relative.parts[0] == "source":

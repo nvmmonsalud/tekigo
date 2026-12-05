@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#F4F4F4;color:#111418;font-family:"Inter",sans-serif}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#E2E5E9 2px,transparent 2px),linear-gradient(90deg,#E2E5E9 2px,transparent 2px);background-size:96px 48px}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+.abs{position:absolute}
+.h1{position:absolute;left:144px;top:150px;font-size:68px;font-weight:900;letter-spacing:-0.03em;line-height:1.1}
+.rail{position:absolute;left:144px;top:64px;display:flex;gap:44px;font-size:30px;font-weight:700;color:#6F7884}
+.rail span{padding-bottom:8px;border-bottom:4px solid transparent}
+.rail span.on{color:#1F5BD6;border-bottom-color:#1F5BD6}
+.ring{position:absolute;border:5px solid #1F5BD6;border-radius:12px;opacity:0}
+.ch{opacity:0}
+.shot{position:absolute;box-shadow:0 10px 30px rgba(17,20,24,0.12);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:100%}
+
+#s12-a{left:144px;top:300px;font-size:100px;font-weight:900;letter-spacing:-0.035em}
+#s12-b{left:144px;top:440px;font-size:100px;font-weight:900;letter-spacing:-0.035em;color:#1F5BD6}
+#s12-box{left:136px;top:290px;width:1100px;height:290px;border:6px solid #1F5BD6;opacity:0}
+#s12-n{left:184px;top:330px;font-size:200px;font-weight:900;letter-spacing:-0.045em;line-height:1;opacity:0}
+#s12-jp{left:840px;top:325px;font-size:190px;font-weight:900;line-height:1;color:#1F5BD6;opacity:0}
+#s12-l{left:144px;top:660px;font-size:48px;font-weight:800;opacity:0}
+#s12-u{left:144px;top:770px;font-size:44px;font-weight:600;color:#1F5BD6;opacity:0}
+#s12-e{left:144px;top:860px;font-size:32px;font-weight:600;color:#5E6873;opacity:0}
+</style>
+      <div id="root" data-composition-id="s12-close" data-width="1920" data-height="1080">
+
+        <div class="grid"></div>
+        <div class="abs" id="s12-a">Evidence for the people who certify.</div>
+        <div class="abs" id="s12-b">Not a certificate.</div>
+        <div class="abs" id="s12-box"></div>
+        <div class="abs" id="s12-n">Tekigō</div>
+        <div class="abs jp" id="s12-jp">適合</div>
+        <div class="abs" id="s12-l">Build to the national spec · prove every ID · re-prove on every revision</div>
+        <div class="abs mono" id="s12-u">github.com/nvmmonsalud/tekigo</div>
+        <div class="abs" id="s12-e">c0mpiled-15 · Tokyo · YC RFS: AI for City Hall</div>
+
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          tl.fromTo("#s12-a", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0.1);
+          tl.fromTo("#s12-b", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 1.2);
+          tl.to("#s12-a,#s12-b", { opacity: 0, y: -60, duration: 0.3, ease: "power3.in", stagger: 0.04 }, 3.9);
+          tl.fromTo("#s12-box", { opacity: 0, scaleX: 0.25, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "expo.inOut" }, 4.3);
+          tl.fromTo("#s12-n", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 4.6);
+          tl.fromTo("#s12-jp", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 4.85);
+          tl.fromTo("#s12-l", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 5.4);
+          tl.fromTo("#s12-u", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.9);
+          tl.fromTo("#s12-e", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.3);
+
+          window.__timelines["s12-close"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

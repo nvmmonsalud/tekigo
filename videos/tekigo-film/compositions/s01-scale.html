@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#F4F4F4;color:#111418;font-family:"Inter",sans-serif}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#E2E5E9 2px,transparent 2px),linear-gradient(90deg,#E2E5E9 2px,transparent 2px);background-size:96px 48px}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+.abs{position:absolute}
+.h1{position:absolute;left:144px;top:150px;font-size:68px;font-weight:900;letter-spacing:-0.03em;line-height:1.1}
+.rail{position:absolute;left:144px;top:64px;display:flex;gap:44px;font-size:30px;font-weight:700;color:#6F7884}
+.rail span{padding-bottom:8px;border-bottom:4px solid transparent}
+.rail span.on{color:#1F5BD6;border-bottom-color:#1F5BD6}
+.ring{position:absolute;border:5px solid #1F5BD6;border-radius:12px;opacity:0}
+.ch{opacity:0}
+.shot{position:absolute;box-shadow:0 10px 30px rgba(17,20,24,0.12);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:100%}
+
+#s1-eye{left:144px;top:170px;font-size:40px;font-weight:700;color:#5E6873}
+#s1-n1,#s1-n2{left:132px;top:250px;font-size:300px;font-weight:900;letter-spacing:-0.04em;line-height:1}
+#s1-n2{color:#B3261E}
+#s1-l1,#s1-l2{left:144px;top:600px;font-size:72px;font-weight:800;letter-spacing:-0.02em}
+#s1-bar{left:144px;top:800px;width:1632px;height:36px;background:#DADEE3;border-radius:6px}
+#s1-fill{left:144px;top:800px;width:475px;height:36px;background:#B3261E;border-radius:6px 0 0 6px;transform-origin:0 50%}
+#s1-pct{left:144px;top:860px;font-size:36px;font-weight:700;color:#B3261E}
+</style>
+      <div id="root" data-composition-id="s01-scale" data-width="1920" data-height="1080">
+
+        <div class="grid"></div>
+        <div class="abs" id="s1-eye">Japan moved its city systems onto one national spec</div>
+        <div class="abs" id="s1-n1">34,366</div>
+        <div class="abs" id="s1-l1">city systems in scope</div>
+        <div class="abs" id="s1-n2">10,013</div>
+        <div class="abs" id="s1-l2">missed the FY2025 deadline</div>
+        <div class="abs" id="s1-bar"></div><div class="abs" id="s1-fill"></div>
+        <div class="abs" id="s1-pct">29.1% of all systems</div>
+
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          tl.fromTo("#s1-n1", { scale: 1.08, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.9, ease: "expo.out" }, 0);
+          tl.fromTo("#s1-l1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.5);
+          tl.fromTo("#s1-n2,#s1-l2,#s1-bar,#s1-fill,#s1-pct", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+          tl.to("#s1-n1,#s1-l1,#s1-eye", { opacity: 0, y: -90, duration: 0.35, ease: "power3.in", stagger: 0.04 }, 3.3);
+          tl.fromTo("#s1-n2", { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 3.75);
+          tl.fromTo("#s1-l2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 4.0);
+          tl.to("#s1-bar", { opacity: 1, duration: 0.25 }, 4.3);
+          tl.fromTo("#s1-fill", { opacity: 1, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.7, ease: "power3.out" }, 4.45);
+          tl.to("#s1-pct", { opacity: 1, duration: 0.3 }, 4.9);
+
+          window.__timelines["s01-scale"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#F4F4F4;color:#111418;font-family:"Inter",sans-serif}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#E2E5E9 2px,transparent 2px),linear-gradient(90deg,#E2E5E9 2px,transparent 2px);background-size:96px 48px}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+.abs{position:absolute}
+.h1{position:absolute;left:144px;top:150px;font-size:68px;font-weight:900;letter-spacing:-0.03em;line-height:1.1}
+.rail{position:absolute;left:144px;top:64px;display:flex;gap:44px;font-size:30px;font-weight:700;color:#6F7884}
+.rail span{padding-bottom:8px;border-bottom:4px solid transparent}
+.rail span.on{color:#1F5BD6;border-bottom-color:#1F5BD6}
+.ring{position:absolute;border:5px solid #1F5BD6;border-radius:12px;opacity:0}
+.ch{opacity:0}
+.shot{position:absolute;box-shadow:0 10px 30px rgba(17,20,24,0.12);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:100%}
+
+.s9-v{position:absolute;left:120px;width:1680px;height:130px;background:#fff;border:2px solid #DADEE3;border-radius:10px}
+.s9-v .mono{position:absolute;left:28px;top:20px;font-size:32px;font-weight:600;color:#5E6873;line-height:1.35}
+.s9-v .jp{position:absolute;left:330px;top:22px;width:1320px;font-size:34px;font-weight:700;line-height:1.45}
+#s9-eq{left:1460px;top:228px;font-size:36px;font-weight:800;color:#fff;background:#111418;border-radius:8px;padding:8px 20px;opacity:0}
+#s9-law{left:120px;top:600px;width:1680px;height:300px;border-left:10px solid #1F5BD6;background:#fff;padding:36px 44px;border-radius:0 10px 10px 0}
+#s9-law p{font-size:40px;font-weight:700;color:#5E6873}
+#s9-law h2{font-size:84px;font-weight:900;letter-spacing:-0.03em;margin-top:20px}
+#s9-law h2 b{color:#1F5BD6}
+#s9-l{left:144px;top:640px;font-size:72px;font-weight:900;letter-spacing:-0.03em;opacity:0}
+</style>
+      <div id="root" data-composition-id="s09-catch" data-width="1920" data-height="1080">
+
+        <div class="grid"></div>
+        <div class="h1" id="s9-h">The catch a text diff misses</div>
+        <div class="s9-v" id="s9-v1" style="top:280px"><span class="mono">v1.1<br>0270201</span><span class="jp">児童の年齢区分・出生順位に応じて、支給対象児童・算定対象児童の判定・支給額の判定が自動で行えること</span></div>
+        <div class="s9-v" id="s9-v2" style="top:424px"><span class="mono">v2.0<br>0270201</span><span class="jp">児童の年齢区分・出生順位に応じて、支給対象児童・算定対象児童の判定・支給額の判定が自動で行えること</span></div>
+        <div class="abs" id="s9-eq">text diff: no change</div>
+        <div class="abs" id="s9-law"><p>But the law behind it changed · October 2024</p><h2>3rd child onward: <b>30,000 yen</b> a month</h2></div>
+        <div id="s9-card"><div class="shot" id="s9-thL" style="left:120px;top:330px;width:457px;height:99px;border-radius:10px 0 0 0"><img src="assets/screens/th-L.png" alt=""></div><div class="shot" id="s9-thR" style="left:617px;top:330px;width:1183px;height:99px;border-radius:0 10px 0 0"><img src="assets/screens/th-R.png" alt=""></div><div class="shot" id="s9-rowL" style="left:120px;top:429px;width:457px;height:121px;border-radius:0 0 0 10px"><img src="assets/screens/st-L.png" alt="0270201 row, v2.0 STALE verdict"></div><div class="shot" id="s9-rowR" style="left:617px;top:429px;width:1183px;height:121px;border-radius:0 0 10px 0"><img src="assets/screens/st-R.png" alt="0270201 row, v2.0 STALE verdict"></div><div class="abs" style="left:577px;top:449px;width:40px;text-align:center;font-size:44px;font-weight:900;color:#8A939D">⋯</div></div>
+        <div class="ring" id="s9-k1" style="left:389px;top:451px;width:145px;height:70px"></div>
+        <div class="ring" id="s9-k2" style="left:1315px;top:440px;width:366px;height:81px"></div>
+        <div class="abs" id="s9-l">Same words. New law. Old proof goes stale.</div>
+
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          tl.fromTo("#s9-h", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0);
+          tl.fromTo("#s9-v1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.25);
+          tl.fromTo("#s9-v2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.5);
+          tl.fromTo("#s9-eq", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.3);
+          tl.fromTo("#s9-law", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 2.6);
+          tl.to("#s9-v1,#s9-v2,#s9-eq,#s9-law", { opacity: 0, y: -40, duration: 0.3, ease: "power3.in", stagger: 0.03 }, 5.2);
+          tl.fromTo("#s9-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 5.55);
+          tl.fromTo("#s9-k1", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 6.1);
+          tl.fromTo("#s9-k2", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 6.35);
+          tl.fromTo("#s9-l", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 6.6);
+
+          window.__timelines["s09-catch"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

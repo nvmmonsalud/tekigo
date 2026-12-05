@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; overflow: hidden; background-color: #123F34; background-image: linear-gradient(rgba(207, 227, 216, 0.16) 2px, rgba(207, 227, 216, 0) 2px), linear-gradient(90deg, rgba(207, 227, 216, 0.16) 2px, rgba(207, 227, 216, 0) 2px); background-size: 48px 48px; color: #FFFFFF; font-family: "Inter", sans-serif; }
+        #s10-tag { position: absolute; left: 120px; top: 70px; font-size: 30px; font-weight: 900; color: #CFE3D8; padding: 8px 18px; border: 3px dashed #9FD0B4; border-radius: 10px; letter-spacing: 0.02em; }
+        #s10-h { position: absolute; left: 120px; top: 150px; font-size: 92px; font-weight: 900; letter-spacing: -0.045em; white-space: nowrap; }
+        #s10-h span { display: inline-block; }
+        #s10-h .g { color: #9FD0B4; }
+        #s10-sub { position: absolute; left: 124px; top: 262px; font-size: 36px; font-weight: 700; color: #CFE3D8; }
+        .s10-t { position: absolute; width: 300px; height: 120px; border: 3px solid #CFE3D8; border-radius: 16px; background: #123F34; display: flex; align-items: center; justify-content: center; font-family: "Noto Sans JP", sans-serif; font-weight: 900; font-size: 34px; color: #FFFFFF; white-space: nowrap; }
+        .s10-t.now { background: #3F9A6B; border-color: #3F9A6B; }
+        .s10-t.now::after { content: "today"; position: absolute; right: 10px; top: 8px; font-family: "Inter", sans-serif; font-size: 20px; font-weight: 900; color: #E3F2E9; }
+        #s10-paper { position: absolute; left: 960px; top: 540px; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #F4F5F2; }
+        #s10-mark { position: absolute; left: 510px; top: 290px; width: 255px; height: 220px; }
+        #s10-lock { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+        #s10-word { position: absolute; left: 767px; top: 290px; width: 645px; height: 220px; }
+        #s10-line { position: absolute; left: 0; width: 1920px; top: 590px; text-align: center; font-size: 76px; font-weight: 900; letter-spacing: -0.04em; color: #17201E; white-space: nowrap; }
+        #s10-line .g { color: #094834; }
+        #s10-meta { position: absolute; left: 0; width: 1920px; top: 720px; text-align: center; font-size: 34px; font-weight: 700; color: #4C5652; }
+      </style>
+      <div id="root" data-composition-id="s10-end" data-width="1920" data-height="1080">
+        <div id="s10-tag">NEXT · DESIGN, NOT BUILT YET</div>
+        <div id="s10-h"><span>From</span> <span>one</span> <span>business</span> <span>to</span> <span class="g">all</span> <span class="g">20.</span></div>
+        <div id="s10-sub">The standardized areas set by government order, with AI in every phase.</div>
+        <div id="s10-tiles"></div>
+        <div id="s10-paper"></div>
+        <div id="s10-lock">
+          <img id="s10-mark" src="assets/logo-symbol.png" alt="Tekigō mark" />
+          <img id="s10-word" src="assets/logo-wordmark.png" alt="Tekigō" />
+          <div id="s10-line">Evidence for every <span class="g">機能ID</span>.</div>
+          <div id="s10-meta">Spec conformance review in an AI software factory · Child Allowance today</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          var root = document.querySelector('[data-composition-id="s10-end"]');
+          var NAMES = ["児童手当", "子ども・子育て支援", "住民基本台帳", "戸籍の附票", "印鑑登録", "選挙人名簿管理", "固定資産税", "個人住民税", "法人住民税", "軽自動車税", "戸籍", "就学", "健康管理", "児童扶養手当", "生活保護", "障害者福祉", "介護保険", "国民健康保険", "後期高齢者医療", "国民年金"];
+          var box = root.querySelector("#s10-tiles"), tiles = [];
+          NAMES.forEach(function (n, i) {
+            var d = document.createElement("div");
+            d.className = "s10-t" + (i === 0 ? " now" : "");
+            d.textContent = n;
+            var col = i % 5, row = Math.floor(i / 5);
+            d.style.left = (162 + col * 324) + "px";
+            d.style.top = (352 + row * 144) + "px";
+            if (n.length > 7) d.style.fontSize = "28px";
+            box.appendChild(d); tiles.push(d);
+          });
+          // arrive from the whip
+          tl.fromTo("#s10-tag", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+          tl.fromTo("#s10-h span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 0.15);
+          tl.fromTo("#s10-sub", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.55);
+          // 児童手当 first, then the other 19 spring out of it
+          tl.fromTo(tiles[0], { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 0.25);
+          tiles.slice(1).forEach(function (t, i) {
+            var dx = 162 - parseFloat(t.style.left), dy = 352 - parseFloat(t.style.top);
+            tl.fromTo(t, { x: dx, y: dy, opacity: 0, scale: 0.5 }, { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.55, ease: "expo.out" }, 0.7 + i * 0.045);
+          });
+          // collapse everything into the mark while paper floods the ground
+          var C = 3.4;
+          tl.to(["#s10-h", "#s10-sub", "#s10-tag"], { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, C);
+          tiles.forEach(function (t, i) {
+            var cx = parseFloat(t.style.left) + 150, cy = parseFloat(t.style.top) + 60;
+            tl.to(t, { x: 638 - cx, y: 400 - cy, scale: 0.4, rotation: (i % 2 ? 1 : -1) * 25, opacity: 0, duration: 0.7, ease: "power3.in" }, C + 0.1 + (i % 7) * 0.02);
+          });
+          tl.fromTo("#s10-paper", { scale: 0 }, { scale: 60, duration: 0.9, ease: "power3.inOut" }, C + 0.35);
+          tl.fromTo("#s10-mark", { scale: 0, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.6)" }, C + 0.7);
+          tl.to("#s10-mark", { scale: 1.06, duration: 0.12, ease: "power2.out" }, C + 1.5);
+          tl.to("#s10-mark", { scale: 1, duration: 0.3, ease: "power2.out" }, C + 1.62);
+          // wordmark wipes in beside the mark
+          tl.fromTo("#s10-word", { clipPath: "inset(0 100% 0 0)", x: -40 }, { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.6, ease: "power3.out" }, C + 1.25);
+          tl.fromTo("#s10-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, C + 2.0);
+          tl.fromTo("#s10-meta", { opacity: 0 }, { opacity: 1, duration: 0.4 }, C + 2.3);
+          window.__timelines["s10-end"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
