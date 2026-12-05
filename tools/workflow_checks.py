@@ -32,7 +32,7 @@ def read_profile(folder, catalog):
     if "project" in profile and not valid_name(profile["project"]):
         raise ValueError("A workflow project needs a stable name.")
     index = steps(catalog)
-    if set(index) != set(PROOF):
+    if any(s.get("proof", PROOF.get(key)) not in PROOFS for key, s in index.items()):
         raise ValueError("Each reference activity needs a completion rule.")
     mappings = profile.get("mappings", {})
     if not isinstance(mappings, dict):
@@ -67,7 +67,7 @@ def evaluate(case, index, origin):
         raise ValueError("Expected an ordered list of evidence events.")
     positions = {}
     for i, event in enumerate(events):
-        if not isinstance(event, dict) or not isinstance(event.get("step"), str) or event["step"] not in index or event.get("proof") != PROOF[event["step"]]:
+        if not isinstance(event, dict) or not isinstance(event.get("step"), str) or event["step"] not in index or event.get("proof") != index[event["step"]].get("proof", PROOF.get(event["step"])):
             raise ValueError("The event must name a reference activity and its required proof type.")
         positions.setdefault(event["step"], i)
     checks = {}
@@ -170,7 +170,8 @@ def verification(catalog, profile, measured):
         cases.append(dict(checked, **outcome))
     if any(n > 1 for n in Counter(c["id"] for c in cases).values()):
         raise ValueError("Case IDs must be unique within an import.")
-    return {"proofs": PROOF, "cases": cases}
+    proofs = {key: step.get("proof", PROOF.get(key)) for key, step in index.items()}
+    return {"proofs": PROOF if proofs == PROOF else proofs, "cases": cases}
 
 
 def compare(before, after):

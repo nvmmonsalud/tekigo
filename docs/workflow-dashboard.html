@@ -31,12 +31,13 @@ h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 
 </main><script src="workflow/coverage.js"></script><script>
 const data=workflowCoverage;
 if(data.importInfo){
-  document.getElementById('inputName').textContent=data.importInfo.document+' × '+data.importInfo.source;
+  const experimental=Boolean(data.importInfo.baselineId && data.importInfo.baselineId!=='bundled');
+  document.getElementById('inputName').textContent=experimental?[data.importInfo.workbook,data.importInfo.document,data.importInfo.baselineId.slice(0,8),data.importInfo.source].join(' · '):data.importInfo.document+' × '+data.importInfo.source;
   if(data.importInfo.state==='indexed'||(data.importInfo.state==='tested'&&!data.shared?.measured)){
     document.getElementById('measureCommand').textContent='python3 tools/workflow_import.py analyze '+data.importInfo.id+' --run-tests';
     document.getElementById('measure').hidden=false;
   }
-  if(location.protocol!=='file:')document.getElementById('importsLink').href='/';
+  if(location.protocol!=='file:')document.getElementById('importsLink').href=experimental?'/documents/import':'/';
 }
 function sourceURL(path){return '../'+path.split('/').map(encodeURIComponent).join('/');}
 const states={covered:['✓','対応確認','Covered'],partial:['◐','一部対応','Partial'],untested:['○','実行未確認','Unverified'],gap:['×','実装未対応付け','No code mapped']};
@@ -60,6 +61,7 @@ $('matrix').style.setProperty('--columns',Math.max(...data.flows.map(f=>f.steps.
 function stepTitle(s){return bi(s)+' · '+appearance(s)[2];}
 function button(txt,cls,action){const b=el('button',txt,cls);b.onclick=action;return b;}
 function setView(v){
+  if(business?.steps.length===0 && v==='flow')v='check';
   view=v;$('flowView').hidden=v!=='flow'||commonScope;
   $('flowTab').setAttribute('aria-pressed',v==='flow');
   for(const k of ['check','diff']){$(k+'View').hidden=v!==k;$(k+'Tab').setAttribute('aria-pressed',v===k);}
@@ -137,7 +139,7 @@ function renderDetail(){
   const s=selected,root=$('inspector');
   root.replaceChildren(el('span',label(s.status),'chip '+s.status),el('h3',s.ja));
   root.lastChild.append(el('small',s.en));
-  root.append(el('p',bi(s.branch)+' · p. '+s.id.split('.')[0],'muted'));
+  root.append(el('p',bi(s.branch)+' · p. '+(s.page||s.id.split('.')[0]),'muted'));
   if(activeCase)root.append(el('p',activeCase.id+' · '+appearance(s)[2],'chip '+appearance(s)[1]));
   if(s.branch.acceptance)root.append(el('p',s.branch.acceptance));
   if(proofNames[verification.proofs[s.id]])root.append(el('p','必要な証跡 / Required evidence · '+proofNames[verification.proofs[s.id]]));
@@ -181,7 +183,8 @@ for(const [key,[symbol,ja,en]] of Object.entries(states)){
   b.append(el('b',''),el('span',symbol+' '+ja+' '),el('small',en));$('stats').append(b);$('filter').add(new Option(label(key),key));
 }
 $('flowSelect').add(new Option('共通 / Common','0'));
-for(const f of data.flows)$('flowSelect').add(new Option(bi(f),f.id));
+const businesses=[...data.flows,...(data.checklistBusinesses||[]).map(f=>({...f,steps:[]}))];
+for(const f of businesses)$('flowSelect').add(new Option(bi(f),f.id));
 $('flowSelect').onchange=()=>selectBusiness($('flowSelect').value);
 $('flowTab').onclick=()=>setView('flow');$('filter').onchange=()=>setFilter($('filter').value);
 let resize=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(()=>{if(view==='flow')drawGraph();});});
@@ -236,10 +239,10 @@ function chooseCase(id){
 }
 function selectBusiness(id,updateURL=true){
   commonScope=id==='0';
-  business=data.flows.find(f=>f.id===id)||null;
+  business=businesses.find(f=>f.id===id)||null;
   $('flowSelect').value=commonScope?'0':business?.id||'';
   $('matrixTitle').textContent=business?bi(business):'全業務 / Coverage by workflow';
-  if(business && selected.flow!==business)selected=business.steps[0];
+  if(business?.steps.length && selected.flow!==business)selected=business.steps[0];
   filter='all';$('filter').value='all';$('featureSearch').value='';$('implementationFilter').value='';$('board').scrollTop=0;
   const cases=verification.cases.filter(c=>!business||business.steps.some(s=>s.id in c.checks));
   $('caseGraph').replaceChildren(new Option('全体の実装対応 / Overall mapping',''));
@@ -327,6 +330,7 @@ function renderChecks(){
       const row=el('div','','check-row'),title=el('div'),code=el('div'),evidence=el('div');
       title.append(el('strong',f.id));
       if(f.ja)title.append(el('div',f.ja));
+      if(f.sheet)title.append(el('small',f.sheet+' · '+f.row,'muted'));
       if(f.en)title.append(el('small',f.en,'muted'));
       for(const ref of f.refs){
         const fn=ref.symbol?data.functions[ref.symbol]:null;

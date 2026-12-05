@@ -4,6 +4,8 @@
 
 - Added `design-system/`: dashboard components restyled to the Digital Agency Design System (DADS) v2.18.3. DTCG tokens, generated CSS variables, `tk-*` component classes and a static preview. Status colors map to DADS Chip Label (Filled 1) families. Layout stays Tekigo's own.
 
+- Isolated document preparation and source import under `/documents`. The standard import screen, CLI and comparisons use the fixed child allowance reference. Experimental source imports use the approved documents. Excel rows generate the feature checklist, PDF recognition proposes editable workflow activities and dependencies, and approval publishes a reusable document version. Each source snapshot and its test reruns use the same version.
+
 - Removed the Code inventory tab from the workflow dashboard. The navigation now contains Workflows, Function checklist and Changes.
 
 - The Function checklist tab now opens directly to requirement rows and their status. Source references and test witnesses are available under Evidence, and the Workflows tab groups shared function names in a collapsed section.
