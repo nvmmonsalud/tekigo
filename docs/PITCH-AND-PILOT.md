@@ -2,7 +2,7 @@
 
 English | [日本語](#日本語)
 
-The organizations below are discovery targets, not confirmed customers, partners, or endorsers. The product links and procurement records establish relevance, not interest or budget.
+The organizations below are discovery targets, not confirmed customers, partners, or endorsers. The product links and municipal records establish relevance, not interest or budget.
 
 ## English
 
@@ -14,8 +14,8 @@ Pitch the product or engineering lead responsible for a municipal child allowanc
 
 | Priority | Organization | Why and what to ask for |
 | --- | --- | --- |
-| 1 | Gcom Holdings / Gyosei System Kyushu (Acrocity) | First choice. Its [Acrocity product lineup][acrocity] includes child allowance; [Kitsuki City's procurement material][kitsuki] names Acrocity in that business area. Use the [vendor inquiry form][gcom-contact] to request an introduction to the Acrocity child allowance QA or release lead. Ask whether a municipal reviewer could join the pilot. |
-| 2 | Hitachi Systems (ADWORLD) | Second vendor prospect. [Kure City's procurement material][kure] provides a concrete ADWORLD child allowance reference. Ask the ADWORLD child allowance product team to compare a Tekigō evidence report with its current release and acceptance-review materials. |
+| 1 | Gcom Holdings / Gyosei System Kyushu (Acrocity) | First choice. Its [Acrocity product lineup][acrocity] includes child allowance; [Kitsuki City's privacy impact assessment][kitsuki] names Acrocity in that business area. Use the [vendor inquiry form][gcom-contact] to request an introduction to the Acrocity child allowance QA or release lead. Ask whether a municipal reviewer could join the pilot. |
+| 2 | Hitachi Systems (ADWORLD) | Second vendor prospect. [Kure City's core systems inventory][kure] provides a concrete ADWORLD child allowance reference. Ask the ADWORLD child allowance product team to compare a Tekigō evidence report with its current release and acceptance-review materials. |
 | 3 | RKKCS | Explore as a potential integration partner or competitor, not the default first buyer. Its [Rules as Code announcement][rkkcs] describes detecting specification revisions and turning requirements into rules. Ask whether implementation-level evidence for a specific build and revision would fill a gap; the announcement does not establish that gap. |
 | Partner | SHIFT / GovTech Tokyo | Explore [SHIFT][shift] as a QA delivery partner, and [GovTech Tokyo][govtech] as a route to municipal discovery and introductions, not as assumed buyers. |
 
@@ -35,7 +35,7 @@ Bring a small demo: **requirement ID → executable test evidence → what must 
 
 [English](#english)
 
-以下はヒアリング候補であり、顧客・提携先として確定しているわけではありません。製品情報や調達資料は接点を示すもので、導入意向や予算を裏付けるものではありません。
+以下はヒアリング候補であり、顧客・提携先として確定しているわけではありません。製品情報や自治体の公開資料は接点を示すもので、導入意向や予算を裏付けるものではありません。
 
 ### まずはベンダーに提案する
 
@@ -45,8 +45,8 @@ Bring a small demo: **requirement ID → executable test evidence → what must 
 
 | 優先度 | 提案先 | 選定理由と打診内容 |
 | --- | --- | --- |
-| 1 | Gcomホールディングス／行政システム九州（Acrocity） | 第一候補。[Acrocityの製品一覧][acrocity]に児童手当があり、[杵築市の調達資料][kitsuki]にも同業務でAcrocityの記載があります。[問い合わせ窓口][gcom-contact]から、児童手当のQA・リリース責任者への取り次ぎを依頼し、自治体側の確認担当者が実証に参加できるか聞きます。 |
-| 2 | 日立システムズ（ADWORLD） | 第二候補。[呉市の調達資料][kure]でADWORLDの児童手当業務との接点が確認できます。児童手当の製品チームに、Tekigōの検証レポートを既存のリリース・検収資料と比較してもらいます。 |
+| 1 | Gcomホールディングス／行政システム九州（Acrocity） | 第一候補。[Acrocityの製品一覧][acrocity]に児童手当があり、[杵築市の特定個人情報保護評価書][kitsuki]にも同業務でAcrocityの記載があります。[問い合わせ窓口][gcom-contact]から、児童手当のQA・リリース責任者への取り次ぎを依頼し、自治体側の確認担当者が実証に参加できるか聞きます。 |
+| 2 | 日立システムズ（ADWORLD） | 第二候補。[呉市の基幹システム一覧][kure]でADWORLDの児童手当業務との接点が確認できます。児童手当の製品チームに、Tekigōの検証レポートを既存のリリース・検収資料と比較してもらいます。 |
 | 3 | RKKCS | 初回の販売先というより、連携先または競合候補です。[Rules as Codeの発表][rkkcs]では、仕様改定の検知と要件のルール化に取り組んでいます。特定のビルドと仕様の版に対する機能別のテスト証跡に補完余地があるかを聞きます。公開情報だけでは、その余地があるかは判断できません。 |
 | 連携候補 | SHIFT／GovTech東京 | [SHIFT][shift]はQA支援の協業先、[GovTech東京][govtech]は自治体へのヒアリングや紹介の相談先として検討します。いずれも購入を前提としません。 |
 
