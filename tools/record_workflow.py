@@ -11,6 +11,8 @@ import sys
 import tempfile
 import unittest
 
+import workflow_checks as checks
+
 ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / "jidou-kit"
 PKG = KIT / "jidou_kit"
@@ -123,8 +125,12 @@ def build_example():
     return build(catalog, KIT, PKG, ROOT, source_files(), git("log", "-1", "--format=%h", "--", "jidou-kit"), True)
 
 
-def build(catalog, kit, package, root, files, revision, execute=False, provenance=None):
+def build(catalog, kit, package, root, files, revision, execute=False, provenance=None, profile=None, baseline=None):
     """Shared analysis boundary for the bundled example and manually imported pairs."""
+    if profile is None:
+        profile = checks.read_profile(kit, catalog)
+    if provenance is not None:
+        provenance["project"] = profile.get("project", provenance["source"])
     functions = definitions(package, root)
     result = run_suite(functions, kit, root) if execute else Evidence(functions, root)
     tests = sorted({test for names in result.entries.values() for test in names})
@@ -171,6 +177,10 @@ def build(catalog, kit, package, root, files, revision, execute=False, provenanc
         digest.update(hashlib.sha256(path.read_bytes()).digest())
     catalog.update(revision=revision, productHash=digest.hexdigest(), functions=functions,
                    tests=tests, testCount=result.testsRun, skipped=len(result.skipped), files=files)
+    measured = checks.intake_cases(kit, package) if execute else []
+    catalog["verification"] = checks.verification(catalog, profile, measured)
+    if baseline:
+        catalog["comparison"] = checks.compare(baseline, catalog)
     if provenance:
         catalog["importInfo"] = provenance
     return "const workflowCoverage = " + json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + ";\n"

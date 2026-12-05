@@ -113,29 +113,45 @@ def import_source(store, source, package=None, execute=False, source_label=None,
                 "fileCount": len(files), "state": "needs-python-adapter", "package": pkg.relative_to(src).as_posix()}
         if parent:
             meta["parent"] = parent
-        if any(pkg.rglob("*.py")):
-            kit = pkg.parent if pkg != src else src
-            if execute and not (kit / "tests").is_dir():
-                raise ValueError("A tests folder beside the product package is required for --run-tests.")
-            docs = run / "docs"
-            target = docs / "workflow"
-            target.mkdir(parents=True)
-            (target / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
-            inventory = [f.relative_to(run).as_posix() for f in files if f.suffix.lower() in analyzer.SOURCE_SUFFIXES]
-            meta["state"] = "tested" if execute else "indexed"
-            analysis_root = run
-            if execute:
-                analysis_root = Path(temp) / "test-run"
-                shutil.copytree(src, analysis_root / "source")
-                kit = analysis_root / kit.relative_to(run)
-                pkg = analysis_root / pkg.relative_to(run)
-            report = analyzer.build(catalog, kit, pkg, analysis_root, inventory, "manual import", execute, meta)
-            (target / "coverage.js").write_text(report, encoding="utf-8")
-            for name in ("workflow-dashboard.html", "workflow-dashboard.md"):
-                shutil.copyfile(DOCS / name, docs / name)
+        profile = analyzer.checks.read_profile(src, catalog)
+        meta["project"] = profile.get("project", meta["source"])
+        has_python = any(pkg.rglob("*.py"))
+        if execute and not has_python:
+            raise ValueError("Python tests require a Python source package.")
+        kit = pkg.parent if pkg != src else src
+        if execute and not (kit / "tests").is_dir():
+            raise ValueError("A tests folder beside the product package is required for --run-tests.")
+        docs = run / "docs"
+        target = docs / "workflow"
+        target.mkdir(parents=True)
+        (target / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
+        inventory = [f.relative_to(run).as_posix() for f in files if f.suffix.lower() in analyzer.SOURCE_SUFFIXES]
+        meta["state"] = "tested" if execute else "indexed" if has_python else "inventory"
+        baseline = None
+        for old in history(store):
+            if (old.get("project", old["source"]), old["documentHash"], old["state"], old["package"]) == (
+                    meta["project"], meta["documentHash"], meta["state"], meta["package"]):
+                previous = store / old["id"] / "docs/workflow/coverage.js"
+                if previous.is_file():
+                    baseline = read_report(previous)
+                    break
+        analysis_root = run
+        if execute:
+            analysis_root = Path(temp) / "test-run"
+            shutil.copytree(src, analysis_root / "source")
+            kit = analysis_root / kit.relative_to(run)
+            pkg = analysis_root / pkg.relative_to(run)
+        report = analyzer.build(catalog, kit, pkg, analysis_root, inventory, "manual import", execute, meta, profile=profile, baseline=baseline)
+        (target / "coverage.js").write_text(report, encoding="utf-8")
+        for name in ("workflow-dashboard.html", "workflow-dashboard.md"):
+            shutil.copyfile(DOCS / name, docs / name)
         (run / "import.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
         run.rename(store / run_id)
     return meta
+
+
+def read_report(path):
+    return json.loads(path.read_text(encoding="utf-8").removeprefix("const workflowCoverage = ").removesuffix(";\n"))
 
 
 def reanalyze(store, run_id):
@@ -156,6 +172,7 @@ def history(store):
 
 def serve(store, port):
     reference = fixed_catalog()
+    example_sources = set(read_report(analyzer.DATA / "coverage.js")["files"])
     token = secrets.token_urlsafe(24)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -179,6 +196,17 @@ def serve(store, port):
             path = unquote(urlsplit(self.path).path)
             if path == "/":
                 return self.send_bytes((DOCS / "workflow-import.html").read_bytes(), "text/html; charset=utf-8")
+            if path.startswith("/example/"):
+                name = path.removeprefix("/example/")
+                allowed = {"docs/workflow-dashboard.html": "text/html", "docs/workflow-dashboard.md": "text/plain",
+                           "docs/workflow/coverage.js": "text/javascript", "docs/workflow/catalog.json": "application/json"}
+                target = analyzer.ROOT / name
+                mime = allowed.get(name)
+                if not mime and name in example_sources:
+                    mime = "text/plain"
+                if not mime or not target.is_file() or not target.resolve().is_relative_to(analyzer.ROOT):
+                    return self.send_error(404)
+                return self.send_bytes(target.read_bytes(), mime + "; charset=utf-8")
             if path == "/api/workspace":
                 return self.json_reply({"token": token, "imports": history(store), "reference": {"name": reference["source"], "hash": reference["sha256"]}})
             parts = path.strip("/").split("/")
@@ -195,6 +223,18 @@ def serve(store, port):
             target = store / parts[1] / relative
             if not mime or not target.is_file() or not target.resolve().is_relative_to((store / parts[1]).resolve()):
                 return self.send_error(404)
+            if str(relative) in {"docs/workflow-dashboard.html", "docs/workflow-dashboard.md"}:
+                target = DOCS / relative.name
+            if str(relative) == "docs/workflow/coverage.js":
+                report = read_report(target)
+                if "verification" not in report:
+                    report["verification"] = analyzer.checks.verification(report, {}, [])
+                    for flow, ref in zip(report["flows"], reference["flows"]):
+                        for branch, current in zip(flow["branches"], ref["branches"]):
+                            branch["acceptance"] = current["acceptance"]
+                    report["legacy"] = True
+                    script = "const workflowCoverage = " + json.dumps(report, ensure_ascii=False) + ";\n"
+                    return self.send_bytes(script.encode(), mime + "; charset=utf-8")
             return self.send_bytes(target.read_bytes(), mime+"; charset=utf-8")
 
         def do_POST(self):
@@ -269,7 +309,7 @@ def main():
     except (ValueError, OSError, SyntaxError) as e:
         parser.exit(2, str(e) + "\n")
     print(json.dumps(item, ensure_ascii=False, indent=2))
-    if item["state"] in {"indexed", "tested"}:
+    if item["state"] in {"indexed", "tested", "inventory"}:
         print(args.workspace.resolve() / item["id"] / "docs/workflow-dashboard.html")
 
 

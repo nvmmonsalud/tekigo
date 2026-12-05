@@ -16,10 +16,10 @@
 <details><summary>パッケージ指定 / Package options</summary>
 <label for="package">Python パッケージの相対パス / Relative Python package path</label><input class="control" type="text" id="package" placeholder="例 / e.g. jidou_kit"></details>
 <div class="actions"><button class="action" id="submit">インポート / Import</button><span id="status" aria-live="polite"></span></div></form>
-<section id="library" class="panel" hidden><h2>インポート履歴 <small>Import history</small></h2><div id="history"></div></section>
+<section id="library" class="panel" hidden><h2>インポート履歴 <small>Import history</small></h2><p><a href="/example/docs/workflow-dashboard.html">計測済みサンプル / Open measured example</a></p><div id="history"></div></section>
 </main><script>
 const $=id=>document.getElementById(id);
-const labels={indexed:'静的解析済み / Indexed',tested:'テスト計測済み / Tested','needs-python-adapter':'対象言語の解析待ち / Language adapter needed'};
+const labels={inventory:'ソース一覧・機能確認 / Inventory and checklist',indexed:'静的解析済み / Indexed',tested:'テスト計測済み / Tested','needs-python-adapter':'対象言語の解析待ち / Language adapter needed'};
 let token='';
 function el(tag,text,cls=''){const node=document.createElement(tag);node.textContent=text;node.className=cls;return node;}
 function say(text,error=false){$('status').setAttribute('role',error?'alert':'status');$('status').textContent=text;}
@@ -37,7 +37,7 @@ async function reload(){
     const row=el('article','');row.append(el('h3',item.source));
     const meta=el('p','');meta.append(el('span',labels[item.state],'badge'),el('span',item.fileCount+' files · PDF '+item.documentHash.slice(0,8)+' · Source '+item.sourceHash.slice(0,8)));
     row.append(meta);
-    if(item.state==='tested'||item.state==='indexed'){
+    if(['tested','indexed','inventory'].includes(item.state)){
       const a=el('a','カバレッジを開く / Open coverage');a.href='/imports/'+item.id+'/docs/workflow-dashboard.html';row.append(a);
       if(item.state==='indexed'){const d=el('details','');d.append(el('summary','テストで計測 / Measure with tests'),el('p','信頼できるソースのテストを実行するコマンド / Command for a trusted source snapshot'),el('code','python3 tools/workflow_import.py analyze '+item.id+' --run-tests'));row.append(d);}
     }root.append(row);

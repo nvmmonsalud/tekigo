@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a functional checklist for all 94 activities with acceptance criteria for 36 branches. The graph can now show a single case, its observed order, missing business results, unobserved outcomes and unexpected branches.
+- Added measured intake cases for complete and missing documents and a separate fault-injection case. Manual imports accept per-source function mappings and ordered case evidence. Comparable imports report mapping, coverage and case changes. Non-Python imports now include an inventory and the workflow checklist.
+
 - Build and revision work items now require generated files and filenames to be free of Chinese. English is the default for authored text, with Japanese used for product terminology and Japanese-language content.
 - Added a source-only import workspace and CLI. Every imported source snapshot uses the same fixed child allowance workflow. Import history records the reference and source fingerprints. The repository-based report is labeled as the bundled example.
 

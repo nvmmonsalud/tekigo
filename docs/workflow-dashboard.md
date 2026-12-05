@@ -64,3 +64,41 @@ python3 tools/record_workflow.py --check
 The first command runs the complete product suite and replaces the report after a successful run. The second reruns the measurement and checks the saved snapshot. Both run locally with zero external API requests. To recognize new functionality, add its function and required outcome to the relevant activity and exercise it in a test.
 
 [工程とコードの対応表 / Activity catalog](workflow/catalog.json) · [集計コード / Report generator](../tools/record_workflow.py)
+
+## 機能確認リスト / Function checklist
+
+「機能確認リスト」で業務を選ぶと、分岐の確認事項、各工程の必要証跡、コード・テストとの対応、案件ごとの結果を確認できます。「業務フロー」で案件を選ぶと、同じ結果を図上に表示します。障害注入ケースは全体の確認結果から除外しています。
+
+Select a workflow in **Function checklist** to see each branch’s acceptance criterion, the evidence required for each activity, mapped code and tests, and case results. Select a case in **Workflows** to follow its path in the diagram. The overall checklist excludes fault injection. A verified review handoff records entry into review. The eligibility decision needs its own evidence.
+
+## ソースごとの対応と証跡 / Source mappings and case evidence
+
+インポートするソースフォルダーの直下に任意の `workflow-profile.json` を保存できます。固定の工程 ID に自社の関数を対応付け、外部の業務テストが取得した順序付き証跡を案件単位で取り込めます。結果は「取込証跡」と表示します。
+
+Place an optional `workflow-profile.json` at the root of the folder you import. Set a stable project name across revisions. Each mapping replaces the function list for that activity. Use an empty list to clear a mapping. Qualified function names are relative to the Python package. Source mappings retain the reference activity’s outcome requirements. External tests can supply case results for any language.
+
+```json
+{
+  "project": "allowance-service",
+  "mappings": {"2.3": ["applications.check_documents"]},
+  "cases": [{
+    "id": "PAY-RETRY-01",
+    "required": ["12.3", "12.4", "12.5", "12.6"],
+    "forbidden": [],
+    "monitored": ["12.3", "12.4", "12.5"],
+    "events": [
+      {"step": "12.3", "proof": "receipt"},
+      {"step": "12.4", "proof": "record"},
+      {"step": "12.5", "proof": "artifact"}
+    ]
+  }]
+}
+```
+
+この例では振込不能の受付、訂正、再振込データ作成が確認済みです。提出先の受付確認は未計測です。案件 ID ごとに一つの業務取引を記録し、証跡には個人情報を含めないでください。
+
+Use one transaction per case ID. List required activities and any forbidden branch. Use an optional `optional` list for conditional outputs whose production can be verified when observed. Mark an activity as monitored only when the producer can observe its completion throughout this case. An absent required event then counts as missing. For unmonitored activities, an absent event leaves the result unknown. Record events in observed order, with the corresponding proof type from the checklist. Valid types are `receipt`, `import`, `decision`, `record`, `artifact`, `ack`, and `selection`. Supply these events after validating the actual business result. The example confirms receipt, correction and retry-file creation, and leaves submission unverified.
+
+「前回との差分」は同じプロジェクト、基準文書、パッケージ、計測方式で直近の履歴と比較します。プロジェクト名を省略するとソースフォルダー名を使います。関数の対応変更、工程の状態、案件の証跡・分岐・順序の変化を表示します。
+
+**Changes** compares with the most recent earlier snapshot sharing the project name, reference fingerprint, package path and measurement mode. The folder name is the default project name. Changes in the recorded tests are flagged. Historical reports without case measurements can be reopened and their trusted source reanalyzed from import history.
