@@ -221,7 +221,11 @@
       "tests/test_reassessment.py:BirthOrderTest.test_supported_older_sibling_leaving_at_22_post_reform",
       "tests/test_reassessment.py:BirthOrderTest.test_a_birth_never_shifts_the_older_childrens_order",
       "tests/test_reassessment.py:BatchTest.test_batch_lists_only_revised_households_and_keeps_inputs",
-      "tests/test_reassessment.py:BatchTest.test_period_batch_across_the_reform"
+      "tests/test_reassessment.py:BatchTest.test_period_batch_across_the_reform",
+      "tests/test_reassessment_v20.py:V20BoundaryTest.test_hand_derived_amount_cases_through_mapped_entrypoint",
+      "tests/test_reassessment_v20.py:V20BoundaryTest.test_supported_sibling_and_third_rate_switch_on_reform_day",
+      "tests/test_reassessment_v20.py:V20BoundaryTest.test_april_first_vs_second_birthdays_at_sibling_age_limit",
+      "tests/test_reassessment_v20.py:V20BoundaryTest.test_leap_day_and_first_day_age_arrival"
     ],
     "entrypoint": "jidou_kit/reassessment.py:revision_explain",
     "oracle_method": "explain"

@@ -176,6 +176,21 @@ class OracleAgreementTest(unittest.TestCase):
                                      (h["id"], m))
         self.assertGreater(n, 2000)
 
+    def test_exact_effective_date_boundaries_agree_with_oracle(self):
+        # The 1902 age-law boundary is outside the amount oracle's domain.
+        # The 2022 start has no comparable earlier amount table: refusal is expected.
+        from jidou_kit import core
+        for h in self.households:
+            for d in ("1902-12-21", "1902-12-22", "2022-09-30"):
+                with self.subTest(household=h["id"], date=d):
+                    with self.assertRaises(core.OutOfDomain):
+                        reassessment.revision_explain(h, d)
+                    with self.assertRaises(self.oracle.OutOfDomain):
+                        self.oracle.explain(h, d)
+            for d in ("2022-10-01", "2022-10-02", "2024-09-30", "2024-10-01", "2024-10-02"):
+                with self.subTest(household=h["id"], date=d):
+                    self.assertEqual(reassessment.revision_explain(h, d), self.oracle.explain(h, d))
+
     def test_batch_totals_agree_with_oracle(self):
         revised = 0
         for m in self.MONTHS:

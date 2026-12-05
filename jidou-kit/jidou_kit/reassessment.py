@@ -1,4 +1,4 @@
-"""2.3 額改定要件審査 (児童手当 v1.1, general): the batch 額改定 for age arrival and birth order.
+"""2.3 額改定要件審査 (児童手当 v2.0, general): the batch 額改定 for age arrival and birth order.
 
 For a target month, every household is judged twice (the month before and the target month) and the 算定対象 /
 支給対象 rows are compared child by child. A household whose 支給額 or per-child 内訳 changes gets one 額改定
