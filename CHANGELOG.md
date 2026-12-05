@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- Removed the Code inventory tab from the workflow dashboard. The navigation now contains Workflows, Function checklist and Changes.
+
+- The Function checklist tab now opens directly to requirement rows and their status. Source references and test witnesses are available under Evidence, and the Workflows tab groups shared function names in a collapsed section.
+
+- Changed the function checklist baseline from declared implementation IDs to all 406 v2.0 specification IDs. Each business now shows located, missing, unresolved, declared and non-adopted implementations with a status filter, independently of test execution.
+
+- Added Common to business selection. Each business now lists shared implementation functions, source callers and tests that observed each caller-to-function relationship. Older imports show source evidence until measured again.
+
+- Added a shared business selector to imports and reports. Selecting a business now shows its workflow, activity counts, applicable cases and implementation checklist together.
+
+- Changed the function checklist from reference workflow activities to the imported implementation’s feature IDs, source references and cited test evidence. Business activity criteria are available in the workflow diagram.
+
+- The import form now opens the new coverage report directly. Removed the history list from the form and moved the trusted test command into indexed reports.
+
+- Added a functional checklist for all 94 activities with acceptance criteria for 36 branches. The graph can now show a single case, its observed order, missing business results, unobserved outcomes and unexpected branches.
+- Added measured intake cases for complete and missing documents and a separate fault-injection case. Manual imports accept per-source function mappings and ordered case evidence. Comparable imports report mapping, coverage and case changes. Non-Python imports now include an inventory and the workflow checklist.
+
 - Build and revision work items now require generated files and filenames to be free of Chinese. English is the default for authored text, with Japanese used for product terminology and Japanese-language content.
 - Added a source-only import workspace and CLI. Every imported source snapshot uses the same fixed child allowance workflow. Import history records the reference and source fingerprints. The repository-based report is labeled as the bundled example.
 
