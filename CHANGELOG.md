@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Extended the child allowance product across revisions, terminations, unpaid claims, recipient changes, non-filing decisions, deductions, disbursements, transfer retries, payment holds and statistical reports. The fixed 94-activity workflow now has 80 confirmed activities, up from 14. Recipient inboxes acknowledge electronic output after storage. Postal delivery of approval and rejection notices remains unverified pending carrier evidence.
+- Implemented approval and rejection notices for feature 0270400. The review ledger renders the registered decision on the general or facility form. Workflow steps 2.14 and 2.11 now have separate tested outputs.
+- Online intake now checks the documents before registering the claim, matching reference steps 2.2–2.4. Standalone online import still registers the claim directly.
+
 - Isolated document preparation and source import under `/documents`. The standard import screen, CLI and comparisons use the fixed child allowance reference. Experimental source imports use the approved documents. Excel rows generate the feature checklist, PDF recognition proposes editable workflow activities and dependencies, and approval publishes a reusable document version. Each source snapshot and its test reruns use the same version.
 
 - Removed the Code inventory tab from the workflow dashboard. The navigation now contains Workflows, Function checklist and Changes.

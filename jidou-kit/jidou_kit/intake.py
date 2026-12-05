@@ -519,11 +519,17 @@ class IntakeLedger:
 
 # 機能ID: 0270202
 def import_online_application(ledger, envelope):
-    """取り込み: register an online 児童手当 認定請求 handed over by 申請管理 (envelope validated against the contract)."""
+    """Read a validated online claim. A supplied ledger also registers it for the standalone import operation."""
     shinsei, application, as_of = core.parse_envelope(envelope)
+    receipt_no = shinsei["受付番号"]
+    if ledger is not None:
+        _register_online_claim(ledger, receipt_no, application, as_of)
+    return receipt_no, application, as_of
+
+
+def _register_online_claim(ledger, receipt_no, application, as_of):
     claim = {"請求年月日": as_of, "申請方法": "オンライン", "household": application["household"]}
-    ledger.register_claim(shinsei["受付番号"], claim)
-    return shinsei["受付番号"], application, as_of
+    ledger.register_claim(receipt_no, claim)
 
 
 # 機能ID: 0270202
@@ -537,8 +543,9 @@ def process_envelope(envelope, ledger=None):
     Returns (response, ledger).
     """
     ledger = ledger if ledger is not None else IntakeLedger()
-    receipt_no, application, as_of = import_online_application(ledger, envelope)
+    receipt_no, application, as_of = import_online_application(None, envelope)
     response = core.shinsei_response(check_application(application, as_of), as_of)
+    _register_online_claim(ledger, receipt_no, application, as_of)
     if issue_hold_notice(ledger, receipt_no, application, as_of) is None:
         ledger.start_review(receipt_no)
     return response, ledger

@@ -189,6 +189,34 @@ class ResultTest(unittest.TestCase):
         self.ok = make_case([child("c1", "2017-05-10")], ["ninteiseikyusho"])
         self.ledger.open_review("SYN202410150020", self.ok, "2024-10-16")
 
+    # 機能ID: 0270400
+    def test_approval_notice(self):
+        receipt = "SYN202410150020"
+        with self.assertRaises(ValueError):
+            self.ledger.decision_notice(receipt, "2024-10-20")
+        self.ledger.decide(receipt, review.RESULT_APPROVED, "2024-10-20")
+        with self.assertRaises(ValueError):
+            self.ledger.decision_notice(receipt, "2024-10-19")
+        notice = self.ledger.decision_notice(receipt, "2024-10-21")
+        self.assertEqual(notice["本文"].splitlines(), [
+            "児童手当　認定・認定請求却下 通知書", "受付番号: " + receipt, "発行年月日: 2024-10-21",
+            "決定年月日: 2024-10-20", "審査結果: 認定", "認定番号: 0000001", "支給区分: 児童手当",
+            "支給開始年月: 2024-11"])
+        self.assertEqual((notice["審査結果"], notice["発行年月日"]), ("認定", "2024-10-21"))
+
+    # 機能ID: 0270400
+    def test_rejection_notice(self):
+        receipt = "SYN202410150020"
+        self.ledger.decide(receipt, review.RESULT_REJECTED, "2024-10-20", reason="受給資格なし")
+        notice = self.ledger.decision_notice(receipt, "2024-10-22", form="facility")
+        self.assertEqual(notice["本文"].splitlines(), [
+            "児童手当　認定・認定請求却下 通知書（施設等受給者用）", "受付番号: " + receipt,
+            "発行年月日: 2024-10-22", "決定年月日: 2024-10-20", "審査結果: 却下", "認定却下事由: 受給資格なし"])
+        self.assertEqual(notice["審査結果"], "却下")
+        self.ledger.delete_result(receipt, "2024-10-23", "入力誤り")
+        with self.assertRaises(ValueError):
+            self.ledger.decision_notice(receipt, "2024-10-24")
+
     # 機能ID: 0270398
     def test_register_correct_delete_inquire(self):
         self.assertEqual(self.ledger.inquire("SYN202410150020")["審査状況"], review.STATUS_REVIEW)

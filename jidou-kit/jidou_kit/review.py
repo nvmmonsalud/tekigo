@@ -323,6 +323,30 @@ class ReviewLedger:
         keys = ("受付番号", "審査結果", "認定却下事由", "支給区分", "認定年月日", "支給開始年月", "認定番号", "審査状況")
         return {k: record[k] for k in keys}
 
+    # 機能ID: 0270400
+    def decision_notice(self, receipt_no, issued_on, form="general"):
+        """Prepare the selected notice from the current registered review decision."""
+        record = self._get(receipt_no)
+        result = record["審査結果"]
+        if result is None:
+            raise ValueError("a notice needs a registered review decision")
+        if form not in ("general", "facility"):
+            raise ValueError("expected general or facility notice form")
+        issued = core.to_date(issued_on)
+        if issued < core.to_date(record["認定年月日"]):
+            raise ValueError("the issue date precedes the decision")
+        title = "児童手当　認定・認定請求却下 通知書"
+        if form == "facility":
+            title += "（施設等受給者用）"
+        fields = [("受付番号", receipt_no), ("発行年月日", issued.isoformat()),
+                  ("決定年月日", record["認定年月日"]), ("審査結果", result)]
+        if result == RESULT_APPROVED:
+            fields.extend((key, record[key]) for key in ("認定番号", "支給区分", "支給開始年月"))
+        else:
+            fields.append(("認定却下事由", record["認定却下事由"]))
+        body = "\n".join([title] + [f"{key}: {value}" for key, value in fields])
+        return {"審査結果": result, "発行年月日": issued.isoformat(), "本文": body}
+
     # ------------------------------------------------------------------ 認定番号 (0270214, 0270215)
     # 機能ID: 0270214
     def assign_number(self):

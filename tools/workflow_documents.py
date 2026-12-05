@@ -302,7 +302,7 @@ def approve(store, version, rows):
                 sid = row["id"]
                 if row == original_rows.get(sid):
                     approved_steps[sid].update({k: v for k, v in original_steps[sid].items()
-                                                if k in ("refs", "outcome", "limit")})
+                                                if k in ("refs", "outcome", "limit", "completeMapping")})
         catalog = {"source": item["pdf"], "sha256": item["pdfHash"], "flows": known["flows"] if preset else approved_flows,
                    "customWorkflow": not preset}
         data = {k: item[k] for k in ("id", "workbook", "workbookHash", "requirements", "method", "providerRequests")}
