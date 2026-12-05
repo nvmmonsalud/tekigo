@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; overflow: hidden; background-color: #123F34; background-image: linear-gradient(rgba(207, 227, 216, 0.16) 2px, rgba(207, 227, 216, 0) 2px), linear-gradient(90deg, rgba(207, 227, 216, 0.16) 2px, rgba(207, 227, 216, 0) 2px); background-size: 48px 48px; color: #FFFFFF; font-family: "Inter", sans-serif; }
+        #s9-tag { position: absolute; left: 120px; top: 70px; font-size: 30px; font-weight: 900; color: #CFE3D8; padding: 8px 18px; border: 3px dashed #9FD0B4; border-radius: 10px; letter-spacing: 0.02em; }
+        #s9-strip { position: absolute; left: 0; top: 0; width: 5760px; height: 1080px; }
+        .s9-b { position: absolute; top: 0; width: 1920px; height: 1080px; }
+        .s9-h { position: absolute; left: 120px; top: 170px; font-size: 96px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; white-space: nowrap; }
+        .s9-h span { display: inline-block; }
+        .s9-h .g { color: #9FD0B4; }
+        .s9-ln { position: absolute; height: 4px; background: #CFE3D8; transform-origin: left center; }
+        .s9-node { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 4px solid #CFE3D8; background: #123F34; }
+        .s9-cell { position: absolute; width: 64px; height: 48px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; }
+        .s9-ok { background: #E3F2E9; color: #1D6845; }
+        .s9-no { background: #FBE7EB; color: #A0374D; }
+        .s9-mono { position: absolute; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 30px; color: #CFE3D8; white-space: nowrap; }
+        .s9-ver { position: absolute; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 40px; color: #FFFFFF; padding: 10px 22px; border: 3px solid #CFE3D8; border-radius: 12px; background: #123F34; white-space: nowrap; }
+        .s9-ver.now { background: #3F9A6B; border-color: #3F9A6B; }
+        .s9-box { position: absolute; padding: 24px 30px; border: 3px solid #CFE3D8; border-radius: 16px; background: #123F34; font-size: 38px; font-weight: 900; white-space: nowrap; }
+        .s9-box small { display: block; font-size: 28px; font-weight: 700; color: #9FD0B4; margin-top: 6px; }
+        .s9-doc { position: absolute; width: 70px; height: 90px; background: #FFFFFF; border-radius: 6px; }
+        .s9-doc::after { content: ""; position: absolute; left: 14px; right: 14px; top: 22px; height: 40px; background: repeating-linear-gradient(#9FD0B4 0 5px, #FFFFFF 5px 12px); }
+      </style>
+      <div id="root" data-composition-id="s09-future" data-width="1920" data-height="1080">
+        <div id="s9-strip">
+          <!-- board 1: CI -->
+          <div class="s9-b" id="s9-b1" style="left:0">
+            <div class="s9-h" id="s9-h1"><span>Runs</span> <span>in</span> <span class="g">CI,</span><br /><span>on</span> <span>every</span> <span>change.</span></div>
+            <i class="s9-ln" id="s9-l1" style="left:200px;top:700px;width:1520px"></i>
+            <div class="s9-mono" style="left:200px;top:610px" id="s9-m1">git push</div>
+            <div class="s9-node" id="s9-n1" style="left:330px;top:680px"></div><div class="s9-cell s9-ok" id="s9-k1" style="left:320px;top:770px">✓</div>
+            <div class="s9-node" id="s9-n2" style="left:590px;top:680px"></div><div class="s9-cell s9-ok" id="s9-k2" style="left:580px;top:770px">✓</div>
+            <div class="s9-node" id="s9-n3" style="left:850px;top:680px"></div><div class="s9-cell s9-no" id="s9-k3" style="left:840px;top:770px">×</div>
+            <div class="s9-node" id="s9-n4" style="left:1110px;top:680px"></div><div class="s9-cell s9-ok" id="s9-k4" style="left:1100px;top:770px">✓</div>
+            <div class="s9-node" id="s9-n5" style="left:1370px;top:680px"></div><div class="s9-cell s9-ok" id="s9-k5" style="left:1360px;top:770px">✓</div>
+            <div class="s9-node" id="s9-n6" style="left:1630px;top:680px"></div><div class="s9-cell s9-ok" id="s9-k6" style="left:1620px;top:770px">✓</div>
+          </div>
+          <!-- board 2: spec versions in Git -->
+          <div class="s9-b" id="s9-b2" style="left:1920px">
+            <div class="s9-h" id="s9-h2"><span>Spec</span> <span>versions,</span><br /><span>tracked</span> <span>in</span> <span class="g">Git.</span></div>
+            <i class="s9-ln" id="s9-l2" style="left:200px;top:740px;width:1520px"></i>
+            <div class="s9-ver" id="s9-v1" style="left:200px;top:700px">v1.0</div>
+            <div class="s9-ver" id="s9-v2" style="left:560px;top:700px">v1.1</div>
+            <div class="s9-ver" id="s9-v3" style="left:920px;top:700px">v2.0</div>
+            <div class="s9-ver now" id="s9-v4" style="left:1280px;top:700px">2026-02 errata</div>
+            <div class="s9-mono" id="s9-m2" style="left:200px;top:820px">児童手当 機能要件 · こども家庭庁</div>
+          </div>
+          <!-- board 3: automatic updates -->
+          <div class="s9-b" id="s9-b3" style="left:3840px">
+            <div class="s9-h" id="s9-h3"><span>New</span> <span>spec?</span><br /><span class="g">Fetched</span> <span>automatically.</span></div>
+            <div class="s9-box" id="s9-x1" style="left:140px;top:640px">こども家庭庁<small>spec page</small></div>
+            <i class="s9-ln" id="s9-l3a" style="left:520px;top:700px;width:240px"></i>
+            <div class="s9-box" id="s9-x2" style="left:780px;top:640px">spec/ in Git<small>new version detected</small></div>
+            <i class="s9-ln" id="s9-l3b" style="left:1240px;top:700px;width:200px"></i>
+            <div class="s9-box" id="s9-x3" style="left:1460px;top:640px">Tekigō<small>checks again</small></div>
+            <div class="s9-doc" id="s9-doc" style="left:300px;top:540px"></div>
+          </div>
+        </div>
+        <div id="s9-tag">NEXT · DESIGN, NOT BUILT YET</div>
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          var words = function (sel, t) { tl.fromTo(sel + " span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, t); };
+          tl.fromTo("#s9-tag", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 0.1);
+          // board 1
+          words("#s9-h1", 0.2);
+          tl.fromTo("#s9-l1", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power2.inOut" }, 0.4);
+          tl.fromTo("#s9-m1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.4);
+          for (var i = 1; i <= 6; i++) {
+            tl.fromTo("#s9-n" + i, { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(2)" }, 0.45 + i * 0.18);
+            tl.fromTo("#s9-k" + i, { opacity: 0, y: -24, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.6 + i * 0.18);
+          }
+          // whip to board 2
+          tl.to("#s9-strip", { x: -1920, duration: 0.32, ease: "power3.inOut" }, 2.55);
+          tl.to("#s9-strip", { filter: "blur(14px)", duration: 0.16, ease: "power2.in" }, 2.55);
+          tl.to("#s9-strip", { filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 2.71);
+          words("#s9-h2", 2.8);
+          tl.fromTo("#s9-l2", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, 2.9);
+          for (var v = 1; v <= 4; v++) tl.fromTo("#s9-v" + v, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 3.0 + v * 0.22);
+          tl.fromTo("#s9-m2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.0);
+          // whip to board 3
+          tl.to("#s9-strip", { x: -3840, duration: 0.32, ease: "power3.inOut" }, 5.15);
+          tl.to("#s9-strip", { filter: "blur(14px)", duration: 0.16, ease: "power2.in" }, 5.15);
+          tl.to("#s9-strip", { filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 5.31);
+          words("#s9-h3", 5.4);
+          tl.fromTo("#s9-x1", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 5.5);
+          tl.fromTo("#s9-l3a", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 5.8);
+          tl.fromTo("#s9-x2", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 5.95);
+          tl.fromTo("#s9-l3b", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 6.25);
+          tl.fromTo("#s9-x3", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 6.4);
+          tl.fromTo("#s9-doc", { x: 0, y: 0, opacity: 0, rotation: -8 }, { x: 0, y: 0, opacity: 1, rotation: -8, duration: 0.2 }, 5.7);
+          tl.to("#s9-doc", { x: 650, y: 0, rotation: 6, duration: 0.6, ease: "power3.inOut" }, 6.0);
+          tl.to("#s9-doc", { x: 1330, y: 0, rotation: 0, duration: 0.6, ease: "power3.inOut" }, 6.7);
+          tl.to("#s9-x3", { backgroundColor: "#3F9A6B", borderColor: "#3F9A6B", duration: 0.25 }, 7.25);
+          tl.to("#s9-doc", { opacity: 0, scale: 0.4, duration: 0.2 }, 7.25);
+          // whip out to the 20 areas (s10 picks up)
+          tl.to("#s9-strip", { x: -5760, filter: "blur(14px)", duration: 0.3, ease: "power3.in" }, 7.7);
+          var outer = gsap.timeline({ paused: true });
+          tl.paused(false).timeScale(1.176471);
+          outer.add(tl, 0);
+          window.__timelines["s09-future"] = outer;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

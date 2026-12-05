@@ -526,6 +526,7 @@ def issue_description(item, ctx, mode):
     L += ["- Any feature, route or handler that does not map to a ◎/○ 機能ID of this work item.", "",
           "### Citation rule", "", CITATION_RULE, "",
           "### Acceptance", "",
+          "- Keep Chinese out of all generated files and filenames. Write in English and use Japanese where the product requires it.",
           f"- Code under the SUT dir `{SUT_DIR}/`; Python 3.9+ stdlib only; tests pass offline with "
           "`HOME=$(mktemp -d) python3 -m unittest`. Never call a model API from code or tests.",
           "- Inputs are synthetic structured JSON only (shape in the `oracle/jidouteate.py` docstring): no real PII, "

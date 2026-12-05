@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; overflow: hidden; background: #17201E; color: #FFFFFF; font-family: "Inter", sans-serif; }
+        #s3-world { position: absolute; inset: 0; }
+        #s3-sheet { position: absolute; left: 1040px; top: 0; width: 880px; height: 1080px; overflow: hidden; opacity: 0.2; }
+        #s3-rows { position: absolute; left: 0; top: 0; width: 1060px; }
+        .s3-row { display: flex; align-items: center; height: 46px; border-bottom: 1px solid #2A3532; font-size: 24px; white-space: nowrap; }
+        .s3-id { width: 150px; padding-left: 20px; font-family: "JetBrains Mono", monospace; font-weight: 700; color: #7E918A; }
+        .s3-t { font-family: "Noto Sans JP", sans-serif; color: #A9B6B0; }
+        .s3-ch { position: absolute; left: 120px; top: 72px; display: flex; align-items: center; gap: 18px; font-size: 36px; font-weight: 900; letter-spacing: -0.01em; color: #9FD0B4; white-space: nowrap; }
+        .s3-ch b { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: #9FD0B4; color: #17201E; font-size: 32px; }
+        #s3-A { position: absolute; inset: 0; }
+        #s3-h { position: absolute; left: 120px; top: 170px; font-size: 92px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.04; white-space: nowrap; }
+        #s3-h span { display: inline-block; }
+        #s3-h .g { color: #9FD0B4; }
+        .s3-card { position: absolute; top: 420px; width: 760px; height: 190px; border-radius: 22px; padding: 30px 36px; }
+        .s3-card b { display: flex; align-items: center; gap: 22px; font-size: 64px; font-weight: 900; letter-spacing: -0.035em; }
+        .s3-card b i { font-style: normal; display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 18px; font-size: 48px; }
+        .s3-card small { display: block; margin-top: 14px; font-size: 34px; font-weight: 700; }
+        #s3-ok { left: 120px; background: #E3F2E9; color: #1D6845; }
+        #s3-ok b i { background: #3F9A6B; color: #FFFFFF; }
+        #s3-no { left: 920px; background: #FBE7EB; color: #A0374D; }
+        #s3-no b i { background: #D9667D; color: #FFFFFF; }
+        #s3-no small { font-family: "Noto Sans JP", "Inter", sans-serif; }
+        #s3-q2 { position: absolute; left: 120px; top: 680px; font-family: "Noto Sans JP", sans-serif; font-weight: 900; font-size: 62px; line-height: 1.3; white-space: nowrap; }
+        #s3-q2 em { font-style: normal; color: #D9667D; position: relative; display: inline-block; }
+        #s3-ul { position: absolute; left: 0; right: 0; bottom: -4px; height: 8px; background: #D9667D; transform-origin: left center; }
+        #s3-q3 { position: absolute; left: 120px; top: 790px; font-size: 40px; font-weight: 700; color: #DDE5E1; white-space: nowrap; }
+        #s3-q4 { position: absolute; left: 120px; top: 856px; font-family: "Noto Sans JP", sans-serif; font-size: 30px; font-weight: 700; color: #7E918A; }
+        #s3-w { position: absolute; left: 120px; top: 300px; font-size: 156px; font-weight: 900; letter-spacing: -0.05em; line-height: 1.04; white-space: nowrap; }
+        #s3-w span { display: inline-block; }
+        #s3-w .g { color: #3F9A6B; }
+        #s3-flood { position: absolute; left: 1560px; top: 520px; width: 120px; height: 120px; border-radius: 14px; background: #1D5546; }
+        .s3-band { position: absolute; left: 0; width: 1920px; backdrop-filter: invert(1) hue-rotate(120deg); opacity: 0; }
+      </style>
+      <div id="root" data-composition-id="s03-shift" data-width="1920" data-height="1080">
+        <div id="s3-world">
+          <div id="s3-sheet" data-layout-ignore><div id="s3-rows">
+<div class="s3-row"><span class="s3-id">0270400</span><span class="s3-t">児童手当支給に関する認定申請の「通知書」（認定・却下）を出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270220</span><span class="s3-t">児童手当受給者情報の管理・出力ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270221</span><span class="s3-t">児童手当受給者情報の履歴の管理・参照ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270222</span><span class="s3-t">別居監護児童の登録・修正・削除・照会ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270223</span><span class="s3-t">別居監護申立の申請について、登録・修正・削除・照会ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270401</span><span class="s3-t">同居父母に係る認定の対象者について、「児童手当・特例給付における同居父母に係る認定につい…</span></div>
+<div class="s3-row"><span class="s3-id">0270402</span><span class="s3-t">児童手当支給に関する「父母指定者指定届」を出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270403</span><span class="s3-t">父母指定者一覧の作成ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270404</span><span class="s3-t">海外留学児童又は第三子以降算定額算定対象者が海外留学の場合、留学期間の管理ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270405</span><span class="s3-t">年度を超えて遡って税額変更を行い、「支給なし」から受給に変わる受給者について、容易に処理…</span></div>
+<div class="s3-row"><span class="s3-id">0270406</span><span class="s3-t">海外留学児童の留学期間が3年経過した対象者の一覧がEUC機能等を利用して出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270229</span><span class="s3-t">年齢到達による額改定の対象となる支給要件児童とその受給者を抽出し一覧で確認・出力できるこ…</span></div>
+<div class="s3-row"><span class="s3-id">0270407</span><span class="s3-t">児童手当支給に関する額改定の「請求書　額改定届」を出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270231</span><span class="s3-t">児童手当額改定に関する認定請求について、申請情報の登録・修正・削除・照会ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270232</span><span class="s3-t">事由発生日、申請書類提出日から児童が15日特例に該当するかを自動で判定できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270233</span><span class="s3-t">事由発生日、申請書類提出日については、遡っての登録ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270234</span><span class="s3-t">オンライン申請の情報を連携し、児童手当額改定に関する申請情報の取り込みができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270235</span><span class="s3-t">児童手当の額改定審査について、審査結果（認定/却下）の登録・修正・削除・照会ができること…</span></div>
+<div class="s3-row"><span class="s3-id">0270236</span><span class="s3-t">額改定の対象となる支給対象児童とその受給者に関する審査結果情報の一覧を出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270237</span><span class="s3-t">年齢到達、および額改定審査の結果から、支給要件児童の額改定情報の登録・修正・削除・照会が…</span></div>
+<div class="s3-row"><span class="s3-id">0270238</span><span class="s3-t">年齢到達、出生順位による額改定処理を一括で行えること。</span></div>
+<div class="s3-row"><span class="s3-id">0270373</span><span class="s3-t">年齢到達に係る資格消滅について、一括登録できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270408</span><span class="s3-t">額改定に関する「通知書」（認定・却下）を出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270409</span><span class="s3-t">額改定に関する「通知書」（認定・却下）を出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270240</span><span class="s3-t">認定日を検索キーとして、額改定の認定・却下通知書の出力対象者の一覧が出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270410</span><span class="s3-t">第三子以降算定額算定対象者に関する「監護相当・生計費の負担についての確認書」の登録・修正…</span></div>
+<div class="s3-row"><span class="s3-id">0270411</span><span class="s3-t">第三子以降算定額算定対象者に関する「監護相当・生計費の負担についての確認書」の出力できる…</span></div>
+<div class="s3-row"><span class="s3-id">0270412</span><span class="s3-t">第三子加算について、22歳に達する日以後の最初の3月31日を経過した場合における額改定処…</span></div>
+<div class="s3-row"><span class="s3-id">0270413</span><span class="s3-t">第三子加算について、18歳に達する日以後の最初の3月31日を経過した場合における額改定処…</span></div>
+<div class="s3-row"><span class="s3-id">0270414</span><span class="s3-t">第三子以降算定額を受給している受給対象者において、18歳に達する対象者の一覧をEUC機能…</span></div>
+<div class="s3-row"><span class="s3-id">0270415</span><span class="s3-t">第三子以降算定額算定対象者の住基の異動情報の一覧をEUC機能等を利用して出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270416</span><span class="s3-t">第三子以降算定額算定対象者の卒業予定時期到来前に予定者の一覧をEUC機能等を利用して出力…</span></div>
+<div class="s3-row"><span class="s3-id">0270241</span><span class="s3-t">住民基本台帳上で除票となった支給要件児童・受給者を抽出し一覧で確認・出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270242</span><span class="s3-t">年齢到達、転出、死亡により支給要件に該当しなくなった児童を抽出しそれぞれ一覧で確認・出力…</span></div>
+<div class="s3-row"><span class="s3-id">0270417</span><span class="s3-t">児童手当支給に関する事由消滅の「届」を出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270244</span><span class="s3-t">受給事由消滅に関する申請について申請情報の登録・修正・削除・照会ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270245</span><span class="s3-t">オンライン申請の情報を連携し、受給事由消滅に関する申請情報の取り込みができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270246</span><span class="s3-t">受給事由消滅の審査について、審査結果（認定/却下）の登録・修正・削除・照会ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270247</span><span class="s3-t">住民基本台帳による年齢到達、転出、死亡による支給事由消滅処理を確認の上一括または個別で行…</span></div>
+<div class="s3-row"><span class="s3-id">0270248</span><span class="s3-t">住民基本台帳による年齢到達、転出、死亡による支給事由消滅処理を確認の上、一括または個別で…</span></div>
+<div class="s3-row"><span class="s3-id">0270249</span><span class="s3-t">転出処理は、確定日ではなく予定日で管理できること。（受給者の転出予定日で消滅させること）</span></div>
+<div class="s3-row"><span class="s3-id">0270250</span><span class="s3-t">転出予定日が通知書発行日より未来日の場合、通知書の住所情報は転出前住所が印字されること。</span></div>
+<div class="s3-row"><span class="s3-id">0270374</span><span class="s3-t">資格消滅について、一括登録できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270418</span><span class="s3-t">受給資格消滅対象者に対して、「児童手当・特例給付支給事由消滅通知書」を出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270419</span><span class="s3-t">受給資格消滅対象者に対して、「児童手当支給事由消滅通知書」または「児童手当支給事由消滅通…</span></div>
+<div class="s3-row"><span class="s3-id">0270252</span><span class="s3-t">受給資格消滅対象者に対して、「児童手当・特例給付における父母指定者の受給事由消滅について…</span></div>
+<div class="s3-row"><span class="s3-id">0270420</span><span class="s3-t">受給資格消滅対象者に対して、「児童手当における父母指定者の受給事由消滅について（通知）」…</span></div>
+<div class="s3-row"><span class="s3-id">0270421</span><span class="s3-t">児童手当支給に関する「未支払請求書」を出力できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270254</span><span class="s3-t">未支払児童手当請求に関する申請について、申請情報の登録・修正・削除・照会ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270255</span><span class="s3-t">オンライン申請の情報を連携し、未支払請求に関する申請情報の取り込みができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270256</span><span class="s3-t">未支払児童手当請求について、審査結果（認定/却下）の登録・修正・削除・照会ができること。</span></div>
+<div class="s3-row"><span class="s3-id">0270422</span><span class="s3-t">未支払児童手当請求対象者に対して、「未支払 児童手当　支給決定・請求却下 通知書」または…</span></div>
+<div class="s3-row"><span class="s3-id">0270423</span><span class="s3-t">住民基本台帳、税情報等の変更から児童手当の資格に変更が発生する受給者を抽出できること。</span></div>
+<div class="s3-row"><span class="s3-id">0270424</span><span class="s3-t">住民基本台帳、税情報等の変更から児童手当の資格に変更が発生する受給者を抽出し対象者を一覧…</span></div>
+<div class="s3-row"><span class="s3-id">0270425</span><span class="s3-t">児童手当支給に関する「氏名・住所等変更届」を出力できること。</span></div>
+          </div></div>
+          <div id="s3-A">
+            <div class="s3-ch" id="s3-ch"><b>3</b>What's missing</div>
+            <div id="s3-h"><span>The</span> <span>national</span> <span>test</span> <span>tool</span><br /><span>checks</span> <span class="g">data</span> <span class="g">formats</span> <span>only.</span></div>
+            <div class="s3-card" id="s3-ok"><b><i>✓</i>Data formats</b><small>Checked by the national tool</small></div>
+            <div class="s3-card" id="s3-no"><b><i>✕</i>The functions</b><small>対象外 · out of scope</small></div>
+            <div id="s3-q2">「機能標準化基準への適合性の確認は本試験の<em>対象外<i id="s3-ul"></i></em>」</div>
+            <div id="s3-q3">Functional conformance is out of scope.</div>
+            <div id="s3-q4">適合確認試験実施手順書 第4.1版</div>
+          </div>
+          <div id="s3-w"><span>So</span> <span>is</span> <span>every</span> <span>function</span><br /><span class="g">really</span> <span class="g">built?</span></div>
+        </div>
+        <div class="s3-band" id="s3-b1" style="top:120px;height:70px"></div>
+        <div class="s3-band" id="s3-b2" style="top:410px;height:150px"></div>
+        <div class="s3-band" id="s3-b3" style="top:700px;height:40px"></div>
+        <div class="s3-band" id="s3-b4" style="top:880px;height:110px"></div>
+        <div id="s3-flood"></div>
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          var words = function (sel, t, each) { tl.fromTo(sel + " span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: each || 0.08 }, t); };
+          // the spec sheet rushes up out of the whip, then keeps scrolling behind
+          tl.fromTo("#s3-rows", { y: 900, filter: "blur(10px)" }, { y: -240, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, 0);
+          tl.fromTo("#s3-rows", { y: -240 }, { y: -1400, duration: 7.8, ease: "none", immediateRender: false }, 0.8);
+          tl.fromTo("#s3-ch", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 0.15);
+          words("#s3-h", 0.3, 0.07);
+          // what the national tool checks, and what it does not
+          tl.fromTo("#s3-ok", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "expo.out" }, 1.3);
+          tl.fromTo("#s3-no", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "expo.out" }, 1.75);
+          tl.fromTo("#s3-q2", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power2.inOut" }, 2.4);
+          tl.fromTo("#s3-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 3.2);
+          tl.to("#s3-no", { scale: 1.05, duration: 0.15, ease: "power2.out" }, 3.2);
+          tl.to("#s3-no", { scale: 1, duration: 0.25, ease: "power2.out" }, 3.35);
+          tl.fromTo("#s3-q3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.3);
+          tl.fromTo("#s3-q4", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.4);
+          // GLITCH: the gap opens
+          var G = 5.75;
+          var jit = [[-38, 0.6], [26, -0.4], [-14, 0.9], [44, -0.7], [-8, 0.3], [0, 0]];
+          jit.forEach(function (j, i) {
+            tl.set("#s3-world", { x: j[0], skewX: j[1] * 4, filter: i < 5 ? "drop-shadow(" + (8 + i * 3) + "px 0 0 rgba(217,102,125,0.9)) drop-shadow(-" + (8 + i * 3) + "px 0 0 rgba(127,163,211,0.9))" : "none" }, G + i * 0.067);
+          });
+          ["#s3-b1", "#s3-b2", "#s3-b3", "#s3-b4"].forEach(function (b, i) {
+            tl.set(b, { opacity: 1, x: (i % 2 ? 60 : -80) }, G + i * 0.05);
+            tl.set(b, { opacity: 0 }, G + 0.2 + i * 0.06);
+          });
+          tl.set("#s3-A", { opacity: 0 }, G + 0.2);
+          // the question Tekigō answers
+          words("#s3-w", G + 0.4, 0.1);
+          tl.fromTo("#s3-flood", { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(1.8)" }, 7.65);
+          tl.to("#s3-flood", { scale: 34, borderRadius: 2, duration: 0.62, ease: "power3.in" }, 7.95);
+          window.__timelines["s03-shift"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

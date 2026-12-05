@@ -70,7 +70,11 @@ class ManualSourceImport(unittest.TestCase):
                 subprocess.run([sys.executable, str(CLI), "--workspace", str(workspace), *args],
                                cwd=base, capture_output=True, text=True, check=True)
             def report(meta):
-                script = (workspace / meta["id"] / "docs/workflow/coverage.js").read_text()
+                docs = workspace / meta["id"] / "docs"
+                for asset in ("workflow-language.js", "workflow-requirements.js", "workflow/typography.css",
+                              "workflow/fonts/inter-latin.woff2", "workflow/fonts/OFL.txt"):
+                    self.assertTrue((docs / asset).is_file())
+                script = (docs / "workflow/coverage.js").read_text()
                 data = json.loads(script.removeprefix("const workflowCoverage = ").removesuffix(";\n"))
                 self.assertEqual([f["id"] for f in data["features"]], ["custom", "unresolved"])
                 self.assertEqual(data["features"][0]["refs"][0]["symbol"], "intake.check_application")

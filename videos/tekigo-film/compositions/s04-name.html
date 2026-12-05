@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#F4F4F4;color:#111418;font-family:"Inter",sans-serif}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#E2E5E9 2px,transparent 2px),linear-gradient(90deg,#E2E5E9 2px,transparent 2px);background-size:96px 48px}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+.abs{position:absolute}
+.h1{position:absolute;left:144px;top:150px;font-size:68px;font-weight:900;letter-spacing:-0.03em;line-height:1.1}
+.rail{position:absolute;left:144px;top:64px;display:flex;gap:44px;font-size:30px;font-weight:700;color:#6F7884}
+.rail span{padding-bottom:8px;border-bottom:4px solid transparent}
+.rail span.on{color:#1F5BD6;border-bottom-color:#1F5BD6}
+.ring{position:absolute;border:5px solid #1F5BD6;border-radius:12px;opacity:0}
+.ch{opacity:0}
+.shot{position:absolute;box-shadow:0 10px 30px rgba(17,20,24,0.12);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:100%}
+
+#s4-flood{left:0;top:0;width:1920px;height:1080px;background:#1F5BD6}
+#s4-name{left:144px;top:290px;font-size:250px;font-weight:900;letter-spacing:-0.045em;line-height:1;color:#fff}
+#s4-jp{left:1060px;top:280px;font-size:230px;font-weight:900;line-height:1;color:#fff}
+#s4-l{left:150px;top:640px;font-size:76px;font-weight:800;letter-spacing:-0.02em;color:#fff}
+#s4-s{left:150px;top:770px;font-size:40px;font-weight:600;color:#D6E2FA}
+</style>
+      <div id="root" data-composition-id="s04-name" data-width="1920" data-height="1080">
+
+        <div class="grid"></div>
+        <div class="abs" id="s4-flood"></div>
+        <div class="abs" id="s4-name">Tekigō</div>
+        <div class="abs jp" id="s4-jp">適合</div>
+        <div class="abs" id="s4-l">Build to the numbers. Prove every one.</div>
+        <div class="abs" id="s4-s">適合 (tekigō) means conformance</div>
+
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          tl.fromTo("#s4-flood", { scaleX: 0.13, scaleY: 0.055 }, { scaleX: 1, scaleY: 1, duration: 0.55, ease: "expo.inOut" }, 0);
+          tl.fromTo("#s4-name", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.45);
+          tl.fromTo("#s4-jp", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.7);
+          tl.fromTo("#s4-l", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 1.25);
+          tl.fromTo("#s4-s", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.8);
+
+          window.__timelines["s04-name"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
