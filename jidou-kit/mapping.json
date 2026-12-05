@@ -1,34 +1,10 @@
 {
   "schema_version": 1,
-  "0270393": {
-    "kind": "code",
-    "ref": "jidou_kit/intake.py:IntakeLedger.render_claim_form",
-    "tests": [
-      "tests/test_intake_v20.py:ClaimFormTest.test_form_prints_the_parameterised_items",
-      "tests/test_intake_v20.py:ClaimFormTest.test_facility_form_for_facility_claimants"
-    ]
-  },
-  "0270394": {
-    "kind": "code",
-    "ref": "jidou_kit/intake.py:IntakeLedger.register_claim",
-    "tests": [
-      "tests/test_intake.py:ClaimTest.test_register_update_inquire_delete",
-      "tests/test_intake.py:ClaimTest.test_juki_linked_fields_are_not_edited"
-    ]
-  },
   "0270197": {
     "kind": "code",
     "ref": "jidou_kit/intake.py:IntakeLedger.claimant_list",
     "tests": [
       "tests/test_intake.py:ListsAndLettersTest.test_claimant_list"
-    ]
-  },
-  "0270395": {
-    "kind": "code",
-    "ref": "jidou_kit/intake.py:IntakeLedger.status_list",
-    "tests": [
-      "tests/test_intake.py:ListsAndLettersTest.test_status_list",
-      "tests/test_intake_v20.py:StatusListTest.test_every_status_listed_and_output"
     ]
   },
   "0270199": {
@@ -85,26 +61,6 @@
     ],
     "entrypoint": "jidou_kit/intake.py:check_application",
     "oracle_method": "check_application"
-  },
-  "0270396": {
-    "kind": "code",
-    "ref": "jidou_kit/intake.py:render_hold_notice",
-    "tests": [
-      "tests/test_intake.py:NoticeTest.test_hold_notice_lists_missing_documents",
-      "tests/test_intake.py:EnvelopeTest.test_generated_samples",
-      "tests/test_intake_v20.py:HoldNoticeTest.test_notice_check_hand_derived_cases",
-      "tests/test_intake_v20.py:HoldNoticeTest.test_notice_only_on_a_defect"
-    ],
-    "entrypoint": "jidou_kit/intake.py:notice_check",
-    "oracle_method": "check_application"
-  },
-  "0270397": {
-    "kind": "code",
-    "ref": "jidou_kit/intake.py:IntakeLedger.set_category",
-    "tests": [
-      "tests/test_intake_v20.py:CategoryTest.test_categories_registered_listed_and_cleared",
-      "tests/test_intake_v20.py:ClaimFormTest.test_facility_form_for_facility_claimants"
-    ]
   },
   "0270205": {
     "kind": "code",
@@ -173,14 +129,6 @@
     "ref": "転入/転居予約 deletion by マイナポータル 受付番号: 住民記録 reservation data is out of this SUT.",
     "tests": []
   },
-  "0270398": {
-    "kind": "code",
-    "ref": "jidou_kit/review.py:ReviewLedger.decide",
-    "tests": [
-      "tests/test_review.py:ResultTest.test_register_correct_delete_inquire",
-      "tests/test_review.py:ResultTest.test_rejection_needs_a_reason"
-    ]
-  },
   "0270213": {
     "kind": "code",
     "ref": "jidou_kit/review.py:ReviewLedger.tax_missing",
@@ -232,11 +180,6 @@
     ],
     "entrypoint": "jidou_kit/review.py:review_documents",
     "oracle_method": "check_application"
-  },
-  "0270399": {
-    "kind": "not_adopted",
-    "ref": "Optional combined account/15-day alert is not adopted: the review case has no event-date field for judging the 15-day exception. Required account and start-month warnings remain under 0270217; intake owns the event-date judgment.",
-    "tests": []
   },
   "0270218": {
     "kind": "code",
@@ -323,34 +266,11 @@
       "tests/test_status.py:StatusTest.test_export_all_error_rows_as_json"
     ]
   },
-  "0270280": {
-    "kind": "code",
-    "ref": "jidou_kit/status_review.py:StatusReviewLedger.auto_review",
-    "tests": [
-      "tests/test_status_review.py:AutoReviewTest.test_batch_review_updates_and_changes_kubun",
-      "tests/test_status_review.py:AutoReviewTest.test_individual_review_from_juki"
-    ]
-  },
-  "0270281": {
-    "kind": "code",
-    "ref": "jidou_kit/status_review.py:StatusReviewLedger.change_list",
-    "tests": [
-      "tests/test_status_review.py:ChangeListTest.test_change_list_and_report"
-    ]
-  },
   "0270282": {
     "kind": "code",
     "ref": "jidou_kit/status_review.py:StatusReviewLedger.spouse_higher_income_list",
     "tests": [
       "tests/test_status_review.py:SpouseIncomeTest.test_spouse_higher_income_list"
-    ]
-  },
-  "0270283": {
-    "kind": "code",
-    "ref": "jidou_kit/status_review.py:StatusReviewLedger.review_submitted",
-    "tests": [
-      "tests/test_status_review.py:SubmittedReviewTest.test_batch_review_of_submitted_todoke",
-      "tests/test_status_review.py:SubmittedReviewTest.test_rejects_bad_submissions"
     ]
   },
   "0270284": {
@@ -360,7 +280,8 @@
       "tests/test_status_review.py:ExtinguishTest.test_claimant_or_spouse_over_upper_limit_is_extinguished",
       "tests/test_status_review.py:ExtinguishTest.test_elderly_dependent_raises_upper_limit_by_44",
       "tests/test_status_review.py:ExtinguishTest.test_no_income_limit_after_reform",
-      "tests/test_status_review.py:ExtinguishTest.test_hand_derived_months"
+      "tests/test_status_review.py:ExtinguishTest.test_hand_derived_months",
+      "tests/test_status_review.py:ExtinguishTest.test_boundaries_of_each_effective_date"
     ],
     "entrypoint": "jidou_kit/status_review.py:review_month",
     "oracle_method": "explain"
@@ -378,6 +299,75 @@
       "tests/test_payment.py:PaymentLedgerTest.test_recalculation_keeps_history"
     ],
     "entrypoint": "jidou_kit/payment.py:explain",
+    "oracle_method": "explain"
+  },
+  "0270393": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.render_claim_form",
+    "tests": [
+      "tests/test_intake_v20.py:ClaimFormTest.test_form_prints_the_parameterised_items",
+      "tests/test_intake_v20.py:ClaimFormTest.test_facility_form_for_facility_claimants"
+    ]
+  },
+  "0270395": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.status_list",
+    "tests": [
+      "tests/test_intake.py:ListsAndLettersTest.test_status_list",
+      "tests/test_intake_v20.py:StatusListTest.test_every_status_listed_and_output"
+    ]
+  },
+  "0270394": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.register_claim",
+    "tests": [
+      "tests/test_intake.py:ClaimTest.test_register_update_inquire_delete",
+      "tests/test_intake.py:ClaimTest.test_juki_linked_fields_are_not_edited"
+    ]
+  },
+  "0270396": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:render_hold_notice",
+    "tests": [
+      "tests/test_intake.py:NoticeTest.test_hold_notice_lists_missing_documents",
+      "tests/test_intake.py:EnvelopeTest.test_generated_samples",
+      "tests/test_intake_v20.py:HoldNoticeTest.test_notice_check_hand_derived_cases",
+      "tests/test_intake_v20.py:HoldNoticeTest.test_notice_only_on_a_defect"
+    ],
+    "entrypoint": "jidou_kit/intake.py:notice_check",
+    "oracle_method": "check_application"
+  },
+  "0270397": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.set_category",
+    "tests": [
+      "tests/test_intake_v20.py:CategoryTest.test_categories_registered_listed_and_cleared",
+      "tests/test_intake_v20.py:ClaimFormTest.test_facility_form_for_facility_claimants"
+    ]
+  },
+  "0270398": {
+    "kind": "code",
+    "ref": "jidou_kit/review.py:ReviewLedger.decide",
+    "tests": [
+      "tests/test_review.py:ResultTest.test_register_correct_delete_inquire",
+      "tests/test_review.py:ResultTest.test_rejection_needs_a_reason"
+    ]
+  },
+  "0270399": {
+    "kind": "not_adopted",
+    "ref": "Optional combined account/15-day alert is not adopted: the review case has no event-date field for judging the 15-day exception. Required account and start-month warnings remain under 0270217; intake owns the event-date judgment.",
+    "tests": []
+  },
+  "0270413": {
+    "kind": "code",
+    "ref": "jidou_kit/third_child.py:batch_revise_at_child_cap",
+    "tests": [
+      "tests/test_third_child.py:ChildCapBatchTest.test_batch_revision_after_fy_end_of_18",
+      "tests/test_third_child.py:ChildCapBatchTest.test_month_breakdown_on_both_sides_of_the_cap",
+      "tests/test_third_child.py:ChildCapBatchTest.test_pre_reform_batch_keeps_v1_1_behaviour",
+      "tests/test_third_child.py:ChildCapBatchTest.test_no_revision_outside_april"
+    ],
+    "entrypoint": "jidou_kit/third_child.py:breakdown_at_child_cap",
     "oracle_method": "explain"
   },
   "0270410": {
@@ -404,16 +394,29 @@
     "entrypoint": "jidou_kit/third_child.py:breakdown_at_sibling_cap",
     "oracle_method": "explain"
   },
-  "0270413": {
+  "0270434": {
     "kind": "code",
-    "ref": "jidou_kit/third_child.py:batch_revise_at_child_cap",
+    "ref": "jidou_kit/status_review.py:StatusReviewLedger.review_submitted",
     "tests": [
-      "tests/test_third_child.py:ChildCapBatchTest.test_batch_revision_after_fy_end_of_18",
-      "tests/test_third_child.py:ChildCapBatchTest.test_month_breakdown_on_both_sides_of_the_cap",
-      "tests/test_third_child.py:ChildCapBatchTest.test_pre_reform_batch_keeps_v1_1_behaviour",
-      "tests/test_third_child.py:ChildCapBatchTest.test_no_revision_outside_april"
-    ],
-    "entrypoint": "jidou_kit/third_child.py:breakdown_at_child_cap",
-    "oracle_method": "explain"
+      "tests/test_status_review.py:SubmittedReviewTest.test_batch_review_of_submitted_todoke",
+      "tests/test_status_review.py:SubmittedReviewTest.test_rejects_bad_submissions"
+    ]
+  },
+  "0270433": {
+    "kind": "code",
+    "ref": "jidou_kit/status_review.py:StatusReviewLedger.change_list",
+    "tests": [
+      "tests/test_status_review.py:ChangeListTest.test_change_list_and_report",
+      "tests/test_status_review.py:ChangeListTest.test_change_list_includes_submitted_and_extinguished"
+    ]
+  },
+  "0270432": {
+    "kind": "code",
+    "ref": "jidou_kit/status_review.py:StatusReviewLedger.auto_review",
+    "tests": [
+      "tests/test_status_review.py:AutoReviewTest.test_batch_review_updates",
+      "tests/test_status_review.py:AutoReviewTest.test_individual_review_from_juki",
+      "tests/test_status_review.py:AutoReviewTest.test_pre_reform_months_judge_the_income_requirement"
+    ]
   }
 }
