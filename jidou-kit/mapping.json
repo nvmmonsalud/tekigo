@@ -69,7 +69,9 @@
       "tests/test_intake.py:DocumentCheckTest.test_hand_derived_intake_cases",
       "tests/test_intake.py:DocumentCheckTest.test_hold_lists_every_missing_type_and_blocks_release",
       "tests/test_intake.py:DocumentCheckTest.test_income_certificate_year_switches_in_may",
-      "tests/test_intake.py:EnvelopeTest.test_generated_samples"
+      "tests/test_intake.py:EnvelopeTest.test_generated_samples",
+      "tests/test_intake.py:DocumentCheckTest.test_second_hold_cannot_erase_an_outstanding_defect",
+      "tests/test_intake.py:WithdrawTest.test_withdraw_while_held_is_terminal"
     ],
     "entrypoint": "jidou_kit/intake.py:check_application",
     "oracle_method": "check_application"
@@ -121,7 +123,8 @@
     "kind": "code",
     "ref": "jidou_kit/intake.py:IntakeLedger.withdraw",
     "tests": [
-      "tests/test_intake.py:WithdrawTest.test_withdrawal_registration"
+      "tests/test_intake.py:WithdrawTest.test_withdrawal_registration",
+      "tests/test_intake.py:WithdrawTest.test_withdraw_while_held_is_terminal"
     ]
   },
   "0270365": {

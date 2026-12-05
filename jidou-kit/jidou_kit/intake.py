@@ -168,18 +168,27 @@ class IntakeLedger:
     # ------------------------------------------------------------------ 返戻・保留 (0270203)
     # 機能ID: 0270203
     def register_hold(self, receipt_no, hold_date, reason, missing, as_of):
-        """Register a 返戻・保留 with the 不備書類種別 (each 未提出). The claim stays 認定保留 until released."""
+        """Register a 返戻・保留 with the 不備書類種別 (each 未提出). The claim stays 認定保留 until released.
+
+        At most one active hold per claim: a second one is rejected, so no unsubmitted 不備書類 can be dropped by a
+        replacement. A new hold after a release is allowed; the released hold is kept in `history`.
+        """
         record = self._get(receipt_no)
         if not missing:
             raise ValueError("a 返戻・保留 needs at least one 不備書類種別")
         if record["withdrawal"] is not None:
-            raise ValueError("withdrawn")
+            raise ValueError("%s is withdrawn (取下げ)" % receipt_no)
+        previous = record["hold"]
+        if previous is not None and previous["解除日"] is None:
+            raise ValueError("%s already has an active 返戻・保留; its 不備書類 stay until submitted" % receipt_no)
         hold = {"受付番号": receipt_no, "返戻保留日": _iso(hold_date), "返戻保留事由": reason,
                 "不備書類種別": [{"type": t, "label": core.document_label(t, as_of), "提出状況": "未提出",
                                 "提出日": None} for t in sorted(missing)],
                 "督促年月日": [], "解除日": None}
         record["hold"] = hold
         record["status"] = STATUS_HOLD
+        self.history.append({"受付番号": receipt_no, "change": "hold", "before": copy.deepcopy(previous),
+                             "after": copy.deepcopy(hold)})
         return copy.deepcopy(hold)
 
     # 機能ID: 0270203
@@ -214,8 +223,12 @@ class IntakeLedger:
         return list(hold["督促年月日"])
 
     def _active_hold(self, receipt_no):
-        hold = self._get(receipt_no)["hold"]
-        if hold is None or hold["解除日"] is not None:
+        """The claim's open hold. 取下げ is terminal: a withdrawn claim's hold is history and cannot be updated."""
+        record = self._get(receipt_no)
+        if record["withdrawal"] is not None:
+            raise ValueError("%s is withdrawn (取下げ); its 返戻・保留 is closed" % receipt_no)
+        hold = record["hold"]
+        if hold is None or hold["解除日"] is not None or record["status"] != STATUS_HOLD:
             raise ValueError("no active 返戻・保留 for %s" % receipt_no)
         return hold
 

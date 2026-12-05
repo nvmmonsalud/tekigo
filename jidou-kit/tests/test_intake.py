@@ -81,6 +81,32 @@ class DocumentCheckTest(unittest.TestCase):
         self.assertEqual(ledger.get_claim("SYN202410150099")["status"], intake.STATUS_REVIEW)
 
     # 機能ID: 0270203
+    def test_second_hold_cannot_erase_an_outstanding_defect(self):
+        """NVM-337 F1: a replacement hold must not drop an unsubmitted 不備書類; a released hold stays as history."""
+        no = "SYN202410150098"
+        app = {"household": household(True, {"2024": False}, "2017-05-10"), "submitted": ["ninteiseikyusho"]}
+        missing = intake.check_application(app, "2024-10-15")["missing"]
+        self.assertEqual(missing, ["health_insurance_proof", "income_certificate"])
+        ledger = intake.IntakeLedger()
+        ledger.register_claim(no, {"請求年月日": "2024-10-15"})
+        ledger.register_hold(no, "2024-10-15", "書類不備", missing, "2024-10-15")
+        with self.assertRaises(ValueError):  # a second active hold is rejected, not a silent replacement
+            ledger.register_hold(no, "2024-10-16", "書類不備", ["income_certificate"], "2024-10-16")
+        ledger.record_submission(no, "income_certificate", "2024-10-20")
+        record = ledger.get_claim(no)
+        self.assertEqual(record["status"], intake.STATUS_HOLD)
+        self.assertIsNone(record["hold"]["解除日"])
+        self.assertEqual({d["type"]: d["提出状況"] for d in record["hold"]["不備書類種別"]},
+                         {"health_insurance_proof": "未提出", "income_certificate": "提出済"})
+        self.assertEqual(ledger.hold_list(), [{"受付番号": no, "返戻保留日": "2024-10-15",
+                                               "不備書類種別": ["health_insurance_proof"]}])
+        first = ledger.record_submission(no, "health_insurance_proof", "2024-10-25")
+        self.assertEqual(ledger.get_claim(no)["status"], intake.STATUS_REVIEW)
+        ledger.register_hold(no, "2024-11-01", "書類不備", ["kakuninsho"], "2024-11-01")  # after release: allowed
+        self.assertEqual(ledger.get_claim(no)["status"], intake.STATUS_HOLD)
+        self.assertIn(first, [h["before"] for h in ledger.history if h["change"] == "hold"])
+
+    # 機能ID: 0270203
     def test_income_certificate_year_switches_in_may(self):
         jan1 = {"2023": False, "2024": True}
         app = {"household": household(False, jan1, "2017-05-10"), "submitted": ["ninteiseikyusho"]}
@@ -231,6 +257,36 @@ class WithdrawTest(unittest.TestCase):
             ledger.withdraw("SYN202410150012", "2024-10-21", "再度")
         with self.assertRaises(ValueError):
             ledger.register_hold("SYN202410150012", "2024-10-22", "書類不備", ["kakuninsho"], "2024-10-22")
+
+
+    # 機能ID: 0270203
+    # 機能ID: 0270210
+    def test_withdraw_while_held_is_terminal(self):
+        """NVM-337 F2: after 取下げ no submission, release, reminder or letter may move the claim back to 審査中."""
+        no = "SYN202410150097"
+        app = {"household": household(True, {"2024": False}, "2017-05-10"), "submitted": ["ninteiseikyusho"]}
+        missing = intake.check_application(app, "2024-10-15")["missing"]
+        self.assertEqual(missing, ["health_insurance_proof", "income_certificate"])
+        ledger = intake.IntakeLedger()
+        ledger.register_claim(no, {"請求年月日": "2024-10-15"})
+        ledger.register_hold(no, "2024-10-15", "書類不備", missing, "2024-10-15")
+        ledger.record_submission(no, "income_certificate", "2024-10-18")
+        ledger.withdraw(no, "2024-10-20", "申請者の申出")
+        with self.assertRaisesRegex(ValueError, "withdrawn"):
+            ledger.record_submission(no, "health_insurance_proof", "2024-10-25")
+        with self.assertRaisesRegex(ValueError, "withdrawn"):
+            ledger.release_hold(no, "2024-10-26")
+        with self.assertRaisesRegex(ValueError, "withdrawn"):
+            ledger.record_reminder(no, "2024-11-15")
+        with self.assertRaisesRegex(ValueError, "withdrawn"):
+            ledger.render_shortage_letter(no, "2024-11-15")
+        record = ledger.get_claim(no)
+        self.assertEqual(record["status"], intake.STATUS_WITHDRAWN)
+        self.assertEqual(record["withdrawal"], {"申請取下げ登録日": "2024-10-20", "申請取下げ事由": "申請者の申出"})
+        self.assertIsNone(record["hold"]["解除日"])  # the hold is kept as history, never released into review
+        self.assertEqual(record["letters"], [])
+        self.assertEqual(ledger.hold_list(), [])
+        self.assertEqual(ledger.letters_due("2025-01-15", [1, 2]), [])
 
 
 class ListsAndLettersTest(unittest.TestCase):
