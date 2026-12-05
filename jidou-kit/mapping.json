@@ -143,5 +143,63 @@
     "kind": "not_adopted",
     "ref": "転入/転居予約 deletion by マイナポータル 受付番号: 住民記録 reservation data is out of this SUT.",
     "tests": []
+  },
+  "0270273": {
+    "kind": "code",
+    "ref": "jidou_kit/status.py:StatusLedger.register",
+    "tests": [
+      "tests/test_status.py:StatusTest.test_register_update_inquire_delete",
+      "tests/test_status.py:StatusTest.test_caller_cannot_mutate_stored_application",
+      "tests/test_status.py:StatusTest.test_duplicate_and_failed_update_preserve_record",
+      "tests/test_status.py:StatusTest.test_bad_shape_rejected_before_registration"
+    ]
+  },
+  "0270274": {
+    "kind": "code",
+    "ref": "jidou_kit/status.py:StatusLedger.import_punch",
+    "tests": [
+      "tests/test_status.py:StatusTest.test_punch_import_registers_every_valid_row",
+      "tests/test_status.py:StatusTest.test_punch_error_rolls_back_entire_batch"
+    ]
+  },
+  "0270275": {
+    "kind": "code",
+    "ref": "jidou_kit/status.py:StatusLedger.import_online",
+    "tests": [
+      "tests/test_status.py:StatusTest.test_online_import_retains_declaration_and_receipt_date",
+      "tests/test_status.py:StatusTest.test_online_invalid_or_duplicate_import_is_atomic"
+    ]
+  },
+  "0270276": {
+    "kind": "code",
+    "ref": "jidou_kit/status.py:StatusLedger.decide_import",
+    "tests": [
+      "tests/test_status.py:StatusTest.test_exempt_online_warns_then_staff_reflects",
+      "tests/test_status.py:StatusTest.test_exempt_punch_can_be_discarded_without_reflecting"
+    ]
+  },
+  "0270277": {
+    "kind": "code",
+    "ref": "jidou_kit/status.py:StatusLedger.amend",
+    "tests": [
+      "tests/test_status.py:StatusTest.test_amend_content_and_date_after_receipt_complete",
+      "tests/test_status.py:StatusTest.test_invalid_amendment_keeps_completed_content"
+    ]
+  },
+  "0270278": {
+    "kind": "code",
+    "ref": "jidou_kit/status.py:StatusLedger.check_punch",
+    "tests": [
+      "tests/test_status.py:StatusTest.test_check_duplicate_batch_existing_and_pending_receipts",
+      "tests/test_status.py:StatusTest.test_check_numbering_and_repeated_data_items",
+      "tests/test_status.py:StatusTest.test_check_bad_nested_types_returns_errors_without_mutation"
+    ]
+  },
+  "0270279": {
+    "kind": "code",
+    "ref": "jidou_kit/status.py:StatusLedger.export_errors",
+    "tests": [
+      "tests/test_status.py:StatusTest.test_export_all_error_rows_as_json"
+    ]
   }
 }
