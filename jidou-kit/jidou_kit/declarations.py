@@ -44,6 +44,24 @@ class Declarations:
         row["receipt"] = receipt
         return dict(row)
 
+    # 機能ID: 0270442
+    # 機能ID: 0270443
+    def review_notice(self, rid, form="general", deliver=False):
+        rec = self.register.get(rid)
+        if form not in ("general", "facility"):
+            raise ValueError("expected general or facility notice form")
+        if rec["status"] == status_review.STATUS_EXTINGUISHED and rec.get("消滅事由") == "所得上限限度額超過":
+            kind, title = "annual_ended", "児童手当支給事由消滅通知書"
+            fields = {"recipient": rid, "on": rec["消滅日"], "reason": rec["消滅事由"]}
+        elif rec["status"] == status_review.STATUS_ACTIVE and rec.get("直近審査変更項目") == []:
+            kind, title = "annual_continued", "児童手当　継続認定通知書　兼　支払通知書"
+            fields = {"recipient": rid, "on": rec["審査日"], "amount": rec["月額"]}
+        else:
+            raise ValueError("no unchanged annual review or income-based termination")
+        if form == "facility":
+            title += "（施設等受給者用）"
+        return self.mail.document(kind, rid, "recipient/" + rid, title, fields, deliver)
+
     def _overdue(self, rid, year, on):
         row = self.requests[rid, year]
         if row.get("receipt") or day(on) <= row["due"]:

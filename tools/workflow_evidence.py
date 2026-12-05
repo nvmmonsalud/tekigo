@@ -76,7 +76,8 @@ def explain(report, activity):
         if not cases:
             lines.append("AI 未検証 / No AI scenario executed for this activity.")
         for case in cases:
-            lines.append(f"AI {'PASS' if case['passed'] else 'FAIL'} · {case['scenario']}")
+            origin = "回帰 / Regression" if case.get("origin") == "saved" else "AI"
+            lines.append(f"{origin} {'PASS' if case['passed'] else 'FAIL'} · {case['scenario']}")
             for call in case["calls"]:
                 lines.append(f"  {call['operation']}({call['arguments_json']})")
             lines.append(f"  {case['pointer'] or '/'} expected {case['expected_json']}")

@@ -76,6 +76,10 @@ Electronic output returns a structured document. Passing `deliver=True` requests
 
 For tracked post, `decision_notice` accepts `post=True`. Configure the print receiver under `agency/print` and the carrier's trusted, read-only event directory through `postal_receipts`. Carrier events are named `<dispatch_id>.json` and identify the dispatch, addressee and status. A delivered event also includes a tracking reference and delivery date. A print acknowledgement leaves the notice awaiting delivery.
 
+Use `certification_export(receipt_no)` after approval to prepare the resident-register record. For an active online hold with a registered addressee, `render_hold_notice(receipt_no, deliver=True)` sends the outstanding document list. `annual_review_notice(rid, form, deliver)` prepares a continued-eligibility notice following an unchanged review, or a termination notice following an income-based termination. The destination comes from the ledger.
+
+The fixed-reference import replays the synthetic journeys in `workflow-scenarios.json` alongside fresh Codex tests. Each check names an activity, a JSON Pointer within its result, and an expected value. Earlier operations establish the starting state. Delivery checks compare the returned receipt to a document received by an isolated test inbox. The suite does not simulate postal carrier confirmation.
+
 ## Proving law-linked IDs
 
 The prover blocks `oracle` imports inside the SUT. Tests cited in `mapping.json` for a law-linked ID therefore

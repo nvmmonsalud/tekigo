@@ -167,9 +167,11 @@ class StatusReviewLedger:
         after = _requirements(review_month(household, as_of))
         before = {k: rec[k] for k in REQUIREMENTS + ("月額",)}
         changed = [k for k in REQUIREMENTS if before[k] != after[k]]
+        same_day_changes = rec.get("直近審査変更項目", []) if rec.get("審査日") == as_of else []
         rec.update(after, household=household, 審査日=as_of, 審査方法=method)
         row = {"受給者番号": rid, "審査日": as_of, "審査方法": method, "変更項目": changed,
                "変更前": before, "変更後": dict(after)}
+        rec["直近審査変更項目"] = sorted(set(changed) | set(same_day_changes))
         if changed:
             self.changes.append(copy.deepcopy(row))
         return row

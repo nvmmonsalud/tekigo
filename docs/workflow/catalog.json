@@ -115,7 +115,11 @@
               "previous": [
                 "2.6",
                 "2.8"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "intake_hold"
             }
           ],
           "acceptance": "不足書類を保留台帳と通知書で照合し、送付結果を確認する。 / Match missing documents across the hold record and notice, then verify delivery."
@@ -184,6 +188,9 @@
               "en": "Produce certification data for the resident register",
               "previous": [
                 "2.15"
+              ],
+              "refs": [
+                "review.ReviewLedger.certification_export"
               ]
             }
           ],
@@ -565,6 +572,9 @@
               "en": "Prepare unpaid-claim decision notice",
               "previous": [
                 "5.10"
+              ],
+              "refs": [
+                "casework.Casework.unpaid_notice"
               ]
             },
             {
@@ -573,6 +583,9 @@
               "en": "Deliver unpaid-claim decision notice",
               "previous": [
                 "5.11"
+              ],
+              "refs": [
+                "casework.Casework._deliver_unpaid"
               ]
             }
           ],
@@ -939,7 +952,11 @@
               "en": "Prepare termination notice",
               "previous": [
                 "9.1"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "annual_ended"
             },
             {
               "id": "9.3",
@@ -947,7 +964,11 @@
               "en": "Deliver termination notice",
               "previous": [
                 "9.2"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "annual_ended"
             }
           ],
           "acceptance": "資格消滅の判定と送付した通知を照合する。 / Match the termination decision to the delivered notice."
@@ -962,7 +983,11 @@
               "en": "Prepare continued eligibility notice",
               "previous": [
                 "9.1"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "annual_continued"
             },
             {
               "id": "9.5",
@@ -970,7 +995,11 @@
               "en": "Deliver continued eligibility notice",
               "previous": [
                 "9.4"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "annual_continued"
             }
           ],
           "acceptance": "資格継続の判定と送付した通知を照合する。 / Match continued entitlement to the delivered notice."

@@ -43,6 +43,54 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(stored, {k: v for k, v in packet.items() if k != "receipt"})
         return stored["fields"]
 
+    # 機能ID: 0270024
+    def test_certification_export(self):
+        data = self.call("certification_export", receipt_no="R1")
+        self.assertEqual((data["請求者番号"], data["認定番号"], data["支給開始年月"]), ("R1", "0000001", "2024-11"))
+        self.call("decide", receipt_no="R2", result="却下", reason="missing form", on="2024-10-17",
+                  case={"請求者番号": "P2"})
+        self.refused("certification_export", receipt_no="R2")
+
+    # 機能ID: 0270442
+    def test_continued_review_notice(self):
+        self.refused("annual_review_notice", rid="R1")
+        args = {"submissions": {"R1": {"提出日": "2025-06-10"}}, "as_of": "2025-06-30"}
+        self.call("review_submitted", **args)
+        self.refused("annual_review_notice", rid="R1")
+        self.call("review_submitted", **dict(args, as_of="2026-06-30",
+                                             submissions={"R1": {"提出日": "2026-06-10"}}))
+        notice = self.call("annual_review_notice", rid="R1", form="facility", deliver=True)
+        self.assertIn("施設等受給者用", notice["title"])
+        self.assertEqual(self.received(notice, "recipient/R1", "annual_continued"),
+                         {"recipient": "R1", "on": "2026-06-30", "amount": 10000})
+
+    # 機能ID: 0270443
+    def test_ended_review_notice(self):
+        house = dict(self.house, id="HH", children=[{"id": "HC", "birth_date": "2017-05-10"}],
+                     income={"2022": 1000000, "2023": 20000000},
+                     claimant={"employee": False, "jan1_resident_here": {"2022": True, "2023": True}})
+        self.call("decide", receipt_no="H", case={"請求者番号": "H", "請求年月日": "2024-03-15",
+                  "認定開始月": "2024-04", "請求事由": "出生", "口座": {"登録": True, "名義一致": True},
+                  "application": {"household": house, "submitted": ["ninteiseikyusho"]}},
+                  result="認定", on="2024-03-16", 現況届="要")
+        self.call("extinguish_over_limit", ids=["H"], as_of="2024-09-01")
+        self.refused("annual_review_notice", rid="H", deliver=True)
+        self.window.mail.mailboxes["recipient/H"] = Mailbox("recipient/H", self.db)
+        packet = self.call("annual_review_notice", rid="H", deliver=True)
+        self.assertEqual(self.received(packet, "recipient/H", "annual_ended")["reason"], "所得上限限度額超過")
+
+    def test_claim_hold_delivery(self):
+        env = json.loads((Path(__file__).parent / "applications/I03.json").read_text())["request"]
+        receipt = self.call("intake", envelope=env)["受付番号"]
+        recipient = "recipient/" + env["shinsei"]["宛名番号"]
+        self.refused("render_hold_notice", receipt_no=receipt, deliver=True)
+        self.window.mail.mailboxes[recipient] = Mailbox(recipient, self.db)
+        packet = self.call("render_hold_notice", receipt_no=receipt, deliver=True)
+        self.assertEqual(self.received(packet, recipient, "intake_hold")["missing"], ["kakuninsho"])
+        self.call("check_application", receipt_no=receipt, as_of="2024-10-15",
+                  application=dict(env["application"], submitted=["ninteiseikyusho", "kakuninsho"]))
+        self.refused("render_hold_notice", receipt_no=receipt, deliver=True)
+
     def filing(self, kind, receipt, channel, docs, **details):
         row = self.call(kind + "_filing", receipt=receipt, rid="R1", on="2024-11-01", channel=channel,
                         source_reference=channel + "/" + receipt, submitted=docs, **details)
