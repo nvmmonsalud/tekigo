@@ -143,5 +143,47 @@
     "kind": "not_adopted",
     "ref": "転入/転居予約 deletion by マイナポータル 受付番号: 住民記録 reservation data is out of this SUT.",
     "tests": []
+  },
+  "0270280": {
+    "kind": "code",
+    "ref": "jidou_kit/status_review.py:StatusReviewLedger.auto_review",
+    "tests": [
+      "tests/test_status_review.py:AutoReviewTest.test_batch_review_updates_and_changes_kubun",
+      "tests/test_status_review.py:AutoReviewTest.test_individual_review_from_juki"
+    ]
+  },
+  "0270281": {
+    "kind": "code",
+    "ref": "jidou_kit/status_review.py:StatusReviewLedger.change_list",
+    "tests": [
+      "tests/test_status_review.py:ChangeListTest.test_change_list_and_report"
+    ]
+  },
+  "0270282": {
+    "kind": "code",
+    "ref": "jidou_kit/status_review.py:StatusReviewLedger.spouse_higher_income_list",
+    "tests": [
+      "tests/test_status_review.py:SpouseIncomeTest.test_spouse_higher_income_list"
+    ]
+  },
+  "0270283": {
+    "kind": "code",
+    "ref": "jidou_kit/status_review.py:StatusReviewLedger.review_submitted",
+    "tests": [
+      "tests/test_status_review.py:SubmittedReviewTest.test_batch_review_of_submitted_todoke",
+      "tests/test_status_review.py:SubmittedReviewTest.test_rejects_bad_submissions"
+    ]
+  },
+  "0270284": {
+    "kind": "code",
+    "ref": "jidou_kit/status_review.py:StatusReviewLedger.extinguish_over_limit",
+    "tests": [
+      "tests/test_status_review.py:ExtinguishTest.test_claimant_or_spouse_over_upper_limit_is_extinguished",
+      "tests/test_status_review.py:ExtinguishTest.test_elderly_dependent_raises_upper_limit_by_44",
+      "tests/test_status_review.py:ExtinguishTest.test_no_income_limit_after_reform",
+      "tests/test_status_review.py:ExtinguishTest.test_hand_derived_months"
+    ],
+    "entrypoint": "jidou_kit/status_review.py:review_month",
+    "oracle_method": "explain"
   }
 }
