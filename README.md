@@ -18,6 +18,8 @@ QA → review → maintenance.
 
 Run `python3 tools/workflow_import.py serve` and open the [local import workspace](http://127.0.0.1:8791/). Select a local source directory. Each import is evaluated against the fixed child allowance workflow catalog. Saved imports live in `~/Tekigo/imports/` by default. The child allowance materials in this checkout serve as a bundled example. See the [Japanese–English import guide](docs/workflow-dashboard.md).
 
+Dashboard components, colors and type follow the Digital Agency Design System (DADS) v2.18.3; see [`design-system/`](design-system/README.md).
+
 ## The data is real and in this repo
 
 `data/raw/` holds the official 児童手当 (child allowance) 機能要件 workbooks from こども家庭庁, v1.0 → v1.1 → v2.0 →
