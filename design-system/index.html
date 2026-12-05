@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tekigo × DADS components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 1232px; margin: auto; padding: 32px 24px 48px; display: grid; gap: 32px; }
+  section { display: grid; gap: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 780px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body class="tk">
+<main>
+  <header>
+    <h1 class="tk-std-32b-150 tk-primary">Tekigo × デジタル庁デザインシステム v2.18.3</h1>
+    <p class="tk-dns-14n-130 tk-muted">Components used by the workflow coverage dashboard. Tokens: <code class="tk-mono">tokens.css</code> · Styles: <code class="tk-mono">components.css</code></p>
+  </header>
+
+  <section aria-labelledby="h-button">
+    <h2 id="h-button" class="tk-std-20b-150 tk-primary">Button / ボタン</h2>
+    <div class="row">
+      <button class="tk-button tk-button--solid">ラベル</button>
+      <button class="tk-button tk-button--outlined">インポート / Imports</button>
+      <button class="tk-button tk-button--solid" disabled>無効</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-select">
+    <h2 id="h-select" class="tk-std-20b-150 tk-primary">Select box / セレクトボックス</h2>
+    <div class="row">
+      <label class="tk-dns-16n-120 tk-primary" for="hl" style="align-self:center">強調 / Highlight</label>
+      <select id="hl" class="tk-select"><option>すべて / All</option><option>対応確認 / Covered</option><option>一部対応 / Partial</option></select>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tabs">
+    <h2 id="h-tabs" class="tk-std-20b-150 tk-primary">Tabs / タブ</h2>
+    <div class="tk-tabs" role="tablist">
+      <button class="tk-tab" role="tab" aria-selected="true">業務フロー / Workflows</button>
+      <button class="tk-tab" role="tab" aria-selected="false">機能確認リスト / Function checklist</button>
+      <button class="tk-tab" role="tab" aria-selected="false">前回との差分 / Changes</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-chip">
+    <h2 id="h-chip" class="tk-std-20b-150 tk-primary">Chip label / チップラベル (status)</h2>
+    <div class="row">
+      <span class="tk-chip tk-status--covered">✓ 対応確認 Covered</span>
+      <span class="tk-chip tk-status--partial">◐ 一部対応 Partial</span>
+      <span class="tk-chip tk-status--unverified">○ 実行未確認 Unverified</span>
+      <span class="tk-chip tk-status--gap">× 実装未対応付け No code mapped</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-cell">
+    <h2 id="h-cell" class="tk-std-20b-150 tk-primary">Coverage cell / 工程マス</h2>
+    <div class="row">
+      <button class="tk-cell tk-status--covered" aria-label="対応確認 Covered">✓</button>
+      <button class="tk-cell tk-status--partial" aria-label="一部対応 Partial">◐</button>
+      <button class="tk-cell tk-status--unverified" aria-label="実行未確認 Unverified">○</button>
+      <button class="tk-cell tk-status--gap" aria-label="実装未対応付け No code mapped">×</button>
+      <button class="tk-cell tk-status--covered" aria-pressed="true" aria-label="選択中 Selected">✓</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-node">
+    <h2 id="h-node" class="tk-std-20b-150 tk-primary">Flow node / 工程ノード</h2>
+    <div class="row">
+      <div class="tk-node tk-status--covered" aria-pressed="true"><span class="tk-node__branch">共通受付</span><span class="tk-node__title">不備書類の確認</span><span class="tk-node__subtitle">Check documents</span><span class="tk-node__status">✓ Covered <span>2.3</span></span></div>
+      <div class="tk-node tk-status--partial"><span class="tk-node__branch">紙申請</span><span class="tk-node__title">請求受理</span><span class="tk-node__subtitle">Receive paper claim</span><span class="tk-node__status">◐ Partial <span>2.1</span></span></div>
+      <div class="tk-node tk-status--unverified"><span class="tk-node__branch">共通受付</span><span class="tk-node__title">申請情報登録</span><span class="tk-node__subtitle">Register application</span><span class="tk-node__status">○ Unverified <span>2.4</span></span></div>
+      <div class="tk-node tk-status--gap"><span class="tk-node__branch">認定可</span><span class="tk-node__title">認定通知書の作成</span><span class="tk-node__subtitle">Prepare approval notice</span><span class="tk-node__status">× No code mapped <span>2.14</span></span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-stat">
+    <h2 id="h-stat" class="tk-std-20b-150 tk-primary">Stat card / 集計カード</h2>
+    <div class="stats">
+      <div class="tk-stat tk-status--covered"><span class="tk-stat__label">✓ 対応確認 <small>Covered</small></span><span class="tk-stat__value">12<small>工程 / activities</small></span></div>
+      <div class="tk-stat tk-status--partial"><span class="tk-stat__label">◐ 一部対応 <small>Partial</small></span><span class="tk-stat__value">7<small>工程 / activities</small></span></div>
+      <div class="tk-stat tk-status--unverified"><span class="tk-stat__label">○ 実行未確認 <small>Unverified</small></span><span class="tk-stat__value">0<small>工程 / activities</small></span></div>
+      <div class="tk-stat tk-status--gap"><span class="tk-stat__label">× 実装未対応付け <small>No code mapped</small></span><span class="tk-stat__value">75<small>工程 / activities</small></span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-panel">
+    <h2 id="h-panel" class="tk-std-20b-150 tk-primary">Panel and link / パネル・リンク</h2>
+    <div class="tk-panel">
+      <div class="tk-panel__head"><h3 class="tk-std-24b-150 tk-primary">全業務 <span class="tk-dns-16n-120 tk-muted">Coverage by workflow</span></h3></div>
+      <div class="tk-panel__body tk-std-16n-170"><a class="tk-link" href="#h-panel">2.4 · 申請情報登録 / Register application</a></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
