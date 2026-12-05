@@ -208,7 +208,10 @@ def serve(store, port):
                     return self.send_error(404)
                 return self.send_bytes(target.read_bytes(), mime + "; charset=utf-8")
             if path == "/api/workspace":
-                return self.json_reply({"token": token, "imports": history(store), "reference": {"name": reference["source"], "hash": reference["sha256"]}})
+                info = {"token": token, "reference": {"name": reference["source"], "hash": reference["sha256"]}}
+                if urlsplit(self.path).query != "view=import":
+                    info["imports"] = history(store)
+                return self.json_reply(info)
             parts = path.strip("/").split("/")
             if len(parts) < 4 or parts[0] != "imports" or not RUN_ID.fullmatch(parts[1]):
                 return self.send_error(404)

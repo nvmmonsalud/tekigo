@@ -16,7 +16,8 @@ h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 
 <body><header><div><strong>Tekigō</strong><span id="inputName">同梱サンプル / Bundled example</span><a id="importsLink" style="margin-left:auto;color:white" href="http://127.0.0.1:8791/">インポート / Imports</a></div></header>
 <main><div class="heading"><div><h1>業務フロー網羅状況 <small>Workflow coverage</small></h1><p id="meta" class="meta"></p></div>
 <nav class="tabs" aria-label="表示 / View"><button id="flowTab">業務フロー / Workflows</button><button id="checkTab">機能確認リスト / Function checklist</button><button id="diffTab">前回との差分 / Changes</button><button id="codeTab">コード / Code inventory</button></nav></div>
-<p id="legacy" class="warning" hidden>旧形式の記録です。案件を計測するには履歴から再解析してください。 / This earlier snapshot has no case measurements. Reanalyze its source to collect them.</p><div id="flowView"><section id="stats" class="cards" aria-label="工程別集計 / Step totals"></section>
+<details id="measure" hidden><summary>テストで計測 / Measure with tests</summary><p>信頼できるソースを再解析するコマンド / Command to reanalyze this trusted source</p><code id="measureCommand"></code></details>
+<p id="legacy" class="warning" hidden>旧形式の記録です。案件を計測するにはソースを再解析してください。 / This earlier snapshot has no case measurements. Reanalyze its source to collect them.</p><div id="flowView"><section id="stats" class="cards" aria-label="工程別集計 / Step totals"></section>
 <section class="panel"><div class="head"><h2>全業務 <small>Coverage by workflow</small></h2><div class="toolbar"><label for="caseGraph">案件 / Case</label><select id="caseGraph" class="control"></select><label for="filter">強調 / Highlight</label><select class="control" id="filter"></select></div></div>
 <div id="graphCase"></div><div id="matrix" class="matrix"></div><div class="headnote" id="matrixNote">1マス＝1工程。右端は対応確認済みの工程数／全工程数です。 / One cell per activity. The ratio counts fully covered activities.</div></section>
 <div class="workspace" id="workspace"><section class="panel"><div class="head"><div><h2 id="flowTitle"></h2><p class="muted">矢印は業務上の前後関係を示します。 / Arrows show the reference workflow.</p></div><select id="flowSelect" class="control" aria-label="業務を選択 / Select workflow"></select></div><div class="board" id="board" tabindex="0" aria-label="業務フロー図 / Workflow graph"><div class="graph" id="graph"></div></div></section>
@@ -29,6 +30,10 @@ h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 
 const data=workflowCoverage;
 if(data.importInfo){
   document.getElementById('inputName').textContent=data.importInfo.document+' × '+data.importInfo.source;
+  if(data.importInfo.state==='indexed'){
+    document.getElementById('measureCommand').textContent='python3 tools/workflow_import.py analyze '+data.importInfo.id+' --run-tests';
+    document.getElementById('measure').hidden=false;
+  }
   if(location.protocol!=='file:')document.getElementById('importsLink').href='/';
 }
 function sourceURL(path){return '../'+path.split('/').map(encodeURIComponent).join('/');}

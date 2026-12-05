@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The import form now opens the new coverage report directly. Removed the history list from the form and moved the trusted test command into indexed reports.
+
 - Added a functional checklist for all 94 activities with acceptance criteria for 36 branches. The graph can now show a single case, its observed order, missing business results, unobserved outcomes and unexpected branches.
 - Added measured intake cases for complete and missing documents and a separate fault-injection case. Manual imports accept per-source function mappings and ordered case evidence. Comparable imports report mapping, coverage and case changes. Non-Python imports now include an inventory and the workflow checklist.
 

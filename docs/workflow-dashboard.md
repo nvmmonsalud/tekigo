@@ -10,9 +10,9 @@ python3 tools/workflow_import.py serve
 
 [ローカルのインポート画面 / Local import workspace](http://127.0.0.1:8791/)
 
-児童手当の業務フローは固定です。ソースフォルダーを選び、「インポート」を押してください。履歴からレポートを開くと、そのソースと固定の94工程との対応を確認できます。インポート時は静的解析を行い、対応する関数が見つかった工程はテスト計測まで「実行未確認」と表示します。
+児童手当の業務フローは固定です。ソースフォルダーを選び、「インポート」を押してください。インポートが完了するとレポートが開き、そのソースと固定の94工程との対応を確認できます。インポート時は静的解析を行い、対応する関数が見つかった工程はテスト計測まで「実行未確認」と表示します。
 
-The fixed reference is the 94-activity child allowance workflow. Select a source folder, import it, then open the report from history. The importer indexes Python functions. A matching function remains unverified until tests provide evidence.
+The fixed reference is the 94-activity child allowance workflow. Import a source folder to open its coverage report directly. The importer indexes Python functions. A matching function remains unverified until tests provide evidence.
 
 ```sh
 python3 tools/workflow_import.py import --source /path/to/project
@@ -101,4 +101,4 @@ Use one transaction per case ID. List required activities and any forbidden bran
 
 「前回との差分」は同じプロジェクト、基準文書、パッケージ、計測方式で直近の履歴と比較します。プロジェクト名を省略するとソースフォルダー名を使います。関数の対応変更、工程の状態、案件の証跡・分岐・順序の変化を表示します。
 
-**Changes** compares with the most recent earlier snapshot sharing the project name, reference fingerprint, package path and measurement mode. The folder name is the default project name. Changes in the recorded tests are flagged. Historical reports without case measurements can be reopened and their trusted source reanalyzed from import history.
+**Changes** compares with the most recent earlier snapshot sharing the project name, reference fingerprint, package path and measurement mode. The folder name is the default project name. Changes in the recorded tests are flagged. Historical reports without case measurements can be reopened by their saved link. Indexed reports include the command to measure that source with tests.
