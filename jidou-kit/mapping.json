@@ -143,5 +143,20 @@
     "kind": "not_adopted",
     "ref": "転入/転居予約 deletion by マイナポータル 受付番号: 住民記録 reservation data is out of this SUT.",
     "tests": []
+  },
+  "0270304": {
+    "kind": "code",
+    "ref": "jidou_kit/payment.py:payment_amount",
+    "tests": [
+      "tests/test_payment.py:MonthlyAmountTest.test_hand_derived_monthly_amounts",
+      "tests/test_payment.py:MonthlyAmountTest.test_per_child_amounts_by_order_and_regime",
+      "tests/test_payment.py:MonthlyAmountTest.test_tokurei_kyufu_per_child_before_reform",
+      "tests/test_payment.py:PaymentAmountTest.test_payment_amount_across_the_reform",
+      "tests/test_payment.py:PaymentAmountTest.test_tokurei_payment_before_reform",
+      "tests/test_payment.py:PaymentLedgerTest.test_register_and_inquire",
+      "tests/test_payment.py:PaymentLedgerTest.test_recalculation_keeps_history"
+    ],
+    "entrypoint": "jidou_kit/payment.py:explain",
+    "oracle_method": "explain"
   }
 }
