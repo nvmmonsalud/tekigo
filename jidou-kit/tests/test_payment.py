@@ -39,6 +39,32 @@ TK = ["2010-07-01", "2017-05-10"]
 
 class MonthlyAmountTest(unittest.TestCase):
     # 機能ID: 0270304
+    def test_effective_day_amounts_and_tokurei(self):
+        """Hand derivation above: H3 = 35,000 -> 50,000; TK = 10,000 -> 20,000."""
+        for day, amounts, status, tokurei_amounts in [
+                ("2022-10-01", [10000, 10000, 15000], "tokurei", [5000, 5000]),
+                ("2022-10-02", [10000, 10000, 15000], "tokurei", [5000, 5000]),
+                ("2024-09-30", [10000, 10000, 15000], "tokurei", [5000, 5000]),
+                ("2024-10-01", [10000, 10000, 30000], "none", [10000, 10000]),
+                ("2024-10-02", [10000, 10000, 30000], "none", [10000, 10000])]:
+            with self.subTest(day=day):
+                self.assertEqual([r["amount"] for r in payment.explain(household(H3), day)["children"]], amounts)
+                self.assertEqual(payment.monthly_amount(household(H3), day), sum(amounts))
+                tk = payment.explain(household(TK, income=7500000, dependents=2), day)
+                self.assertEqual(tk["income_status"], status)
+                self.assertEqual([r["amount"] for r in tk["children"]], tokurei_amounts)
+                self.assertEqual(tk["total"], sum(tokurei_amounts))
+
+    # 機能ID: 0270304
+    def test_day_before_verified_domain_is_rejected(self):
+        for entrypoint in (payment.explain, payment.monthly_amount):
+            with self.subTest(entrypoint=entrypoint.__name__):
+                with self.assertRaises(core.OutOfDomain):
+                    entrypoint(household(H3), "2022-09-30")
+        with self.assertRaises(core.OutOfDomain):
+            payment.payment_months("2022-09-30")
+
+    # 機能ID: 0270304
     def test_hand_derived_monthly_amounts(self):
         """62 hand-derived households on both sides of 2024-10-01 (age bands, order, siblings, 特例給付)."""
         wrong = [(c["id"], payment.explain(c["household"], c["as_of"])["total"], c["expected"])
@@ -67,6 +93,19 @@ class MonthlyAmountTest(unittest.TestCase):
 
 
 class PaymentPeriodTest(unittest.TestCase):
+    # 機能ID: 0270304
+    def test_effective_day_payment_schedule_and_amount(self):
+        """Schedule and amount switch together on October 1, never September 30."""
+        for day, months, total in [
+                ("2022-10-01", [2, 6, 10], 35000),
+                ("2022-10-02", [2, 6, 10], 35000),
+                ("2024-09-30", [2, 6, 10], 35000),
+                ("2024-10-01", [2, 4, 6, 8, 10, 12], 50000),
+                ("2024-10-02", [2, 4, 6, 8, 10, 12], 50000)]:
+            with self.subTest(day=day):
+                self.assertEqual(payment.explain(household(H3), day)["total"], total)
+                self.assertEqual(payment.payment_months(day), months)
+
     # 機能ID: 0270304
     def test_payment_months_switch_at_reform(self):
         """Hand cases M01-M03 (oracle/cases.py PAYMENT_CASES) and the periods each payment covers."""
@@ -156,8 +195,8 @@ def _oracle():
 
 class OracleAgreementTest(unittest.TestCase):
     """Code vs the reference oracle on generated households, both sides of every effective date (in domain)."""
-    DATES = ["2022-10-01", "2023-01-31", "2023-05-31", "2023-06-01", "2024-02-01", "2024-05-31", "2024-06-01",
-             "2024-09-01", "2024-09-30", "2024-10-01", "2024-10-31", "2024-12-01", "2025-03-31", "2025-04-01",
+    DATES = ["2022-09-30", "2022-10-01", "2022-10-02", "2023-01-31", "2023-05-31", "2023-06-01", "2024-02-01", "2024-05-31", "2024-06-01",
+             "2024-09-01", "2024-09-30", "2024-10-01", "2024-10-02", "2024-10-31", "2024-12-01", "2025-03-31", "2025-04-01",
              "2026-12-31"]
     PAYMENTS = ["2023-02", "2023-06", "2023-10", "2024-02", "2024-06", "2024-10", "2024-12", "2025-02", "2025-04",
                 "2025-06", "2026-10", "2026-12"]
