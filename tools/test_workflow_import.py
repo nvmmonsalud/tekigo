@@ -26,12 +26,22 @@ class ManualSourceImport(unittest.TestCase):
                 "class Intake(TestCase):\n    def test_check(self):\n"
                 "        self.assertEqual(check_application(), 'accepted')\n"
             )
+            (src / "mapping.json").write_text(json.dumps({
+                "custom": {"kind": "code", "ref": "product/intake.py:check_application",
+                           "tests": ["tests/test_intake.py:Intake.test_check"]},
+                "unresolved": {"kind": "code", "ref": "other/intake.py:check_application", "tests": []},
+                "omitted": {"kind": "not_adopted", "ref": "Outside scope", "tests": []},
+            }))
             def invoke(*args):
                 subprocess.run([sys.executable, str(CLI), "--workspace", str(workspace), *args],
                                cwd=base, capture_output=True, text=True, check=True)
             def report(meta):
                 script = (workspace / meta["id"] / "docs/workflow/coverage.js").read_text()
                 data = json.loads(script.removeprefix("const workflowCoverage = ").removesuffix(";\n"))
+                self.assertEqual([f["id"] for f in data["features"]], ["custom", "unresolved"])
+                self.assertEqual(data["features"][0]["refs"][0]["symbol"], "intake.check_application")
+                self.assertEqual(data["features"][0]["tests"], ["tests/test_intake.py:Intake.test_check"])
+                self.assertIsNone(data["features"][1]["refs"][0]["symbol"])
                 step = next(s for f in data["flows"] for b in f["branches"] for s in b["steps"] if s["id"] == "2.3")
                 return data["testCount"], step["status"]
             invoke("import", "--source", str(src))

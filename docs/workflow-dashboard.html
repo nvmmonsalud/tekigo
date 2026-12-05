@@ -22,7 +22,7 @@ h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 
 <div id="graphCase"></div><div id="matrix" class="matrix"></div><div class="headnote" id="matrixNote">1マス＝1工程。右端は対応確認済みの工程数／全工程数です。 / One cell per activity. The ratio counts fully covered activities.</div></section>
 <div class="workspace" id="workspace"><section class="panel"><div class="head"><div><h2 id="flowTitle"></h2><p class="muted">矢印は業務上の前後関係を示します。 / Arrows show the reference workflow.</p></div><select id="flowSelect" class="control" aria-label="業務を選択 / Select workflow"></select></div><div class="board" id="board" tabindex="0" aria-label="業務フロー図 / Workflow graph"><div class="graph" id="graph"></div></div></section>
 <section class="panel inspector" id="inspector" aria-live="polite"></section></div></div>
-<section id="checkView" class="panel" hidden><div class="head"><h2>機能確認リスト <small>Function checklist</small></h2><div class="toolbar"><label for="checkFlow">業務 / Workflow</label><select id="checkFlow" class="control"></select><label for="caseList">案件 / Case</label><select id="caseList" class="control"></select></div></div><p class="headnote">工程ごとに、必要な証跡、実装・テストとの対応、案件の確認結果を表示します。 / Each activity lists its required evidence, mapped code and tests, and case results.</p><div id="checkCaseSummary"></div><div id="checkRows"></div></section>
+<section id="checkView" class="panel" hidden><div class="head"><h2>機能確認リスト <small>Function checklist</small></h2><label>機能検索 / Find feature <input type="search" id="featureSearch" class="control" placeholder="機能ID・関数 / ID or function"></label></div><p id="checkNote" class="headnote"></p><div id="checkRows"></div></section>
 <section id="diffView" class="panel" hidden><div class="head"><h2>前回との差分 <small>Changes since the previous import</small></h2></div><div id="diffRows"></div></section>
 <section id="codeView" class="panel" hidden><div class="head"><div><h2>コードから工程へ <small>Code to workflow</small></h2><p id="codeMeta" class="muted"></p></div><input id="codeSearch" class="control" type="search" placeholder="ファイル・関数 / File or function" aria-label="コード検索 / Search code"></div><div id="modules" class="module-list"></div></section>
 <footer>ローカルテストによる計測 / Local test evidence · <a href="workflow-dashboard.md">集計方法 / Coverage method</a></footer>
@@ -129,6 +129,8 @@ function renderDetail(){
   root.lastChild.append(el('small',s.en));
   root.append(el('p',bi(s.branch)+' · p. '+s.id.split('.')[0],'muted'));
   if(activeCase)root.append(el('p',activeCase.id+' · '+appearance(s)[2],'chip '+appearance(s)[1]));
+  if(s.branch.acceptance)root.append(el('p',s.branch.acceptance));
+  if(proofNames[verification.proofs[s.id]])root.append(el('p','必要な証跡 / Required evidence · '+proofNames[verification.proofs[s.id]]));
   if(s.limit)root.append(el('p',s.limit));
   if(!s.refs?.length)root.append(el('p','この業務操作に対応する製品関数は、現在の対応表にありません。 / The current mapping has no product function for this activity.'));
   for(const ref of s.refs||[]){
@@ -220,42 +222,81 @@ function caseSummary(c){
 }
 function chooseCase(id){
   activeCase=verification.cases.find(c=>c.id===id)||null;
-  for(const select of [$('caseGraph'),$('caseList')])select.value=id;
+  $('caseGraph').value=id;
   $('filter').disabled=!!activeCase;
   $('stats').hidden=!!activeCase;
   $('graphCase').replaceChildren(...(activeCase?[caseSummary(activeCase)]:[]));
   $('matrixNote').textContent=activeCase?'右端は確認済み必須工程数／この案件の必須工程数です。 / The ratio counts verified required activities for this case.':'右端は対応確認済みの工程数／全工程数です。 / The ratio counts covered activities in each workflow.';
   if(activeCase&&!activeCase.checks[selected.id]){
     selected=byId.get(activeCase.required[0]);
-    $('checkFlow').value=selected.flow.id;
   }
-  render();renderChecks();
+  render();
+}
+const hasManifest=Array.isArray(data.features);
+const featureRows=hasManifest?data.features:Object.keys(data.functions).map(key=>({
+  id:key,kind:'function',refs:[{ref:key,symbol:key}],tests:[],ja:'',en:''
+}));
+const featureStates={
+  exercised:['指定テストで実行 / Exercised by cited tests','covered'],
+  called:['呼出を観測 / Call observed','covered'],
+  partial:['一部の呼出を観測 / Partial call evidence','partial'],
+  missing:['参照先未検出 / Reference unresolved','gap'],
+  unknown:['実行未確認 / Execution unverified','untested']
+};
+function normalizedTest(ref){
+  const [path,name]=ref.split(':');
+  return name?path.replace(/\.py$/,'').replaceAll('/','.')+'.'+name:ref;
+}
+function featureEvidence(feature){
+  const refs=feature.refs.map(r=>r.symbol?data.functions[r.symbol]:null);
+  const tests=new Set(feature.tests.map(normalizedTest));
+  const observed=new Set();
+  let matchedRefs=0;
+  for(const fn of refs){
+    const calls=(fn?.tests||[]).map(i=>data.tests[i]).filter(t=>!hasManifest||tests.has(t));
+    if(calls.length)matchedRefs++;
+    for(const t of calls)observed.add(t);
+  }
+  let state='unknown';
+  if(!hasManifest && observed.size)state='called';
+  else if(feature.kind==='code' && (!refs.length||refs.some(fn=>!fn)))state='missing';
+  else if(observed.size)state=matchedRefs===refs.length && observed.size===tests.size?'exercised':'partial';
+  return {observed,state};
 }
 function renderChecks(){
-  const f=data.flows.find(f=>f.id===$('checkFlow').value)||data.flows[0];
-  const root=$('checkRows');root.replaceChildren();
-  $('checkCaseSummary').replaceChildren(...(activeCase?[caseSummary(activeCase)]:[]));
-  for(const branch of f.branches){
-    const group=el('section','','check-group');
-    group.append(el('h3',bi(branch)));
-    if(branch.acceptance)group.append(el('p',branch.acceptance,'muted'));
-    for(const step of branch.steps){
-      const row=el('div','','check-row');
-      const evidence=el('div'), mapped=el('div');
-      const witnesses=Array.from(new Set(Object.values(step.evidence).flat()));
-      mapped.append(el('span',label(step.status),'chip '+step.status),el('div',(step.refs||[]).join(', ')||'—','muted'));
-      if(witnesses.length){
-        const d=el('details');d.append(el('summary',witnesses.length+' テスト / Witness tests'));
-        for(const i of witnesses)d.append(el('div',data.tests[i],'muted'));mapped.append(d);
+  const root=$('checkRows'),query=$('featureSearch').value.toLowerCase().trim();
+  root.replaceChildren();
+  const groups=new Map();
+  for(const f of featureRows){
+    if(query && ![f.id,f.ja,f.en,...f.refs.map(r=>r.ref),...f.tests].join(' ').toLowerCase().includes(query))continue;
+    const group=data.functions[f.refs[0]?.symbol]?.path || (f.kind==='code'?f.refs[0]?.ref.split(':')[0]:f.kind) || '—';
+    if(!groups.has(group))groups.set(group,[]);
+    groups.get(group).push(f);
+  }
+  $('checkNote').textContent=hasManifest?
+    featureRows.length+' 実装機能 / Implemented features · mapping.json · 指定テストによる関数呼出を表示 / Evidence shows calls from the cited tests.':
+    '機能対応表なし。検出した製品関数 / No feature manifest. Indexed product functions · '+featureRows.length;
+  if(!groups.size)root.append(el('p',query?'一致する機能がありません。 / No matching features.':'このソースで確認できる機能がありません。 / No features identified in this source.','check-group'));
+  for(const [name,features] of groups){
+    const group=el('section','','check-group');group.append(el('h3',name+' · '+features.length));
+    for(const f of features){
+      const {observed,state}=featureEvidence(f),[status,cls]=featureStates[state];
+      const row=el('div','','check-row'),title=el('div'),code=el('div'),evidence=el('div');
+      title.append(el('strong',f.id));
+      if(f.ja)title.append(el('div',f.ja));
+      if(f.en)title.append(el('small',f.en,'muted'));
+      for(const ref of f.refs){
+        const fn=ref.symbol?data.functions[ref.symbol]:null;
+        if(fn){const a=el('a',ref.ref+' · L'+fn.line,'linkBtn');a.href=sourceURL(fn.path);code.append(a);}
+        else code.append(el('code',ref.ref));
       }
-      const cases=activeCase?[activeCase]:verification.cases.filter(c=>c.origin!=='fault' && step.id in c.checks);
-      if(!cases.length)evidence.append(el('span',resultNames.unknown[0],'chip untested'));
-      for(const c of cases){
-        const [name,cls]=resultNames[c.checks[step.id]||'outside'];
-        evidence.append(el('div',c.id+' · '+name,'chip '+cls));
-      }
-      row.append(linkedStep(step),el('div',proofNames[verification.proofs[step.id]]||'—'),mapped,evidence);
-      group.append(row);
+      const tests=hasManifest?f.tests:[...observed];
+      if(tests.length){
+        const detail=el('details');detail.append(el('summary',observed.size+'/'+tests.length+' 呼出を観測 / Test witnesses'));
+        for(const t of tests)detail.append(el('div',(observed.has(normalizedTest(t))?'✓ ':'○ ')+t,'muted'));
+        evidence.append(detail);
+      }else evidence.append(el('span',hasManifest?'指定テストなし / No cited tests':'呼出証跡なし / No call evidence','muted'));
+      row.append(title,code,el('span',status,'chip '+cls),evidence);group.append(row);
     }
     root.append(group);
   }
@@ -285,14 +326,11 @@ function renderComparison(){
     }dest.append(detail);
   }
 }
-for(const control of [$('caseGraph'),$('caseList')]){
-  control.add(new Option('全体の実装対応 / Overall mapping',''));
-  for(const c of verification.cases)control.add(new Option(c.id+' · '+originNames[c.origin],c.id));
-  control.onchange=()=>chooseCase(control.value);
-}
-for(const f of data.flows)$('checkFlow').add(new Option(bi(f),f.id));
-$('checkFlow').onchange=renderChecks;
-$('checkTab').onclick=()=>{$('checkFlow').value=selected.flow.id;setView('check');};$('diffTab').onclick=()=>setView('diff');
+$('caseGraph').add(new Option('全体の実装対応 / Overall mapping',''));
+for(const c of verification.cases)$('caseGraph').add(new Option(c.id+' · '+originNames[c.origin],c.id));
+$('caseGraph').onchange=()=>chooseCase($('caseGraph').value);
+$('featureSearch').oninput=renderChecks;
+$('checkTab').onclick=()=>setView('check');$('diffTab').onclick=()=>setView('diff');
 if(data.legacy)$('legacy').hidden=false;
 const requestedCase=new URLSearchParams(location.hash.slice(1)).get('case');
 if(requestedCase && verification.cases.some(c=>c.id===requestedCase))chooseCase(requestedCase);

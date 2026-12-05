@@ -67,9 +67,9 @@ The first command runs the complete product suite and replaces the report after 
 
 ## 機能確認リスト / Function checklist
 
-「機能確認リスト」で業務を選ぶと、分岐の確認事項、各工程の必要証跡、コード・テストとの対応、案件ごとの結果を確認できます。「業務フロー」で案件を選ぶと、同じ結果を図上に表示します。障害注入ケースは全体の確認結果から除外しています。
+「機能確認リスト」は、インポートした製品の `mapping.json` から実装済みの機能IDを読み込みます。各行に実装の参照先、指定テスト、実測した呼出を表示します。機能IDや関数名で検索できます。対応表がない場合は検出した製品関数を表示します。
 
-Select a workflow in **Function checklist** to see each branch’s acceptance criterion, the evidence required for each activity, mapped code and tests, and case results. Select a case in **Workflows** to follow its path in the diagram. The overall checklist excludes fault injection. A verified review handoff records entry into review. The eligibility decision needs its own evidence.
+**Function checklist** uses the imported product’s feature manifest. Each adopted code, route or screen ID has one row. For Python code, the report matches the mapped references to the actual source file and symbol, then checks which cited tests entered them. Static imports show unverified execution. Route and screen mappings retain their declared references and tests. Without a manifest, the list uses indexed product functions. Select **Workflows** for the business process, branch criteria and case evidence.
 
 ## ソースごとの対応と証跡 / Source mappings and case evidence
 
@@ -97,7 +97,7 @@ Place an optional `workflow-profile.json` at the root of the folder you import. 
 
 この例では振込不能の受付、訂正、再振込データ作成が確認済みです。提出先の受付確認は未計測です。案件 ID ごとに一つの業務取引を記録し、証跡には個人情報を含めないでください。
 
-Use one transaction per case ID. List required activities and any forbidden branch. Use an optional `optional` list for conditional outputs whose production can be verified when observed. Mark an activity as monitored only when the producer can observe its completion throughout this case. An absent required event then counts as missing. For unmonitored activities, an absent event leaves the result unknown. Record events in observed order, with the corresponding proof type from the checklist. Valid types are `receipt`, `import`, `decision`, `record`, `artifact`, `ack`, and `selection`. Supply these events after validating the actual business result. The example confirms receipt, correction and retry-file creation, and leaves submission unverified.
+Use one transaction per case ID. List required activities and any forbidden branch. Use an optional `optional` list for conditional outputs whose production can be verified when observed. Mark an activity as monitored only when the producer can observe its completion throughout this case. An absent required event then counts as missing. For unmonitored activities, an absent event leaves the result unknown. Record events in observed order, with the corresponding proof type from the workflow activity details. Valid types are `receipt`, `import`, `decision`, `record`, `artifact`, `ack`, and `selection`. Supply these events after validating the actual business result. The example confirms receipt, correction and retry-file creation, and leaves submission unverified.
 
 「前回との差分」は同じプロジェクト、基準文書、パッケージ、計測方式で直近の履歴と比較します。プロジェクト名を省略するとソースフォルダー名を使います。関数の対応変更、工程の状態、案件の証跡・分岐・順序の変化を表示します。
 

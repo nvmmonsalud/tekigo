@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed the function checklist from reference workflow activities to the imported implementation’s feature IDs, source references and cited test evidence. Business activity criteria are available in the workflow diagram.
+
 - The import form now opens the new coverage report directly. Removed the history list from the form and moved the trusted test command into indexed reports.
 
 - Added a functional checklist for all 94 activities with acceptance criteria for 36 branches. The graph can now show a single case, its observed order, missing business results, unobserved outcomes and unexpected branches.

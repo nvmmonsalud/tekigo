@@ -230,12 +230,20 @@ def serve(store, port):
                 target = DOCS / relative.name
             if str(relative) == "docs/workflow/coverage.js":
                 report = read_report(target)
+                upgrade = "features" not in report or "verification" not in report
+                if "features" not in report:
+                    run = store / parts[1]
+                    source = run / "source"
+                    package = source / report["importInfo"]["package"]
+                    kit = package.parent if package != source else source
+                    report["features"] = analyzer.implementation_features(kit, package, run, report["functions"])
                 if "verification" not in report:
                     report["verification"] = analyzer.checks.verification(report, {}, [])
                     for flow, ref in zip(report["flows"], reference["flows"]):
                         for branch, current in zip(flow["branches"], ref["branches"]):
                             branch["acceptance"] = current["acceptance"]
                     report["legacy"] = True
+                if upgrade:
                     script = "const workflowCoverage = " + json.dumps(report, ensure_ascii=False) + ";\n"
                     return self.send_bytes(script.encode(), mime + "; charset=utf-8")
             return self.send_bytes(target.read_bytes(), mime+"; charset=utf-8")
