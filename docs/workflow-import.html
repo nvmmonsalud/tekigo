@@ -12,28 +12,23 @@
 <section class="panel" id="offline" hidden><h2>ローカルで開く <small>Open the local workspace</small></h2><p><code>python3 tools/workflow_import.py serve</code></p><p><a href="http://127.0.0.1:8791/">インポート画面を開く / Open manual imports</a></p></section>
 <form id="form" class="panel" hidden><div class="pair">
 <div><h3>固定の基準文書 <small>Fixed reference</small></h3><p>児童手当業務フロー / Child allowance workflow</p><small id="reference"></small><p><label for="business">業務 / Business</label> <select class="control" id="business"><option value="">全業務 / All businesses</option></select></p></div>
-<div class="pick"><label for="source">ソースコード / Source code</label><small>製品コードを含むフォルダー / Folder containing the product code</small><input id="source" type="file" required webkitdirectory multiple></div></div>
+<div class="pick"><label for="source">ソースコード / Source code</label><small>Codex が選択したソースを読み、機能テストを設計します。 / Codex reads the selected source to design functional tests.</small><input id="source" type="file" required webkitdirectory multiple></div></div>
 <details><summary>パッケージ指定 / Package options</summary>
 <label for="package">Python パッケージの相対パス / Relative Python package path</label><input class="control" type="text" id="package" placeholder="例 / e.g. jidou_kit"></details>
 <div class="actions"><button class="action" id="submit">インポート / Import</button><span id="status" aria-live="polite"></span></div>
 <p><a id="example" href="/example/docs/workflow-dashboard.html">計測済みサンプル / Open measured example</a></p></form>
-</main><script>
+</main><script src="/workflow-api.js"></script><script>
 const $=id=>document.getElementById(id);
 const experimental=location.pathname==='/documents/import';
-let token='',version='';
+let version='';
 function say(text,error=false){$('status').setAttribute('role',error?'alert':'status');$('status').textContent=text;}
-async function send(url,body){
-  const r=await fetch(url,{method:'POST',headers:{'X-Import-Token':token},body});
-  const data=await r.json();if(!r.ok)throw Error(data.error||String(r.status));return data;
-}
 function businessQuery(){
   return $('business').value?'?business='+encodeURIComponent($('business').value):'';
 }
 $('business').onchange=()=>{$('example').href='/example/docs/workflow-dashboard.html'+businessQuery();};
 async function loadReference(){
-  const response=await fetch((experimental?'/api/documents/workspace':'/api/workspace')+'?view=import',{cache:'no-store'});
-  if(!response.ok)throw Error('Workspace unavailable.');
-  const data=await response.json();token=data.token;$('reference').textContent=data.reference.name+' · '+data.reference.hash.slice(0,8);
+  const data=await workflowApi((experimental?'/api/documents/workspace':'/api/workspace')+'?view=import');
+  $('reference').textContent=data.reference.name+' · '+data.reference.hash.slice(0,8);
   if(experimental){
     version=data.reference.id;
     document.querySelector('h1').textContent='試験用ソース取込 / Experimental source import';
@@ -64,9 +59,9 @@ $('form').onsubmit=async event=>{
     count++;bytes+=f.size;body.append('sourceFile',f,parts.join('/'));
   }
   if(!count||bytes>64*1024*1024||count>5000){say('対象ファイルは1～5,000件、合計64 MiB以内です。 / Select 1–5,000 supported files within 64 MiB.',true);return;}
-  $('submit').disabled=true;say('解析中 / Importing…');
+  $('submit').disabled=true;say('AI がケースを設計・実行中… / Designing and running AI tests…');
   try{
-    const item=await send(experimental?'/api/documents/import':'/api/import',body);
+    const item=await workflowApi(experimental?'/api/documents/import':'/api/import',{method:'POST',body});
     location.assign('/imports/'+encodeURIComponent(item.id)+'/docs/workflow-dashboard.html'+businessQuery());
   }catch(e){say(e.message,true);$('submit').disabled=false;}
 };

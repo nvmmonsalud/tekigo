@@ -71,10 +71,10 @@ class DocumentWorkflow(unittest.TestCase):
         rows[0].update(previous=[], en="Reviewed activity")
         with patch.object(docs.request, "urlopen", side_effect=AssertionError):
             docs.approve(self.store, item["id"], rows)
-            run = imports.import_source(self.store, source, document_version=item["id"])
+            run = imports.import_source(self.store, source, execute=False, document_version=item["id"])
             def report(run):
                 return imports.read_report(self.store / run["id"] / "docs/workflow/coverage.js")
-            fixed_run = imports.import_source(self.store, source)
+            fixed_run = imports.import_source(self.store, source, execute=False)
             fixed_report = report(fixed_run)
             self.assertEqual(len(fixed_report["requirements"]), 406)
             self.assertEqual(sum(len(b["steps"]) for f in fixed_report["flows"] for b in f["branches"]), 94)
@@ -85,15 +85,15 @@ class DocumentWorkflow(unittest.TestCase):
             self.assertEqual((step["en"], step["status"], result["verification"]["proofs"]["2.3"]), ("Reviewed activity", "gap", "receipt"))
             self.assertEqual([r["id"] for r in result["requirements"]], ["F01", "F02"])
             self.assertEqual(result["checklistBusinesses"][0]["id"], "2")
-            self.assertIn("comparison", report(imports.import_source(self.store, source, document_version=item["id"])))
+            self.assertIn("comparison", report(imports.import_source(self.store, source, execute=False, document_version=item["id"])))
             fixed = docs.ROOT / "data/raw/workflow" / docs.bundled()["source"]
             updated = docs.draft(self.store, self.excel, fixed)
             stale = docs.draft(self.store, self.excel, fixed)
             docs.approve(self.store, updated["id"], updated["rows"])
             with self.assertRaisesRegex(ValueError, "active documents changed"):
                 docs.approve(self.store, stale["id"], stale["rows"])
-            self.assertNotIn("comparison", report(imports.import_source(self.store, source, document_version=updated["id"])))
-            self.assertIn("comparison", report(imports.import_source(self.store, source)))
+            self.assertNotIn("comparison", report(imports.import_source(self.store, source, execute=False, document_version=updated["id"])))
+            self.assertIn("comparison", report(imports.import_source(self.store, source, execute=False)))
             rerun = imports.reanalyze(self.store, run["id"])
             self.assertEqual(rerun["baselineId"], item["id"])
             self.assertEqual(report(rerun)["verification"]["proofs"]["2.3"], "receipt")

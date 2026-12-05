@@ -1,0 +1,25 @@
+name: Workflow evidence
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Measure product tests and workflow activities
+        shell: bash
+        run: |
+          python3 tools/workflow_evidence.py measure --output "$RUNNER_TEMP/workflow-evidence.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: workflow-evidence-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/workflow-evidence.json
+          if-no-files-found: error

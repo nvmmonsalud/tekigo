@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Import and document forms now fetch a fresh session token before submission, so an open page can submit after a local server restart. API errors return JSON and the forms show a readable status for unexpected HTML responses.
+
+- Local source imports now ask Codex to design functional scenarios against the selected business reference and execute their assertions on a temporary product snapshot. Activity reports include the expected and actual results. The CLI retains explicit static-only and existing-suite modes.
+
+- Added automatic product-test measurement for each pull request and a downloadable workflow evidence report tied to its head commit and fixed reference. The new activity lookup command explains saved verdicts, witness tests, missing mappings, required outcomes and evidence limits.
+
 - Extended the child allowance product across revisions, terminations, unpaid claims, recipient changes, non-filing decisions, deductions, disbursements, transfer retries, payment holds and statistical reports. The fixed 94-activity workflow now has 80 confirmed activities, up from 14. Recipient inboxes acknowledge electronic output after storage. Postal delivery of approval and rejection notices remains unverified pending carrier evidence.
 - Implemented approval and rejection notices for feature 0270400. The review ledger renders the registered decision on the general or facility form. Workflow steps 2.14 and 2.11 now have separate tested outputs.
 - Online intake now checks the documents before registering the claim, matching reference steps 2.2–2.4. Standalone online import still registers the claim directly.

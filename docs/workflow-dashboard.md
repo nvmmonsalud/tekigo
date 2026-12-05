@@ -25,6 +25,14 @@ The second command runs the trusted snapshot’s unittest suite and saves a new 
 
 Each entry stores the source snapshot, approved document version, fingerprints and analysis result outside the repository by default. Hidden paths, build outputs and dependency directories are skipped. The web form and CLI share the same ingestion function. A future automatic source provider can call it without changing the coverage rules.
 
+## 取込時の AI テスト / AI functional tests on import
+
+通常・試験用のソース取込では、ログイン済みの Codex CLI が選んだソースと基準工程を読み、合成入力と期待値を作ります。実行結果は工程の詳細から確認できます。
+
+Each local web or CLI source import starts a fresh Codex design session using the imported product and its selected reference. Codex can read the selected source through the model service. The agent proposes synthetic sequences of product operations and expected business values. An offline, read-only runner executes these inputs and checks exact results. The report retains the scenario, calls, expectations, actuals, failures and observed function returns. An assertion can pass while the activity remains unverified if the required mapping, outcome or acceptance scope lacks evidence. Untargeted activities receive no agent confirmation.
+
+Install and sign in to the Codex CLI on the machine running the server. The adapters support the child allowance Madoguchi JSON interface and public top-level Python functions with JSON keyword arguments and results. Select trusted source folders. One import makes at most one agent design session (five minutes), up to 24 scenarios with 12 calls each and one 90-second local execution. Jobs on the same server run one at a time. A failed or unavailable agent is reported as an import error. Unsupported source produces an explicitly untested report. Use `import --static-only` to opt out in the CLI, or `import --run-tests` to run the existing unittest suite. Pull request measurement continues to run that suite independently.
+
 ## 文書を使った試験用取込 / Experimental document imports
 
 [基準文書の取込・確認 / Prepare and review documents](http://127.0.0.1:8791/documents)
@@ -33,9 +41,23 @@ Each entry stores the source snapshot, approved document version, fingerprints a
 
 Prepare an Excel workbook and a PDF together. Review the checklist by worksheet and row, correct the workflow activities, branches, pages, evidence types and predecessor IDs, then approve the draft. Imports from the experimental source page use that version automatically. Test reruns use the original snapshot’s version.
 
-Install `python3 -m pip install -r tools/requirements-workflow.txt` in the server’s Python environment. For a new PDF, configure `OPENAI_API_KEY` on the server before startup. Optionally set `TEKIGO_VISION_MODEL` to a vision-capable Responses model. Recognition sends the PDF and workbook business IDs and labels with storage disabled. Each draft allows one provider request, at most one per minute per workspace, with no automatic retry. Provider errors and request counts appear in the review screen. The bundled PDF is identified by SHA-256 and reuses its reviewed extraction locally. Source imports make no model calls.
+Install `python3 -m pip install -r tools/requirements-workflow.txt` in the server’s Python environment. For a new PDF, configure `OPENAI_API_KEY` on the server before startup. Optionally set `TEKIGO_VISION_MODEL` to a vision-capable Responses model. Recognition sends the PDF and workbook business IDs and labels with storage disabled. Each draft allows one provider request, at most one per minute per workspace, with no automatic retry. Provider errors and request counts appear in the review screen. The bundled PDF is identified by SHA-256 and reuses its reviewed extraction locally. Source imports use the approved document extraction and a separate AI session for functional test design.
 
 The importer supports the official child allowance feature workbooks and worksheets with the first-row headers `Feature ID`, `Business ID` and `Requirement`. Optional columns are `Business`, `Section` and `English`. Use text cells for identifiers with leading zeros. Business ID `0` denotes Common. Each document can be up to 10 MiB and the PDF can contain 1–50 pages. To prepare files from the command line, run `python3 tools/workflow_import.py prepare --excel FILE.xlsx --pdf FILE.pdf` and open the printed review path.
+
+## PR のテスト計測 / PR test measurement
+
+PR の「Workflow evidence」でテストを実行し、対象コミット・固定基準のハッシュ・工程ごとの実測結果を JSON に保存します。ローカルのソース取込では別に AI テストを実行します。
+
+On each pull request, the Workflow evidence check measures the product tests at the PR head commit. The job summary shows counts for all four verdicts. Download its artifact and extract `workflow-evidence.json` to inspect the results. The report includes fingerprints for the product, PDF, workflow mappings and checklist. Test failures fail the job. On a local checkout the commit identifies HEAD and the fingerprints identify the inputs on disk.
+
+```sh
+python3 tools/workflow_evidence.py measure --output workflow-evidence.json
+python3 tools/workflow_evidence.py explain 2.1 --report workflow-evidence.json
+python3 tools/workflow_evidence.py explain 2.1 --import-id IMPORT_ID
+```
+
+省略時は同梱レポートを参照します。 / Without a report or import ID, the lookup reads the bundled report. Each lookup uses the verdict, function locations and test evidence recorded in that snapshot. A production function can run without returning the outcome required by the activity.
 
 ## 同梱サンプル / Bundled example
 

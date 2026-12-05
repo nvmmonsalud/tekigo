@@ -157,12 +157,12 @@ def run_suite(functions, kit=KIT, root=ROOT, roots=None):
     return result
 
 
-def build_example():
+def build_example(revision=None):
     catalog = json.loads((DATA / "catalog.json").read_text(encoding="utf-8"))
     source = ROOT / "data/raw/workflow" / catalog["source"]
     if hashlib.sha256(source.read_bytes()).hexdigest() != catalog["sha256"]:
         raise ValueError("Source changed. Review the step catalog before regenerating.")
-    return build(catalog, KIT, PKG, ROOT, source_files(), "bundled source", True)
+    return build(catalog, KIT, PKG, ROOT, source_files(), revision or "bundled source", True)
 
 
 def default_checklist():
@@ -207,7 +207,7 @@ def implementation_catalog(kit, package, root, functions, checklist=None):
     return list(baseline.values()), features
 
 
-def build(catalog, kit, package, root, files, revision, execute=False, provenance=None, profile=None, baseline=None, checklist=None):
+def build(catalog, kit, package, root, files, revision, execute=False, provenance=None, profile=None, baseline=None, checklist=None, agent_run=None):
     """Shared analysis boundary for the bundled example and manually imported pairs."""
     if profile is None:
         profile = checks.read_profile(kit, catalog)
@@ -221,6 +221,17 @@ def build(catalog, kit, package, root, files, revision, execute=False, provenanc
             step.update(full)
     catalog["requirements"], catalog["features"] = implementation_catalog(kit, package, root, functions, checklist)
     result = run_suite(functions, kit, root, shared.business_roots(catalog)) if execute else Evidence(functions, root)
+    cases_by_step = defaultdict(list)
+    if agent_run is not None:
+        catalog["agentTesting"] = agent_run
+        result.testsRun = len(agent_run["cases"])
+        for case in agent_run["cases"]:
+            cases_by_step[case["activity"]].append(case)
+            for ref in case["entered"]:
+                result.entries[ref].add(case["test"])
+            if case["passed"] and case["pointer"] != "/error":
+                for ref in case["returned"]:
+                    result.returns[ref].add(case["test"])
     tests = sorted({test for names in result.entries.values() for test in names})
     indexes = {name: i for i, name in enumerate(tests)}
     seen = set()
@@ -238,13 +249,16 @@ def build(catalog, kit, package, root, files, revision, execute=False, provenanc
                 for ref in refs:
                     signature = ref + ("#" + tag if tag else "")
                     names = result.returns.get(signature, set())
+                    if agent_run is not None:
+                        names = names.intersection(c["test"] for c in cases_by_step[step_id])
                     step["evidence"][ref] = sorted(indexes[name] for name in names)
                 if not refs or not any(ref in functions for ref in refs):
                     state = "gap"
                 elif not all(step["evidence"].values()):
                     state = "partial" if any(step["evidence"].values()) else "untested"
                 else:
-                    state = "partial" if step.get("limit") else "covered"
+                    incomplete = step.get("limit") or any(not c["passed"] for c in cases_by_step[step_id])
+                    state = "partial" if incomplete else "covered"
                 step["status"] = state
     for feature in catalog["features"] or []:
         for ref in feature["refs"]:
