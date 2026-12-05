@@ -340,5 +340,41 @@
     ],
     "entrypoint": "jidou_kit/payment.py:explain",
     "oracle_method": "explain"
+  },
+  "0270410": {
+    "kind": "code",
+    "ref": "jidou_kit/third_child.py:KakuninshoLedger.register",
+    "tests": [
+      "tests/test_third_child.py:KakuninshoDocumentTest.test_hand_derived_kakuninsho_cases",
+      "tests/test_third_child.py:KakuninshoDocumentTest.test_employee_and_kakuninsho_together",
+      "tests/test_third_child.py:KakuninshoLedgerTest.test_register_update_inquire_delete",
+      "tests/test_third_child.py:KakuninshoLedgerTest.test_register_refuses_ineligible_subjects",
+      "tests/test_third_child.py:KakuninshoLedgerTest.test_kango_soto_alone_is_not_support"
+    ],
+    "entrypoint": "jidou_kit/third_child.py:required_documents",
+    "oracle_method": "required_documents"
+  },
+  "0270412": {
+    "kind": "code",
+    "ref": "jidou_kit/third_child.py:batch_revise_at_sibling_cap",
+    "tests": [
+      "tests/test_third_child.py:SiblingCapBatchTest.test_batch_revision_after_fy_end_of_22",
+      "tests/test_third_child.py:SiblingCapBatchTest.test_month_breakdown_on_both_sides_of_the_cap",
+      "tests/test_third_child.py:SiblingCapBatchTest.test_no_revision_before_the_cap_or_before_the_reform"
+    ],
+    "entrypoint": "jidou_kit/third_child.py:breakdown_at_sibling_cap",
+    "oracle_method": "explain"
+  },
+  "0270413": {
+    "kind": "code",
+    "ref": "jidou_kit/third_child.py:batch_revise_at_child_cap",
+    "tests": [
+      "tests/test_third_child.py:ChildCapBatchTest.test_batch_revision_after_fy_end_of_18",
+      "tests/test_third_child.py:ChildCapBatchTest.test_month_breakdown_on_both_sides_of_the_cap",
+      "tests/test_third_child.py:ChildCapBatchTest.test_pre_reform_batch_keeps_v1_1_behaviour",
+      "tests/test_third_child.py:ChildCapBatchTest.test_no_revision_outside_april"
+    ],
+    "entrypoint": "jidou_kit/third_child.py:breakdown_at_child_cap",
+    "oracle_method": "explain"
   }
 }
