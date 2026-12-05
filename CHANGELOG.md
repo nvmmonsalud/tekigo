@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The Function checklist tab now opens directly to requirement rows and their status. Source references and test witnesses are available under Evidence, and the Workflows tab groups shared function names in a collapsed section.
+
 - Changed the function checklist baseline from declared implementation IDs to all 406 v2.0 specification IDs. Each business now shows located, missing, unresolved, declared and non-adopted implementations with a status filter, independently of test execution.
 
 - Added Common to business selection. Each business now lists shared implementation functions, source callers and tests that observed each caller-to-function relationship. Older imports show source evidence until measured again.

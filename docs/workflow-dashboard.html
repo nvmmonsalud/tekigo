@@ -11,7 +11,7 @@ h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 
 .head{padding:14px 18px;border-bottom:1px solid var(--line)}.toolbar,.legend{flex-wrap:wrap}.toolbar{gap:8px}.control{max-width:100%}.matrix{padding:6px 18px 12px}.row{border-bottom:1px solid #e8ede9;min-height:40px;gap:12px}.row:last-child{border:0}.flowName{width:26%;border:0;background:transparent;text-align:left;font-weight:600;padding:5px 0}.flowName small{font-weight:400;color:var(--muted);margin-left:6px}.cells{flex:1;display:grid;grid-template-columns:repeat(var(--columns,19),minmax(0,1fr));gap:3px}.cell{height:22px;min-width:0;padding:0;border:1px solid var(--stroke);border-radius:3px;background:var(--fill);color:var(--ink);font:bold 11px ui-monospace,monospace}.cell:hover,.cell[aria-pressed=true]{outline:2px solid #263e35;outline-offset:1px}.dim{opacity:.24}.ratio{font:12px ui-monospace,monospace;min-width:49px;text-align:right}.headnote{font-size:12px;color:var(--muted);padding:0 18px 12px}.workspace{margin-top:15px;display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:14px;align-items:start}
 .board{overflow:auto;max-height:580px;background-color:#fafbf8;background-image:radial-gradient(#d7dfd7 .8px,transparent .8px);background-size:16px 16px;border-radius:0 0 10px 10px}.graph{position:relative}.graph svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.node{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:2px;border:1.5px solid var(--stroke);background:var(--fill);color:var(--ink);border-radius:7px;padding:7px 10px;text-align:left;line-height:1.23}.node strong{font-size:13px}.node small{font-size:11px}.node .branchName{font-size:10px;opacity:.85;border-bottom:1px solid var(--stroke);padding-bottom:2px;margin-bottom:2px}.node .tag{font:600 10px ui-monospace,monospace;margin-top:4px}.node[aria-pressed=true]{outline:2px solid #243e34;outline-offset:2px}.inspector{padding:17px;min-width:0}.inspector h3{margin-top:9px}.inspector h3 small{display:block;font-size:14px}.chip{font-size:12px;background:var(--fill);color:var(--ink);border:1px solid var(--stroke);border-radius:4px;padding:3px 7px;display:inline-block}.inspector h4{font-size:13px;margin:15px 0 3px}.inspector p,.inspector li,.inspector summary{font-size:13px}.inspector code,code{font:12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}.inspector ul{margin:4px 0;padding-left:19px}details summary{cursor:pointer}.linkBtn{display:block;text-align:left;padding:3px 0;background:none;border:none;text-decoration:underline;color:#19654c}.module-list{padding:12px 18px}.module-list details{border-bottom:1px solid var(--line);padding:7px 0}.fn{padding:5px 0 5px 15px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px}.fn span{color:var(--muted)}footer{margin:15px 0;font-size:12px;color:var(--muted)}[hidden]{display:none!important}
 @media(max-width:780px){main,header>div{padding-left:12px;padding-right:12px}.workspace{grid-template-columns:minmax(0,1fr)}.flowName{width:28%;font-size:12px}.flowName small{display:block;margin:0;font-size:10px}.matrix{padding:4px 8px}.row{gap:6px}.cells{gap:2px}.cell{font-size:9px}.cards{grid-template-columns:repeat(2,1fr)}.head{padding:12px}.fn{grid-template-columns:1fr}.board{max-height:430px}.ratio{min-width:33px}.workspace:focus-within .inspector{scroll-margin:12px}}
-.neutral{--fill:#eef0ec;--ink:#52605e;--stroke:#aab7b2}.check-group,.case-summary,#diffRows{padding:12px 18px}.check-group h3{margin-bottom:6px}.check-row{border-top:1px solid var(--line);display:grid;grid-template-columns:1.25fr 1fr 1.1fr 1fr;gap:12px;padding:8px 0;align-items:start;font-size:13px}.check-row>*{min-width:0;overflow-wrap:anywhere}.case-summary{border-left:3px solid #527e70;margin:8px 0}.warning{color:#834600;font-weight:bold}.tabs{flex-wrap:wrap}@media(max-width:700px){.check-row{grid-template-columns:1fr 1fr}.check-row .linkBtn{grid-column:1/-1}}
+.neutral{--fill:#eef0ec;--ink:#52605e;--stroke:#aab7b2}.check-group,.case-summary,#diffRows{padding:12px 18px}.check-group h3{margin-bottom:6px}.check-row{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;padding:8px 0;align-items:start;font-size:13px}.check-row>*{min-width:0;overflow-wrap:anywhere}.case-summary{border-left:3px solid #527e70;margin:8px 0}.warning{color:#834600;font-weight:bold}.tabs{flex-wrap:wrap}@media(max-width:700px){.check-row{grid-template-columns:1fr 1fr}.check-row .linkBtn{grid-column:1/-1}}
 </style></head>
 <body><header><div><strong>Tekigō</strong><span id="inputName">同梱サンプル / Bundled example</span><a id="importsLink" style="margin-left:auto;color:white" href="http://127.0.0.1:8791/">インポート / Imports</a></div></header>
 <main><div class="heading"><div><h1>業務フロー網羅状況 <small>Workflow coverage</small></h1><p id="meta" class="meta"></p></div>
@@ -23,7 +23,7 @@ h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 
 <div id="graphCase"></div><div id="matrix" class="matrix"></div><div class="headnote" id="matrixNote">1マス＝1工程。右端は対応確認済みの工程数／全工程数です。 / One cell per activity. The ratio counts fully covered activities.</div></section>
 <div class="workspace" id="workspace"><section class="panel"><div class="head"><div><h2 id="flowTitle"></h2><p class="muted">矢印は業務上の前後関係を示します。 / Arrows show the reference workflow.</p></div></div><div class="board" id="board" tabindex="0" aria-label="業務フロー図 / Workflow graph"><div class="graph" id="graph"></div></div></section>
 <section class="panel inspector" id="inspector" aria-live="polite"></section></div></div>
-<section id="sharedView" class="panel" style="margin-top:15px" hidden><div class="head"><h2>共通機能 <small>Shared functions</small></h2><span id="sharedCount"></span></div><div class="module-list" id="sharedRows"></div></section>
+<details id="sharedView" class="panel" style="margin-top:15px" hidden><summary class="head"><h2>共通機能 <small>Shared functions</small></h2><span id="sharedCount"></span></summary><div class="module-list" id="sharedRows"></div></details>
 <section id="checkView" style="margin-top:15px" class="panel" hidden><div class="head"><h2>機能確認リスト <small>Function checklist</small></h2><label>実装状況 / Implementation <select class="control" id="implementationFilter"><option value="">すべて / All</option></select></label><label>機能検索 / Find feature <input type="search" id="featureSearch" class="control" placeholder="機能ID・関数 / ID or function"></label></div><p id="checkNote" class="headnote"></p><div id="checkRows"></div></section>
 
 <section id="diffView" class="panel" hidden><div class="head"><h2>前回との差分 <small>Changes since the previous import</small></h2></div><div id="diffRows"></div></section>
@@ -67,7 +67,7 @@ function setView(v){
   $('businessLabel').hidden=v!=='flow'&&v!=='check';
   if(v==='flow'&&business)$('checkView').hidden=false;
   if(commonScope && ['check','flow'].includes(v))$('checkView').hidden=false;
-  $('sharedView').hidden=!(commonScope||business)||!['check','flow'].includes(v);
+  $('sharedView').hidden=v!=='flow'||!(commonScope||business);
   if(!$('sharedView').hidden)renderShared();
   if(commonScope&&['check','flow'].includes(v)){renderChecks();return;}
   if(v==='flow')render();else if(v==='check')renderChecks();else if(v==='diff')renderComparison();else renderCode();
@@ -345,7 +345,7 @@ function renderChecks(){
   for(const [name,features] of groups){
     const group=el('section','','check-group');group.append(el('h3',name+' · '+features.length));
     for(const f of features){
-      const {observed,state}=featureEvidence(f),[status,cls]=featureStates[state];
+      const {observed,state}=featureEvidence(f),[status]=featureStates[state];
       const row=el('div','','check-row'),title=el('div'),code=el('div'),evidence=el('div');
       title.append(el('strong',f.id));
       if(f.ja)title.append(el('div',f.ja));
@@ -360,13 +360,16 @@ function renderChecks(){
       if(f.notAdopted)code.append(el('small',f.notAdopted));
       if(f.applicability)title.append(el('div','一般市 / General municipality · '+f.applicability,'muted'));
       const tests=f.tests;
-      if(f.kind==='code')evidence.append(el('span',status,'chip '+cls));
       if(tests.length){
         const detail=el('details');detail.append(el('summary',observed.size+'/'+tests.length+' 呼出を観測 / Test witnesses'));
         for(const t of tests)detail.append(el('div',(observed.has(normalizedTest(t))?'✓ ':'○ ')+t,'muted'));
         evidence.append(detail);
       }else evidence.append(el('span','指定テストなし / No cited tests','muted'));
-      row.append(title,code,implementation,evidence);group.append(row);
+      if(f.kind==='code')implementation.append(el('div',status,'muted'));
+      if(f.refs.length||tests.length||f.notAdopted){
+        const details=el('details');details.append(el('summary','根拠 / Evidence'),code,evidence);implementation.append(details);
+      }
+      row.append(title,implementation);group.append(row);
     }
     root.append(group);
   }
