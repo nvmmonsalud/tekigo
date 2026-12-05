@@ -10,9 +10,9 @@ python3 tools/workflow_import.py serve
 
 [ローカルのインポート画面 / Local import workspace](http://127.0.0.1:8791/)
 
-児童手当の業務フローは固定です。ソースフォルダーを選び、「インポート」を押してください。履歴からレポートを開くと、そのソースと固定の94工程との対応を確認できます。インポート時は静的解析を行い、対応する関数が見つかった工程はテスト計測まで「実行未確認」と表示します。
+児童手当の業務フローは固定です。ソースフォルダーを選び、「インポート」を押してください。インポートが完了するとレポートが開き、そのソースと固定の94工程との対応を確認できます。インポート時は静的解析を行い、対応する関数が見つかった工程はテスト計測まで「実行未確認」と表示します。
 
-The fixed reference is the 94-activity child allowance workflow. Select a source folder, import it, then open the report from history. The importer indexes Python functions. A matching function remains unverified until tests provide evidence.
+The fixed reference is the 94-activity child allowance workflow. Import a source folder to open its coverage report directly. The importer indexes Python functions. A matching function remains unverified until tests provide evidence.
 
 ```sh
 python3 tools/workflow_import.py import --source /path/to/project
@@ -46,12 +46,6 @@ Each cell represents one of 94 activities in eight child allowance workflows. Se
 
 The denominator counts the activity boxes on pages 2 and 4–14. Decisions organize paths and groups. Document and system symbols supply context. Page 1 is the function tree and page 3 contains notes. The percentage measures activity coverage; legal compliance and the full requirements workbook have separate criteria. Approval, rejection, notice preparation and delivery each retain their own evidence.
 
-## コードの範囲 / Code scope
-
-「コード」ビューでは、作業ツリー内のソースファイルと、`jidou-kit/jidou_kit` 配下の全製品関数を確認できます。各関数から対応工程に戻れます。補助関数の呼出も計測します。テスト、検証器、オラクル、録画済みの生成例、動画素材に同じロジックがあっても、それだけで製品工程を緑にしません。
-
-The Code inventory lists repository source files and all declared functions in the child allowance product package, including helpers with no direct activity mapping. Function entry counts how many distinct tests called the function. Activity evidence requires a result from the mapped function. The prover, oracle, test fixtures, recorded copies and presentation code are indexed separately from the deployed business implementation.
-
 ## 同梱サンプルの更新 / Refresh the bundled example
 
 ```sh
@@ -64,3 +58,53 @@ python3 tools/record_workflow.py --check
 The first command runs the complete product suite and replaces the report after a successful run. The second reruns the measurement and checks the saved snapshot. Both run locally with zero external API requests. To recognize new functionality, add its function and required outcome to the relevant activity and exercise it in a test.
 
 [工程とコードの対応表 / Activity catalog](workflow/catalog.json) · [集計コード / Report generator](../tools/record_workflow.py)
+
+## 業務の選択 / Business selection
+
+インポート画面またはダッシュボードで業務を選ぶと、対象のフロー図と実装機能リストを同じ画面で確認できます。機能IDは仕様上の業務区分で分類します。区分のない機能は、対応付けられた実装関数から業務を特定できた場合に表示します。
+
+Select a business on the import page or dashboard to view its workflow and implementation checklist together. Feature IDs use the specification’s business classification. For features without a classification, the report uses explicit function-to-activity mappings. **All businesses** includes features with no business assignment.
+
+## 共通機能 / Shared functions
+
+「共通」で業務横断の関数と仕様上の共通要件を確認できます。各業務の画面には、その業務が利用する共通関数、呼出元、観測したテストを表示します。
+
+**Common** lists Python product functions reached from at least two classified businesses, plus functions explicitly mapped to a common requirement. It also lists the specification's common requirements and their declared implementation references. Source evidence follows resolvable calls from mapped business functions. Test evidence records an actual caller and callee in the active business call stack. A dynamic call can have test evidence alone. Older snapshots can show source evidence immediately. Rerun their trusted tests to collect caller-level measurements.
+
+## 機能確認リスト / Function checklist
+
+「機能確認リスト」は既存の児童手当仕様 v2.0 の全406機能を対象とします。業務ごとに、実装あり、実装未検出、参照先未検出、実装申告あり、不採用で絞り込めます。実装の照合と指定テストの実行証跡はそれぞれ表示します。
+
+**Function checklist** starts with every feature ID in the existing v2.0 specification, including 230 common requirements. It joins each ID to the imported product’s manifest and source index. A located Python function counts as implementation found. A manifest reference that cannot be resolved, a route or screen declaration, and explicit non-adoption each have their own status. No implementation found means that this import has no matching implementation mapping. Without a manifest all specification IDs remain visible. Additional product-specific mappings are shown separately by section. The applicability label comes from the specification’s general-municipality classification. Cited test witnesses and business workflow coverage are independent evidence.
+
+## ソースごとの対応と証跡 / Source mappings and case evidence
+
+インポートするソースフォルダーの直下に任意の `workflow-profile.json` を保存できます。固定の工程 ID に自社の関数を対応付け、外部の業務テストが取得した順序付き証跡を案件単位で取り込めます。結果は「取込証跡」と表示します。
+
+Place an optional `workflow-profile.json` at the root of the folder you import. Set a stable project name across revisions. Each mapping replaces the function list for that activity. Use an empty list to clear a mapping. Qualified function names are relative to the Python package. Source mappings retain the reference activity’s outcome requirements. External tests can supply case results for any language.
+
+```json
+{
+  "project": "allowance-service",
+  "mappings": {"2.3": ["applications.check_documents"]},
+  "cases": [{
+    "id": "PAY-RETRY-01",
+    "required": ["12.3", "12.4", "12.5", "12.6"],
+    "forbidden": [],
+    "monitored": ["12.3", "12.4", "12.5"],
+    "events": [
+      {"step": "12.3", "proof": "receipt"},
+      {"step": "12.4", "proof": "record"},
+      {"step": "12.5", "proof": "artifact"}
+    ]
+  }]
+}
+```
+
+この例では振込不能の受付、訂正、再振込データ作成が確認済みです。提出先の受付確認は未計測です。案件 ID ごとに一つの業務取引を記録し、証跡には個人情報を含めないでください。
+
+Use one transaction per case ID. List required activities and any forbidden branch. Use an optional `optional` list for conditional outputs whose production can be verified when observed. Mark an activity as monitored only when the producer can observe its completion throughout this case. An absent required event then counts as missing. For unmonitored activities, an absent event leaves the result unknown. Record events in observed order, with the corresponding proof type from the workflow activity details. Valid types are `receipt`, `import`, `decision`, `record`, `artifact`, `ack`, and `selection`. Supply these events after validating the actual business result. The example confirms receipt, correction and retry-file creation, and leaves submission unverified.
+
+「前回との差分」は同じプロジェクト、基準文書、パッケージ、計測方式で直近の履歴と比較します。プロジェクト名を省略するとソースフォルダー名を使います。関数の対応変更、工程の状態、案件の証跡・分岐・順序の変化を表示します。
+
+**Changes** compares with the most recent earlier snapshot sharing the project name, reference fingerprint, package path and measurement mode. The folder name is the default project name. Changes in the recorded tests are flagged. Historical reports without case measurements can be reopened by their saved link. Indexed reports include the command to measure that source with tests.

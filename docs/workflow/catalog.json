@@ -22,7 +22,8 @@
               "limit": "窓口での受付記録まで。紙の受領確認は未対応付け。 / Counter registration is evidenced. Physical receipt is unmapped.",
               "outcome": "counter"
             }
-          ]
+          ],
+          "acceptance": "紙の請求書と受付記録を照合する。 / Match the paper claim to its receipt record."
         },
         {
           "ja": "電子申請",
@@ -37,7 +38,8 @@
                 "intake.import_online_application"
               ]
             }
-          ]
+          ],
+          "acceptance": "電子申請の受付番号が取込後も一致する。 / Match the receipt ID before and after import."
         },
         {
           "ja": "共通受付",
@@ -66,7 +68,8 @@
                 "intake.IntakeLedger.register_claim"
               ]
             }
-          ]
+          ],
+          "acceptance": "書類確認の結果と申請登録の順序を照合する。 / Check the document decision and registration order."
         },
         {
           "ja": "書類不備あり",
@@ -114,7 +117,8 @@
                 "2.8"
               ]
             }
-          ]
+          ],
+          "acceptance": "不足書類を保留台帳と通知書で照合し、送付結果を確認する。 / Match missing documents across the hold record and notice, then verify delivery."
         },
         {
           "ja": "書類不備なし",
@@ -131,7 +135,8 @@
                 "review.examine"
               ]
             }
-          ]
+          ],
+          "acceptance": "書類が揃った案件が認定審査に進む。 / Verify that a complete application enters eligibility review."
         },
         {
           "ja": "認定可",
@@ -173,7 +178,8 @@
                 "2.15"
               ]
             }
-          ]
+          ],
+          "acceptance": "認定結果が通知書と住民記録用データに反映される。 / Trace approval into the notice and resident-register data."
         },
         {
           "ja": "認定不可",
@@ -207,7 +213,8 @@
                 "2.11"
               ]
             }
-          ]
+          ],
+          "acceptance": "却下理由が決定記録と通知書で一致する。 / Match the rejection reason in the decision and notice."
         }
       ]
     },
@@ -230,7 +237,8 @@
                 "third_child.batch_revise_at_sibling_cap"
               ]
             }
-          ]
+          ],
+          "acceptance": "年齢到達日に該当する児童が抽出される。 / Verify selection at the age threshold."
         },
         {
           "ja": "紙・電子申請",
@@ -277,7 +285,8 @@
               ],
               "limit": "改定額と理由を算定。申請の認定可否の決定は未対応付け。 / Computes the amount and reasons. A revision claim decision is unmapped."
             }
-          ]
+          ],
+          "acceptance": "申請経路、受付内容、審査結果を同じ改定案件で照合する。 / Match intake channel, request and review for one revision."
         },
         {
           "ja": "認定・職権改定",
@@ -312,7 +321,8 @@
                 "4.10"
               ]
             }
-          ]
+          ],
+          "acceptance": "決定額が台帳と送付した通知書で一致する。 / Match the revised award in the ledger and delivered notice."
         },
         {
           "ja": "却下",
@@ -342,7 +352,8 @@
                 "4.9"
               ]
             }
-          ]
+          ],
+          "acceptance": "却下案件の決定記録と却下通知を照合する。 / Trace the rejected revision to its decision and notice."
         }
       ]
     },
@@ -367,7 +378,8 @@
               "en": "Identify children reaching the termination age",
               "previous": []
             }
-          ]
+          ],
+          "acceptance": "住民票の消除または年齢到達による対象者を確認する。 / Verify selection by registry removal or termination age."
         },
         {
           "ja": "届出",
@@ -394,7 +406,8 @@
                 "5.4"
               ]
             }
-          ]
+          ],
+          "acceptance": "消滅届の受付経路と書類確認結果を照合する。 / Match the termination filing to its intake and document check."
         },
         {
           "ja": "資格消滅",
@@ -434,7 +447,8 @@
                 "5.8"
               ]
             }
-          ]
+          ],
+          "acceptance": "消滅決定を台帳、通知書、住民記録用データで照合する。 / Reconcile termination across the ledger, notice and register export."
         },
         {
           "ja": "未支払請求書の提出あり",
@@ -464,7 +478,8 @@
                 "5.11"
               ]
             }
-          ]
+          ],
+          "acceptance": "未支払請求と決定通知の宛先を照合する。 / Match the unpaid claim to its decision notice and recipient."
         },
         {
           "ja": "未支払請求を認定",
@@ -502,7 +517,8 @@
                 "6.6"
               ]
             }
-          ]
+          ],
+          "acceptance": "認定額が支払業務に引き継がれる。 / Trace the approved unpaid award into payments."
         },
         {
           "ja": "未支払請求を却下",
@@ -532,7 +548,8 @@
                 "6.3"
               ]
             }
-          ]
+          ],
+          "acceptance": "却下記録と通知の内容、送付結果を確認する。 / Check the unpaid-claim rejection, notice and delivery."
         }
       ]
     },
@@ -559,7 +576,8 @@
                 "7.1"
               ]
             }
-          ]
+          ],
+          "acceptance": "職権訂正の対象と変更内容を確認する。 / Verify who needs an administrative correction and what changes."
         },
         {
           "ja": "届出による修正",
@@ -594,7 +612,8 @@
                 "7.5"
               ]
             }
-          ]
+          ],
+          "acceptance": "変更届の本人、変更項目、確認結果を照合する。 / Match the filing, changed fields and verification result."
         },
         {
           "ja": "変更が必要",
@@ -609,7 +628,8 @@
                 "7.6"
               ]
             }
-          ]
+          ],
+          "acceptance": "対象者の台帳に確認済みの変更が反映される。 / Verify the approved changes in the recipient record."
         }
       ]
     },
@@ -649,7 +669,8 @@
                 "8.2"
               ]
             }
-          ]
+          ],
+          "acceptance": "提出対象者への依頼書の作成と送付を追跡する。 / Trace each filing request from recipient selection through delivery."
         },
         {
           "ja": "提出受付",
@@ -674,7 +695,8 @@
                 "status.StatusLedger.register"
               ]
             }
-          ]
+          ],
+          "acceptance": "電子または窓口の届出を対象者の受付記録と照合する。 / Match the declaration to its intake record and recipient."
         },
         {
           "ja": "未提出・督促",
@@ -697,7 +719,8 @@
                 "8.6"
               ]
             }
-          ]
+          ],
+          "acceptance": "未提出で督促が必要な場合に督促状が送付される。 / Verify reminder delivery when an outstanding filing requires it."
         },
         {
           "ja": "提出済み",
@@ -717,7 +740,8 @@
               ],
               "limit": "項目と添付書類リストの形式を検査。現況届に必要な書類の突合は未対応付け。 / Validates the declaration and document-list format. Checking required attachments is unmapped."
             }
-          ]
+          ],
+          "acceptance": "受領した現況届と必要書類を照合する。 / Check the received declaration against required documents."
         },
         {
           "ja": "現況審査",
@@ -737,7 +761,8 @@
               ],
               "limit": "所得比較と現況審査結果の更新は個別に確認。同一決定での連動は未確認。 / Income comparison and review updates are separately exercised. Their linkage in one determination is unverified."
             }
-          ]
+          ],
+          "acceptance": "所得確認と現況判定を同じ対象者で照合する。 / Link the income check to the same recipient’s determination."
         },
         {
           "ja": "支給事由が消滅",
@@ -759,7 +784,8 @@
                 "9.2"
               ]
             }
-          ]
+          ],
+          "acceptance": "資格消滅の判定と送付した通知を照合する。 / Match the termination decision to the delivered notice."
         },
         {
           "ja": "支給事由の変更なし",
@@ -781,7 +807,8 @@
                 "9.4"
               ]
             }
-          ]
+          ],
+          "acceptance": "資格継続の判定と送付した通知を照合する。 / Match continued entitlement to the delivered notice."
         },
         {
           "ja": "差止・2年以内に提出あり",
@@ -812,7 +839,8 @@
                 "10.3"
               ]
             }
-          ]
+          ],
+          "acceptance": "差止めの登録内容と通知内容を照合する。 / Match the suspension record to its notice."
         },
         {
           "ja": "2年以上提出なし",
@@ -843,7 +871,8 @@
                 "10.4"
               ]
             }
-          ]
+          ],
+          "acceptance": "未提出期間を確認し、時効消滅の登録と通知を照合する。 / Check the non-filing period and trace expiry into the record and notice."
         }
       ]
     },
@@ -866,7 +895,8 @@
               ],
               "limit": "支払額を算定。全受給者からの支払対象者抽出は未対応付け。 / Calculates the payment. Selection from the recipient population is unmapped."
             }
-          ]
+          ],
+          "acceptance": "対象期間の受給者と支払額を照合する。 / Reconcile selected payees and amounts for the payment period."
         },
         {
           "ja": "徴収情報あり",
@@ -904,7 +934,8 @@
                 "11.4"
               ]
             }
-          ]
+          ],
+          "acceptance": "徴収額を台帳と徴収通知書で照合する。 / Reconcile the collection amount across the record and notice."
         },
         {
           "ja": "寄附情報あり",
@@ -943,7 +974,8 @@
                 "11.8"
               ]
             }
-          ]
+          ],
+          "acceptance": "寄附額を台帳と受領証で照合する。 / Match the donation amount in the ledger and receipt."
         },
         {
           "ja": "支出情報",
@@ -966,7 +998,8 @@
                 "12.1"
               ]
             }
-          ]
+          ],
+          "acceptance": "支払データの作成と提出先の受付を確認する。 / Verify the payment output and the destination’s acknowledgement."
         },
         {
           "ja": "振込不能・再振込",
@@ -1004,7 +1037,8 @@
                 "12.5"
               ]
             }
-          ]
+          ],
+          "acceptance": "振込不能の原因訂正から再振込受付までを追跡する。 / Trace a failed transfer through correction and resubmission."
         }
       ]
     },
@@ -1039,7 +1073,8 @@
                 "13.2"
               ]
             }
-          ]
+          ],
+          "acceptance": "差止め・解除の区分が台帳と送付通知で一致する。 / Match the suspension or release action in the ledger and delivered notice."
         }
       ]
     },
@@ -1075,7 +1110,8 @@
                 "14.2"
               ]
             }
-          ]
+          ],
+          "acceptance": "統計帳票の作成、必要な加工、提出先の受付を確認する。 / Verify report creation, any required edits and submission acknowledgement."
         }
       ]
     }

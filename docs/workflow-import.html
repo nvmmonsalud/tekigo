@@ -5,44 +5,36 @@
 <title>手動インポート / Manual imports · Tekigō</title>
 <style>
 :root{font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#19352e;background:#f4f6f1}
-*{box-sizing:border-box}body{margin:0}header{background:#173932;color:#fff}header>div,main{max-width:1000px;margin:auto;padding:12px 22px}header strong{font-size:22px}header span{margin-left:16px;font-size:13px;color:#cfddd5}main{padding-top:32px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.045em}h1 small,h2 small,h3 small{font-size:.62em;font-weight:500;letter-spacing:0;color:#52685c}h2{font-size:20px}h3{font-size:16px}p{color:#4e6359;margin-top:5px}.panel{background:white;border:1px solid #cfdacf;border-radius:12px;padding:19px;margin-top:18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pick{border:1px dashed #83a491;border-radius:8px;padding:17px;background:#f7faf7;min-width:0}.pick label{font-weight:650}.pick small{display:block;color:#52685c;margin-top:5px}input,button{font:inherit;max-width:100%}input[type=file]{display:block;font-size:13px;margin-top:12px}.control{padding:7px 8px;border:1px solid #a7baab;border-radius:5px}.action,a{color:#185641}button{cursor:pointer}.action{display:inline-block;background:#19503e;border:0;border-radius:6px;padding:9px 17px;color:white;text-decoration:none}.action:disabled{opacity:.55;cursor:wait}details{margin:14px 0}summary{cursor:pointer;color:#445e50}details label{display:block;font-size:13px;margin-top:9px}details input[type=file]{margin-top:3px}code{font:13px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}#history article{border-top:1px solid #d8e1d8;padding:12px 0;overflow-wrap:anywhere}#history article:first-child{margin-top:12px}article p,#status{font-size:13px}article a{font-weight:600}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#status[role=alert]{color:#9c263f}.badge{background:#ebf2ed;padding:2px 6px;border-radius:4px;font-size:12px;margin-right:8px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3476b0;outline-offset:2px}[hidden]{display:none!important}@media(max-width:650px){.pair{grid-template-columns:1fr}main,header>div{padding-left:14px;padding-right:14px}}
+*{box-sizing:border-box}body{margin:0}header{background:#173932;color:#fff}header>div,main{max-width:1000px;margin:auto;padding:12px 22px}header strong{font-size:22px}header span{margin-left:16px;font-size:13px;color:#cfddd5}main{padding-top:32px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.045em}h1 small,h2 small,h3 small{font-size:.62em;font-weight:500;letter-spacing:0;color:#52685c}h2{font-size:20px}h3{font-size:16px}p{color:#4e6359;margin-top:5px}.panel{background:white;border:1px solid #cfdacf;border-radius:12px;padding:19px;margin-top:18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pick{border:1px dashed #83a491;border-radius:8px;padding:17px;background:#f7faf7;min-width:0}.pick label{font-weight:650}.pick small{display:block;color:#52685c;margin-top:5px}input,button{font:inherit;max-width:100%}input[type=file]{display:block;font-size:13px;margin-top:12px}.control{padding:7px 8px;border:1px solid #a7baab;border-radius:5px}.action,a{color:#185641}button{cursor:pointer}.action{display:inline-block;background:#19503e;border:0;border-radius:6px;padding:9px 17px;color:white;text-decoration:none}.action:disabled{opacity:.55;cursor:wait}details{margin:14px 0}summary{cursor:pointer;color:#445e50}details label{display:block;font-size:13px;margin-top:9px}details input[type=file]{margin-top:3px}code{font:13px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}#status{font-size:13px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#status[role=alert]{color:#9c263f}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3476b0;outline-offset:2px}[hidden]{display:none!important}@media(max-width:650px){.pair{grid-template-columns:1fr}main,header>div{padding-left:14px;padding-right:14px}}
 </style></head><body><header><div><strong>Tekigō</strong><span>業務フロー / Workflow coverage</span></div></header><main>
 <h1>手動インポート <small>Manual imports</small></h1>
 <p>ソースフォルダーを選ぶと、児童手当の固定業務フローに対する網羅状況を確認できます。 / Select a source folder to check its coverage against the fixed child allowance workflow.</p>
 <section class="panel" id="offline" hidden><h2>ローカルで開く <small>Open the local workspace</small></h2><p><code>python3 tools/workflow_import.py serve</code></p><p><a href="http://127.0.0.1:8791/">インポート画面を開く / Open manual imports</a></p></section>
 <form id="form" class="panel" hidden><div class="pair">
-<div><h3>固定の基準文書 <small>Fixed reference</small></h3><p>児童手当業務フロー / Child allowance workflow</p><small id="reference"></small></div>
+<div><h3>固定の基準文書 <small>Fixed reference</small></h3><p>児童手当業務フロー / Child allowance workflow</p><small id="reference"></small><p><label for="business">業務 / Business</label> <select class="control" id="business"><option value="">全業務 / All businesses</option></select></p></div>
 <div class="pick"><label for="source">ソースコード / Source code</label><small>製品コードを含むフォルダー / Folder containing the product code</small><input id="source" type="file" required webkitdirectory multiple></div></div>
 <details><summary>パッケージ指定 / Package options</summary>
 <label for="package">Python パッケージの相対パス / Relative Python package path</label><input class="control" type="text" id="package" placeholder="例 / e.g. jidou_kit"></details>
-<div class="actions"><button class="action" id="submit">インポート / Import</button><span id="status" aria-live="polite"></span></div></form>
-<section id="library" class="panel" hidden><h2>インポート履歴 <small>Import history</small></h2><div id="history"></div></section>
+<div class="actions"><button class="action" id="submit">インポート / Import</button><span id="status" aria-live="polite"></span></div>
+<p><a id="example" href="/example/docs/workflow-dashboard.html">計測済みサンプル / Open measured example</a></p></form>
 </main><script>
 const $=id=>document.getElementById(id);
-const labels={indexed:'静的解析済み / Indexed',tested:'テスト計測済み / Tested','needs-python-adapter':'対象言語の解析待ち / Language adapter needed'};
 let token='';
-function el(tag,text,cls=''){const node=document.createElement(tag);node.textContent=text;node.className=cls;return node;}
 function say(text,error=false){$('status').setAttribute('role',error?'alert':'status');$('status').textContent=text;}
 async function send(url,body){
   const r=await fetch(url,{method:'POST',headers:{'X-Import-Token':token},body});
   const data=await r.json();if(!r.ok)throw Error(data.error||String(r.status));return data;
 }
-async function reload(){
-  const response=await fetch('/api/workspace',{cache:'no-store'});
+function businessQuery(){
+  return $('business').value?'?business='+encodeURIComponent($('business').value):'';
+}
+$('business').onchange=()=>{$('example').href='/example/docs/workflow-dashboard.html'+businessQuery();};
+async function loadReference(){
+  const response=await fetch('/api/workspace?view=import',{cache:'no-store'});
   if(!response.ok)throw Error('Workspace unavailable.');
   const data=await response.json();token=data.token;$('reference').textContent=data.reference.name+' · '+data.reference.hash.slice(0,8);
-  const root=$('history');root.replaceChildren();
-  if(!data.imports.length)root.append(el('p','履歴はまだありません。 / No imports yet.'));
-  for(const item of data.imports){
-    const row=el('article','');row.append(el('h3',item.source));
-    const meta=el('p','');meta.append(el('span',labels[item.state],'badge'),el('span',item.fileCount+' files · PDF '+item.documentHash.slice(0,8)+' · Source '+item.sourceHash.slice(0,8)));
-    row.append(meta);
-    if(item.state==='tested'||item.state==='indexed'){
-      const a=el('a','カバレッジを開く / Open coverage');a.href='/imports/'+item.id+'/docs/workflow-dashboard.html';row.append(a);
-      if(item.state==='indexed'){const d=el('details','');d.append(el('summary','テストで計測 / Measure with tests'),el('p','信頼できるソースのテストを実行するコマンド / Command for a trusted source snapshot'),el('code','python3 tools/workflow_import.py analyze '+item.id+' --run-tests'));row.append(d);}
-    }root.append(row);
-  }
-  $('form').hidden=false;$('library').hidden=false;
+  for(const f of data.businesses)$('business').add(new Option(f.ja+' / '+f.en,f.id));
+  $('form').hidden=false;
 }
 const ignored=new Set(['node_modules','venv','__pycache__','build','dist','coverage']);
 $('form').onsubmit=async event=>{
@@ -57,8 +49,11 @@ $('form').onsubmit=async event=>{
   }
   if(!count||bytes>64*1024*1024||count>5000){say('対象ファイルは1～5,000件、合計64 MiB以内です。 / Select 1–5,000 supported files within 64 MiB.',true);return;}
   $('submit').disabled=true;say('解析中 / Importing…');
-  try{await send('/api/import',body);await reload();say('保存しました。 / Import saved.');}catch(e){say(e.message,true);}finally{$('submit').disabled=false;}
+  try{
+    const item=await send('/api/import',body);
+    location.assign('/imports/'+encodeURIComponent(item.id)+'/docs/workflow-dashboard.html'+businessQuery());
+  }catch(e){say(e.message,true);$('submit').disabled=false;}
 };
 if(location.protocol==='file:')$('offline').hidden=false;
-else reload().catch(()=>{$('offline').hidden=false;});
+else loadReference().catch(()=>{$('offline').hidden=false;});
 </script></body></html>

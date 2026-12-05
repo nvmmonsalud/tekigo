@@ -9,23 +9,33 @@
 header{background:#162f2c;color:#fff}header>div,main{max-width:1280px;margin:auto;padding:12px 24px}header>div{display:flex;align-items:center;gap:18px}header strong{font-size:23px}header span{font-size:13px;color:#cbe0d3}main{padding-top:25px;padding-bottom:50px}
 h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 small,h3 small{font-size:.6em;letter-spacing:0;font-weight:500;color:var(--muted)}h2,h3{margin:0}h2{font-size:22px}h3{font-size:18px}p{margin:6px 0}.muted,.meta{font-size:13px;color:var(--muted)}.heading,.head,.toolbar,.tabs,.legend,.legend button,.row,.titleline{display:flex;align-items:center;gap:12px}.heading,.head{justify-content:space-between;flex-wrap:wrap}.heading{margin-bottom:18px}.tabs{gap:0}.tabs button,.control,.legend button{background:white;border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px}.tabs button{border-radius:0}.tabs button:first-child{border-radius:6px 0 0 6px}.tabs button:last-child{border-radius:0 6px 6px 0}.tabs button[aria-pressed=true]{background:#193e37;color:white}.legend button[aria-pressed=true]{outline:2px solid #1e4339}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat,.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px}.stat{padding:13px 15px;border-left:4px solid var(--stroke);text-align:left}.stat b{font:600 30px ui-monospace,monospace;display:block}.stat span{font-size:13px}.stat small{color:var(--muted)}.stat[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--stroke)}.covered{--ink:#135542;--fill:#c7ebd6;--stroke:#428261}.partial{--ink:#6c4b05;--fill:#ffe1a2;--stroke:#a97921}.untested{--ink:#244d75;--fill:#d7e6fb;--stroke:#668db8}.gap{--ink:#8d3447;--fill:#f6d4d9;--stroke:#bb687a}
 .head{padding:14px 18px;border-bottom:1px solid var(--line)}.toolbar,.legend{flex-wrap:wrap}.toolbar{gap:8px}.control{max-width:100%}.matrix{padding:6px 18px 12px}.row{border-bottom:1px solid #e8ede9;min-height:40px;gap:12px}.row:last-child{border:0}.flowName{width:26%;border:0;background:transparent;text-align:left;font-weight:600;padding:5px 0}.flowName small{font-weight:400;color:var(--muted);margin-left:6px}.cells{flex:1;display:grid;grid-template-columns:repeat(var(--columns,19),minmax(0,1fr));gap:3px}.cell{height:22px;min-width:0;padding:0;border:1px solid var(--stroke);border-radius:3px;background:var(--fill);color:var(--ink);font:bold 11px ui-monospace,monospace}.cell:hover,.cell[aria-pressed=true]{outline:2px solid #263e35;outline-offset:1px}.dim{opacity:.24}.ratio{font:12px ui-monospace,monospace;min-width:49px;text-align:right}.headnote{font-size:12px;color:var(--muted);padding:0 18px 12px}.workspace{margin-top:15px;display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:14px;align-items:start}
-.board{overflow:auto;max-height:580px;background-color:#fafbf8;background-image:radial-gradient(#d7dfd7 .8px,transparent .8px);background-size:16px 16px;border-radius:0 0 10px 10px}.graph{position:relative}.graph svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.node{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:2px;border:1.5px solid var(--stroke);background:var(--fill);color:var(--ink);border-radius:7px;padding:7px 10px;text-align:left;line-height:1.23}.node strong{font-size:13px}.node small{font-size:11px}.node .branchName{font-size:10px;opacity:.85;border-bottom:1px solid var(--stroke);padding-bottom:2px;margin-bottom:2px}.node .tag{font:600 10px ui-monospace,monospace;margin-top:4px}.node[aria-pressed=true]{outline:2px solid #243e34;outline-offset:2px}.inspector{padding:17px;min-width:0}.inspector h3{margin-top:9px}.inspector h3 small{display:block;font-size:14px}.chip{font-size:12px;background:var(--fill);color:var(--ink);border:1px solid var(--stroke);border-radius:4px;padding:3px 7px;display:inline-block}.inspector h4{font-size:13px;margin:15px 0 3px}.inspector p,.inspector li,.inspector summary{font-size:13px}.inspector code,code{font:12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}.inspector ul{margin:4px 0;padding-left:19px}details summary{cursor:pointer}.linkBtn{display:block;text-align:left;padding:3px 0;background:none;border:none;text-decoration:underline;color:#19654c}.module-list{padding:12px 18px}.module-list details{border-bottom:1px solid var(--line);padding:7px 0}.fn{padding:5px 0 5px 15px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px}.fn span{color:var(--muted)}footer{margin:15px 0;font-size:12px;color:var(--muted)}[hidden]{display:none!important}
-@media(max-width:780px){main,header>div{padding-left:12px;padding-right:12px}.workspace{grid-template-columns:minmax(0,1fr)}.flowName{width:28%;font-size:12px}.flowName small{display:block;margin:0;font-size:10px}.matrix{padding:4px 8px}.row{gap:6px}.cells{gap:2px}.cell{font-size:9px}.cards{grid-template-columns:repeat(2,1fr)}.head{padding:12px}.fn{grid-template-columns:1fr}.board{max-height:430px}.ratio{min-width:33px}.workspace:focus-within .inspector{scroll-margin:12px}}
+.board{overflow:auto;max-height:580px;background-color:#fafbf8;background-image:radial-gradient(#d7dfd7 .8px,transparent .8px);background-size:16px 16px;border-radius:0 0 10px 10px}.graph{position:relative}.graph svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.node{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:2px;border:1.5px solid var(--stroke);background:var(--fill);color:var(--ink);border-radius:7px;padding:7px 10px;text-align:left;line-height:1.23}.node strong{font-size:13px}.node small{font-size:11px}.node .branchName{font-size:10px;opacity:.85;border-bottom:1px solid var(--stroke);padding-bottom:2px;margin-bottom:2px}.node .tag{font:600 10px ui-monospace,monospace;margin-top:4px}.node[aria-pressed=true]{outline:2px solid #243e34;outline-offset:2px}.inspector{padding:17px;min-width:0}.inspector h3{margin-top:9px}.inspector h3 small{display:block;font-size:14px}.chip{font-size:12px;background:var(--fill);color:var(--ink);border:1px solid var(--stroke);border-radius:4px;padding:3px 7px;display:inline-block}.inspector h4{font-size:13px;margin:15px 0 3px}.inspector p,.inspector li,.inspector summary{font-size:13px}.inspector code,code{font:12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}.inspector ul{margin:4px 0;padding-left:19px}details summary{cursor:pointer}.linkBtn{display:block;text-align:left;padding:3px 0;background:none;border:none;text-decoration:underline;color:#19654c}.module-list{padding:12px 18px}.module-list details{border-bottom:1px solid var(--line);padding:7px 0}footer{margin:15px 0;font-size:12px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:780px){main,header>div{padding-left:12px;padding-right:12px}.workspace{grid-template-columns:minmax(0,1fr)}.flowName{width:28%;font-size:12px}.flowName small{display:block;margin:0;font-size:10px}.matrix{padding:4px 8px}.row{gap:6px}.cells{gap:2px}.cell{font-size:9px}.cards{grid-template-columns:repeat(2,1fr)}.head{padding:12px}.board{max-height:430px}.ratio{min-width:33px}.workspace:focus-within .inspector{scroll-margin:12px}}
+.neutral{--fill:#eef0ec;--ink:#52605e;--stroke:#aab7b2}.check-group,.case-summary,#diffRows{padding:12px 18px}.check-group h3{margin-bottom:6px}.check-row{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;padding:8px 0;align-items:start;font-size:13px}.check-row>*{min-width:0;overflow-wrap:anywhere}.case-summary{border-left:3px solid #527e70;margin:8px 0}.warning{color:#834600;font-weight:bold}.tabs{flex-wrap:wrap}@media(max-width:700px){.check-row{grid-template-columns:1fr 1fr}.check-row .linkBtn{grid-column:1/-1}}
 </style></head>
 <body><header><div><strong>Tekigō</strong><span id="inputName">同梱サンプル / Bundled example</span><a id="importsLink" style="margin-left:auto;color:white" href="http://127.0.0.1:8791/">インポート / Imports</a></div></header>
 <main><div class="heading"><div><h1>業務フロー網羅状況 <small>Workflow coverage</small></h1><p id="meta" class="meta"></p></div>
-<nav class="tabs" aria-label="表示 / View"><button id="flowTab">業務フロー / Workflows</button><button id="codeTab">コード / Code inventory</button></nav></div>
-<div id="flowView"><section id="stats" class="cards" aria-label="工程別集計 / Step totals"></section>
-<section class="panel"><div class="head"><h2>全業務 <small>Coverage by workflow</small></h2><div class="toolbar"><label for="filter">強調 / Highlight</label><select class="control" id="filter"></select></div></div>
-<div id="matrix" class="matrix"></div><div class="headnote">1マス＝1工程。右端は対応確認済みの工程数／全工程数です。 / One cell per activity. The ratio counts fully covered activities.</div></section>
-<div class="workspace" id="workspace"><section class="panel"><div class="head"><div><h2 id="flowTitle"></h2><p class="muted">矢印は業務上の前後関係を示します。 / Arrows show the reference workflow.</p></div><select id="flowSelect" class="control" aria-label="業務を選択 / Select workflow"></select></div><div class="board" id="board" tabindex="0" aria-label="業務フロー図 / Workflow graph"><div class="graph" id="graph"></div></div></section>
+<label id="businessLabel">業務 / Business <select id="flowSelect" class="control"><option value="">全業務 / All businesses</option></select></label>
+<nav class="tabs" aria-label="表示 / View"><button id="flowTab">業務フロー / Workflows</button><button id="checkTab">機能確認リスト / Function checklist</button><button id="diffTab">前回との差分 / Changes</button></nav></div>
+<details id="measure" hidden><summary>テストで計測 / Measure with tests</summary><p>信頼できるソースを再解析するコマンド / Command to reanalyze this trusted source</p><code id="measureCommand"></code></details>
+<p id="legacy" class="warning" hidden>旧形式の記録です。案件を計測するにはソースを再解析してください。 / This earlier snapshot has no case measurements. Reanalyze its source to collect them.</p><div id="flowView"><section id="stats" class="cards" aria-label="工程別集計 / Step totals"></section>
+<section class="panel"><div class="head"><h2 id="matrixTitle">全業務 <small>Coverage by workflow</small></h2><div class="toolbar"><label for="caseGraph">案件 / Case</label><select id="caseGraph" class="control"></select><label for="filter">強調 / Highlight</label><select class="control" id="filter"></select></div></div>
+<div id="graphCase"></div><div id="matrix" class="matrix"></div><div class="headnote" id="matrixNote">1マス＝1工程。右端は対応確認済みの工程数／全工程数です。 / One cell per activity. The ratio counts fully covered activities.</div></section>
+<div class="workspace" id="workspace"><section class="panel"><div class="head"><div><h2 id="flowTitle"></h2><p class="muted">矢印は業務上の前後関係を示します。 / Arrows show the reference workflow.</p></div></div><div class="board" id="board" tabindex="0" aria-label="業務フロー図 / Workflow graph"><div class="graph" id="graph"></div></div></section>
 <section class="panel inspector" id="inspector" aria-live="polite"></section></div></div>
-<section id="codeView" class="panel" hidden><div class="head"><div><h2>コードから工程へ <small>Code to workflow</small></h2><p id="codeMeta" class="muted"></p></div><input id="codeSearch" class="control" type="search" placeholder="ファイル・関数 / File or function" aria-label="コード検索 / Search code"></div><div id="modules" class="module-list"></div></section>
+<details id="sharedView" class="panel" style="margin-top:15px" hidden><summary class="head"><h2>共通機能 <small>Shared functions</small></h2><span id="sharedCount"></span></summary><div class="module-list" id="sharedRows"></div></details>
+<section id="checkView" style="margin-top:15px" class="panel" hidden><div class="head"><h2>機能確認リスト <small>Function checklist</small></h2><label>実装状況 / Implementation <select class="control" id="implementationFilter"><option value="">すべて / All</option></select></label><label>機能検索 / Find feature <input type="search" id="featureSearch" class="control" placeholder="機能ID・関数 / ID or function"></label></div><p id="checkNote" class="headnote"></p><div id="checkRows"></div></section>
+
+<section id="diffView" class="panel" hidden><div class="head"><h2>前回との差分 <small>Changes since the previous import</small></h2></div><div id="diffRows"></div></section>
 <footer>ローカルテストによる計測 / Local test evidence · <a href="workflow-dashboard.md">集計方法 / Coverage method</a></footer>
 </main><script src="workflow/coverage.js"></script><script>
 const data=workflowCoverage;
 if(data.importInfo){
   document.getElementById('inputName').textContent=data.importInfo.document+' × '+data.importInfo.source;
+  if(data.importInfo.state==='indexed'||(data.importInfo.state==='tested'&&!data.shared?.measured)){
+    document.getElementById('measureCommand').textContent='python3 tools/workflow_import.py analyze '+data.importInfo.id+' --run-tests';
+    document.getElementById('measure').hidden=false;
+  }
   if(location.protocol!=='file:')document.getElementById('importsLink').href='/';
 }
 function sourceURL(path){return '../'+path.split('/').map(encodeURIComponent).join('/');}
@@ -44,23 +54,32 @@ for(const flow of data.flows){
 }
 let selected=all.find(s=>s.id==='2.3')||all[0], filter='all',view='flow';
 const counts=items=>items.reduce((r,s)=>(r[s.status]=(r[s.status]||0)+1,r),{});
-const totals=counts(all);
+let business=null,commonScope=false;
+function visibleFlows(){return business?[business]:data.flows;}
 $('matrix').style.setProperty('--columns',Math.max(...data.flows.map(f=>f.steps.length)));
-function stepTitle(s){return bi(s)+' · '+label(s.status);}
+function stepTitle(s){return bi(s)+' · '+appearance(s)[2];}
 function button(txt,cls,action){const b=el('button',txt,cls);b.onclick=action;return b;}
 function setView(v){
-  view=v;$('flowView').hidden=v!=='flow';$('codeView').hidden=v!=='code';
-  $('flowTab').setAttribute('aria-pressed',v==='flow');$('codeTab').setAttribute('aria-pressed',v==='code');
-  if(v==='flow')render();else renderCode();
+  view=v;$('flowView').hidden=v!=='flow'||commonScope;
+  $('flowTab').setAttribute('aria-pressed',v==='flow');
+  for(const k of ['check','diff']){$(k+'View').hidden=v!==k;$(k+'Tab').setAttribute('aria-pressed',v===k);}
+  $('businessLabel').hidden=v!=='flow'&&v!=='check';
+  if(v==='flow'&&business)$('checkView').hidden=false;
+  if(commonScope && ['check','flow'].includes(v))$('checkView').hidden=false;
+  $('sharedView').hidden=v!=='flow'||!(commonScope||business);
+  if(!$('sharedView').hidden)renderShared();
+  if(commonScope&&['check','flow'].includes(v)){renderChecks();return;}
+  if(v==='flow')render();else if(v==='check')renderChecks();else if(v==='diff')renderComparison();
 }
 function setFilter(v){
   filter=v;$('filter').value=v;
-  if(v!=='all'&&selected.status!==v){const match=all.find(s=>s.status===v);if(match)selected=match;}
+  if(v!=='all'&&selected.status!==v){const match=(business?.steps||all).find(s=>s.status===v);if(match)selected=match;}
   render();
 }
 function selectStep(s,scroll=false){
   const origin=document.activeElement;
   const fromCell=origin?.classList.contains('cell'),fromNode=origin?.classList.contains('node');
+  if(commonScope || (business && s.flow!==business))selectBusiness(s.flow.id);
   const changed=s.flow!==selected.flow;selected=s;
   if(filter!=='all'&&filter!==s.status){filter='all';$('filter').value=filter;}
   render();
@@ -71,16 +90,16 @@ function selectStep(s,scroll=false){
 }
 function renderMatrix(){
   const root=$('matrix');root.replaceChildren();
-  for(const flow of data.flows){
-    const row=el('div','','row'),cells=el('div','','cells'),name=button(flow.ja,'flowName',()=>selectStep(flow.steps.find(s=>s.status===filter)||flow.steps[0],true));
+  for(const flow of visibleFlows()){
+    const row=el('div','','row'),cells=el('div','','cells'),name=button(flow.ja,'flowName',()=>{selectBusiness(flow.id);$('workspace').scrollIntoView({block:'start'});});
     name.append(el('small',flow.en));row.append(name,cells);
     for(const s of flow.steps){
-      const b=button(states[s.status][0],'cell '+s.status,()=>selectStep(s,true));
+      const b=button(appearance(s)[0],'cell '+appearance(s)[1],()=>selectStep(s,true));
       b.title=stepTitle(s);b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',s===selected);
-      if(filter!=='all'&&filter!==s.status)b.classList.add('dim');
+      if(!activeCase&&filter!=='all'&&filter!==s.status)b.classList.add('dim');
       cells.append(b);
     }
-    row.append(el('span',(counts(flow.steps).covered||0)+'/'+flow.steps.length,'ratio'));root.append(row);
+    row.append(el('span',activeCase?flow.steps.filter(s=>activeCase.required.includes(s.id)&&activeCase.checks[s.id]==='pass').length+'/'+flow.steps.filter(s=>activeCase.required.includes(s.id)).length:(counts(flow.steps).covered||0)+'/'+flow.steps.length,'ratio'));root.append(row);
   }
 }
 function drawGraph(){
@@ -100,11 +119,11 @@ function drawGraph(){
   rows.forEach((row,depth)=>row.forEach((s,i)=>{
     const x=(width-(row.length*box+(row.length-1)*gutter))/2+i*(box+gutter),y=depth*pitch+10;
     pos.set(s.id,{x:x+box/2,y});
-    const n=button('','node '+s.status,()=>selectStep(s));
+    const n=button('','node '+appearance(s)[1],()=>selectStep(s));
     n.id='step-'+s.id;n.title=stepTitle(s);n.setAttribute('aria-pressed',s===selected);
-    if(filter!=='all'&&filter!==s.status)n.classList.add('dim');
+    if(!activeCase&&filter!=='all'&&filter!==s.status)n.classList.add('dim');
     Object.assign(n.style,{left:x+'px',top:y+'px',width:box+'px',height:height+'px'});
-    n.append(el('small',s.branch.ja,'branchName'),el('strong',s.ja),el('small',s.en),el('span',states[s.status][0]+' '+states[s.status][2]+' · '+s.id,'tag'));graph.append(n);
+    n.append(el('small',s.branch.ja,'branchName'),el('strong',s.ja),el('small',s.en),el('span',appearance(s)[2]+' · '+s.id,'tag'));graph.append(n);
   }));
   for(const s of flow.steps)for(const id of s.previous){
     const a=pos.get(id),b=pos.get(s.id),y1=a.y+height,y2=b.y-3;
@@ -119,8 +138,19 @@ function renderDetail(){
   root.replaceChildren(el('span',label(s.status),'chip '+s.status),el('h3',s.ja));
   root.lastChild.append(el('small',s.en));
   root.append(el('p',bi(s.branch)+' · p. '+s.id.split('.')[0],'muted'));
+  if(activeCase)root.append(el('p',activeCase.id+' · '+appearance(s)[2],'chip '+appearance(s)[1]));
+  if(s.branch.acceptance)root.append(el('p',s.branch.acceptance));
+  if(proofNames[verification.proofs[s.id]])root.append(el('p','必要な証跡 / Required evidence · '+proofNames[verification.proofs[s.id]]));
+  const sharedCalls=(data.shared?.functions||[]).filter(f=>f.calls.some(c=>c.business===s.flow.id && (s.refs||[]).includes(c.caller)));
+  if(sharedCalls.length){
+    root.append(el('h4','直接呼び出す共通関数 / Directly called shared functions'));
+    for(const f of sharedCalls){
+      const ran=f.calls.some(c=>c.business===s.flow.id && (s.refs||[]).includes(c.caller) && c.tests.length);
+      const line=el('p');line.append(sharedSymbol(f.symbol),el('span',ran?' · テストで実行 / Observed in tests':' · コード上の呼出 / Referenced in code'));root.append(line);
+    }
+  }
   if(s.limit)root.append(el('p',s.limit));
-  if(!s.refs)root.append(el('p','この業務操作に対応する製品関数は、現在の対応表にありません。 / The current mapping has no product function for this activity.'));
+  if(!s.refs?.length)root.append(el('p','この業務操作に対応する製品関数は、現在の対応表にありません。 / The current mapping has no product function for this activity.'));
   for(const ref of s.refs||[]){
     const fn=data.functions[ref];root.append(el('h4','実装 / Implementation'));
     if(fn){const link=el('a',ref);link.href=sourceURL(fn.path);root.append(link,el('p',fn.path+' · L'+fn.line+(fn.ids?' · '+fn.ids.join(', '):''),'muted'));}
@@ -135,40 +165,260 @@ function renderDetail(){
   }
 }
 function render(){
-  $('flowSelect').value=selected.flow.id;$('flowTitle').replaceChildren(el('span',selected.flow.ja+' '),el('small',selected.flow.en));
-  $('stats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',filter===b.dataset.state));
+  $('flowTitle').replaceChildren(el('span',selected.flow.ja+' '),el('small',selected.flow.en));
+  const totals=counts(business?.steps||all);
+  for(const b of $('stats').querySelectorAll('button')){
+    b.setAttribute('aria-pressed',filter===b.dataset.state);
+    b.querySelector('b').textContent=totals[b.dataset.state]||0;
+  }
+  if(business && view==='flow')renderChecks();
   renderMatrix();drawGraph();renderDetail();
 }
-function renderCode(){
-  const root=$('modules');root.replaceChildren();
-  const query=$('codeSearch').value.trim().toLowerCase(), modules=new Map();
-  for(const [ref,fn] of Object.entries(data.functions)){
-    if(query&&!(ref+' '+fn.path).toLowerCase().includes(query))continue;
-    if(!modules.has(fn.path))modules.set(fn.path,[]);
-    modules.get(fn.path).push([ref,fn]);
-  }
-  for(const [path,functions] of modules){
-    const d=el('details'),linked=functions.filter(([key])=>byRef.has(key)).length;
-    d.open=!!query;d.append(el('summary',path+' · '+linked+'/'+functions.length+' 工程に対応 / linked to steps'));
-    for(const [key,fn] of functions){
-      const row=el('div','','fn'),name=el('a',key+' · L'+fn.line);name.href=sourceURL(path);row.append(name);
-      const cell=el('span',fn.tests.length+' テストで呼出 / tests entered');for(const s of byRef.get(key)||[])cell.append(button(s.id+' · '+bi(s),'linkBtn',()=>{setView('flow');selectStep(s,true);}));row.append(cell);d.append(row);
-    }root.append(d);
-  }
-  const files=data.files.filter(path=>path.toLowerCase().includes(query));
-  const d=el('details');d.open=!!query;d.append(el('summary','全ソースファイル / Repository source inventory ('+files.length+')'));
-  const list=el('ul');for(const path of files){const li=el('li'),a=el('a',path);a.href=sourceURL(path);li.append(a);list.append(li);}d.append(list);root.append(d);
-}
 $('meta').textContent=data.flows.length+' 業務 / workflows · '+all.length+' 工程 / activities · '+data.testCount+' 製品テスト / product tests'+(data.skipped?' ('+data.skipped+' skipped)':'')+' · '+data.revision+' · SUT '+data.productHash.slice(0,8)+(data.importInfo?.state==='indexed'?' · 静的解析 / Static analysis':'');
-$('codeMeta').textContent=data.files.length+' source files · '+Object.keys(data.functions).length+' 製品関数 / product functions · '+Object.values(data.functions).filter(f=>f.tests.length).length+' 関数をテストで呼出 / entered in tests';
 $('filter').add(new Option('すべて / All','all'));
 for(const [key,[symbol,ja,en]] of Object.entries(states)){
   const b=button('','stat '+key,()=>setFilter(filter===key?'all':key));b.dataset.state=key;
-  b.append(el('b',totals[key]||0),el('span',symbol+' '+ja+' '),el('small',en));$('stats').append(b);$('filter').add(new Option(label(key),key));
+  b.append(el('b',''),el('span',symbol+' '+ja+' '),el('small',en));$('stats').append(b);$('filter').add(new Option(label(key),key));
 }
+$('flowSelect').add(new Option('共通 / Common','0'));
 for(const f of data.flows)$('flowSelect').add(new Option(bi(f),f.id));
-$('flowSelect').onchange=()=>{const f=data.flows.find(f=>f.id===$('flowSelect').value);selectStep(f.steps.find(s=>s.status===filter)||f.steps[0]);};
-$('flowTab').onclick=()=>setView('flow');$('codeTab').onclick=()=>setView('code');$('filter').onchange=()=>setFilter($('filter').value);$('codeSearch').oninput=renderCode;
+$('flowSelect').onchange=()=>selectBusiness($('flowSelect').value);
+$('flowTab').onclick=()=>setView('flow');$('filter').onchange=()=>setFilter($('filter').value);
 let resize=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(()=>{if(view==='flow')drawGraph();});});
-setView('flow');
+const verification = data.verification || {proofs:{}, cases:[]};
+const proofNames = {
+  receipt:'受領記録 / Receipt record', import:'取込済みデータ / Imported data',
+  decision:'案件の判定結果 / Case decision', record:'更新後の台帳 / Updated ledger record',
+  artifact:'生成済みの成果物 / Generated document or data', ack:'受取側の確認 / Recipient acknowledgement',
+  selection:'条件に一致した対象一覧 / Selection matching the criteria'
+};
+const resultNames = {
+  pass:['✓ 確認済み / Verified','covered'], missing:['× 必須工程の欠落 / Required result missing','gap'],
+  unknown:['? 証跡なし / No evidence','untested'], unexpected:['× 分岐違反 / Wrong branch','gap'],
+  excluded:['✓ 分岐対象外を確認 / Exclusion verified','covered'], outside:['— 案件の対象外 / Outside case scope','neutral']
+};
+const originNames = {measured:'実測 / Measured',fault:'障害注入 / Fault injection',supplied:'取込証跡 / Supplied evidence'};
+let activeCase=null;
+function caseState(step){
+  return activeCase?.checks[step.id] || 'outside';
+}
+function appearance(step){
+  if(!activeCase)return [states[step.status][0],step.status,label(step.status)];
+  const [name,cls]=resultNames[caseState(step)];
+  return [name.split(' ')[0],cls,name];
+}
+function linkedStep(step){
+  return button(step.id+' · '+bi(step),'linkBtn',()=>{setView('flow');selectStep(step,true);});
+}
+function caseSummary(c){
+  const box=el('div','','case-summary');
+  box.append(el('strong',c.id+' · '+originNames[c.origin]));
+  const counts={};
+  Object.values(c.checks).forEach(v=>counts[v]=(counts[v]||0)+1);
+  box.append(el('p',Object.entries(counts).map(([k,n])=>resultNames[k][0]+' '+n).join(' · ')));
+  box.append(el('p','観測順 / Observed order · '+(c.observed.join(' → ')||'—')));
+  if(c.order.length)box.append(el('p','順序の相違 / Order differs · '+c.order.map(([a,b])=>a+' → '+b).join(', ')+' (基準順 / expected order)','warning'));
+  if('dispatchOK' in c && !c.dispatchOK)box.append(el('p','受付処理失敗 / Intake dispatch failed','warning'));
+  if('reviewHandoff' in c)box.append(el('p',(c.reviewHandoff?'審査へ引継ぎ済み / Handed to review':'審査への引継ぎなし / No review handoff')+
+    (c.reviewHandoff!==c.expectedHandoff?' · × 分岐違反 / Wrong branch':' · ✓')));
+  return box;
+}
+function chooseCase(id){
+  activeCase=verification.cases.find(c=>c.id===id)||null;
+  $('caseGraph').value=id;
+  $('filter').disabled=!!activeCase;
+  $('stats').hidden=!!activeCase;
+  $('graphCase').replaceChildren(...(activeCase?[caseSummary(activeCase)]:[]));
+  $('matrixNote').textContent=activeCase?'右端は確認済み必須工程数／この案件の必須工程数です。 / The ratio counts verified required activities for this case.':'右端は対応確認済みの工程数／全工程数です。 / The ratio counts covered activities in each workflow.';
+  if(activeCase&&!activeCase.checks[selected.id]){
+    selected=(business?.steps||all).find(s=>s.id in activeCase.checks)||selected;
+  }
+}
+function selectBusiness(id,updateURL=true){
+  commonScope=id==='0';
+  business=data.flows.find(f=>f.id===id)||null;
+  $('flowSelect').value=commonScope?'0':business?.id||'';
+  $('matrixTitle').textContent=business?bi(business):'全業務 / Coverage by workflow';
+  if(business && selected.flow!==business)selected=business.steps[0];
+  filter='all';$('filter').value='all';$('featureSearch').value='';$('implementationFilter').value='';$('board').scrollTop=0;
+  const cases=verification.cases.filter(c=>!business||business.steps.some(s=>s.id in c.checks));
+  $('caseGraph').replaceChildren(new Option('全体の実装対応 / Overall mapping',''));
+  for(const c of cases)$('caseGraph').add(new Option(c.id+' · '+originNames[c.origin],c.id));
+  chooseCase(cases.includes(activeCase)?activeCase.id:'');
+  setView(view);
+  if(updateURL && location.protocol!=='file:'){
+    const url=new URL(location.href);
+    if(commonScope||business)url.searchParams.set('business',commonScope?'0':business.id);else url.searchParams.delete('business');
+    if(!activeCase && url.hash.startsWith('#case='))url.hash='';
+    history.replaceState(null,'',url);
+  }
+}
+const mappedFeatures=new Map((data.features||[]).map(f=>[f.id,f]));
+const featureRows=(data.requirements||[]).map(req=>({
+  kind:'unmapped',refs:[],tests:[],...req,...mappedFeatures.get(req.id)
+}));
+const standardIds=new Set(featureRows.map(f=>f.id));
+for(const f of mappedFeatures.values())if(!standardIds.has(f.id))featureRows.push(f);
+const implementationLabels={
+  located:['実装あり / Implementation found','covered'],
+  unmapped:['実装未検出 / No implementation found','gap'],
+  unresolved:['参照先未検出 / Reference unresolved','gap'],
+  declared:['実装申告あり / Declared implementation','untested'],
+  declined:['不採用 / Not adopted','neutral']
+};
+function implementationState(f){
+  if('notAdopted' in f)return 'declined';
+  if(f.kind==='unmapped')return 'unmapped';
+  if(f.kind!=='code')return 'declared';
+  return f.refs.length && f.refs.every(r=>r.symbol)?'located':'unresolved';
+}
+for(const [value,[label]] of Object.entries(implementationLabels))$('implementationFilter').add(new Option(label,value));
+$('implementationFilter').onchange=renderChecks;
+const featureStates={
+  exercised:['指定テストで実行 / Exercised by cited tests','covered'],
+  called:['呼出を観測 / Call observed','covered'],
+  partial:['一部の呼出を観測 / Partial call evidence','partial'],
+  missing:['参照先未検出 / Reference unresolved','gap'],
+  unknown:['実行未確認 / Execution unverified','untested']
+};
+function normalizedTest(ref){
+  const [path,name]=ref.split(':');
+  return name?path.replace(/\.py$/,'').replaceAll('/','.')+'.'+name:ref;
+}
+function featureEvidence(feature){
+  const refs=feature.refs.map(r=>r.symbol?data.functions[r.symbol]:null);
+  const tests=new Set(feature.tests.map(normalizedTest));
+  const observed=new Set();
+  let matchedRefs=0;
+  for(const fn of refs){
+    const calls=(fn?.tests||[]).map(i=>data.tests[i]).filter(t=>tests.has(t));
+    if(calls.length)matchedRefs++;
+    for(const t of calls)observed.add(t);
+  }
+  let state='unknown';
+  if(feature.kind==='code' && (!refs.length||refs.some(fn=>!fn)))state='missing';
+  else if(observed.size)state=matchedRefs===refs.length && observed.size===tests.size?'exercised':'partial';
+  return {observed,state};
+}
+function renderChecks(){
+  const root=$('checkRows'),query=$('featureSearch').value.toLowerCase().trim();
+  root.replaceChildren();
+  const groups=new Map();
+  const scoped=featureRows.filter(f=>commonScope?f.business==='0':!business || (f.business?f.business===business.id:
+    f.refs.some(r=>byRef.get(r.symbol)?.some(s=>s.flow===business))));
+  const totals={};
+  for(const f of scoped){
+    const implementation=implementationState(f);
+    totals[implementation]=(totals[implementation]||0)+1;
+    if($('implementationFilter').value && $('implementationFilter').value!==implementation)continue;
+    if(query && ![f.id,f.ja,f.en,...f.refs.map(r=>r.ref),...f.tests].join(' ').toLowerCase().includes(query))continue;
+    const group=f.section||'製品固有 / Product-specific';
+    if(!groups.has(group))groups.set(group,[]);
+    groups.get(group).push(f);
+  }
+  const scopeName=commonScope?'共通 / Common':business?bi(business):'全業務 / All businesses';
+  $('checkNote').textContent=scopeName+' · '+scoped.length+' 機能 / features · '+
+    Object.entries(totals).map(([state,n])=>implementationLabels[state][0]+' '+n).join(' · ');
+  if(!groups.size)root.append(el('p','条件に一致する機能はありません。 / No features match these filters.','check-group'));
+  for(const [name,features] of groups){
+    const group=el('section','','check-group');group.append(el('h3',name+' · '+features.length));
+    for(const f of features){
+      const {observed,state}=featureEvidence(f),[status]=featureStates[state];
+      const row=el('div','','check-row'),title=el('div'),code=el('div'),evidence=el('div');
+      title.append(el('strong',f.id));
+      if(f.ja)title.append(el('div',f.ja));
+      if(f.en)title.append(el('small',f.en,'muted'));
+      for(const ref of f.refs){
+        const fn=ref.symbol?data.functions[ref.symbol]:null;
+        if(fn){const a=el('a',ref.ref+' · L'+fn.line,'linkBtn');a.href=sourceURL(fn.path);code.append(a);}
+        else code.append(el('code',ref.ref));
+      }
+      const [implLabel,implClass]=implementationLabels[implementationState(f)];
+      const implementation=el('div');implementation.append(el('span',implLabel,'chip '+implClass));
+      if(f.notAdopted)code.append(el('small',f.notAdopted));
+      if(f.applicability)title.append(el('div','一般市 / General municipality · '+f.applicability,'muted'));
+      const tests=f.tests;
+      if(tests.length){
+        const detail=el('details');detail.append(el('summary',observed.size+'/'+tests.length+' 呼出を観測 / Test witnesses'));
+        for(const t of tests)detail.append(el('div',(observed.has(normalizedTest(t))?'✓ ':'○ ')+t,'muted'));
+        evidence.append(detail);
+      }else evidence.append(el('span','指定テストなし / No cited tests','muted'));
+      if(f.kind==='code')implementation.append(el('div',status,'muted'));
+      if(f.refs.length||tests.length||f.notAdopted){
+        const details=el('details');details.append(el('summary','根拠 / Evidence'),code,evidence);implementation.append(details);
+      }
+      row.append(title,implementation);group.append(row);
+    }
+    root.append(group);
+  }
+}
+function sharedSymbol(key){
+  const link=el('a',key);
+  link.href=sourceURL(data.functions[key].path);
+  link.title=data.functions[key].path+' · L'+data.functions[key].line;
+  return link;
+}
+function renderShared(){
+  const root=$('sharedRows'),report=data.shared;
+  root.replaceChildren();
+  if(!report)return;
+  const rows=report.functions.filter(f=>commonScope||f.calls.some(c=>c.business===business?.id));
+  $('sharedCount').textContent=rows.length+' 関数 / functions';
+  if(!report.measured)root.append(el('p','呼出元別の実行証跡は未計測です。 / This report has no caller-level test measurements.','muted'));
+  if(!rows.length)root.append(el('p','対応する共通関数は検出されていません。 / No shared functions identified for this selection.'));
+  for(const f of rows){
+    const calls=f.calls.filter(c=>commonScope||c.business===business?.id);
+    const detail=el('details'),heading=el('summary',f.symbol+' · ');
+    const executed=calls.some(c=>c.tests.length);
+    heading.append(el('span',executed?'テストで実行 / Observed in tests':calls.length?'コード上の呼出 / Referenced in code':'対応登録済 / Mapped', 'chip '+(executed?'covered':'untested')));
+    detail.append(heading,sharedSymbol(f.symbol),el('p',f.ids.length?f.ids.join(', '):'要件未対応付け / No requirement ID mapped','muted'));
+    for(const c of calls){
+      const line=el('div','','case-summary');
+      line.append(el('strong',bi(data.flows.find(b=>b.id===c.business))),el('div','呼出元 / Caller'),sharedSymbol(c.caller));
+      if(c.static)line.append(el('p','コード上の呼出 / Referenced in code'));
+      if(c.tests.length){
+        const witnesses=el('details');witnesses.append(el('summary','テストで実行 / Observed in tests · '+c.tests.length));
+        for(const i of c.tests)witnesses.append(el('div',data.tests[i],'muted'));
+        line.append(witnesses);
+      }else line.append(el('p',report.measured?'テストで未観測 / No observed call in this run':'未計測 / Unmeasured','muted'));
+      detail.append(line);
+    }
+    root.append(detail);
+  }
+
+}
+
+function renderComparison(){
+  const dest=$('diffRows');dest.replaceChildren();
+  const d=data.comparison;
+  if(!d){dest.append(el('p','比較できる過去のインポートはありません。 / No earlier comparable import is available.'));return;}
+  const link=el('a','前回のレポート / Previous report · '+d.id.slice(0,8));
+  link.href='../../'+encodeURIComponent(d.id)+'/docs/workflow-dashboard.html';dest.append(link);
+  if(!d.sameSuite)dest.append(el('p','テスト範囲が変わりました。 / The test scope changed.','warning'));
+  dest.append(el('h3','変更工程 / Changed activities · '+d.steps.length));
+  for(const change of d.steps){
+    const row=el('div','','case-summary');row.append(linkedStep(byId.get(change.step)),el('p',label(change.before)+' → '+label(change.after)));
+    if(JSON.stringify(change.oldRefs)!==JSON.stringify(change.newRefs))row.append(el('code',(change.oldRefs.join(', ')||'—')+' → '+(change.newRefs.join(', ')||'—')));
+    dest.append(row);
+  }
+  dest.append(el('h3','変更案件 / Changed cases · '+d.cases.length));
+  for(const change of d.cases){
+    const detail=el('details');detail.append(el('summary',change.id));
+    for(const [key,title] of [['before','前回 / Before'],['after','今回 / After']]){
+      detail.append(el('h4',title));
+      if(change[key]){
+        detail.append(caseSummary(change[key]));
+        for(const [id,status] of Object.entries(change[key].checks))detail.append(el('div',id+' · '+resultNames[status][0]));
+      }else detail.append(el('p','記録なし / No case record'));
+    }dest.append(detail);
+  }
+}
+$('caseGraph').onchange=()=>{chooseCase($('caseGraph').value);render();};
+$('featureSearch').oninput=renderChecks;
+$('checkTab').onclick=()=>setView('check');$('diffTab').onclick=()=>setView('diff');
+if(data.legacy)$('legacy').hidden=false;
+selectBusiness(new URLSearchParams(location.search).get('business'),false);
+const requestedCase=new URLSearchParams(location.hash.slice(1)).get('case');
+if(requestedCase && [...$('caseGraph').options].some(o=>o.value===requestedCase))chooseCase(requestedCase);
+setView(location.hash==='#checklist'?'check':'flow');
 </script></body></html>
