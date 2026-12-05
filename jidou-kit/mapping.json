@@ -284,34 +284,11 @@
       "tests/test_status.py:StatusTest.test_export_all_error_rows_as_json"
     ]
   },
-  "0270280": {
-    "kind": "code",
-    "ref": "jidou_kit/status_review.py:StatusReviewLedger.auto_review",
-    "tests": [
-      "tests/test_status_review.py:AutoReviewTest.test_batch_review_updates_and_changes_kubun",
-      "tests/test_status_review.py:AutoReviewTest.test_individual_review_from_juki"
-    ]
-  },
-  "0270281": {
-    "kind": "code",
-    "ref": "jidou_kit/status_review.py:StatusReviewLedger.change_list",
-    "tests": [
-      "tests/test_status_review.py:ChangeListTest.test_change_list_and_report"
-    ]
-  },
   "0270282": {
     "kind": "code",
     "ref": "jidou_kit/status_review.py:StatusReviewLedger.spouse_higher_income_list",
     "tests": [
       "tests/test_status_review.py:SpouseIncomeTest.test_spouse_higher_income_list"
-    ]
-  },
-  "0270283": {
-    "kind": "code",
-    "ref": "jidou_kit/status_review.py:StatusReviewLedger.review_submitted",
-    "tests": [
-      "tests/test_status_review.py:SubmittedReviewTest.test_batch_review_of_submitted_todoke",
-      "tests/test_status_review.py:SubmittedReviewTest.test_rejects_bad_submissions"
     ]
   },
   "0270284": {
@@ -321,7 +298,8 @@
       "tests/test_status_review.py:ExtinguishTest.test_claimant_or_spouse_over_upper_limit_is_extinguished",
       "tests/test_status_review.py:ExtinguishTest.test_elderly_dependent_raises_upper_limit_by_44",
       "tests/test_status_review.py:ExtinguishTest.test_no_income_limit_after_reform",
-      "tests/test_status_review.py:ExtinguishTest.test_hand_derived_months"
+      "tests/test_status_review.py:ExtinguishTest.test_hand_derived_months",
+      "tests/test_status_review.py:ExtinguishTest.test_boundaries_of_each_effective_date"
     ],
     "entrypoint": "jidou_kit/status_review.py:review_month",
     "oracle_method": "explain"
@@ -340,5 +318,30 @@
     ],
     "entrypoint": "jidou_kit/payment.py:explain",
     "oracle_method": "explain"
+  },
+  "0270432": {
+    "kind": "code",
+    "ref": "jidou_kit/status_review.py:StatusReviewLedger.auto_review",
+    "tests": [
+      "tests/test_status_review.py:AutoReviewTest.test_batch_review_updates",
+      "tests/test_status_review.py:AutoReviewTest.test_individual_review_from_juki",
+      "tests/test_status_review.py:AutoReviewTest.test_pre_reform_months_judge_the_income_requirement"
+    ]
+  },
+  "0270433": {
+    "kind": "code",
+    "ref": "jidou_kit/status_review.py:StatusReviewLedger.change_list",
+    "tests": [
+      "tests/test_status_review.py:ChangeListTest.test_change_list_and_report",
+      "tests/test_status_review.py:ChangeListTest.test_change_list_includes_submitted_and_extinguished"
+    ]
+  },
+  "0270434": {
+    "kind": "code",
+    "ref": "jidou_kit/status_review.py:StatusReviewLedger.review_submitted",
+    "tests": [
+      "tests/test_status_review.py:SubmittedReviewTest.test_batch_review_of_submitted_todoke",
+      "tests/test_status_review.py:SubmittedReviewTest.test_rejects_bad_submissions"
+    ]
   }
 }

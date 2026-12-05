@@ -1,4 +1,7 @@
-"""5.3 現況審査 (児童手当 v1.1, general): review of current recipients, 区分変更 and 受給資格消滅.
+"""5.3 現況審査 (児童手当 v2.0, general): review and update of current recipients, and 受給資格消滅.
+
+v2.0 drops 区分変更 from the review (it moved to a separate ID that is na for general): a review updates the
+recipient's household and 支給要件 (支給対象児童数, 所得要件) and the 月額; it never changes 支給区分 or 被用者区分.
 
 Synthetic structured JSON only: no names, addresses, My Number or images. In-memory ledger only; no database,
 network or model call. Every legal number comes from law.json through `jidou_kit.core`.
@@ -9,7 +12,7 @@ A recipient record (受給者) is:
      "household": <the oracle household shape>, plus optionally
          "spouse": {"income": {"2023": 4000000}, "dependents": 0, "elderly_dependents": 0}}
 
-The household stands in for the linked sources: `children` (birth, 監護) is the 住民記録情報, `income` the 税情報 and
+The household stands in for the linked sources: `children` (birth, 監護) is the 住民基本台帳, `income` the 税情報 and
 `claimant.employee` the 年金情報 (厚生年金 加入 = 被用者). Review inputs patch those parts before judging.
 """
 import copy
@@ -20,12 +23,11 @@ STATUS_ACTIVE = "受給中"
 STATUS_EXTINGUISHED = "消滅"
 TODOKE_REQUIRED = "要"
 TODOKE_NOT_REQUIRED = "不要"
-KUBUN_CHILD = "児童手当"
-KUBUN_TOKUREI = "特例給付"
-KUBUN_OVER = "所得上限超過"
-KUBUN_NO_CHILD = "支給対象児童なし"
-# 支給要件 (who is payable) and 支給区分 (which benefit, which 被用者 class): a change in any of these is listed.
-TRACKED = ("支給対象児童数", "支給区分", "被用者区分")
+SHOTOKU_OK = "適合"
+SHOTOKU_OVER = "所得上限超過"
+# 支給要件 (who is payable): 支給対象児童数 and the 所得要件 against the 所得上限限度額 (always 適合 from 2024-10-01,
+# when law.json has no income limit). A change in either is listed in 支給要件変更対象者一覧.
+REQUIREMENTS = ("支給対象児童数", "所得要件")
 PERSONS = ("受給者", "配偶者")
 
 
@@ -61,18 +63,10 @@ def over_limit_persons(household, as_of):
     return out
 
 
-def _kubun(household, explained):
-    payable = sum(1 for r in explained["children"] if r["payable"])
-    if not payable:
-        kubun = KUBUN_NO_CHILD
-    elif explained["income_status"] == "over":
-        kubun = KUBUN_OVER
-    elif explained["income_status"] == "tokurei":
-        kubun = KUBUN_TOKUREI
-    else:
-        kubun = KUBUN_CHILD
-    employee = household.get("claimant", {}).get("employee")
-    return {"支給対象児童数": payable, "支給区分": kubun, "被用者区分": "被用者" if employee else "非被用者",
+def _requirements(explained):
+    """支給要件 and 月額 from one month's judgment (no 区分: v2.0 reviews update, they do not change 区分)."""
+    return {"支給対象児童数": sum(1 for r in explained["children"] if r["payable"]),
+            "所得要件": SHOTOKU_OVER if explained["income_status"] == "over" else SHOTOKU_OK,
             "月額": explained["total"]}
 
 
@@ -88,11 +82,11 @@ def _check_rid(rid):
 
 
 def _patch(household, juki=None, tax=None, pension=None, todoke=None):
-    """A copy of the household with 住民記録 (children), 税 (income by year), 年金 (employee) and 現況届 applied."""
+    """A copy of the household with 住民基本台帳 (children), 税 (income by year), 年金 (employee) and 現況届 applied."""
     h = copy.deepcopy(household)
     if juki is not None:
         if not isinstance(juki, list) or not all(isinstance(c, dict) and "birth_date" in c for c in juki):
-            raise ValueError("住民記録情報 must be a list of children with birth_date")
+            raise ValueError("住民基本台帳 must be a list of children with birth_date")
         h["children"] = copy.deepcopy(juki)
     if tax is not None:
         if not isinstance(tax, dict) or not all(type(v) is int and v >= 0 for v in tax.values()):
@@ -113,7 +107,7 @@ def _patch(household, juki=None, tax=None, pension=None, todoke=None):
         for row in todoke.get("children", []):
             child = by_id.get(row.get("id")) if isinstance(row, dict) else None
             if child is None:
-                raise ValueError("現況届 names a child not in 住民記録: %r" % (row,))
+                raise ValueError("現況届 names a child not in 住民基本台帳: %r" % (row,))
             for flag in ("in_care", "supported"):
                 if flag in row:
                     if type(row[flag]) is not bool:
@@ -123,7 +117,7 @@ def _patch(household, juki=None, tax=None, pension=None, todoke=None):
 
 
 class StatusReviewLedger:
-    """受給者 keyed by 受給者番号, the 区分 each review set, the change log and the 消滅 records."""
+    """受給者 keyed by 受給者番号, the 支給要件 each review set, the change log and the 消滅 records."""
 
     def __init__(self, recipients=()):
         self.recipients = {}
@@ -142,7 +136,7 @@ class StatusReviewLedger:
             raise ValueError("household must be a dict")
         rec = {"受給者番号": rid, "現況届": record["現況届"], "household": copy.deepcopy(record["household"]),
                "status": STATUS_ACTIVE, "審査日": None, "審査方法": None}
-        for key in TRACKED + ("月額",):
+        for key in REQUIREMENTS + ("月額",):
             rec[key] = record.get(key)
         self.recipients[rid] = rec
         return copy.deepcopy(rec)
@@ -168,11 +162,11 @@ class StatusReviewLedger:
         return out
 
     def _apply(self, rid, household, as_of, method):
-        """Store the reviewed household and 区分; log a change when 支給要件 or 支給区分 moved."""
+        """Store the reviewed household, 支給要件 and 月額 (更新); log a change when a 支給要件 moved."""
         rec = self.recipients[rid]
-        after = _kubun(household, review_month(household, as_of))
-        before = {k: rec[k] for k in TRACKED + ("月額",)}
-        changed = [k for k in TRACKED if before[k] != after[k]]
+        after = _requirements(review_month(household, as_of))
+        before = {k: rec[k] for k in REQUIREMENTS + ("月額",)}
+        changed = [k for k in REQUIREMENTS if before[k] != after[k]]
         rec.update(after, household=household, 審査日=as_of, 審査方法=method)
         row = {"受給者番号": rid, "審査日": as_of, "審査方法": method, "変更項目": changed,
                "変更前": before, "変更後": dict(after)}
@@ -180,9 +174,9 @@ class StatusReviewLedger:
             self.changes.append(copy.deepcopy(row))
         return row
 
-    # 機能ID: 0270280
+    # 機能ID: 0270432
     def auto_review(self, as_of, ids=None, juki=None, tax=None, pension=None):
-        """現況届提出不要者: review from 住民記録 / 税 / 年金 情報 and update + 区分変更, 一括 (ids None) or 個別.
+        """現況届提出不要者: review from 住民基本台帳 / 税 / 年金 情報 and update, 一括 (ids None) or 個別.
 
         juki / tax / pension map 受給者番号 to the latest children list, {year: income} and {"employee": bool}.
         """
@@ -198,9 +192,9 @@ class StatusReviewLedger:
             review_month(household, as_of)  # judge every target before updating any (OutOfDomain, missing income)
         return [self._apply(rid, household, as_of, "自動審査") for rid, household in reviewed.items()]
 
-    # 機能ID: 0270283
+    # 機能ID: 0270434
     def review_submitted(self, as_of, submissions, juki=None, tax=None):
-        """現況届提出者: review the submitted 現況届 with 住民記録 / 税 情報 and update + 区分変更 in one batch.
+        """現況届提出者: review the submitted 現況届 with 住民基本台帳 / 税 情報 and update in one batch.
 
         submissions maps 受給者番号 to the 現況届: {"提出日", "employee"?, "children": [{"id", "in_care"?, "supported"?}]}.
         Returns {"reviewed": [rows], "未提出": [受給者番号 of 要-recipients with no 現況届]}.
@@ -225,24 +219,23 @@ class StatusReviewLedger:
         missing = [rid for rid in self._targets(None, TODOKE_REQUIRED) if rid not in submissions]
         return {"reviewed": rows, "未提出": missing}
 
-    # 機能ID: 0270281
+    # 機能ID: 0270433
     def change_list(self, since=None, until=None):
-        """支給要件・支給区分変更対象者一覧: one row per change, optionally within [since, until] by 審査日."""
+        """支給要件変更対象者一覧: one row per 支給要件 change, optionally within [since, until] by 審査日."""
         lo = core.to_date(since).isoformat() if since is not None else ""
         hi = core.to_date(until).isoformat() if until is not None else "9999-12-31"
         return [copy.deepcopy(c) for c in self.changes if lo <= c["審査日"] <= hi]
 
-    # 機能ID: 0270281
+    # 機能ID: 0270433
     def render_change_list(self, since=None, until=None):
-        """The 帳票 「支給要件・支給区分変更対象者一覧」 as CSV text (no personal data: 受給者番号 only)."""
-        lines = ["支給要件・支給区分変更対象者一覧",
+        """The 帳票 「支給要件変更対象者一覧」 as CSV text (no personal data: 受給者番号 only)."""
+        lines = ["支給要件変更対象者一覧",
                  "受給者番号,審査日,審査方法,変更項目,変更前支給対象児童数,変更後支給対象児童数,"
-                 "変更前支給区分,変更後支給区分,変更前被用者区分,変更後被用者区分,変更前月額,変更後月額"]
+                 "変更前所得要件,変更後所得要件,変更前月額,変更後月額"]
         for c in self.change_list(since, until):
             b, a = c["変更前"], c["変更後"]
             cells = [c["受給者番号"], c["審査日"], c["審査方法"], "/".join(c["変更項目"]),
-                     b["支給対象児童数"], a["支給対象児童数"], b["支給区分"], a["支給区分"],
-                     b["被用者区分"], a["被用者区分"], b["月額"], a["月額"]]
+                     b["支給対象児童数"], a["支給対象児童数"], b["所得要件"], a["所得要件"], b["月額"], a["月額"]]
             lines.append(",".join("" if v is None else str(v) for v in cells))
         return "\n".join(lines) + "\n"
 
@@ -291,13 +284,13 @@ class StatusReviewLedger:
             if not judged[rid]:
                 continue
             rec = self.recipients[rid]
-            before = {k: rec[k] for k in TRACKED + ("月額",)}
+            before = {k: rec[k] for k in REQUIREMENTS + ("月額",)}
             rec.update(status=STATUS_EXTINGUISHED, 消滅日=as_of, 消滅事由="所得上限限度額超過",
-                       消滅対象者=list(judged[rid]), 支給区分=KUBUN_OVER, 月額=0)
-            after = {k: rec[k] for k in TRACKED + ("月額",)}
+                       消滅対象者=list(judged[rid]), 所得要件=SHOTOKU_OVER, 月額=0)
+            after = {k: rec[k] for k in REQUIREMENTS + ("月額",)}
             row = {"受給者番号": rid, "消滅日": as_of, "消滅事由": "所得上限限度額超過", "対象者": list(judged[rid])}
             self.changes.append({"受給者番号": rid, "審査日": as_of, "審査方法": "受給資格消滅",
-                                 "変更項目": ["受給資格"] + [k for k in TRACKED if before[k] != after[k]],
+                                 "変更項目": ["受給資格"] + [k for k in REQUIREMENTS if before[k] != after[k]],
                                  "変更前": before, "変更後": after})
             out.append(row)
         return out

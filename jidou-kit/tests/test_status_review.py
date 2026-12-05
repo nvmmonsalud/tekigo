@@ -1,6 +1,6 @@
 """Tests for 5.3 現況審査 (jidou_kit.status_review). Offline, stdlib only, synthetic data only.
 
-Expected values are derived by hand from law.json (income_limit 622万 + 38万/扶養 + 44万/老人扶養, income_upper_limit
+Expected values (v2.0) are derived by hand from law.json (income_limit 622万 + 38万/扶養 + 44万/老人扶養, income_upper_limit
 858万 + 38万/扶養 + 44万/老人扶養, both pre-reform only; 特例給付 5,000/child; rates 15,000 / 10,000 / 30,000).
 Cited tests use only data inside this SUT. `OracleAgreementTest` additionally compares the code with the reference
 oracle on generated households when the repository's `oracle` package is importable; it is not cited.
@@ -39,112 +39,143 @@ def recipient(rid, todoke, h, **kubun):
     return dict({"受給者番号": rid, "現況届": todoke, "household": h}, **kubun)
 
 
-def child_kubun(n, kubun, hihokensha, amount):
-    return {"支給対象児童数": n, "支給区分": kubun, "被用者区分": hihokensha, "月額": amount}
+def reqs(n, amount, shotoku="適合"):
+    """The 支給要件 + 月額 a review stores (v2.0: no 支給区分 / 被用者区分)."""
+    return {"支給対象児童数": n, "所得要件": shotoku, "月額": amount}
 
 
 # Pre-reform June 2024 judges 2023 income; two dependents: limit 6,980,000, upper limit 9,340,000.
 PRE = "2024-06-15"
+# Post-reform, after the v2.0 適合基準日 2026-04-01: June 2026 judges 2025 income; law.json has no income limit.
+POST = "2026-06-15"
 TWO = ["2016-07-01", "2018-02-02"]
 
 
 def ledger_for_auto_review():
     return status_review.StatusReviewLedger([
-        recipient("SYN000000000001", "不要", household(["2015-08-20"], 3000000),
-                  **child_kubun(1, "児童手当", "被用者", 10000)),
-        recipient("SYN000000000002", "不要", household(["2017-05-10"], 3000000),
-                  **child_kubun(1, "児童手当", "被用者", 10000)),
-        recipient("SYN000000000003", "要", household(TWO, 3000000), **child_kubun(2, "児童手当", "被用者", 20000)),
+        recipient("SYN000000000001", "不要", household(["2015-08-20"], 3000000), **reqs(1, 10000)),
+        recipient("SYN000000000002", "不要", household(["2017-05-10"], 3000000), **reqs(1, 10000)),
+        recipient("SYN000000000003", "要", household(TWO, 3000000), **reqs(2, 20000)),
     ])
 
 
 class AutoReviewTest(unittest.TestCase):
-    # 機能ID: 0270280
-    def test_batch_review_updates_and_changes_kubun(self):
-        """現況届不要者 only: 税 (8,000,000 with 1 扶養 = 特例給付 band) and 年金 (no longer 被用者) change 区分."""
+    # 機能ID: 0270432
+    def test_batch_review_updates(self):
+        """現況届不要者 only, 一括: 税 12,000,000 and 年金 (no longer 被用者) update the record; no limit, no 区分変更."""
         ledger = ledger_for_auto_review()
-        rows = ledger.auto_review(PRE, tax={"SYN000000000001": {"2023": 8000000}},
+        rows = ledger.auto_review(POST, tax={"SYN000000000001": {"2025": 12000000}},
                                   pension={"SYN000000000001": {"employee": False}})
         self.assertEqual([r["受給者番号"] for r in rows], ["SYN000000000001", "SYN000000000002"])
-        self.assertEqual(rows[0]["変更項目"], ["支給区分", "被用者区分"])
-        self.assertEqual(rows[0]["変更後"], child_kubun(1, "特例給付", "非被用者", 5000))
-        self.assertEqual(rows[1]["変更項目"], [])
+        self.assertEqual([r["変更項目"] for r in rows], [[], []])
+        self.assertEqual(rows[0]["変更後"], reqs(1, 10000))
         r1 = ledger.get("SYN000000000001")
-        self.assertEqual((r1["支給区分"], r1["月額"], r1["審査日"], r1["審査方法"]), ("特例給付", 5000, PRE, "自動審査"))
-        self.assertEqual(r1["household"]["income"]["2023"], 8000000)
+        self.assertEqual((r1["月額"], r1["審査日"], r1["審査方法"]), (10000, POST, "自動審査"))
+        self.assertEqual(r1["household"]["income"]["2025"], 12000000)
+        self.assertIs(r1["household"]["claimant"]["employee"], False)
+        self.assertNotIn("支給区分", r1)
+        self.assertNotIn("被用者区分", r1)
         self.assertIsNone(ledger.get("SYN000000000003")["審査日"])  # 現況届提出者 are not auto-reviewed
 
-    # 機能ID: 0270280
+    # 機能ID: 0270432
     def test_individual_review_from_juki(self):
-        """個別: a newborn in 住民記録 raises 支給対象児童数 and the amount (under 3: 15,000)."""
+        """個別: a newborn in 住民基本台帳 raises 支給対象児童数 and the amount (under 3: 15,000)."""
         ledger = ledger_for_auto_review()
-        juki = {"SYN000000000002": [{"id": "c1", "birth_date": "2017-05-10"}, {"id": "c2", "birth_date": "2024-03-03"}]}
-        rows = ledger.auto_review(PRE, ids=["SYN000000000002"], juki=juki)
+        juki = {"SYN000000000002": [{"id": "c1", "birth_date": "2017-05-10"}, {"id": "c2", "birth_date": "2026-03-03"}]}
+        rows = ledger.auto_review(POST, ids=["SYN000000000002"], juki=juki)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["変更項目"], ["支給対象児童数"])
-        self.assertEqual(rows[0]["変更後"], child_kubun(2, "児童手当", "被用者", 25000))
+        self.assertEqual(rows[0]["変更後"], reqs(2, 25000))
         self.assertIsNone(ledger.get("SYN000000000001")["審査日"])
         with self.assertRaises(ValueError):  # a 現況届提出者 cannot be auto-reviewed individually either
-            ledger.auto_review(PRE, ids=["SYN000000000003"])
+            ledger.auto_review(POST, ids=["SYN000000000003"])
         with self.assertRaises(ValueError):  # source data for someone outside the review is refused
-            ledger.auto_review(PRE, ids=["SYN000000000002"], tax={"SYN000000000001": {"2023": 1}})
+            ledger.auto_review(POST, ids=["SYN000000000002"], tax={"SYN000000000001": {"2025": 1}})
+        with self.assertRaises(ValueError):  # unknown 受給者番号
+            ledger.auto_review(POST, ids=["SYN000000000099"])
+
+    # 機能ID: 0270432
+    def test_pre_reform_months_judge_the_income_requirement(self):
+        """June 2024 (1 扶養): 9,500,000 >= 8,960,000 is a 所得要件 change; 8,000,000 (特例給付) only moves the 月額."""
+        ledger = ledger_for_auto_review()
+        rows = ledger.auto_review(PRE, tax={"SYN000000000001": {"2023": 9500000},
+                                            "SYN000000000002": {"2023": 8000000}})
+        self.assertEqual([r["変更項目"] for r in rows], [["所得要件"], []])
+        self.assertEqual(rows[0]["変更後"], reqs(1, 0, "所得上限超過"))
+        self.assertEqual(rows[1]["変更後"], reqs(1, 5000))
+        self.assertNotIn("支給区分", ledger.get("SYN000000000002"))
 
 
 class SubmittedReviewTest(unittest.TestCase):
     def ledger(self):
         return status_review.StatusReviewLedger([
-            recipient("SYN000000000003", "要", household(TWO, 3000000), **child_kubun(2, "児童手当", "被用者", 20000)),
-            recipient("SYN000000000004", "要", household(["2019-09-09"], 3000000),
-                      **child_kubun(1, "児童手当", "被用者", 10000)),
-            recipient("SYN000000000005", "不要", household(["2019-09-09"], 3000000),
-                      **child_kubun(1, "児童手当", "被用者", 10000)),
+            recipient("SYN000000000003", "要", household(TWO, 3000000), **reqs(2, 20000)),
+            recipient("SYN000000000004", "要", household(["2019-09-09"], 3000000), **reqs(1, 10000)),
+            recipient("SYN000000000005", "不要", household(["2019-09-09"], 3000000), **reqs(1, 10000)),
         ])
 
-    # 機能ID: 0270283
+    # 機能ID: 0270434
     def test_batch_review_of_submitted_todoke(self):
-        """現況届 says c1 is no longer 監護; 税 puts 2023 income at 8,000,000 (2 扶養: 特例給付 band)."""
+        """現況届 says c1 is no longer 監護; 税 puts 2025 income at 12,000,000 (no limit from 2024-10-01)."""
         ledger = self.ledger()
-        todoke = {"SYN000000000003": {"提出日": "2024-06-03", "children": [{"id": "c1", "in_care": False}]}}
-        out = ledger.review_submitted(PRE, todoke, tax={"SYN000000000003": {"2023": 8000000}})
+        todoke = {"SYN000000000003": {"提出日": "2026-06-03", "children": [{"id": "c1", "in_care": False}]}}
+        out = ledger.review_submitted(POST, todoke, tax={"SYN000000000003": {"2025": 12000000}})
         self.assertEqual(out["未提出"], ["SYN000000000004"])
         self.assertEqual(len(out["reviewed"]), 1)
         row = out["reviewed"][0]
         self.assertEqual(row["審査方法"], "現況届審査")
-        self.assertEqual(row["変更項目"], ["支給対象児童数", "支給区分"])
-        self.assertEqual(row["変更後"], child_kubun(1, "特例給付", "被用者", 5000))
+        self.assertEqual(row["変更項目"], ["支給対象児童数"])
+        self.assertEqual(row["変更後"], reqs(1, 10000))
+        r3 = ledger.get("SYN000000000003")
+        self.assertEqual((r3["月額"], r3["審査日"], r3["household"]["income"]["2025"]), (10000, POST, 12000000))
         self.assertIsNone(ledger.get("SYN000000000005")["審査日"])
 
-    # 機能ID: 0270283
+    # 機能ID: 0270434
     def test_rejects_bad_submissions(self):
         ledger = self.ledger()
         with self.assertRaises(ValueError):  # 現況届 from a 提出不要 recipient
-            ledger.review_submitted(PRE, {"SYN000000000005": {"提出日": "2024-06-03"}})
-        with self.assertRaises(ValueError):  # names a child 住民記録 does not have
-            ledger.review_submitted(PRE, {"SYN000000000004": {"提出日": "2024-06-03", "children": [{"id": "c9"}]}})
+            ledger.review_submitted(POST, {"SYN000000000005": {"提出日": "2026-06-03"}})
+        with self.assertRaises(ValueError):  # names a child 住民基本台帳 does not have
+            ledger.review_submitted(POST, {"SYN000000000004": {"提出日": "2026-06-03", "children": [{"id": "c9"}]}})
         with self.assertRaises(ValueError):  # no 提出日
-            ledger.review_submitted(PRE, {"SYN000000000004": {}})
+            ledger.review_submitted(POST, {"SYN000000000004": {}})
         self.assertIsNone(ledger.get("SYN000000000004")["審査日"])
-        out = ledger.review_submitted(PRE, {"SYN000000000004": {"提出日": "2024-06-03"}})
+        out = ledger.review_submitted(POST, {"SYN000000000004": {"提出日": "2026-06-03"}})
         self.assertEqual(out["reviewed"][0]["変更項目"], [])
         self.assertEqual(out["未提出"], ["SYN000000000003"])
 
 
 class ChangeListTest(unittest.TestCase):
-    # 機能ID: 0270281
+    # 機能ID: 0270433
     def test_change_list_and_report(self):
+        """Only 支給要件 changes are listed: the newborn is; 税 12,000,000 and the 年金 change are not."""
         ledger = ledger_for_auto_review()
-        ledger.auto_review(PRE, tax={"SYN000000000001": {"2023": 8000000}},
+        juki = {"SYN000000000002": [{"id": "c1", "birth_date": "2017-05-10"}, {"id": "c2", "birth_date": "2026-03-03"}]}
+        ledger.auto_review(POST, juki=juki, tax={"SYN000000000001": {"2025": 12000000}},
                            pension={"SYN000000000001": {"employee": False}})
         rows = ledger.change_list()
-        self.assertEqual([(r["受給者番号"], r["変更項目"]) for r in rows],
-                         [("SYN000000000001", ["支給区分", "被用者区分"])])
-        self.assertEqual(ledger.change_list(since="2024-06-16"), [])
-        self.assertEqual(len(ledger.change_list(since=PRE, until=PRE)), 1)
+        self.assertEqual([(r["受給者番号"], r["変更項目"]) for r in rows], [("SYN000000000002", ["支給対象児童数"])])
+        self.assertEqual(ledger.change_list(since="2026-06-16"), [])
+        self.assertEqual(len(ledger.change_list(since=POST, until=POST)), 1)
         report = ledger.render_change_list().splitlines()
-        self.assertEqual(report[0], "支給要件・支給区分変更対象者一覧")
-        self.assertEqual(report[2], "SYN000000000001,2024-06-15,自動審査,支給区分/被用者区分,1,1,児童手当,特例給付,"
-                                    "被用者,非被用者,10000,5000")
+        self.assertEqual(report[0], "支給要件変更対象者一覧")
+        self.assertEqual(report[1], "受給者番号,審査日,審査方法,変更項目,変更前支給対象児童数,変更後支給対象児童数,"
+                                    "変更前所得要件,変更後所得要件,変更前月額,変更後月額")
+        self.assertEqual(report[2], "SYN000000000002,2026-06-15,自動審査,支給対象児童数,1,2,適合,適合,10000,25000")
         self.assertEqual(len(report), 3)
+
+    # 機能ID: 0270433
+    def test_change_list_includes_submitted_and_extinguished(self):
+        ledger = status_review.StatusReviewLedger([
+            recipient("SYN000000000006", "要", household(TWO, 3000000), **reqs(2, 20000)),
+            recipient("SYN000000000007", "不要", household(TWO, 9500000), **reqs(2, 0, "所得上限超過")),
+        ])
+        ledger.review_submitted("2024-06-15", {"SYN000000000006": {
+            "提出日": "2024-06-03", "children": [{"id": "c2", "in_care": False}]}})
+        ledger.extinguish_over_limit("2024-06-15", ids=["SYN000000000007"])
+        self.assertEqual([(r["受給者番号"], r["審査方法"], r["変更項目"]) for r in ledger.change_list()],
+                         [("SYN000000000006", "現況届審査", ["支給対象児童数"]),
+                          ("SYN000000000007", "受給資格消滅", ["受給資格"])])
 
 
 class SpouseIncomeTest(unittest.TestCase):
@@ -207,7 +238,23 @@ class ExtinguishTest(unittest.TestCase):
             self.assertEqual(status_review.over_limit_persons(ledger.get("SYN000000000041")["household"], as_of), [])
         self.assertEqual(ledger.get("SYN000000000041")["status"], status_review.STATUS_ACTIVE)
         rows = ledger.auto_review("2024-10-15")
-        self.assertEqual(rows[0]["変更後"], child_kubun(2, "児童手当", "被用者", 20000))
+        self.assertEqual(rows[0]["変更後"], reqs(2, 20000))
+
+    # 機能ID: 0270284
+    def test_boundaries_of_each_effective_date(self):
+        """9,500,000 with 2 扶養: over the 9,340,000 upper limit on 2022-10-01 and 2024-09-30, not from 2024-10-01."""
+        h = household(TWO, 9500000)
+        for as_of, persons in (("2022-10-01", ["受給者"]), ("2024-09-30", ["受給者"]),
+                               ("2024-10-01", []), ("2026-04-01", [])):
+            self.assertEqual(status_review.over_limit_persons(h, as_of), persons, as_of)
+            ledger = status_review.StatusReviewLedger([recipient("SYN000000000061", "不要", h)])
+            self.assertEqual([r["対象者"] for r in ledger.extinguish_over_limit(as_of)], [persons] if persons else [],
+                             as_of)
+        self.assertEqual(status_review.review_month(h, "2024-09-30")["total"], 0)
+        self.assertEqual(status_review.review_month(h, "2024-10-01")["total"], 20000)
+        # 6,980,000 limit, 2 扶養 (1 老人 -> +440,000 not 380,000): 7,000,000 is 特例給付 at 2 扶養, 児童手当 at 1 老人.
+        self.assertEqual(status_review.review_month(household(TWO, 7000000), "2024-09-30")["total"], 10000)
+        self.assertEqual(status_review.review_month(household(TWO, 7000000, elderly=1), "2024-09-30")["total"], 20000)
 
     # 機能ID: 0270284
     def test_hand_derived_months(self):
