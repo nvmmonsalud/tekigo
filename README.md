@@ -16,7 +16,7 @@ QA → review → maintenance.
 
 ## Workflow dashboard inputs
 
-Run `python3 tools/workflow_import.py serve` and open the [local import workspace](http://127.0.0.1:8791/). Select a local source directory. Each import is evaluated against the fixed child allowance workflow catalog. Saved imports live in `~/Tekigo/imports/` by default. The child allowance materials in this checkout serve as a bundled example. See the [Japanese–English import guide](docs/workflow-dashboard.md).
+Run `python3 tools/workflow_import.py serve` and open the [local import workspace](http://127.0.0.1:8791/). Standard imports use the fixed child allowance workflow and checklist. The separate [experimental document workspace](http://127.0.0.1:8791/documents) supports importing sources against reviewed Excel and PDF documents. Select a local source directory for each coverage report. Saved imports live in `~/Tekigo/imports/` by default. The child allowance materials in this checkout serve as a bundled example. See the [Japanese–English import guide](docs/workflow-dashboard.md).
 
 ## The data is real and in this repo
 

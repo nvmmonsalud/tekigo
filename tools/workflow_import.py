@@ -16,6 +16,7 @@ from urllib.parse import unquote, urlsplit
 import uuid
 
 import record_workflow as analyzer
+import workflow_documents as documents
 
 DOCS = analyzer.ROOT / "docs"
 DEFAULT_STORE = Path(os.environ.get("TEKIGO_WORKSPACE", Path.home() / "Tekigo" / "imports"))
@@ -81,21 +82,18 @@ def package_for(src, relative):
 
 
 def fixed_catalog():
-    catalog = json.loads((analyzer.DATA / "catalog.json").read_text(encoding="utf-8"))
-    pdf = analyzer.ROOT / "data/raw/workflow" / catalog["source"]
-    if hashlib.sha256(pdf.read_bytes()).hexdigest() != catalog["sha256"]:
-        raise ValueError("Fixed reference changed. Review the bundled activity catalog.")
-    return catalog
+    return documents.bundled()
 
 
-def import_source(store, source, package=None, execute=False, source_label=None, parent=None):
+def import_source(store, source, package=None, execute=False, source_label=None, parent=None, document_version="bundled"):
     """Ingestion entry point shared by the manual form, CLI and future providers."""
     source, store = source.resolve(), store.resolve()
     if not source.is_dir():
         raise ValueError("A source folder is required.")
     if source == store or source in store.parents:
         raise ValueError("Choose a workspace outside the selected source tree.")
-    catalog = fixed_catalog()
+    saved = documents.load_version(store, document_version or "bundled")
+    catalog = saved["catalog"]
     store.mkdir(parents=True, exist_ok=True)
     run_id = uuid.uuid4().hex
     with tempfile.TemporaryDirectory(prefix=".staging-", dir=store) as temp:
@@ -111,6 +109,8 @@ def import_source(store, source, package=None, execute=False, source_label=None,
         meta = {"id": run_id, "document": catalog["source"], "documentHash": catalog["sha256"],
                 "source": source_label or source.name, "sourceHash": fingerprint.hexdigest(),
                 "fileCount": len(files), "state": "needs-python-adapter", "package": pkg.relative_to(src).as_posix()}
+        if saved["id"] != "bundled":
+            meta.update(baselineId=saved["id"], workbook=saved["workbook"])
         if parent:
             meta["parent"] = parent
         profile = analyzer.checks.read_profile(src, catalog)
@@ -129,8 +129,8 @@ def import_source(store, source, package=None, execute=False, source_label=None,
         meta["state"] = "tested" if execute else "indexed" if has_python else "inventory"
         baseline = None
         for old in history(store):
-            if (old.get("project", old["source"]), old["documentHash"], old["state"], old["package"]) == (
-                    meta["project"], meta["documentHash"], meta["state"], meta["package"]):
+            if (old.get("project", old["source"]), old.get("baselineId", "bundled"), old["documentHash"], old["state"], old["package"]) == (
+                    meta["project"], saved["id"], meta["documentHash"], meta["state"], meta["package"]):
                 previous = store / old["id"] / "docs/workflow/coverage.js"
                 if previous.is_file():
                     baseline = read_report(previous)
@@ -141,7 +141,7 @@ def import_source(store, source, package=None, execute=False, source_label=None,
             shutil.copytree(src, analysis_root / "source")
             kit = analysis_root / kit.relative_to(run)
             pkg = analysis_root / pkg.relative_to(run)
-        report = analyzer.build(catalog, kit, pkg, analysis_root, inventory, "manual import", execute, meta, profile=profile, baseline=baseline)
+        report = analyzer.build(catalog, kit, pkg, analysis_root, inventory, "manual import", execute, meta, profile=profile, baseline=baseline, checklist=saved["requirements"])
         (target / "coverage.js").write_text(report, encoding="utf-8")
         for name in ("workflow-dashboard.html", "workflow-dashboard.md"):
             shutil.copyfile(DOCS / name, docs / name)
@@ -159,7 +159,7 @@ def reanalyze(store, run_id):
         raise ValueError("Unknown import ID.")
     base = store / run_id
     meta = json.loads((base / "import.json").read_text(encoding="utf-8"))
-    return import_source(store, base / "source", meta["package"], True, meta["source"], run_id)
+    return import_source(store, base / "source", meta["package"], True, meta["source"], run_id, meta.get("baselineId", "bundled"))
 
 
 def history(store):
@@ -194,8 +194,28 @@ def serve(store, port):
             if self.headers.get("Host") not in {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}:
                 return self.send_error(403)
             path = unquote(urlsplit(self.path).path)
-            if path == "/":
+            if path in {"/", "/documents/import"}:
                 return self.send_bytes((DOCS / "workflow-import.html").read_bytes(), "text/html; charset=utf-8")
+            if path == "/documents":
+                return self.send_bytes((DOCS / "workflow-documents.html").read_bytes(), "text/html; charset=utf-8")
+            match = re.fullmatch(r"/api/documents/([0-9a-f]{32})/(draft|pdf)", path)
+            if match:
+                dest = documents.reviewed_path(store, match[1])
+                target = dest / ("draft.json" if match[2] == "draft" else "workflow.pdf")
+                if not target.is_file():
+                    return self.send_error(404)
+                if match[2] == "pdf":
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/pdf")
+                    self.send_header("Content-Disposition", 'attachment; filename="workflow.pdf"')
+                    self.send_header("Content-Length", str(target.stat().st_size))
+                    self.end_headers()
+                    self.wfile.write(target.read_bytes())
+                    return
+                review = documents.read(target)
+                if (dest / "approved.json").is_file():
+                    review.update(rows=documents.read(dest / "approved.json")["rows"], approved=True)
+                return self.json_reply(review)
             if path.startswith("/example/"):
                 name = path.removeprefix("/example/")
                 allowed = {"docs/workflow-dashboard.html": "text/html", "docs/workflow-dashboard.md": "text/plain",
@@ -207,12 +227,21 @@ def serve(store, port):
                 if not mime or not target.is_file() or not target.resolve().is_relative_to(analyzer.ROOT):
                     return self.send_error(404)
                 return self.send_bytes(target.read_bytes(), mime + "; charset=utf-8")
-            if path == "/api/workspace":
+            if path in {"/api/workspace", "/api/documents/workspace"}:
+                current = reference
                 info = {"token": token, "reference": {"name": reference["source"], "hash": reference["sha256"]}}
+                if path == "/api/documents/workspace":
+                    saved = documents.load_version(store)
+                    current = saved["catalog"]
+                    info["reference"] = {"name": current["source"], "hash": current["sha256"],
+                                         "id": saved["id"], "workbook": saved["workbook"]}
+                    latest = store / ".documents/latest-draft.json"
+                    info["latestDraft"] = documents.read(latest) if latest.is_file() else None
                 if urlsplit(self.path).query == "view=import":
-                    info["businesses"] = [{"id": "0", "ja": "共通", "en": "Common"}] + [{key: flow[key] for key in ("id", "ja", "en")} for flow in reference["flows"]]
+                    info["businesses"] = [{"id": "0", "ja": "共通", "en": "Common"}] + [{key: flow[key] for key in ("id", "ja", "en")} for flow in current["flows"]] + current.get("checklistBusinesses", [])
                 else:
-                    info["imports"] = history(store)
+                    info["imports"] = [run for run in history(store)
+                                       if (run.get("baselineId", "bundled") == "bundled") == (path == "/api/workspace")]
                 return self.json_reply(info)
             parts = path.strip("/").split("/")
             if len(parts) < 4 or parts[0] != "imports" or not RUN_ID.fullmatch(parts[1]):
@@ -255,19 +284,43 @@ def serve(store, port):
             return self.send_bytes(target.read_bytes(), mime+"; charset=utf-8")
 
         def do_POST(self):
-            if self.path != "/api/import" or not secrets.compare_digest(self.headers.get("X-Import-Token", ""), token):
+            if (self.headers.get("Host") not in {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
+                    or self.path not in {"/api/import", "/api/documents/import", "/api/documents/draft", "/api/documents/approve"}
+                    or not secrets.compare_digest(self.headers.get("X-Import-Token", ""), token)):
                 return self.send_error(403)
             try:
                 size = int(self.headers.get("Content-Length", "0"))
                 if not 0 < size <= BYTE_LIMIT:
                     return self.json_reply({"error":"Select at most 64 MiB per import."}, 413)
                 content_type = self.headers.get("Content-Type", "")
+                if self.path == "/api/documents/approve":
+                    if content_type.split(";")[0] != "application/json" or size > 8 * 1024 * 1024:
+                        raise ValueError("Expected a JSON review within 8 MiB.")
+                    review = json.loads(self.rfile.read(size))
+                    return self.json_reply({"id": documents.approve(store, review["id"], review["rows"])})
+                if self.path == "/api/documents/draft" and size > 2 * documents.LIMIT + 65536:
+                    raise ValueError("Select an Excel and a PDF within 10 MiB each.")
                 if not content_type.startswith("multipart/form-data;"):
                     raise ValueError("Expected file form data.")
                 message = BytesParser(policy=policy.default).parsebytes(
                     b"Content-Type: "+content_type.encode("ascii")+b"\r\n\r\n"+self.rfile.read(size))
                 with tempfile.TemporaryDirectory(prefix="tekigo-upload-") as temp:
                     root = Path(temp)
+                    if self.path == "/api/documents/draft":
+                        uploaded = {}
+                        for part in message.iter_parts():
+                            field = part.get_param("name", header="Content-Disposition")
+                            if field not in {"excel", "pdf"} or field in uploaded:
+                                raise ValueError("Expected one Excel workbook and one workflow PDF.")
+                            name = clean_path(part.get_filename() or "")
+                            if len(name.parts) != 1:
+                                raise ValueError("Invalid document filename.")
+                            uploaded[field] = root / field / name.name
+                            uploaded[field].parent.mkdir()
+                            uploaded[field].write_bytes(part.get_payload(decode=True))
+                        if set(uploaded) != {"excel", "pdf"}:
+                            raise ValueError("Select both document files.")
+                        return self.json_reply(documents.draft(store, uploaded["excel"], uploaded["pdf"]), 201)
                     src = root / "source"
                     src.mkdir()
                     count = 0
@@ -286,13 +339,20 @@ def serve(store, port):
                             dst.parent.mkdir(parents=True, exist_ok=True)
                             with dst.open("xb") as out:
                                 out.write(blob)
-                        elif name in ("package", "sourceName"):
+                        elif name in ("package", "sourceName", "baselineId"):
                             fields[name] = blob.decode()
                         else:
                             raise ValueError("Only source files and source settings are accepted.")
                     if not count:
                         raise ValueError("Select a source directory.")
-                    item = import_source(store, src, fields.get("package"), source_label=fields.get("sourceName"))
+                    version = fields.get("baselineId") or "bundled"
+                    if self.path == "/api/documents/import":
+                        if version == "bundled" or version != documents.active(store):
+                            raise ValueError("Approve documents and reload the experimental import page.")
+                    elif version != "bundled":
+                        raise ValueError("The standard import uses the fixed reference.")
+                    item = import_source(store, src, fields.get("package"), source_label=fields.get("sourceName"),
+                                         document_version=version)
                 self.json_reply(item, 201)
             except (ValueError, OSError, SyntaxError, TypeError, KeyError) as e:
                 self.json_reply({"error": str(e)}, HTTPStatus.BAD_REQUEST)
@@ -308,6 +368,9 @@ def main():
     sub = parser.add_subparsers(dest="action", required=True)
     web = sub.add_parser("serve")
     web.add_argument("--port", type=int, default=8791)
+    prepare = sub.add_parser("prepare", help="prepare documents for review in the local workspace")
+    prepare.add_argument("--excel", type=Path, required=True)
+    prepare.add_argument("--pdf", type=Path, required=True)
     cmd = sub.add_parser("import")
     cmd.add_argument("--source", type=Path, required=True)
     cmd.add_argument("--package")
@@ -319,6 +382,10 @@ def main():
     if args.action == "serve":
         return serve(args.workspace.resolve(), args.port)
     try:
+        if args.action == "prepare":
+            item = documents.draft(args.workspace.resolve(), args.excel, args.pdf)
+            print(f"Review /documents?draft={item['id']} ({len(item['requirements'])} features, {len(item['rows'])} activities, {item['providerRequests']} provider requests)")
+            return
         if args.action == "analyze":
             item = reanalyze(args.workspace, args.id)
         else:
