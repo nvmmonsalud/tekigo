@@ -11,6 +11,40 @@ CLI = Path(__file__).with_name("workflow_import.py")
 
 
 class ManualSourceImport(unittest.TestCase):
+    def test_shared_calls_are_attributed_to_the_executing_business(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            source, workspace = base / "sut", base / "store"
+            product, tests = source / "product", source / "tests"
+            for folder in (product, tests):
+                folder.mkdir(parents=True)
+                (folder / "__init__.py").touch()
+            (product / "common.py").write_text("def work():\n    return True\n")
+            (product / "jobs.py").write_text(
+                "from .common import work as shared\n"
+                "def intake():\n    return shared()\n"
+                "def payment(flag):\n    return flag and shared()\n")
+            (tests / "test_jobs.py").write_text(
+                "import unittest\nfrom product.jobs import intake, payment\n"
+                "class Jobs(unittest.TestCase):\n    def test_both(self):\n"
+                "        self.assertTrue(intake())\n        self.assertFalse(payment(False))\n")
+            (source / "workflow-profile.json").write_text(json.dumps({
+                "mappings": {"2.3": ["jobs.intake"], "11.1": ["jobs.payment"]}}))
+            for flags in ([], ["--run-tests"]):
+                proc = subprocess.run([sys.executable, str(CLI), "--workspace", str(workspace), "import",
+                                       "--source", str(source), *flags], check=True, capture_output=True, text=True)
+                report = Path(proc.stdout.splitlines()[-1]).parent / "workflow/coverage.js"
+                data = json.loads(report.read_text().removeprefix("const workflowCoverage = ").removesuffix(";\n"))
+                shared = data["shared"]
+                self.assertEqual(shared["measured"], bool(flags))
+                row, = shared["functions"]
+                self.assertEqual(row["symbol"], "common.work")
+                intake, payment = row["calls"]
+                self.assertEqual((intake["business"], payment["business"]), ("1", "6"))
+                self.assertTrue(intake["static"] and payment["static"])
+                self.assertEqual(bool(intake["tests"]), bool(flags))
+                self.assertEqual(payment["tests"], [])
+
     def test_static_then_tested_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

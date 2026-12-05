@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Changed the function checklist baseline from declared implementation IDs to all 406 v2.0 specification IDs. Each business now shows located, missing, unresolved, declared and non-adopted implementations with a status filter, independently of test execution.
+
+- Added Common to business selection. Each business now lists shared implementation functions, source callers and tests that observed each caller-to-function relationship. Older imports show source evidence until measured again.
+
 - Added a shared business selector to imports and reports. Selecting a business now shows its workflow, activity counts, applicable cases and implementation checklist together.
 
 - Changed the function checklist from reference workflow activities to the imported implementation’s feature IDs, source references and cited test evidence. Business activity criteria are available in the workflow diagram.

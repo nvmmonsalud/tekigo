@@ -71,11 +71,17 @@ The first command runs the complete product suite and replaces the report after 
 
 Select a business on the import page or dashboard to view its workflow and implementation checklist together. Feature IDs use the specification’s business classification. For features without a classification, the report uses explicit function-to-activity mappings. **All businesses** includes features with no business assignment.
 
+## 共通機能 / Shared functions
+
+「共通」で業務横断の関数と仕様上の共通要件を確認できます。各業務の画面には、その業務が利用する共通関数、呼出元、観測したテストを表示します。
+
+**Common** lists Python product functions reached from at least two classified businesses, plus functions explicitly mapped to a common requirement. It also lists the specification's common requirements and their declared implementation references. Source evidence follows resolvable calls from mapped business functions. Test evidence records an actual caller and callee in the active business call stack. A dynamic call can have test evidence alone. Older snapshots can show source evidence immediately. Rerun their trusted tests to collect caller-level measurements.
+
 ## 機能確認リスト / Function checklist
 
-「機能確認リスト」は、インポートした製品の `mapping.json` から実装済みの機能IDを読み込みます。各行に実装の参照先、指定テスト、実測した呼出を表示します。機能IDや関数名で検索できます。対応表がない場合は検出した製品関数を表示します。
+「機能確認リスト」は既存の児童手当仕様 v2.0 の全406機能を対象とします。業務ごとに、実装あり、実装未検出、参照先未検出、実装申告あり、不採用で絞り込めます。実装の照合と指定テストの実行証跡はそれぞれ表示します。
 
-**Function checklist** uses the imported product’s feature manifest. Each adopted code, route or screen ID has one row. For Python code, the report matches the mapped references to the actual source file and symbol, then checks which cited tests entered them. Static imports show unverified execution. Route and screen mappings retain their declared references and tests. Without a manifest, the list uses indexed product functions. Select **Workflows** for the business process, branch criteria and case evidence.
+**Function checklist** starts with every feature ID in the existing v2.0 specification, including 230 common requirements. It joins each ID to the imported product’s manifest and source index. A located Python function counts as implementation found. A manifest reference that cannot be resolved, a route or screen declaration, and explicit non-adoption each have their own status. No implementation found means that this import has no matching implementation mapping. Without a manifest all specification IDs remain visible. Additional product-specific mappings are shown separately by section. The applicability label comes from the specification’s general-municipality classification. Cited test witnesses and business workflow coverage are independent evidence.
 
 ## ソースごとの対応と証跡 / Source mappings and case evidence
 

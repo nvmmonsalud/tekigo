@@ -12,6 +12,7 @@ import tempfile
 import unittest
 
 import workflow_checks as checks
+import workflow_shared as shared
 
 ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / "jidou-kit"
@@ -63,9 +64,12 @@ def outcome(frame, value, key):
 
 
 class Evidence(unittest.TestResult):
-    def __init__(self, functions, root=ROOT):
+    def __init__(self, functions, root=ROOT, roots=None):
         super().__init__()
         self.functions = functions
+        self.roots = roots or {}
+        self.frames = {}
+        self.calls = defaultdict(set)
         self.entries = defaultdict(set)
         self.returns = defaultdict(set)
         self.current = None
@@ -92,18 +96,30 @@ class Evidence(unittest.TestResult):
         if key is None:
             return
         if event == "call":
+            caller_frame = frame.f_back
+            while caller_frame and caller_frame.f_code.co_name in {"<listcomp>", "<setcomp>", "<dictcomp>", "<genexpr>"}:
+                caller_frame = caller_frame.f_back
+            parent, business = self.frames.get(caller_frame, (None, None))
+            if parent and business:
+                self.calls[business, parent, key].add(self.current)
+            owners = self.roots.get(key, ())
+            if not business and len(owners) == 1:
+                business = next(iter(owners))
+            self.frames[frame] = (key, business)
             self.entries[key].add(self.current)
-        elif value is not None:
+        else:
+            self.frames.pop(frame, None)
+        if event == "return" and value is not None:
             self.returns[key].add(self.current)
             tag = outcome(frame, value, key)
             if tag:
                 self.returns[key + "#" + tag].add(self.current)
 
 
-def run_suite(functions, kit=KIT, root=ROOT):
+def run_suite(functions, kit=KIT, root=ROOT, roots=None):
     sys.path.insert(0, str(kit))
     suite = unittest.defaultTestLoader.discover(str(kit / "tests"), top_level_dir=str(kit))
-    result = Evidence(functions, root)
+    result = Evidence(functions, root, roots)
     previous = sys.getprofile()
     sys.setprofile(result.profile)
     try:
@@ -125,17 +141,24 @@ def build_example():
     return build(catalog, KIT, PKG, ROOT, source_files(), git("log", "-1", "--format=%h", "--", "jidou-kit"), True)
 
 
-def implementation_features(kit, package, root, functions):
-    """Read feature identities from this product's manifest. Resolve symbols by file and qualified name."""
+def implementation_catalog(kit, package, root, functions):
+    """Join the fixed feature baseline with adoption decisions and resolved source references."""
     manifest = kit / "mapping.json"
-    if not manifest.is_file():
-        return None
-    mapping = json.loads(manifest.read_text(encoding="utf-8"))
-    if not isinstance(mapping, dict):
-        return None
+    mapping = json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None
     requirements = json.loads((ROOT / "data/spec/v2.0.json").read_text(encoding="utf-8"))["requirements"]
-    requirements_by_id = {r["id"]: r for r in requirements}
     glosses = json.loads((ROOT / "app/web/fixtures/gloss_en.json").read_text(encoding="utf-8"))["glosses"]
+    baseline = {}
+    for req in requirements:
+        fid = req["id"]
+        entry = mapping.get(fid) if isinstance(mapping, dict) else None
+        row = {"id": fid, "section": req["path"][1], "business": req["path"][0].partition(".")[0],
+               "ja": req["name"] or req["text"].splitlines()[0], "en": glosses.get(fid, ""),
+               "applicability": req["class"]["general"]}
+        if isinstance(entry, dict) and entry.get("kind") == "not_adopted":
+            row["notAdopted"] = entry.get("ref", "")
+        baseline[fid] = row
+    if not isinstance(mapping, dict):
+        return list(baseline.values()), None
     symbols = {}
     for key, info in functions.items():
         path = root / info["path"]
@@ -148,14 +171,12 @@ def implementation_features(kit, package, root, functions):
         if not isinstance(item, dict) or item.get("kind") not in {"code", "route", "screen"}:
             continue
         refs = dict.fromkeys(ref for ref in (item.get("ref"), item.get("entrypoint")) if isinstance(ref, str) and ref)
-        requirement = requirements_by_id.get(fid)
-        section = requirement["path"][0] if requirement else ""
-        features.append({"id": fid, "kind": item["kind"], "business": section.partition(".")[0] or None,
-                         "ja": (requirement["name"] or requirement["text"].splitlines()[0]) if requirement else "",
-                         "en": glosses.get(fid, ""),
+        req = baseline.get(fid, {})
+        features.append({"id": fid, "kind": item["kind"], "business": req.get("business"),
+                         "ja": req.get("ja", ""), "en": req.get("en", ""),
                          "refs": [{"ref": ref, "symbol": symbols.get(ref)} for ref in refs],
                          "tests": [t for t in item.get("tests", []) if isinstance(t, str)]})
-    return features
+    return list(baseline.values()), features
 
 
 def build(catalog, kit, package, root, files, revision, execute=False, provenance=None, profile=None, baseline=None):
@@ -165,7 +186,8 @@ def build(catalog, kit, package, root, files, revision, execute=False, provenanc
     if provenance is not None:
         provenance["project"] = profile.get("project", provenance["source"])
     functions = definitions(package, root)
-    result = run_suite(functions, kit, root) if execute else Evidence(functions, root)
+    catalog["requirements"], catalog["features"] = implementation_catalog(kit, package, root, functions)
+    result = run_suite(functions, kit, root, shared.business_roots(catalog)) if execute else Evidence(functions, root)
     tests = sorted({test for names in result.entries.values() for test in names})
     indexes = {name: i for i, name in enumerate(tests)}
     seen = set()
@@ -190,7 +212,6 @@ def build(catalog, kit, package, root, files, revision, execute=False, provenanc
                 else:
                     state = "partial" if step.get("limit") else "covered"
                 step["status"] = state
-    catalog["features"] = implementation_features(kit, package, root, functions)
     for feature in catalog["features"] or []:
         for ref in feature["refs"]:
             if ref["symbol"]:
@@ -203,6 +224,7 @@ def build(catalog, kit, package, root, files, revision, execute=False, provenanc
         digest.update(hashlib.sha256(path.read_bytes()).digest())
     catalog.update(revision=revision, productHash=digest.hexdigest(), functions=functions,
                    tests=tests, testCount=result.testsRun, skipped=len(result.skipped), files=files)
+    catalog["shared"] = shared.report(catalog, package, root, result.calls if execute else None)
     measured = checks.intake_cases(kit, package) if execute else []
     catalog["verification"] = checks.verification(catalog, profile, measured)
     if baseline:

@@ -23,7 +23,9 @@ h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 
 <div id="graphCase"></div><div id="matrix" class="matrix"></div><div class="headnote" id="matrixNote">1マス＝1工程。右端は対応確認済みの工程数／全工程数です。 / One cell per activity. The ratio counts fully covered activities.</div></section>
 <div class="workspace" id="workspace"><section class="panel"><div class="head"><div><h2 id="flowTitle"></h2><p class="muted">矢印は業務上の前後関係を示します。 / Arrows show the reference workflow.</p></div></div><div class="board" id="board" tabindex="0" aria-label="業務フロー図 / Workflow graph"><div class="graph" id="graph"></div></div></section>
 <section class="panel inspector" id="inspector" aria-live="polite"></section></div></div>
-<section id="checkView" style="margin-top:15px" class="panel" hidden><div class="head"><h2>機能確認リスト <small>Function checklist</small></h2><label>機能検索 / Find feature <input type="search" id="featureSearch" class="control" placeholder="機能ID・関数 / ID or function"></label></div><p id="checkNote" class="headnote"></p><div id="checkRows"></div></section>
+<section id="sharedView" class="panel" style="margin-top:15px" hidden><div class="head"><h2>共通機能 <small>Shared functions</small></h2><span id="sharedCount"></span></div><div class="module-list" id="sharedRows"></div></section>
+<section id="checkView" style="margin-top:15px" class="panel" hidden><div class="head"><h2>機能確認リスト <small>Function checklist</small></h2><label>実装状況 / Implementation <select class="control" id="implementationFilter"><option value="">すべて / All</option></select></label><label>機能検索 / Find feature <input type="search" id="featureSearch" class="control" placeholder="機能ID・関数 / ID or function"></label></div><p id="checkNote" class="headnote"></p><div id="checkRows"></div></section>
+
 <section id="diffView" class="panel" hidden><div class="head"><h2>前回との差分 <small>Changes since the previous import</small></h2></div><div id="diffRows"></div></section>
 <section id="codeView" class="panel" hidden><div class="head"><div><h2>コードから工程へ <small>Code to workflow</small></h2><p id="codeMeta" class="muted"></p></div><input id="codeSearch" class="control" type="search" placeholder="ファイル・関数 / File or function" aria-label="コード検索 / Search code"></div><div id="modules" class="module-list"></div></section>
 <footer>ローカルテストによる計測 / Local test evidence · <a href="workflow-dashboard.md">集計方法 / Coverage method</a></footer>
@@ -31,7 +33,7 @@ h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 
 const data=workflowCoverage;
 if(data.importInfo){
   document.getElementById('inputName').textContent=data.importInfo.document+' × '+data.importInfo.source;
-  if(data.importInfo.state==='indexed'){
+  if(data.importInfo.state==='indexed'||(data.importInfo.state==='tested'&&!data.shared?.measured)){
     document.getElementById('measureCommand').textContent='python3 tools/workflow_import.py analyze '+data.importInfo.id+' --run-tests';
     document.getElementById('measure').hidden=false;
   }
@@ -53,17 +55,21 @@ for(const flow of data.flows){
 }
 let selected=all.find(s=>s.id==='2.3')||all[0], filter='all',view='flow';
 const counts=items=>items.reduce((r,s)=>(r[s.status]=(r[s.status]||0)+1,r),{});
-let business=null;
+let business=null,commonScope=false;
 function visibleFlows(){return business?[business]:data.flows;}
 $('matrix').style.setProperty('--columns',Math.max(...data.flows.map(f=>f.steps.length)));
 function stepTitle(s){return bi(s)+' · '+appearance(s)[2];}
 function button(txt,cls,action){const b=el('button',txt,cls);b.onclick=action;return b;}
 function setView(v){
-  view=v;$('flowView').hidden=v!=='flow';$('codeView').hidden=v!=='code';
+  view=v;$('flowView').hidden=v!=='flow'||commonScope;$('codeView').hidden=v!=='code';
   $('flowTab').setAttribute('aria-pressed',v==='flow');$('codeTab').setAttribute('aria-pressed',v==='code');
   for(const k of ['check','diff']){$(k+'View').hidden=v!==k;$(k+'Tab').setAttribute('aria-pressed',v===k);}
   $('businessLabel').hidden=v!=='flow'&&v!=='check';
   if(v==='flow'&&business)$('checkView').hidden=false;
+  if(commonScope && ['check','flow'].includes(v))$('checkView').hidden=false;
+  $('sharedView').hidden=!(commonScope||business)||!['check','flow'].includes(v);
+  if(!$('sharedView').hidden)renderShared();
+  if(commonScope&&['check','flow'].includes(v)){renderChecks();return;}
   if(v==='flow')render();else if(v==='check')renderChecks();else if(v==='diff')renderComparison();else renderCode();
 }
 function setFilter(v){
@@ -74,7 +80,7 @@ function setFilter(v){
 function selectStep(s,scroll=false){
   const origin=document.activeElement;
   const fromCell=origin?.classList.contains('cell'),fromNode=origin?.classList.contains('node');
-  if(business && s.flow!==business)selectBusiness(s.flow.id);
+  if(commonScope || (business && s.flow!==business))selectBusiness(s.flow.id);
   const changed=s.flow!==selected.flow;selected=s;
   if(filter!=='all'&&filter!==s.status){filter='all';$('filter').value=filter;}
   render();
@@ -136,6 +142,14 @@ function renderDetail(){
   if(activeCase)root.append(el('p',activeCase.id+' · '+appearance(s)[2],'chip '+appearance(s)[1]));
   if(s.branch.acceptance)root.append(el('p',s.branch.acceptance));
   if(proofNames[verification.proofs[s.id]])root.append(el('p','必要な証跡 / Required evidence · '+proofNames[verification.proofs[s.id]]));
+  const sharedCalls=(data.shared?.functions||[]).filter(f=>f.calls.some(c=>c.business===s.flow.id && (s.refs||[]).includes(c.caller)));
+  if(sharedCalls.length){
+    root.append(el('h4','直接呼び出す共通関数 / Directly called shared functions'));
+    for(const f of sharedCalls){
+      const ran=f.calls.some(c=>c.business===s.flow.id && (s.refs||[]).includes(c.caller) && c.tests.length);
+      const line=el('p');line.append(sharedSymbol(f.symbol),el('span',ran?' · テストで実行 / Observed in tests':' · コード上の呼出 / Referenced in code'));root.append(line);
+    }
+  }
   if(s.limit)root.append(el('p',s.limit));
   if(!s.refs?.length)root.append(el('p','この業務操作に対応する製品関数は、現在の対応表にありません。 / The current mapping has no product function for this activity.'));
   for(const ref of s.refs||[]){
@@ -188,6 +202,7 @@ for(const [key,[symbol,ja,en]] of Object.entries(states)){
   const b=button('','stat '+key,()=>setFilter(filter===key?'all':key));b.dataset.state=key;
   b.append(el('b',''),el('span',symbol+' '+ja+' '),el('small',en));$('stats').append(b);$('filter').add(new Option(label(key),key));
 }
+$('flowSelect').add(new Option('共通 / Common','0'));
 for(const f of data.flows)$('flowSelect').add(new Option(bi(f),f.id));
 $('flowSelect').onchange=()=>selectBusiness($('flowSelect').value);
 $('flowTab').onclick=()=>setView('flow');$('codeTab').onclick=()=>setView('code');$('filter').onchange=()=>setFilter($('filter').value);$('codeSearch').oninput=renderCode;
@@ -242,11 +257,12 @@ function chooseCase(id){
   }
 }
 function selectBusiness(id,updateURL=true){
+  commonScope=id==='0';
   business=data.flows.find(f=>f.id===id)||null;
-  $('flowSelect').value=business?.id||'';
+  $('flowSelect').value=commonScope?'0':business?.id||'';
   $('matrixTitle').textContent=business?bi(business):'全業務 / Coverage by workflow';
   if(business && selected.flow!==business)selected=business.steps[0];
-  filter='all';$('filter').value='all';$('featureSearch').value='';$('board').scrollTop=0;
+  filter='all';$('filter').value='all';$('featureSearch').value='';$('implementationFilter').value='';$('board').scrollTop=0;
   const cases=verification.cases.filter(c=>!business||business.steps.some(s=>s.id in c.checks));
   $('caseGraph').replaceChildren(new Option('全体の実装対応 / Overall mapping',''));
   for(const c of cases)$('caseGraph').add(new Option(c.id+' · '+originNames[c.origin],c.id));
@@ -254,15 +270,32 @@ function selectBusiness(id,updateURL=true){
   setView(view);
   if(updateURL && location.protocol!=='file:'){
     const url=new URL(location.href);
-    if(business)url.searchParams.set('business',business.id);else url.searchParams.delete('business');
+    if(commonScope||business)url.searchParams.set('business',commonScope?'0':business.id);else url.searchParams.delete('business');
     if(!activeCase && url.hash.startsWith('#case='))url.hash='';
     history.replaceState(null,'',url);
   }
 }
-const hasManifest=Array.isArray(data.features);
-const featureRows=hasManifest?data.features:Object.keys(data.functions).map(key=>({
-  id:key,kind:'function',refs:[{ref:key,symbol:key}],tests:[],ja:'',en:''
+const mappedFeatures=new Map((data.features||[]).map(f=>[f.id,f]));
+const featureRows=(data.requirements||[]).map(req=>({
+  kind:'unmapped',refs:[],tests:[],...req,...mappedFeatures.get(req.id)
 }));
+const standardIds=new Set(featureRows.map(f=>f.id));
+for(const f of mappedFeatures.values())if(!standardIds.has(f.id))featureRows.push(f);
+const implementationLabels={
+  located:['実装あり / Implementation found','covered'],
+  unmapped:['実装未検出 / No implementation found','gap'],
+  unresolved:['参照先未検出 / Reference unresolved','gap'],
+  declared:['実装申告あり / Declared implementation','untested'],
+  declined:['不採用 / Not adopted','neutral']
+};
+function implementationState(f){
+  if('notAdopted' in f)return 'declined';
+  if(f.kind==='unmapped')return 'unmapped';
+  if(f.kind!=='code')return 'declared';
+  return f.refs.length && f.refs.every(r=>r.symbol)?'located':'unresolved';
+}
+for(const [value,[label]] of Object.entries(implementationLabels))$('implementationFilter').add(new Option(label,value));
+$('implementationFilter').onchange=renderChecks;
 const featureStates={
   exercised:['指定テストで実行 / Exercised by cited tests','covered'],
   called:['呼出を観測 / Call observed','covered'],
@@ -280,13 +313,12 @@ function featureEvidence(feature){
   const observed=new Set();
   let matchedRefs=0;
   for(const fn of refs){
-    const calls=(fn?.tests||[]).map(i=>data.tests[i]).filter(t=>!hasManifest||tests.has(t));
+    const calls=(fn?.tests||[]).map(i=>data.tests[i]).filter(t=>tests.has(t));
     if(calls.length)matchedRefs++;
     for(const t of calls)observed.add(t);
   }
   let state='unknown';
-  if(!hasManifest && observed.size)state='called';
-  else if(feature.kind==='code' && (!refs.length||refs.some(fn=>!fn)))state='missing';
+  if(feature.kind==='code' && (!refs.length||refs.some(fn=>!fn)))state='missing';
   else if(observed.size)state=matchedRefs===refs.length && observed.size===tests.size?'exercised':'partial';
   return {observed,state};
 }
@@ -294,18 +326,22 @@ function renderChecks(){
   const root=$('checkRows'),query=$('featureSearch').value.toLowerCase().trim();
   root.replaceChildren();
   const groups=new Map();
-  const scoped=featureRows.filter(f=>!business || (f.business?f.business===business.id:
+  const scoped=featureRows.filter(f=>commonScope?f.business==='0':!business || (f.business?f.business===business.id:
     f.refs.some(r=>byRef.get(r.symbol)?.some(s=>s.flow===business))));
+  const totals={};
   for(const f of scoped){
+    const implementation=implementationState(f);
+    totals[implementation]=(totals[implementation]||0)+1;
+    if($('implementationFilter').value && $('implementationFilter').value!==implementation)continue;
     if(query && ![f.id,f.ja,f.en,...f.refs.map(r=>r.ref),...f.tests].join(' ').toLowerCase().includes(query))continue;
-    const group=data.functions[f.refs[0]?.symbol]?.path || (f.kind==='code'?f.refs[0]?.ref.split(':')[0]:f.kind) || '—';
+    const group=f.section||'製品固有 / Product-specific';
     if(!groups.has(group))groups.set(group,[]);
     groups.get(group).push(f);
   }
-  $('checkNote').textContent=(business?bi(business)+' · ':'')+(hasManifest?
-    scoped.length+' 実装機能 / Implemented features · mapping.json · 指定テストによる関数呼出を表示 / Evidence shows calls from the cited tests.':
-    '機能対応表なし。検出した製品関数 / No feature manifest. Indexed product functions · '+scoped.length);
-  if(!groups.size)root.append(el('p',query?'一致する機能がありません。 / No matching features.':business?'この業務に対応付けられた実装機能はありません。 / No implemented features are mapped to this business.':'このソースで確認できる機能がありません。 / No features identified in this source.','check-group'));
+  const scopeName=commonScope?'共通 / Common':business?bi(business):'全業務 / All businesses';
+  $('checkNote').textContent=scopeName+' · '+scoped.length+' 機能 / features · '+
+    Object.entries(totals).map(([state,n])=>implementationLabels[state][0]+' '+n).join(' · ');
+  if(!groups.size)root.append(el('p','条件に一致する機能はありません。 / No features match these filters.','check-group'));
   for(const [name,features] of groups){
     const group=el('section','','check-group');group.append(el('h3',name+' · '+features.length));
     for(const f of features){
@@ -319,17 +355,58 @@ function renderChecks(){
         if(fn){const a=el('a',ref.ref+' · L'+fn.line,'linkBtn');a.href=sourceURL(fn.path);code.append(a);}
         else code.append(el('code',ref.ref));
       }
-      const tests=hasManifest?f.tests:[...observed];
+      const [implLabel,implClass]=implementationLabels[implementationState(f)];
+      const implementation=el('div');implementation.append(el('span',implLabel,'chip '+implClass));
+      if(f.notAdopted)code.append(el('small',f.notAdopted));
+      if(f.applicability)title.append(el('div','一般市 / General municipality · '+f.applicability,'muted'));
+      const tests=f.tests;
+      if(f.kind==='code')evidence.append(el('span',status,'chip '+cls));
       if(tests.length){
         const detail=el('details');detail.append(el('summary',observed.size+'/'+tests.length+' 呼出を観測 / Test witnesses'));
         for(const t of tests)detail.append(el('div',(observed.has(normalizedTest(t))?'✓ ':'○ ')+t,'muted'));
         evidence.append(detail);
-      }else evidence.append(el('span',hasManifest?'指定テストなし / No cited tests':'呼出証跡なし / No call evidence','muted'));
-      row.append(title,code,el('span',status,'chip '+cls),evidence);group.append(row);
+      }else evidence.append(el('span','指定テストなし / No cited tests','muted'));
+      row.append(title,code,implementation,evidence);group.append(row);
     }
     root.append(group);
   }
 }
+function sharedSymbol(key){
+  const link=el('a',key);
+  link.href=sourceURL(data.functions[key].path);
+  link.title=data.functions[key].path+' · L'+data.functions[key].line;
+  return link;
+}
+function renderShared(){
+  const root=$('sharedRows'),report=data.shared;
+  root.replaceChildren();
+  if(!report)return;
+  const rows=report.functions.filter(f=>commonScope||f.calls.some(c=>c.business===business?.id));
+  $('sharedCount').textContent=rows.length+' 関数 / functions';
+  if(!report.measured)root.append(el('p','呼出元別の実行証跡は未計測です。 / This report has no caller-level test measurements.','muted'));
+  if(!rows.length)root.append(el('p','対応する共通関数は検出されていません。 / No shared functions identified for this selection.'));
+  for(const f of rows){
+    const calls=f.calls.filter(c=>commonScope||c.business===business?.id);
+    const detail=el('details'),heading=el('summary',f.symbol+' · ');
+    const executed=calls.some(c=>c.tests.length);
+    heading.append(el('span',executed?'テストで実行 / Observed in tests':calls.length?'コード上の呼出 / Referenced in code':'対応登録済 / Mapped', 'chip '+(executed?'covered':'untested')));
+    detail.append(heading,sharedSymbol(f.symbol),el('p',f.ids.length?f.ids.join(', '):'要件未対応付け / No requirement ID mapped','muted'));
+    for(const c of calls){
+      const line=el('div','','case-summary');
+      line.append(el('strong',bi(data.flows.find(b=>b.id===c.business))),el('div','呼出元 / Caller'),sharedSymbol(c.caller));
+      if(c.static)line.append(el('p','コード上の呼出 / Referenced in code'));
+      if(c.tests.length){
+        const witnesses=el('details');witnesses.append(el('summary','テストで実行 / Observed in tests · '+c.tests.length));
+        for(const i of c.tests)witnesses.append(el('div',data.tests[i],'muted'));
+        line.append(witnesses);
+      }else line.append(el('p',report.measured?'テストで未観測 / No observed call in this run':'未計測 / Unmeasured','muted'));
+      detail.append(line);
+    }
+    root.append(detail);
+  }
+
+}
+
 function renderComparison(){
   const dest=$('diffRows');dest.replaceChildren();
   const d=data.comparison;

@@ -210,7 +210,7 @@ def serve(store, port):
             if path == "/api/workspace":
                 info = {"token": token, "reference": {"name": reference["source"], "hash": reference["sha256"]}}
                 if urlsplit(self.path).query == "view=import":
-                    info["businesses"] = [{key: flow[key] for key in ("id", "ja", "en")} for flow in reference["flows"]]
+                    info["businesses"] = [{"id": "0", "ja": "共通", "en": "Common"}] + [{key: flow[key] for key in ("id", "ja", "en")} for flow in reference["flows"]]
                 else:
                     info["imports"] = history(store)
                 return self.json_reply(info)
@@ -232,14 +232,17 @@ def serve(store, port):
                 target = DOCS / relative.name
             if str(relative) == "docs/workflow/coverage.js":
                 report = read_report(target)
-                refresh_features = "features" not in report or any("business" not in f for f in report["features"] or [])
-                upgrade = refresh_features or "verification" not in report
-                if refresh_features:
+                refresh_features = "requirements" not in report or "features" not in report
+                upgrade = refresh_features or "verification" not in report or "shared" not in report
+                if refresh_features or "shared" not in report:
                     run = store / parts[1]
                     source = run / "source"
                     package = source / report["importInfo"]["package"]
                     kit = package.parent if package != source else source
-                    report["features"] = analyzer.implementation_features(kit, package, run, report["functions"])
+                    if refresh_features:
+                        report["requirements"], report["features"] = analyzer.implementation_catalog(kit, package, run, report["functions"])
+                    if "shared" not in report:
+                        report["shared"] = analyzer.shared.report(report, package, run)
                 if "verification" not in report:
                     report["verification"] = analyzer.checks.verification(report, {}, [])
                     for flow, ref in zip(report["flows"], reference["flows"]):
