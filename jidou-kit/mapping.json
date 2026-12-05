@@ -1,11 +1,14 @@
 {
   "schema_version": 1,
-  "0270195": {
-    "kind": "not_adopted",
-    "ref": "認定請求書 printing needs 住民記録 name/address/age; this SUT is synthetic-only (no 住民記録 link, no personal data).",
-    "tests": []
+  "0270393": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.render_claim_form",
+    "tests": [
+      "tests/test_intake_v20.py:ClaimFormTest.test_form_prints_the_parameterised_items",
+      "tests/test_intake_v20.py:ClaimFormTest.test_facility_form_for_facility_claimants"
+    ]
   },
-  "0270196": {
+  "0270394": {
     "kind": "code",
     "ref": "jidou_kit/intake.py:IntakeLedger.register_claim",
     "tests": [
@@ -20,11 +23,12 @@
       "tests/test_intake.py:ListsAndLettersTest.test_claimant_list"
     ]
   },
-  "0270198": {
+  "0270395": {
     "kind": "code",
     "ref": "jidou_kit/intake.py:IntakeLedger.status_list",
     "tests": [
-      "tests/test_intake.py:ListsAndLettersTest.test_status_list"
+      "tests/test_intake.py:ListsAndLettersTest.test_status_list",
+      "tests/test_intake_v20.py:StatusListTest.test_every_status_listed_and_output"
     ]
   },
   "0270199": {
@@ -48,7 +52,10 @@
     "tests": [
       "tests/test_intake.py:AmountTest.test_hand_derived_amounts",
       "tests/test_intake.py:AmountTest.test_third_child_rate_after_reform",
-      "tests/test_intake.py:AmountTest.test_explain_marks_payable_and_rank"
+      "tests/test_intake.py:AmountTest.test_explain_marks_payable_and_rank",
+      "tests/test_intake_v20.py:ReformBoundaryTest.test_age_cap_and_third_child_on_the_reform_day",
+      "tests/test_intake_v20.py:ReformBoundaryTest.test_supported_older_sibling_counted_only_from_the_reform",
+      "tests/test_intake_v20.py:ReformBoundaryTest.test_first_verified_day"
     ],
     "entrypoint": "jidou_kit/intake.py:monthly_amount",
     "oracle_method": "monthly_amount"
@@ -71,17 +78,32 @@
       "tests/test_intake.py:DocumentCheckTest.test_income_certificate_year_switches_in_may",
       "tests/test_intake.py:EnvelopeTest.test_generated_samples",
       "tests/test_intake.py:DocumentCheckTest.test_second_hold_cannot_erase_an_outstanding_defect",
-      "tests/test_intake.py:WithdrawTest.test_withdraw_while_held_is_terminal"
+      "tests/test_intake.py:WithdrawTest.test_withdraw_while_held_is_terminal",
+      "tests/test_intake_v20.py:DocumentBoundaryTest.test_first_verified_document_list",
+      "tests/test_intake_v20.py:DocumentBoundaryTest.test_kakuninsho_from_the_reform_day",
+      "tests/test_intake_v20.py:DocumentBoundaryTest.test_health_insurance_label_switches_on_the_reform_day"
     ],
     "entrypoint": "jidou_kit/intake.py:check_application",
     "oracle_method": "check_application"
   },
-  "0270204": {
+  "0270396": {
     "kind": "code",
     "ref": "jidou_kit/intake.py:render_hold_notice",
     "tests": [
       "tests/test_intake.py:NoticeTest.test_hold_notice_lists_missing_documents",
-      "tests/test_intake.py:EnvelopeTest.test_generated_samples"
+      "tests/test_intake.py:EnvelopeTest.test_generated_samples",
+      "tests/test_intake_v20.py:HoldNoticeTest.test_notice_check_hand_derived_cases",
+      "tests/test_intake_v20.py:HoldNoticeTest.test_notice_only_on_a_defect"
+    ],
+    "entrypoint": "jidou_kit/intake.py:notice_check",
+    "oracle_method": "check_application"
+  },
+  "0270397": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.set_category",
+    "tests": [
+      "tests/test_intake_v20.py:CategoryTest.test_categories_registered_listed_and_cleared",
+      "tests/test_intake_v20.py:ClaimFormTest.test_facility_form_for_facility_claimants"
     ]
   },
   "0270205": {
@@ -128,14 +150,18 @@
     ]
   },
   "0270365": {
-    "kind": "not_adopted",
-    "ref": "転出証明書情報 from 住民記録 before 転入: no 住民記録 link in this synthetic intake checker.",
-    "tests": []
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.fetch_tenshutsu",
+    "tests": [
+      "tests/test_intake_v20.py:MoveInfoTest.test_fetch_tenshutsu_before_tennyu"
+    ]
   },
   "0270368": {
-    "kind": "not_adopted",
-    "ref": "転入/転居予約・転出証明書情報 search: 住民記録 data this synthetic intake checker does not hold.",
-    "tests": []
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.search_moves",
+    "tests": [
+      "tests/test_intake_v20.py:MoveInfoTest.test_search_by_data_items_and_output"
+    ]
   },
   "0270369": {
     "kind": "not_adopted",
