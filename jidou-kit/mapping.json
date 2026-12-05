@@ -124,6 +124,26 @@
       "tests/test_intake.py:WithdrawTest.test_withdrawal_registration"
     ]
   },
+  "0270365": {
+    "kind": "not_adopted",
+    "ref": "転出証明書情報 from 住民記録 before 転入: no 住民記録 link in this synthetic intake checker.",
+    "tests": []
+  },
+  "0270368": {
+    "kind": "not_adopted",
+    "ref": "転入/転居予約・転出証明書情報 search: 住民記録 data this synthetic intake checker does not hold.",
+    "tests": []
+  },
+  "0270369": {
+    "kind": "not_adopted",
+    "ref": "Pre-printed forms from 転出証明書/転入予約 data: needs 住民記録 personal data; synthetic-only SUT.",
+    "tests": []
+  },
+  "0270370": {
+    "kind": "not_adopted",
+    "ref": "転入/転居予約 deletion by マイナポータル 受付番号: 住民記録 reservation data is out of this SUT.",
+    "tests": []
+  },
   "0270211": {
     "kind": "code",
     "ref": "jidou_kit/review.py:ReviewLedger.decide",
@@ -188,24 +208,19 @@
       "tests/test_review.py:IncomeWarningTest.test_no_warning_when_claimant_earns_more_or_data_missing"
     ]
   },
-  "0270365": {
-    "kind": "not_adopted",
-    "ref": "転出証明書情報 from 住民記録 before 転入: no 住民記録 link in this synthetic intake checker.",
-    "tests": []
-  },
-  "0270368": {
-    "kind": "not_adopted",
-    "ref": "転入/転居予約・転出証明書情報 search: 住民記録 data this synthetic intake checker does not hold.",
-    "tests": []
-  },
-  "0270369": {
-    "kind": "not_adopted",
-    "ref": "Pre-printed forms from 転出証明書/転入予約 data: needs 住民記録 personal data; synthetic-only SUT.",
-    "tests": []
-  },
-  "0270370": {
-    "kind": "not_adopted",
-    "ref": "転入/転居予約 deletion by マイナポータル 受付番号: 住民記録 reservation data is out of this SUT.",
-    "tests": []
+  "0270238": {
+    "kind": "code",
+    "ref": "jidou_kit/reassessment.py:batch_revise",
+    "tests": [
+      "tests/test_reassessment.py:AgeArrivalTest.test_three_year_switch_counts_from_the_first_of_month",
+      "tests/test_reassessment.py:AgeArrivalTest.test_pre_reform_primary_end_and_payable_end",
+      "tests/test_reassessment.py:BirthOrderTest.test_eldest_leaving_moves_the_third_child_up_pre_reform",
+      "tests/test_reassessment.py:BirthOrderTest.test_supported_older_sibling_leaving_at_22_post_reform",
+      "tests/test_reassessment.py:BirthOrderTest.test_a_birth_never_shifts_the_older_childrens_order",
+      "tests/test_reassessment.py:BatchTest.test_batch_lists_only_revised_households_and_keeps_inputs",
+      "tests/test_reassessment.py:BatchTest.test_period_batch_across_the_reform"
+    ],
+    "entrypoint": "jidou_kit/reassessment.py:revision_explain",
+    "oracle_method": "explain"
   }
 }
