@@ -546,6 +546,8 @@ def process_envelope(envelope, ledger=None):
     receipt_no, application, as_of = import_online_application(None, envelope)
     response = core.shinsei_response(check_application(application, as_of), as_of)
     _register_online_claim(ledger, receipt_no, application, as_of)
+    if envelope["shinsei"].get("宛名番号"):
+        ledger.claims[receipt_no]["addressee"] = envelope["shinsei"]["宛名番号"]
     if issue_hold_notice(ledger, receipt_no, application, as_of) is None:
         ledger.start_review(receipt_no)
     return response, ledger

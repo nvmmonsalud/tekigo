@@ -61,17 +61,14 @@ $('matrix').style.setProperty('--columns',Math.max(...data.flows.map(f=>f.steps.
 function stepTitle(s){return bi(s)+' · '+appearance(s)[2];}
 function button(txt,cls,action){const b=el('button',txt,cls);b.onclick=action;return b;}
 function setView(v){
-  if(business?.steps.length===0 && v==='flow')v='check';
-  view=v;$('flowView').hidden=v!=='flow'||commonScope;
-  $('flowTab').setAttribute('aria-pressed',v==='flow');
-  for(const k of ['check','diff']){$(k+'View').hidden=v!==k;$(k+'Tab').setAttribute('aria-pressed',v===k);}
-  $('businessLabel').hidden=v!=='flow'&&v!=='check';
-  if(v==='flow'&&business)$('checkView').hidden=false;
-  if(commonScope && ['check','flow'].includes(v))$('checkView').hidden=false;
-  $('sharedView').hidden=v!=='flow'||!(commonScope||business);
+  view=v;const checklistOnly=commonScope||business?.steps.length===0;const shown=checklistOnly&&v==='flow'?'check':v;
+  $('flowTab').hidden=checklistOnly;
+  $('flowView').hidden=shown!=='flow';$('flowTab').setAttribute('aria-pressed',shown==='flow');
+  for(const k of ['check','diff']){$(k+'View').hidden=shown!==k;$(k+'Tab').setAttribute('aria-pressed',shown===k);}
+  $('businessLabel').hidden=shown==='diff';
+  $('sharedView').hidden=shown!=='check';
   if(!$('sharedView').hidden)renderShared();
-  if(commonScope&&['check','flow'].includes(v)){renderChecks();return;}
-  if(v==='flow')render();else if(v==='check')renderChecks();else if(v==='diff')renderComparison();
+  if(shown==='flow')render();else if(shown==='check')renderChecks();else renderComparison();
 }
 function setFilter(v){
   filter=v;$('filter').value=v;
@@ -143,7 +140,7 @@ function renderDetail(){
   if(activeCase)root.append(el('p',activeCase.id+' · '+appearance(s)[2],'chip '+appearance(s)[1]));
   for(const c of data.agentTesting?.cases||[]){
     if(c.activity!==s.id)continue;
-    const detail=el('details');detail.append(el('summary','AI '+(c.passed?'PASS':'FAIL')+' · '+c.scenario));
+    const detail=el('details');detail.append(el('summary',(c.origin==='saved'?'回帰 / Regression ':'AI ')+(c.passed?'PASS':'FAIL')+' · '+c.scenario));
     for(const call of c.calls)detail.append(el('code',call.operation+'('+call.arguments_json+')'));
     detail.append(el('p',(c.pointer||'/')+' · 期待値 / Expected '+c.expected_json));
     if('actual' in c)detail.append(el('p','実測値 / Actual '+JSON.stringify(c.actual)));
@@ -181,13 +178,16 @@ function render(){
     b.setAttribute('aria-pressed',filter===b.dataset.state);
     b.querySelector('b').textContent=totals[b.dataset.state]||0;
   }
-  if(business && view==='flow')renderChecks();
   renderMatrix();drawGraph();renderDetail();
 }
 $('meta').textContent=data.flows.length+' 業務 / workflows · '+all.length+' 工程 / activities · '+data.testCount+' 製品テスト / product tests'+(data.skipped?' ('+data.skipped+' skipped)':'')+' · '+data.revision+' · SUT '+data.productHash.slice(0,8)+(data.importInfo?.state==='indexed'?' · 静的解析 / Static analysis':'');
 if(data.agentTesting){
   const cases=data.agentTesting.cases;
-  $('meta').textContent+=data.agentTesting.state==='executed'?' · AI テスト / Agent tests · '+cases.filter(c=>c.passed).length+'/'+cases.length+' passed':' · AI 対象外 / '+data.agentTesting.reason;
+  if(data.agentTesting.state==='executed'){
+    for(const [label,group] of [['AI テスト / Agent tests',cases.filter(c=>c.origin!=='saved')],['保存済み回帰 / Saved checks',cases.filter(c=>c.origin==='saved')]]){
+      if(group.length)$('meta').textContent+=' · '+label+' · '+group.filter(c=>c.passed).length+'/'+group.length+' passed';
+    }
+  }else $('meta').textContent+=' · AI 対象外 / '+data.agentTesting.reason;
 }
 
 $('filter').add(new Option('すべて / All','all'));
@@ -379,12 +379,12 @@ function renderShared(){
   const root=$('sharedRows'),report=data.shared;
   root.replaceChildren();
   if(!report)return;
-  const rows=report.functions.filter(f=>commonScope||f.calls.some(c=>c.business===business?.id));
+  const rows=report.functions.filter(f=>!business||f.calls.some(c=>c.business===business.id));
   $('sharedCount').textContent=rows.length+' 関数 / functions';
   if(!report.measured)root.append(el('p','呼出元別の実行証跡は未計測です。 / This report has no caller-level test measurements.','muted'));
   if(!rows.length)root.append(el('p','対応する共通関数は検出されていません。 / No shared functions identified for this selection.'));
   for(const f of rows){
-    const calls=f.calls.filter(c=>commonScope||c.business===business?.id);
+    const calls=f.calls.filter(c=>!business||c.business===business.id);
     const detail=el('details'),heading=el('summary',f.symbol+' · ');
     const executed=calls.some(c=>c.tests.length);
     heading.append(el('span',executed?'テストで実行 / Observed in tests':calls.length?'コード上の呼出 / Referenced in code':'対応登録済 / Mapped', 'chip '+(executed?'covered':'untested')));

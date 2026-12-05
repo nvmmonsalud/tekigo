@@ -17,6 +17,28 @@ def scenario(activity, amount, expected):
 
 
 class AgentImport(unittest.TestCase):
+    def test_saved_journeys_require_matching_reference_and_terminal_evidence(self):
+        kit = agent.analyzer.KIT
+        catalog = imports.fixed_catalog()
+        self.assertEqual(agent.saved_cases(kit, dict(catalog, customWorkflow=True), "dispatch"), [])
+        self.assertEqual(agent.saved_cases(kit, dict(catalog, sha256="different"), "dispatch"), [])
+        cases = agent.saved_cases(kit, catalog, "dispatch")
+        job = {"adapter": "dispatch", "package": "jidou-kit/jidou_kit", "cases": cases}
+        def run_job():
+            result = subprocess.run([agent.sys.executable, "-B", agent.__file__, "--execute"],
+                                    input=json.dumps(job), text=True, capture_output=True,
+                                    cwd=kit.parent, check=True)
+            return json.loads(result.stdout)
+        results = run_job()
+        self.assertTrue(results)
+        self.assertEqual([(r["activity"], r["error"]) for r in results if not r["passed"]], [])
+        delivery = next(r for r in results if r["activity"] == "12.6")
+        self.assertIn("exchange.Correspondence.deliver#retry", delivery["returned"])
+        self.assertNotIn("settlement.Settlement.correct_account", delivery["returned"])
+        case = next(c for c in cases if c["activity"] == "5.12")
+        job["cases"] = [dict(case, inboxes=[]), dict(case, expected_json='"recipient/Other"')]
+        self.assertEqual([r["passed"] for r in run_job()], [False, False])
+
     def test_targeted_assertions_drive_only_their_own_activity(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
