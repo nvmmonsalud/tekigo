@@ -1,0 +1,52 @@
+"""Regression test for isolated source-only imports and optional measured reports."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+CLI = Path(__file__).with_name("workflow_import.py")
+
+
+class ManualSourceImport(unittest.TestCase):
+    def test_static_then_tested_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            src, workspace = base / "external", base / "workspace"
+            product, tests = src / "product", src / "tests"
+            product.mkdir(parents=True)
+            tests.mkdir()
+            for folder in (product, tests):
+                (folder / "__init__.py").touch()
+            (product / "intake.py").write_text("def check_application():\n    return 'accepted'\n")
+            (tests / "test_intake.py").write_text(
+                "from unittest import TestCase\nfrom product.intake import check_application\n"
+                "class Intake(TestCase):\n    def test_check(self):\n"
+                "        self.assertEqual(check_application(), 'accepted')\n"
+            )
+            def invoke(*args):
+                subprocess.run([sys.executable, str(CLI), "--workspace", str(workspace), *args],
+                               cwd=base, capture_output=True, text=True, check=True)
+            def report(meta):
+                script = (workspace / meta["id"] / "docs/workflow/coverage.js").read_text()
+                data = json.loads(script.removeprefix("const workflowCoverage = ").removesuffix(";\n"))
+                step = next(s for f in data["flows"] for b in f["branches"] for s in b["steps"] if s["id"] == "2.3")
+                return data["testCount"], step["status"]
+            invoke("import", "--source", str(src))
+            first = json.loads(next(workspace.glob("*/import.json")).read_text())
+            self.assertEqual(report(first), (0, "untested"))
+            (product / "intake.py").write_text("raise AssertionError('original folder must not be used')\n")
+            invoke("analyze", first["id"], "--run-tests")
+            snapshots = [json.loads(p.read_text()) for p in workspace.glob("*/import.json")]
+            second = next(item for item in snapshots if item["state"] == "tested")
+            self.assertEqual(second["parent"], first["id"])
+            self.assertEqual(second["sourceHash"], first["sourceHash"])
+            self.assertEqual(second["documentHash"], first["documentHash"])
+            self.assertEqual(report(second), (1, "covered"))
+            self.assertEqual(report(first), (0, "untested"))
+
+
+if __name__ == "__main__":
+    unittest.main()
