@@ -63,7 +63,7 @@ def extract(path, version):
         for k, i in (("major", big), ("middle", mid), ("minor", small)):
             if i is not None and r[i]:
                 carry[k] = clean(r[i])
-        lineage = re.findall(r"機能ID\s*(0\d{6})\s*から変更", str(r[note] or ""))
+        lineage = re.findall(r"機能ID\s*(0\d{6})\s*から変更", str(r[note] or "") if note is not None else "")
         if by_class:
             hits = [(k, r[i]) for k, i in by_class.items() if i is not None and norm_mark(r[i]) == "raw:" + re.sub(r"\s+", "", str(r[i]))]
             k, text = hits[0] if len(hits) == 1 else ("raw:ambiguous", " / ".join(str(t) for _, t in hits))
@@ -88,6 +88,7 @@ def extract(path, version):
             "conformance_date": excel_date(r[conf]) if conf is not None else None,
             "source_row": n,
         })
+    wb.close()
     return {
         "business": "児童手当", "business_id": "027", "version": version,
         "title": next((x for x in (rows[0] or []) if x), None),

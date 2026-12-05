@@ -141,19 +141,23 @@ def build_example():
     return build(catalog, KIT, PKG, ROOT, source_files(), git("log", "-1", "--format=%h", "--", "jidou-kit"), True)
 
 
-def implementation_catalog(kit, package, root, functions):
+def default_checklist():
+    requirements = json.loads((ROOT / "data/spec/v2.0.json").read_text(encoding="utf-8"))["requirements"]
+    glosses = json.loads((ROOT / "app/web/fixtures/gloss_en.json").read_text(encoding="utf-8"))["glosses"]
+    return [{"id": req["id"], "section": req["path"][1], "business": req["path"][0].partition(".")[0],
+             "ja": req["name"] or req["text"].splitlines()[0], "en": glosses.get(req["id"], ""),
+             "applicability": req["class"]["general"]} for req in requirements]
+
+
+def implementation_catalog(kit, package, root, functions, checklist=None):
     """Join the fixed feature baseline with adoption decisions and resolved source references."""
     manifest = kit / "mapping.json"
     mapping = json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None
-    requirements = json.loads((ROOT / "data/spec/v2.0.json").read_text(encoding="utf-8"))["requirements"]
-    glosses = json.loads((ROOT / "app/web/fixtures/gloss_en.json").read_text(encoding="utf-8"))["glosses"]
     baseline = {}
-    for req in requirements:
-        fid = req["id"]
+    for requirement in default_checklist() if checklist is None else checklist:
+        row = requirement.copy()
+        fid = row["id"]
         entry = mapping.get(fid) if isinstance(mapping, dict) else None
-        row = {"id": fid, "section": req["path"][1], "business": req["path"][0].partition(".")[0],
-               "ja": req["name"] or req["text"].splitlines()[0], "en": glosses.get(fid, ""),
-               "applicability": req["class"]["general"]}
         if isinstance(entry, dict) and entry.get("kind") == "not_adopted":
             row["notAdopted"] = entry.get("ref", "")
         baseline[fid] = row
@@ -179,23 +183,24 @@ def implementation_catalog(kit, package, root, functions):
     return list(baseline.values()), features
 
 
-def build(catalog, kit, package, root, files, revision, execute=False, provenance=None, profile=None, baseline=None):
+def build(catalog, kit, package, root, files, revision, execute=False, provenance=None, profile=None, baseline=None, checklist=None):
     """Shared analysis boundary for the bundled example and manually imported pairs."""
     if profile is None:
         profile = checks.read_profile(kit, catalog)
     if provenance is not None:
         provenance["project"] = profile.get("project", provenance["source"])
     functions = definitions(package, root)
-    catalog["requirements"], catalog["features"] = implementation_catalog(kit, package, root, functions)
+    catalog["requirements"], catalog["features"] = implementation_catalog(kit, package, root, functions, checklist)
     result = run_suite(functions, kit, root, shared.business_roots(catalog)) if execute else Evidence(functions, root)
     tests = sorted({test for names in result.entries.values() for test in names})
     indexes = {name: i for i, name in enumerate(tests)}
     seen = set()
     for flow in catalog["flows"]:
+        flow_ids = {step["id"] for branch in flow["branches"] for step in branch["steps"]}
         for branch in flow["branches"]:
             for step in branch["steps"]:
                 step_id = step["id"]
-                if step_id in seen or not set(step["previous"]) <= seen:
+                if step_id in seen or not set(step["previous"]) <= flow_ids:
                     raise ValueError("Invalid or duplicate step: " + step_id)
                 seen.add(step_id)
                 refs = step.get("refs", [])
@@ -225,7 +230,7 @@ def build(catalog, kit, package, root, files, revision, execute=False, provenanc
     catalog.update(revision=revision, productHash=digest.hexdigest(), functions=functions,
                    tests=tests, testCount=result.testsRun, skipped=len(result.skipped), files=files)
     catalog["shared"] = shared.report(catalog, package, root, result.calls if execute else None)
-    measured = checks.intake_cases(kit, package) if execute else []
+    measured = checks.intake_cases(kit, package) if execute and not catalog.get("customWorkflow") else []
     catalog["verification"] = checks.verification(catalog, profile, measured)
     if baseline:
         catalog["comparison"] = checks.compare(baseline, catalog)

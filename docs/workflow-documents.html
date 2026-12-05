@@ -1,0 +1,78 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基準文書 / Document baseline · Tekigō</title>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color:#17382e;background:#f5f7f3}*{box-sizing:border-box}body{margin:0}main,header>div{max-width:1100px;margin:auto;padding:16px 24px}header{background:#173932;color:white}header a{float:right;color:white}h1,h2,h3{line-height:1.2}h1 small,h2 small{font-weight:450;color:#516861;font-size:.66em}section{background:white;border:1px solid #cbd8cc;border-radius:10px;padding:20px;margin:18px 0}p{margin:.5em 0}a{color:#185941}button,input,select,textarea{font:inherit}button{cursor:pointer;padding:7px 14px;background:#f8faf7;border:1px solid #8ca596;border-radius:5px}button.primary{color:white;background:#19503e}button:disabled{opacity:.5}label{display:block;font-weight:550}label input,label select,label textarea{display:block;width:100%;padding:6px;border:1px solid #acbdb0;border-radius:5px;background:white}input[type=file]{padding:8px}textarea{min-height:65px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.scroll{max-height:380px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:6px;border-bottom:1px solid #dce4dc;vertical-align:top}thead{position:sticky;top:0;background:#f4f7f4}summary{cursor:pointer;font-weight:650}.note{color:#486254}#status{position:sticky;bottom:0;background:#f4f7f2;padding:10px}#status:empty{display:none}#status[role=alert]{color:#95293a}#warnings{color:#813812}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #396cbd}button[aria-current=true]{background:#d6eddf}.review-layout{display:grid;grid-template-columns:minmax(210px,1fr) 2fr;gap:22px}.activities{max-height:520px;overflow:auto}.activities button{display:block;width:100%;text-align:left;margin:2px 0}.approve{border-top:1px solid #cbd8cc;padding-top:12px}input[type=checkbox]{display:inline;width:auto}[hidden]{display:none!important}@media(max-width:700px){.pair,.review-layout{grid-template-columns:1fr}.activities{max-height:160px}main{padding:12px}}
+</style>
+<header><div><strong>Tekigō</strong><a href="/documents/import">試験用ソース取込 / Experimental source import</a></div></header>
+<main><h1>試験用の基準文書 <small>Experimental document baseline</small></h1>
+<p id="active"></p>
+<section><h2>文書の事前取込 <small>Prepare documents</small></h2>
+<form id="upload"><div class="pair">
+<label>機能要件 / Feature workbook (.xlsx)<input id="excel" type="file" accept=".xlsx" required></label>
+<label>業務フロー / Workflow PDF<input id="pdf" type="file" accept=".pdf" required></label></div>
+<p class="note">Excel はローカルで読み取ります。新しい PDF は業務 ID・業務名とともに OpenAI に送信します。同梱 PDF と一致するときは確認済みの抽出結果を再利用します。 / Excel is read locally. A new PDF and its business IDs and names are sent to OpenAI. The bundled PDF reuses its reviewed extraction.</p>
+<button class="primary" id="prepare" disabled>下書きを作成 / Prepare draft</button></form></section>
+<section id="review" hidden><h2>抽出結果 <small>Extracted documents</small></h2>
+<p id="summary"></p><p><a id="original">元の PDF を保存 / Download original PDF</a></p><ul id="warnings"></ul>
+<details><summary id="checkCount"></summary><div class="scroll"><table><thead><tr><th>ID</th><th>業務 / Business</th><th>機能要件 / Requirement</th><th>出典 / Source</th></tr></thead><tbody id="checks"></tbody></table></div></details>
+<h3>業務フロー / Business workflows</h3><div class="review-layout">
+<div><label>業務 / Business<select id="business"></select></label><div class="activities" id="activities"></div></div>
+<div><div class="actions"><button id="add">工程を追加 / Add activity</button><button id="remove">削除 / Remove</button></div><div id="editor" class="pair"></div></div></div>
+<div class="approve"><label><input type="checkbox" id="confirm"> チェックリスト・工程・矢印を確認しました / I reviewed the checklist, activities and links.</label>
+<div class="actions"><button id="approve" class="primary" disabled>確認して保存 / Approve and save</button></div></div></section>
+<p id="status" aria-live="polite"></p></main><script>
+const $=id=>document.getElementById(id);
+const labels={business:'業務 ID / Business ID',businessJa:'業務名 / Business (JA)',businessEn:'業務名 / Business (EN)',branchJa:'分岐 / Branch (JA)',branchEn:'分岐 / Branch (EN)',acceptance:'判定基準 / Acceptance criterion',id:'工程 ID / Activity ID',ja:'工程名 / Activity (JA)',en:'工程名 / Activity (EN)',page:'PDF ページ / PDF page',previous:'先行工程 ID（カンマ区切り） / Predecessor IDs (comma-separated)',proof:'必要な証跡 / Required evidence'};
+let token='',draft=null,selected=null;
+function say(message,error=false){$('status').setAttribute('role',error?'alert':'status');$('status').textContent=message;}
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n;}
+async function api(url,options){const response=await fetch(url,options);if(!response.ok){const body=await response.json().catch(()=>({}));throw Error(body.error||('HTTP '+response.status));}return response.json();}
+function updateNav(){
+  const options=new Map(draft.rows.map(r=>[r.business,r.businessJa+' / '+r.businessEn]));
+  $('business').replaceChildren(...Array.from(options,([id,text])=>new Option(text,id)));
+  if(selected)$('business').value=selected.business;
+  $('activities').replaceChildren();
+  for(const r of draft.rows.filter(row=>row.business===selected?.business)){
+    const b=node('button',r.id+' · '+r.ja+' / '+r.en);b.setAttribute('aria-current',String(r===selected));
+    b.onclick=()=>{selected=r;renderEditor();};$('activities').append(b);
+  }
+}
+function renderEditor(){
+  updateNav();$('editor').replaceChildren();$('remove').disabled=!selected;if(!selected)return;
+  for(const [key,title] of Object.entries(labels)){
+    const label=node('label',title),input=document.createElement(key==='proof'?'select':'input');
+    if(key==='proof')for(const proof of ['receipt','import','decision','record','artifact','ack','selection'])input.add(new Option(proof,proof));
+    if(key==='page'){input.type='number';input.min=1;input.max=draft.pages;}
+    input.disabled=Boolean(draft.approved);input.value=key==='previous'?selected.previous.join(', '):selected[key];
+    input.oninput=()=>{selected[key]=key==='previous'?input.value.split(',').map(s=>s.trim()).filter(Boolean):key==='page'?Number(input.value):input.value;
+      $('confirm').checked=false;$('approve').disabled=true;};
+    input.onchange=updateNav;label.append(input);$('editor').append(label);
+  }
+}
+$('business').onchange=()=>{selected=draft.rows.find(r=>r.business===$('business').value);renderEditor();};
+function changed(){ $('confirm').checked=false;$('approve').disabled=true;renderEditor(); }
+$('add').onclick=()=>{selected={...(selected||{business:'1',businessJa:'',businessEn:'',branchJa:'',branchEn:'',acceptance:''}),id:'',ja:'',en:'',page:selected?.page||1,previous:[],proof:'record'};draft.rows.push(selected);changed();};
+$('remove').onclick=()=>{const i=draft.rows.indexOf(selected);draft.rows.splice(i,1);selected=draft.rows[Math.min(i,draft.rows.length-1)];changed();};
+$('confirm').onchange=()=>{$('approve').disabled=!$('confirm').checked;};
+function show(item){
+  draft=item;$('add').hidden=$('remove').hidden=Boolean(item.approved);document.querySelector('.approve').hidden=Boolean(item.approved);selected=item.rows[0];$('review').hidden=false;
+  $('summary').textContent=(item.approved?'確認済み / Approved · ':'下書き / Draft · ')+item.workbook+' · '+item.pdf+' · '+(item.method==='reviewed'?'確認済みの抽出結果 / Reviewed extraction':'AI · '+item.method)+' · API '+item.providerRequests;
+  $('warnings').replaceChildren(...item.warnings.map(w=>node('li',w)));
+  $('checkCount').textContent='機能確認リスト / Feature checklist ('+item.requirements.length+')';
+  $('checks').replaceChildren(...item.requirements.map(r=>{const tr=node('tr','');for(const value of [r.id,r.businessLabel,r.text||r.ja,r.sheet+' · '+r.row])tr.append(node('td',value));return tr;}));
+  $('original').href='/api/documents/'+item.id+'/pdf';changed();
+}
+$('upload').onsubmit=async e=>{e.preventDefault();$('prepare').disabled=true;
+  try{const form=new FormData();form.append('excel',$('excel').files[0]);form.append('pdf',$('pdf').files[0]);
+    say('文書を読み取り中 / Reading documents…');
+    const item=await api('/api/documents/draft',{method:'POST',headers:{'X-Import-Token':token},body:form});
+    history.replaceState(null,'','?draft='+item.id);show(item);say('下書きを確認してください / Draft ready for review.');$('review').scrollIntoView();
+  }catch(err){say(err.message,true);}finally{$('prepare').disabled=false;}};
+$('approve').onclick=async()=>{if(!$('confirm').checked)return;$('approve').disabled=true;
+  try{await api('/api/documents/approve',{method:'POST',headers:{'X-Import-Token':token,'Content-Type':'application/json'},body:JSON.stringify({id:draft.id,rows:draft.rows})});
+    location.assign('/documents/import');}catch(err){say(err.message,true);$('approve').disabled=false;}};
+async function init(){const info=await api('/api/documents/workspace?view=import');token=info.token;const ref=info.reference;
+  $('active').textContent=ref.id==='bundled'?'承認待ち / Awaiting document approval':'試験用の承認済み文書 / Approved for experimental imports · '+ref.workbook+' · '+ref.name+' · '+ref.id.slice(0,8);$('prepare').disabled=false;
+  const id=new URLSearchParams(location.search).get('draft')||info.latestDraft;if(id&&/^[0-9a-f]{32}$/.test(id))show(await api('/api/documents/'+id+'/draft'));}
+init().catch(err=>say(err.message,true));
+</script></html>

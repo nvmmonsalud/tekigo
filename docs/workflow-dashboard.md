@@ -10,9 +10,7 @@ python3 tools/workflow_import.py serve
 
 [ローカルのインポート画面 / Local import workspace](http://127.0.0.1:8791/)
 
-児童手当の業務フローは固定です。ソースフォルダーを選び、「インポート」を押してください。インポートが完了するとレポートが開き、そのソースと固定の94工程との対応を確認できます。インポート時は静的解析を行い、対応する関数が見つかった工程はテスト計測まで「実行未確認」と表示します。
-
-The fixed reference is the 94-activity child allowance workflow. Import a source folder to open its coverage report directly. The importer indexes Python functions. A matching function remains unverified until tests provide evidence.
+通常の画面と CLI では、児童手当の固定基準でソースを解析します。 / The standard page and CLI evaluate source against the fixed child allowance reference.
 
 ```sh
 python3 tools/workflow_import.py import --source /path/to/project
@@ -23,9 +21,21 @@ python3 tools/workflow_import.py analyze IMPORT_ID --run-tests
 
 The second command runs the trusted snapshot’s unittest suite and saves a new report. Import the directory containing both the package and its tests when execution evidence is needed. Use `--package relative/path` to disambiguate the product package. Other accepted source languages can be stored, with a language-adapter status.
 
-保存先は `~/Tekigo/imports/` です。`TEKIGO_WORKSPACE` またはサブコマンドの前の `--workspace PATH` で変更できます。各履歴にソース、固定文書の識別情報、入力ハッシュ、解析結果を保存します。外部依存があるテストにはその実行環境も必要です。
+保存先は `~/Tekigo/imports/` です。`TEKIGO_WORKSPACE` またはサブコマンドの前の `--workspace PATH` で変更できます。各履歴にソース、使用した基準文書の版、入力ハッシュ、解析結果を保存します。外部依存があるテストにはその実行環境も必要です。
 
-Each entry stores the source snapshot, fixed reference identity, fingerprints and analysis result outside the repository by default. Hidden paths, build outputs and dependency directories are skipped. The web form and CLI share the same ingestion function. A future automatic source provider can call it without changing the coverage rules.
+Each entry stores the source snapshot, approved document version, fingerprints and analysis result outside the repository by default. Hidden paths, build outputs and dependency directories are skipped. The web form and CLI share the same ingestion function. A future automatic source provider can call it without changing the coverage rules.
+
+## 文書を使った試験用取込 / Experimental document imports
+
+[基準文書の取込・確認 / Prepare and review documents](http://127.0.0.1:8791/documents)
+
+初回は Excel と PDF を選んで下書きを作成します。機能確認リストの元の行と PDF の工程・分岐・先行工程を確認し、「確認して保存」を押します。以後は試験用ソース取込画面でソースフォルダーだけを選びます。保存済みソースの再計測には当時の文書版を使用します。
+
+Prepare an Excel workbook and a PDF together. Review the checklist by worksheet and row, correct the workflow activities, branches, pages, evidence types and predecessor IDs, then approve the draft. Imports from the experimental source page use that version automatically. Test reruns use the original snapshot’s version.
+
+Install `python3 -m pip install -r tools/requirements-workflow.txt` in the server’s Python environment. For a new PDF, configure `OPENAI_API_KEY` on the server before startup. Optionally set `TEKIGO_VISION_MODEL` to a vision-capable Responses model. Recognition sends the PDF and workbook business IDs and labels with storage disabled. Each draft allows one provider request, at most one per minute per workspace, with no automatic retry. Provider errors and request counts appear in the review screen. The bundled PDF is identified by SHA-256 and reuses its reviewed extraction locally. Source imports make no model calls.
+
+The importer supports the official child allowance feature workbooks and worksheets with the first-row headers `Feature ID`, `Business ID` and `Requirement`. Optional columns are `Business`, `Section` and `English`. Use text cells for identifiers with leading zeros. Business ID `0` denotes Common. Each document can be up to 10 MiB and the PDF can contain 1–50 pages. To prepare files from the command line, run `python3 tools/workflow_import.py prepare --excel FILE.xlsx --pdf FILE.pdf` and open the printed review path.
 
 ## 同梱サンプル / Bundled example
 
@@ -75,11 +85,11 @@ Select a business on the import page or dashboard to view its workflow and imple
 
 「機能確認リスト」は既存の児童手当仕様 v2.0 の全406機能を対象とします。業務ごとに、実装あり、実装未検出、参照先未検出、実装申告あり、不採用で絞り込めます。実装の照合と指定テストの実行証跡はそれぞれ表示します。
 
-**Function checklist** starts with every feature ID in the existing v2.0 specification, including 230 common requirements. It joins each ID to the imported product’s manifest and source index. A located Python function counts as implementation found. A manifest reference that cannot be resolved, a route or screen declaration, and explicit non-adoption each have their own status. No implementation found means that this import has no matching implementation mapping. Without a manifest all specification IDs remain visible. Additional product-specific mappings are shown separately by section. The applicability label comes from the specification’s general-municipality classification. Cited test witnesses and business workflow coverage are independent evidence.
+**Function checklist** starts with every feature ID in the fixed v2.0 specification for standard imports and the approved workbook for experimental imports. The bundled v2.0 specification includes 230 common requirements. It joins each ID to the imported product’s manifest and source index. A located Python function counts as implementation found. A manifest reference that cannot be resolved, a route or screen declaration, and explicit non-adoption each have their own status. No implementation found means that this import has no matching implementation mapping. Without a manifest all specification IDs remain visible. Additional product-specific mappings are shown separately by section. The applicability label comes from the specification’s general-municipality classification. Cited test witnesses and business workflow coverage are independent evidence.
 
 ## ソースごとの対応と証跡 / Source mappings and case evidence
 
-インポートするソースフォルダーの直下に任意の `workflow-profile.json` を保存できます。固定の工程 ID に自社の関数を対応付け、外部の業務テストが取得した順序付き証跡を案件単位で取り込めます。結果は「取込証跡」と表示します。
+インポートするソースフォルダーの直下に任意の `workflow-profile.json` を保存できます。承認済みの工程 ID に自社の関数を対応付け、外部の業務テストが取得した順序付き証跡を案件単位で取り込めます。結果は「取込証跡」と表示します。
 
 Place an optional `workflow-profile.json` at the root of the folder you import. Set a stable project name across revisions. Each mapping replaces the function list for that activity. Use an empty list to clear a mapping. Qualified function names are relative to the Python package. Source mappings retain the reference activity’s outcome requirements. External tests can supply case results for any language.
 
@@ -107,4 +117,4 @@ Use one transaction per case ID. List required activities and any forbidden bran
 
 「前回との差分」は同じプロジェクト、基準文書、パッケージ、計測方式で直近の履歴と比較します。プロジェクト名を省略するとソースフォルダー名を使います。関数の対応変更、工程の状態、案件の証跡・分岐・順序の変化を表示します。
 
-**Changes** compares with the most recent earlier snapshot sharing the project name, reference fingerprint, package path and measurement mode. The folder name is the default project name. Changes in the recorded tests are flagged. Historical reports without case measurements can be reopened by their saved link. Indexed reports include the command to measure that source with tests.
+**Changes** compares with the most recent earlier snapshot sharing the project name, document version and reference fingerprint, package path and measurement mode. The folder name is the default project name. Changes in the recorded tests are flagged. Historical reports without case measurements can be reopened by their saved link. Indexed reports include the command to measure that source with tests.
