@@ -134,7 +134,7 @@ def implementation_features(kit, package, root, functions):
     if not isinstance(mapping, dict):
         return None
     requirements = json.loads((ROOT / "data/spec/v2.0.json").read_text(encoding="utf-8"))["requirements"]
-    titles = {r["id"]: r["name"] or r["text"].splitlines()[0] for r in requirements}
+    requirements_by_id = {r["id"]: r for r in requirements}
     glosses = json.loads((ROOT / "app/web/fixtures/gloss_en.json").read_text(encoding="utf-8"))["glosses"]
     symbols = {}
     for key, info in functions.items():
@@ -148,7 +148,11 @@ def implementation_features(kit, package, root, functions):
         if not isinstance(item, dict) or item.get("kind") not in {"code", "route", "screen"}:
             continue
         refs = dict.fromkeys(ref for ref in (item.get("ref"), item.get("entrypoint")) if isinstance(ref, str) and ref)
-        features.append({"id": fid, "kind": item["kind"], "ja": titles.get(fid, ""), "en": glosses.get(fid, ""),
+        requirement = requirements_by_id.get(fid)
+        section = requirement["path"][0] if requirement else ""
+        features.append({"id": fid, "kind": item["kind"], "business": section.partition(".")[0] or None,
+                         "ja": (requirement["name"] or requirement["text"].splitlines()[0]) if requirement else "",
+                         "en": glosses.get(fid, ""),
                          "refs": [{"ref": ref, "symbol": symbols.get(ref)} for ref in refs],
                          "tests": [t for t in item.get("tests", []) if isinstance(t, str)]})
     return features

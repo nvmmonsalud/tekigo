@@ -65,6 +65,12 @@ The first command runs the complete product suite and replaces the report after 
 
 [工程とコードの対応表 / Activity catalog](workflow/catalog.json) · [集計コード / Report generator](../tools/record_workflow.py)
 
+## 業務の選択 / Business selection
+
+インポート画面またはダッシュボードで業務を選ぶと、対象のフロー図と実装機能リストを同じ画面で確認できます。機能IDは仕様上の業務区分で分類します。区分のない機能は、対応付けられた実装関数から業務を特定できた場合に表示します。
+
+Select a business on the import page or dashboard to view its workflow and implementation checklist together. Feature IDs use the specification’s business classification. For features without a classification, the report uses explicit function-to-activity mappings. **All businesses** includes features with no business assignment.
+
 ## 機能確認リスト / Function checklist
 
 「機能確認リスト」は、インポートした製品の `mapping.json` から実装済みの機能IDを読み込みます。各行に実装の参照先、指定テスト、実測した呼出を表示します。機能IDや関数名で検索できます。対応表がない場合は検出した製品関数を表示します。

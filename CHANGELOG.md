@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a shared business selector to imports and reports. Selecting a business now shows its workflow, activity counts, applicable cases and implementation checklist together.
+
 - Changed the function checklist from reference workflow activities to the imported implementation’s feature IDs, source references and cited test evidence. Business activity criteria are available in the workflow diagram.
 
 - The import form now opens the new coverage report directly. Removed the history list from the form and moved the trusted test command into indexed reports.

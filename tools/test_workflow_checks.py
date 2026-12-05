@@ -28,6 +28,9 @@ class WorkflowChecks(unittest.TestCase):
         for flow in catalog["flows"]:
             for branch in flow["branches"]:
                 self.assertIn(" / ", branch["acceptance"])
+        payment_ids = {f["id"] for f in catalog["features"] if f["business"] == "6"}
+        self.assertEqual(payment_ids, {"0270304"})
+        self.assertEqual(next(f["business"] for f in catalog["features"] if f["id"] == "0270412"), "2")
         complete, defect, injected = catalog["verification"]["cases"]
         self.assertTrue(complete["reviewHandoff"])
         self.assertFalse(defect["reviewHandoff"])

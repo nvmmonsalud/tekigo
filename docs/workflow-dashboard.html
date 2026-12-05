@@ -15,14 +15,15 @@ h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 
 </style></head>
 <body><header><div><strong>Tekigō</strong><span id="inputName">同梱サンプル / Bundled example</span><a id="importsLink" style="margin-left:auto;color:white" href="http://127.0.0.1:8791/">インポート / Imports</a></div></header>
 <main><div class="heading"><div><h1>業務フロー網羅状況 <small>Workflow coverage</small></h1><p id="meta" class="meta"></p></div>
+<label id="businessLabel">業務 / Business <select id="flowSelect" class="control"><option value="">全業務 / All businesses</option></select></label>
 <nav class="tabs" aria-label="表示 / View"><button id="flowTab">業務フロー / Workflows</button><button id="checkTab">機能確認リスト / Function checklist</button><button id="diffTab">前回との差分 / Changes</button><button id="codeTab">コード / Code inventory</button></nav></div>
 <details id="measure" hidden><summary>テストで計測 / Measure with tests</summary><p>信頼できるソースを再解析するコマンド / Command to reanalyze this trusted source</p><code id="measureCommand"></code></details>
 <p id="legacy" class="warning" hidden>旧形式の記録です。案件を計測するにはソースを再解析してください。 / This earlier snapshot has no case measurements. Reanalyze its source to collect them.</p><div id="flowView"><section id="stats" class="cards" aria-label="工程別集計 / Step totals"></section>
-<section class="panel"><div class="head"><h2>全業務 <small>Coverage by workflow</small></h2><div class="toolbar"><label for="caseGraph">案件 / Case</label><select id="caseGraph" class="control"></select><label for="filter">強調 / Highlight</label><select class="control" id="filter"></select></div></div>
+<section class="panel"><div class="head"><h2 id="matrixTitle">全業務 <small>Coverage by workflow</small></h2><div class="toolbar"><label for="caseGraph">案件 / Case</label><select id="caseGraph" class="control"></select><label for="filter">強調 / Highlight</label><select class="control" id="filter"></select></div></div>
 <div id="graphCase"></div><div id="matrix" class="matrix"></div><div class="headnote" id="matrixNote">1マス＝1工程。右端は対応確認済みの工程数／全工程数です。 / One cell per activity. The ratio counts fully covered activities.</div></section>
-<div class="workspace" id="workspace"><section class="panel"><div class="head"><div><h2 id="flowTitle"></h2><p class="muted">矢印は業務上の前後関係を示します。 / Arrows show the reference workflow.</p></div><select id="flowSelect" class="control" aria-label="業務を選択 / Select workflow"></select></div><div class="board" id="board" tabindex="0" aria-label="業務フロー図 / Workflow graph"><div class="graph" id="graph"></div></div></section>
+<div class="workspace" id="workspace"><section class="panel"><div class="head"><div><h2 id="flowTitle"></h2><p class="muted">矢印は業務上の前後関係を示します。 / Arrows show the reference workflow.</p></div></div><div class="board" id="board" tabindex="0" aria-label="業務フロー図 / Workflow graph"><div class="graph" id="graph"></div></div></section>
 <section class="panel inspector" id="inspector" aria-live="polite"></section></div></div>
-<section id="checkView" class="panel" hidden><div class="head"><h2>機能確認リスト <small>Function checklist</small></h2><label>機能検索 / Find feature <input type="search" id="featureSearch" class="control" placeholder="機能ID・関数 / ID or function"></label></div><p id="checkNote" class="headnote"></p><div id="checkRows"></div></section>
+<section id="checkView" style="margin-top:15px" class="panel" hidden><div class="head"><h2>機能確認リスト <small>Function checklist</small></h2><label>機能検索 / Find feature <input type="search" id="featureSearch" class="control" placeholder="機能ID・関数 / ID or function"></label></div><p id="checkNote" class="headnote"></p><div id="checkRows"></div></section>
 <section id="diffView" class="panel" hidden><div class="head"><h2>前回との差分 <small>Changes since the previous import</small></h2></div><div id="diffRows"></div></section>
 <section id="codeView" class="panel" hidden><div class="head"><div><h2>コードから工程へ <small>Code to workflow</small></h2><p id="codeMeta" class="muted"></p></div><input id="codeSearch" class="control" type="search" placeholder="ファイル・関数 / File or function" aria-label="コード検索 / Search code"></div><div id="modules" class="module-list"></div></section>
 <footer>ローカルテストによる計測 / Local test evidence · <a href="workflow-dashboard.md">集計方法 / Coverage method</a></footer>
@@ -52,7 +53,8 @@ for(const flow of data.flows){
 }
 let selected=all.find(s=>s.id==='2.3')||all[0], filter='all',view='flow';
 const counts=items=>items.reduce((r,s)=>(r[s.status]=(r[s.status]||0)+1,r),{});
-const totals=counts(all);
+let business=null;
+function visibleFlows(){return business?[business]:data.flows;}
 $('matrix').style.setProperty('--columns',Math.max(...data.flows.map(f=>f.steps.length)));
 function stepTitle(s){return bi(s)+' · '+appearance(s)[2];}
 function button(txt,cls,action){const b=el('button',txt,cls);b.onclick=action;return b;}
@@ -60,16 +62,19 @@ function setView(v){
   view=v;$('flowView').hidden=v!=='flow';$('codeView').hidden=v!=='code';
   $('flowTab').setAttribute('aria-pressed',v==='flow');$('codeTab').setAttribute('aria-pressed',v==='code');
   for(const k of ['check','diff']){$(k+'View').hidden=v!==k;$(k+'Tab').setAttribute('aria-pressed',v===k);}
+  $('businessLabel').hidden=v!=='flow'&&v!=='check';
+  if(v==='flow'&&business)$('checkView').hidden=false;
   if(v==='flow')render();else if(v==='check')renderChecks();else if(v==='diff')renderComparison();else renderCode();
 }
 function setFilter(v){
   filter=v;$('filter').value=v;
-  if(v!=='all'&&selected.status!==v){const match=all.find(s=>s.status===v);if(match)selected=match;}
+  if(v!=='all'&&selected.status!==v){const match=(business?.steps||all).find(s=>s.status===v);if(match)selected=match;}
   render();
 }
 function selectStep(s,scroll=false){
   const origin=document.activeElement;
   const fromCell=origin?.classList.contains('cell'),fromNode=origin?.classList.contains('node');
+  if(business && s.flow!==business)selectBusiness(s.flow.id);
   const changed=s.flow!==selected.flow;selected=s;
   if(filter!=='all'&&filter!==s.status){filter='all';$('filter').value=filter;}
   render();
@@ -80,8 +85,8 @@ function selectStep(s,scroll=false){
 }
 function renderMatrix(){
   const root=$('matrix');root.replaceChildren();
-  for(const flow of data.flows){
-    const row=el('div','','row'),cells=el('div','','cells'),name=button(flow.ja,'flowName',()=>selectStep(flow.steps.find(s=>s.status===filter)||flow.steps[0],true));
+  for(const flow of visibleFlows()){
+    const row=el('div','','row'),cells=el('div','','cells'),name=button(flow.ja,'flowName',()=>{selectBusiness(flow.id);$('workspace').scrollIntoView({block:'start'});});
     name.append(el('small',flow.en));row.append(name,cells);
     for(const s of flow.steps){
       const b=button(appearance(s)[0],'cell '+appearance(s)[1],()=>selectStep(s,true));
@@ -147,8 +152,13 @@ function renderDetail(){
   }
 }
 function render(){
-  $('flowSelect').value=selected.flow.id;$('flowTitle').replaceChildren(el('span',selected.flow.ja+' '),el('small',selected.flow.en));
-  $('stats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',filter===b.dataset.state));
+  $('flowTitle').replaceChildren(el('span',selected.flow.ja+' '),el('small',selected.flow.en));
+  const totals=counts(business?.steps||all);
+  for(const b of $('stats').querySelectorAll('button')){
+    b.setAttribute('aria-pressed',filter===b.dataset.state);
+    b.querySelector('b').textContent=totals[b.dataset.state]||0;
+  }
+  if(business && view==='flow')renderChecks();
   renderMatrix();drawGraph();renderDetail();
 }
 function renderCode(){
@@ -176,10 +186,10 @@ $('codeMeta').textContent=data.files.length+' source files · '+Object.keys(data
 $('filter').add(new Option('すべて / All','all'));
 for(const [key,[symbol,ja,en]] of Object.entries(states)){
   const b=button('','stat '+key,()=>setFilter(filter===key?'all':key));b.dataset.state=key;
-  b.append(el('b',totals[key]||0),el('span',symbol+' '+ja+' '),el('small',en));$('stats').append(b);$('filter').add(new Option(label(key),key));
+  b.append(el('b',''),el('span',symbol+' '+ja+' '),el('small',en));$('stats').append(b);$('filter').add(new Option(label(key),key));
 }
 for(const f of data.flows)$('flowSelect').add(new Option(bi(f),f.id));
-$('flowSelect').onchange=()=>{const f=data.flows.find(f=>f.id===$('flowSelect').value);selectStep(f.steps.find(s=>s.status===filter)||f.steps[0]);};
+$('flowSelect').onchange=()=>selectBusiness($('flowSelect').value);
 $('flowTab').onclick=()=>setView('flow');$('codeTab').onclick=()=>setView('code');$('filter').onchange=()=>setFilter($('filter').value);$('codeSearch').oninput=renderCode;
 let resize=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(()=>{if(view==='flow')drawGraph();});});
 const verification = data.verification || {proofs:{}, cases:[]};
@@ -228,9 +238,26 @@ function chooseCase(id){
   $('graphCase').replaceChildren(...(activeCase?[caseSummary(activeCase)]:[]));
   $('matrixNote').textContent=activeCase?'右端は確認済み必須工程数／この案件の必須工程数です。 / The ratio counts verified required activities for this case.':'右端は対応確認済みの工程数／全工程数です。 / The ratio counts covered activities in each workflow.';
   if(activeCase&&!activeCase.checks[selected.id]){
-    selected=byId.get(activeCase.required[0]);
+    selected=(business?.steps||all).find(s=>s.id in activeCase.checks)||selected;
   }
-  render();
+}
+function selectBusiness(id,updateURL=true){
+  business=data.flows.find(f=>f.id===id)||null;
+  $('flowSelect').value=business?.id||'';
+  $('matrixTitle').textContent=business?bi(business):'全業務 / Coverage by workflow';
+  if(business && selected.flow!==business)selected=business.steps[0];
+  filter='all';$('filter').value='all';$('featureSearch').value='';$('board').scrollTop=0;
+  const cases=verification.cases.filter(c=>!business||business.steps.some(s=>s.id in c.checks));
+  $('caseGraph').replaceChildren(new Option('全体の実装対応 / Overall mapping',''));
+  for(const c of cases)$('caseGraph').add(new Option(c.id+' · '+originNames[c.origin],c.id));
+  chooseCase(cases.includes(activeCase)?activeCase.id:'');
+  setView(view);
+  if(updateURL && location.protocol!=='file:'){
+    const url=new URL(location.href);
+    if(business)url.searchParams.set('business',business.id);else url.searchParams.delete('business');
+    if(!activeCase && url.hash.startsWith('#case='))url.hash='';
+    history.replaceState(null,'',url);
+  }
 }
 const hasManifest=Array.isArray(data.features);
 const featureRows=hasManifest?data.features:Object.keys(data.functions).map(key=>({
@@ -267,16 +294,18 @@ function renderChecks(){
   const root=$('checkRows'),query=$('featureSearch').value.toLowerCase().trim();
   root.replaceChildren();
   const groups=new Map();
-  for(const f of featureRows){
+  const scoped=featureRows.filter(f=>!business || (f.business?f.business===business.id:
+    f.refs.some(r=>byRef.get(r.symbol)?.some(s=>s.flow===business))));
+  for(const f of scoped){
     if(query && ![f.id,f.ja,f.en,...f.refs.map(r=>r.ref),...f.tests].join(' ').toLowerCase().includes(query))continue;
     const group=data.functions[f.refs[0]?.symbol]?.path || (f.kind==='code'?f.refs[0]?.ref.split(':')[0]:f.kind) || '—';
     if(!groups.has(group))groups.set(group,[]);
     groups.get(group).push(f);
   }
-  $('checkNote').textContent=hasManifest?
-    featureRows.length+' 実装機能 / Implemented features · mapping.json · 指定テストによる関数呼出を表示 / Evidence shows calls from the cited tests.':
-    '機能対応表なし。検出した製品関数 / No feature manifest. Indexed product functions · '+featureRows.length;
-  if(!groups.size)root.append(el('p',query?'一致する機能がありません。 / No matching features.':'このソースで確認できる機能がありません。 / No features identified in this source.','check-group'));
+  $('checkNote').textContent=(business?bi(business)+' · ':'')+(hasManifest?
+    scoped.length+' 実装機能 / Implemented features · mapping.json · 指定テストによる関数呼出を表示 / Evidence shows calls from the cited tests.':
+    '機能対応表なし。検出した製品関数 / No feature manifest. Indexed product functions · '+scoped.length);
+  if(!groups.size)root.append(el('p',query?'一致する機能がありません。 / No matching features.':business?'この業務に対応付けられた実装機能はありません。 / No implemented features are mapped to this business.':'このソースで確認できる機能がありません。 / No features identified in this source.','check-group'));
   for(const [name,features] of groups){
     const group=el('section','','check-group');group.append(el('h3',name+' · '+features.length));
     for(const f of features){
@@ -326,13 +355,12 @@ function renderComparison(){
     }dest.append(detail);
   }
 }
-$('caseGraph').add(new Option('全体の実装対応 / Overall mapping',''));
-for(const c of verification.cases)$('caseGraph').add(new Option(c.id+' · '+originNames[c.origin],c.id));
-$('caseGraph').onchange=()=>chooseCase($('caseGraph').value);
+$('caseGraph').onchange=()=>{chooseCase($('caseGraph').value);render();};
 $('featureSearch').oninput=renderChecks;
 $('checkTab').onclick=()=>setView('check');$('diffTab').onclick=()=>setView('diff');
 if(data.legacy)$('legacy').hidden=false;
+selectBusiness(new URLSearchParams(location.search).get('business'),false);
 const requestedCase=new URLSearchParams(location.hash.slice(1)).get('case');
-if(requestedCase && verification.cases.some(c=>c.id===requestedCase))chooseCase(requestedCase);
+if(requestedCase && [...$('caseGraph').options].some(o=>o.value===requestedCase))chooseCase(requestedCase);
 setView(location.hash==='#checklist'?'check':'flow');
 </script></body></html>

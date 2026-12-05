@@ -209,7 +209,9 @@ def serve(store, port):
                 return self.send_bytes(target.read_bytes(), mime + "; charset=utf-8")
             if path == "/api/workspace":
                 info = {"token": token, "reference": {"name": reference["source"], "hash": reference["sha256"]}}
-                if urlsplit(self.path).query != "view=import":
+                if urlsplit(self.path).query == "view=import":
+                    info["businesses"] = [{key: flow[key] for key in ("id", "ja", "en")} for flow in reference["flows"]]
+                else:
                     info["imports"] = history(store)
                 return self.json_reply(info)
             parts = path.strip("/").split("/")
@@ -230,8 +232,9 @@ def serve(store, port):
                 target = DOCS / relative.name
             if str(relative) == "docs/workflow/coverage.js":
                 report = read_report(target)
-                upgrade = "features" not in report or "verification" not in report
-                if "features" not in report:
+                refresh_features = "features" not in report or any("business" not in f for f in report["features"] or [])
+                upgrade = refresh_features or "verification" not in report
+                if refresh_features:
                     run = store / parts[1]
                     source = run / "source"
                     package = source / report["importInfo"]["package"]
