@@ -27,6 +27,8 @@ def git(*args):
 
 def source_files():
     paths = git("ls-files", "-z", "-c").split("\0")
+    paths.extend(git("ls-files", "-z", "--others", "--exclude-standard", "--",
+                     "jidou-kit/jidou_kit", "jidou-kit/tests").split("\0"))
     return sorted({p for p in paths if p != "docs/workflow/coverage.js" and Path(p).suffix in SOURCE_SUFFIXES and (ROOT / p).is_file()})
 
 
@@ -45,6 +47,8 @@ def definitions(package=PKG, root=ROOT):
                 elif isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     key = module + "." + prefix + item.name
                     result[key] = {"path": path.relative_to(root).as_posix(), "line": item.lineno}
+                    if item.decorator_list:
+                        result[key]["callLine"] = item.decorator_list[0].lineno
                     visit(item.body, prefix + item.name + ".<locals>.")
 
         visit(ast.parse(path.read_text(encoding="utf-8")).body, "")
@@ -52,7 +56,27 @@ def definitions(package=PKG, root=ROOT):
 
 
 def outcome(frame, value, key):
-    if key == "review.ReviewLedger.decide" and isinstance(value, dict):
+    if isinstance(value, dict):
+        if key == "exchange.TrackedPost.send" and value.get("status") == "delivered" and value.get("tracking"):
+            return {"認定": "approved", "却下": "rejected"}.get(value.get("decision"))
+        if key in {"exchange.Correspondence.document", "exchange.Correspondence.deliver"}:
+            if value.get("title") and value.get("fields") and value.get("destination"):
+                if key.endswith(".document") or (value.get("receipt") or {}).get("digest"):
+                    return value.get("kind")
+        if key in {"casework.Casework.revision_filing", "casework.Casework.termination_filing",
+                   "casework.Casework.change_filing"} and value.get("source_reference"):
+            return value["kind"] + ":" + value["channel"]
+        if key == "casework.Casework._check" and "complete" in value:
+            return value["kind"]
+        if key in {"casework.Casework.review_revision", "casework.Casework.unpaid_decision"}:
+            return value.get("result")
+        if key == "casework.Casework.change_review" and value.get("verified"):
+            return "verified"
+        if key == "settlement.Settlement._check_adjustment" and value.get("authority"):
+            return value["category"]
+    if key in ("review.ReviewLedger.decide", "review.ReviewLedger.decision_notice") and isinstance(value, dict):
+        if key.endswith(".decision_notice") and not value.get("本文"):
+            return None
         return {"認定": "approved", "却下": "rejected"}.get(value.get("審査結果"))
     if key == "intake.IntakeLedger.register_claim" and isinstance(value, dict) and isinstance(value.get("claim"), dict) and value["claim"].get("申請方法") == "窓口":
         return "counter"
@@ -76,7 +100,7 @@ class Evidence(unittest.TestResult):
         self.code_keys = {}
         self.files = defaultdict(dict)
         for ref, info in functions.items():
-            self.files[str(root / info["path"])][info["line"]] = ref
+            self.files[str(root / info["path"])][info.get("callLine", info["line"])] = ref
 
     def startTest(self, test):
         super().startTest(test)
@@ -138,7 +162,7 @@ def build_example():
     source = ROOT / "data/raw/workflow" / catalog["source"]
     if hashlib.sha256(source.read_bytes()).hexdigest() != catalog["sha256"]:
         raise ValueError("Source changed. Review the step catalog before regenerating.")
-    return build(catalog, KIT, PKG, ROOT, source_files(), git("log", "-1", "--format=%h", "--", "jidou-kit"), True)
+    return build(catalog, KIT, PKG, ROOT, source_files(), "bundled source", True)
 
 
 def default_checklist():
@@ -190,6 +214,11 @@ def build(catalog, kit, package, root, files, revision, execute=False, provenanc
     if provenance is not None:
         provenance["project"] = profile.get("project", provenance["source"])
     functions = definitions(package, root)
+    for step in checks.steps(catalog).values():
+        full = step.get("completeMapping")
+        if full and step["id"] not in profile.get("mappings", {}) and all(ref in functions for ref in full["refs"]):
+            step.pop("limit", None)
+            step.update(full)
     catalog["requirements"], catalog["features"] = implementation_catalog(kit, package, root, functions, checklist)
     result = run_suite(functions, kit, root, shared.business_roots(catalog)) if execute else Evidence(functions, root)
     tests = sorted({test for names in result.entries.values() for test in names})

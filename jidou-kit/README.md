@@ -68,6 +68,14 @@ envelope that breaks the contract.
   It also covers 0270203 (`register_hold`, `record_submission`, `release_hold`, `record_reminder`) and 0270210
   (`withdraw`), plus the optional lists and letters (0270197, 0270198, 0270205–0270208).
 
+## Workflow operations
+
+`Madoguchi.dispatch` also accepts revision and termination filings, unpaid claims, recipient changes, annual declarations, payment adjustments, failed transfers, suspensions and payment reports. Each window holds its own ledgers. A recipient enrolled through `decide` with a filing classification becomes available to these operations. Paper and online filings retain their source references. The host can configure required document types for each filing through `Madoguchi(required_documents=...)`.
+
+Electronic output returns a structured document. Passing `deliver=True` requests delivery to its designated recipient or agency. The host configures the destination-to-receiver mapping through `mailboxes`. The supplied `exchange.Mailbox(address, database_path)` acknowledges a document after committing it to the receiver's SQLite inbox. Its receipt identifies the destination and the SHA-256 digest of the document. Repeated delivery of identical content returns the same receipt.
+
+For tracked post, `decision_notice` accepts `post=True`. Configure the print receiver under `agency/print` and the carrier's trusted, read-only event directory through `postal_receipts`. Carrier events are named `<dispatch_id>.json` and identify the dispatch, addressee and status. A delivered event also includes a tracking reference and delivery date. A print acknowledgement leaves the notice awaiting delivery.
+
 ## Proving law-linked IDs
 
 The prover blocks `oracle` imports inside the SUT. Tests cited in `mapping.json` for a law-linked ID therefore
