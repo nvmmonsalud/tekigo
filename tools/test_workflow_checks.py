@@ -20,6 +20,20 @@ def read_report(path):
 
 
 class WorkflowChecks(unittest.TestCase):
+    def test_delivery_requires_the_matching_receipt(self):
+        report = read_report(ROOT / "docs/workflow/coverage.js")
+        index = checks.steps(report)
+        for key in ("4.12", "4.11", "11.5", "11.9", "12.2", "12.6", "14.3"):
+            step = index[key]
+            self.assertEqual(step["status"], "covered", key)
+            self.assertTrue(step["evidence"]["exchange.Correspondence.deliver"], key)
+        for key in ("2.13", "2.15"):
+            self.assertTrue(report["functions"]["exchange.TrackedPost.send"]["tests"])
+            self.assertEqual(index[key]["evidence"]["exchange.TrackedPost.send"], [])
+            self.assertEqual(index[key]["status"], "untested")
+        self.assertEqual(index["14.2"]["status"], "covered")
+        self.assertTrue(index["14.2"]["evidence"]["settlement.Settlement._subtotals"])
+
     def test_fixed_reference_and_measured_outcomes(self):
         catalog = read_report(ROOT / "docs/workflow/coverage.js")
         index = checks.steps(catalog)
@@ -35,7 +49,8 @@ class WorkflowChecks(unittest.TestCase):
         self.assertIn("notAdopted", requirements["0270399"])
         self.assertNotIn("notAdopted", requirements["0270001"])
         payment_ids = {f["id"] for f in catalog["features"] if f["business"] == "6"}
-        self.assertEqual(payment_ids, {"0270304"})
+        self.assertEqual(payment_ids, {"0270298", "0270304", "0270310", "0270313", "0270314",
+                                       "0270317", "0270324", "0270448", "0270449"})
         self.assertEqual(next(f["business"] for f in catalog["features"] if f["id"] == "0270412"), "2")
         complete, defect, injected = catalog["verification"]["cases"]
         self.assertTrue(complete["reviewHandoff"])
@@ -43,7 +58,9 @@ class WorkflowChecks(unittest.TestCase):
         self.assertEqual(defect["checks"]["2.6"], "pass")
         self.assertEqual(defect["checks"]["2.8"], "pass")
         self.assertEqual(defect["checks"]["2.9"], "unknown")
-        self.assertEqual(defect["order"], [["2.3", "2.4"]])
+        self.assertEqual(complete["observed"], ["2.2", "2.3", "2.4"])
+        self.assertEqual(defect["observed"], ["2.2", "2.3", "2.4", "2.5", "2.6", "2.8"])
+        self.assertEqual(defect["order"], [])
         self.assertEqual([k for k, v in injected["checks"].items() if v == "missing"], ["2.5", "2.6"])
 
     def test_wrong_branch_and_invalid_proof(self):

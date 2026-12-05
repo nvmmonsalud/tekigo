@@ -215,7 +215,8 @@
       "tests/test_status.py:StatusTest.test_register_update_inquire_delete",
       "tests/test_status.py:StatusTest.test_caller_cannot_mutate_stored_application",
       "tests/test_status.py:StatusTest.test_duplicate_and_failed_update_preserve_record",
-      "tests/test_status.py:StatusTest.test_bad_shape_rejected_before_registration"
+      "tests/test_status.py:StatusTest.test_bad_shape_rejected_before_registration",
+      "tests/test_workflow_operations.py:WorkflowTest.test_received"
     ]
   },
   "0270274": {
@@ -360,6 +361,14 @@
     "ref": "Optional combined account/15-day alert is not adopted: the review case has no event-date field for judging the 15-day exception. Required account and start-month warnings remain under 0270217; intake owns the event-date judgment.",
     "tests": []
   },
+  "0270400": {
+    "kind": "code",
+    "ref": "jidou_kit/review.py:ReviewLedger.decision_notice",
+    "tests": [
+      "tests/test_review.py:ResultTest.test_approval_notice",
+      "tests/test_review.py:ResultTest.test_rejection_notice"
+    ]
+  },
   "0270413": {
     "kind": "code",
     "ref": "jidou_kit/third_child.py:batch_revise_at_child_cap",
@@ -419,6 +428,275 @@
       "tests/test_status_review.py:AutoReviewTest.test_batch_review_updates",
       "tests/test_status_review.py:AutoReviewTest.test_individual_review_from_juki",
       "tests/test_status_review.py:AutoReviewTest.test_pre_reform_months_judge_the_income_requirement"
+    ]
+  },
+  "0270231": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.revision_filing",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_revision"
+    ]
+  },
+  "0270234": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.revision_filing",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_revision"
+    ]
+  },
+  "0270235": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.review_revision",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_revision"
+    ]
+  },
+  "0270237": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.review_revision",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_revision"
+    ]
+  },
+  "0270409": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.revision_notice",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_revision"
+    ]
+  },
+  "0270241": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.removed_from_register",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_termination"
+    ]
+  },
+  "0270242": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.termination_age",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_termination"
+    ]
+  },
+  "0270244": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.termination_filing",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_termination"
+    ]
+  },
+  "0270245": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.termination_filing",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_termination"
+    ]
+  },
+  "0270246": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.terminate",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_termination"
+    ]
+  },
+  "0270419": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.termination_notice",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_termination"
+    ]
+  },
+  "0270220": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.termination_export",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_termination"
+    ]
+  },
+  "0270254": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.unpaid_filing",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_unpaid"
+    ]
+  },
+  "0270256": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.unpaid_decision",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_unpaid"
+    ],
+    "entrypoint": "jidou_kit/casework.py:Casework.unpaid_handoff"
+  },
+  "0270422": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.unpaid_notice",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_unpaid"
+    ]
+  },
+  "0270423": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.change_candidates",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_change"
+    ]
+  },
+  "0270263": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.administrative_change",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_change"
+    ]
+  },
+  "0270261": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.change_filing",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_change"
+    ],
+    "entrypoint": "jidou_kit/casework.py:Casework.post_change"
+  },
+  "0270262": {
+    "kind": "code",
+    "ref": "jidou_kit/casework.py:Casework.change_filing",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_change"
+    ]
+  },
+  "0270326": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.hold_payment",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_hold"
+    ]
+  },
+  "0270327": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.hold_payment",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_hold"
+    ]
+  },
+  "0270451": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.hold_notice",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_hold"
+    ]
+  },
+  "0270298": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.select_payees",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_payment"
+    ]
+  },
+  "0270317": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.collect",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_payment"
+    ]
+  },
+  "0270324": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.donate",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_payment"
+    ]
+  },
+  "0270448": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.deduction_notice",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_payment"
+    ]
+  },
+  "0270449": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.deduction_notice",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_payment"
+    ]
+  },
+  "0270310": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.disbursement",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_payment"
+    ]
+  },
+  "0270313": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.receive_failures",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_retry"
+    ],
+    "entrypoint": "jidou_kit/settlement.py:Settlement.correct_account"
+  },
+  "0270314": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.retry_transfer",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_retry"
+    ]
+  },
+  "0270329": {
+    "kind": "code",
+    "ref": "jidou_kit/settlement.py:Settlement.payment_report",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_report"
+    ]
+  },
+  "0270428": {
+    "kind": "code",
+    "ref": "jidou_kit/declarations.py:Declarations.request",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_declarations"
+    ]
+  },
+  "0270429": {
+    "kind": "code",
+    "ref": "jidou_kit/declarations.py:Declarations.request",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_declarations"
+    ]
+  },
+  "0270436": {
+    "kind": "code",
+    "ref": "jidou_kit/declarations.py:Declarations.reminder",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_declarations"
+    ]
+  },
+  "0270437": {
+    "kind": "code",
+    "ref": "jidou_kit/declarations.py:Declarations.suspend",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_declarations"
+    ]
+  },
+  "0270292": {
+    "kind": "code",
+    "ref": "jidou_kit/declarations.py:Declarations.expire",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_declarations"
+    ]
+  },
+  "0270439": {
+    "kind": "code",
+    "ref": "jidou_kit/declarations.py:Declarations.decision_notice",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_declarations"
+    ]
+  },
+  "0270441": {
+    "kind": "code",
+    "ref": "jidou_kit/declarations.py:Declarations.decision_notice",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_declarations"
     ]
   }
 }

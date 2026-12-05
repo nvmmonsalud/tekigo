@@ -160,7 +160,11 @@
               "en": "Prepare approval notice",
               "previous": [
                 "2.12"
-              ]
+              ],
+              "refs": [
+                "review.ReviewLedger.decision_notice"
+              ],
+              "outcome": "approved"
             },
             {
               "id": "2.15",
@@ -168,7 +172,11 @@
               "en": "Deliver approval notice",
               "previous": [
                 "2.14"
-              ]
+              ],
+              "refs": [
+                "exchange.TrackedPost.send"
+              ],
+              "outcome": "approved"
             },
             {
               "id": "2.16",
@@ -203,7 +211,11 @@
               "en": "Prepare rejection notice",
               "previous": [
                 "2.10"
-              ]
+              ],
+              "refs": [
+                "review.ReviewLedger.decision_notice"
+              ],
+              "outcome": "rejected"
             },
             {
               "id": "2.13",
@@ -211,7 +223,11 @@
               "en": "Deliver rejection notice",
               "previous": [
                 "2.11"
-              ]
+              ],
+              "refs": [
+                "exchange.TrackedPost.send"
+              ],
+              "outcome": "rejected"
             }
           ],
           "acceptance": "却下理由が決定記録と通知書で一致する。 / Match the rejection reason in the decision and notice."
@@ -248,13 +264,21 @@
               "id": "4.2",
               "ja": "請求・届受理",
               "en": "Receive revision claim or filing",
-              "previous": []
+              "previous": [],
+              "refs": [
+                "casework.Casework.revision_filing"
+              ],
+              "outcome": "revision:paper"
             },
             {
               "id": "4.3",
               "ja": "電子申請情報取込",
               "en": "Import online revision request",
-              "previous": []
+              "previous": [],
+              "refs": [
+                "casework.Casework.revision_filing"
+              ],
+              "outcome": "revision:online"
             },
             {
               "id": "4.4",
@@ -263,7 +287,11 @@
               "previous": [
                 "4.2",
                 "4.3"
-              ]
+              ],
+              "refs": [
+                "casework.Casework._check"
+              ],
+              "outcome": "revision"
             },
             {
               "id": "4.5",
@@ -271,6 +299,9 @@
               "en": "Register revision request details",
               "previous": [
                 "4.4"
+              ],
+              "refs": [
+                "casework.Casework.revision_filing"
               ]
             },
             {
@@ -283,7 +314,12 @@
               "refs": [
                 "reassessment.revise_household"
               ],
-              "limit": "改定額と理由を算定。申請の認定可否の決定は未対応付け。 / Computes the amount and reasons. A revision claim decision is unmapped."
+              "limit": "改定額と理由を算定。申請の認定可否の決定は未対応付け。 / Computes the amount and reasons. A revision claim decision is unmapped.",
+              "completeMapping": {
+                "refs": [
+                  "casework.Casework.review_revision"
+                ]
+              }
             }
           ],
           "acceptance": "申請経路、受付内容、審査結果を同じ改定案件で照合する。 / Match intake channel, request and review for one revision."
@@ -303,7 +339,13 @@
               "refs": [
                 "reassessment.batch_revise"
               ],
-              "limit": "改定候補を出力。台帳への確定登録は未対応付け。 / Produces revision records. Posting the final award is unmapped."
+              "limit": "改定候補を出力。台帳への確定登録は未対応付け。 / Produces revision records. Posting the final award is unmapped.",
+              "completeMapping": {
+                "refs": [
+                  "casework.Casework.review_revision"
+                ],
+                "outcome": "approved"
+              }
             },
             {
               "id": "4.10",
@@ -311,7 +353,11 @@
               "en": "Prepare revision notice",
               "previous": [
                 "4.7"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "revision_approved"
             },
             {
               "id": "4.12",
@@ -319,7 +365,11 @@
               "en": "Deliver revision notice",
               "previous": [
                 "4.10"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "revision_approved"
             }
           ],
           "acceptance": "決定額が台帳と送付した通知書で一致する。 / Match the revised award in the ledger and delivered notice."
@@ -334,7 +384,11 @@
               "en": "Record rejected revision",
               "previous": [
                 "4.6"
-              ]
+              ],
+              "refs": [
+                "casework.Casework.review_revision"
+              ],
+              "outcome": "rejected"
             },
             {
               "id": "4.9",
@@ -342,7 +396,11 @@
               "en": "Prepare revision rejection notice",
               "previous": [
                 "4.8"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "revision_rejected"
             },
             {
               "id": "4.11",
@@ -350,7 +408,11 @@
               "en": "Deliver revision rejection notice",
               "previous": [
                 "4.9"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "revision_rejected"
             }
           ],
           "acceptance": "却下案件の決定記録と却下通知を照合する。 / Trace the rejected revision to its decision and notice."
@@ -370,13 +432,19 @@
               "id": "5.1",
               "ja": "住基上で除票となった対象者の抽出",
               "en": "Identify recipients removed from the resident register",
-              "previous": []
+              "previous": [],
+              "refs": [
+                "casework.Casework.removed_from_register"
+              ]
             },
             {
               "id": "5.2",
               "ja": "年齢到達対象児童の抽出",
               "en": "Identify children reaching the termination age",
-              "previous": []
+              "previous": [],
+              "refs": [
+                "casework.Casework.termination_age"
+              ]
             }
           ],
           "acceptance": "住民票の消除または年齢到達による対象者を確認する。 / Verify selection by registry removal or termination age."
@@ -389,13 +457,21 @@
               "id": "5.3",
               "ja": "請求・届受理",
               "en": "Receive termination filing",
-              "previous": []
+              "previous": [],
+              "refs": [
+                "casework.Casework.termination_filing"
+              ],
+              "outcome": "termination:paper"
             },
             {
               "id": "5.4",
               "ja": "電子申請情報登録",
               "en": "Register online termination filing",
-              "previous": []
+              "previous": [],
+              "refs": [
+                "casework.Casework.termination_filing"
+              ],
+              "outcome": "termination:online"
             },
             {
               "id": "5.5",
@@ -404,7 +480,11 @@
               "previous": [
                 "5.3",
                 "5.4"
-              ]
+              ],
+              "refs": [
+                "casework.Casework._check"
+              ],
+              "outcome": "termination"
             }
           ],
           "acceptance": "消滅届の受付経路と書類確認結果を照合する。 / Match the termination filing to its intake and document check."
@@ -421,6 +501,9 @@
                 "5.1",
                 "5.2",
                 "5.5"
+              ],
+              "refs": [
+                "casework.Casework.terminate"
               ]
             },
             {
@@ -429,7 +512,11 @@
               "en": "Prepare termination notice",
               "previous": [
                 "5.6"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "termination_terminated"
             },
             {
               "id": "5.8",
@@ -437,7 +524,11 @@
               "en": "Deliver termination notice",
               "previous": [
                 "5.7"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "termination_terminated"
             },
             {
               "id": "5.9",
@@ -445,6 +536,9 @@
               "en": "Produce termination data for the resident register",
               "previous": [
                 "5.8"
+              ],
+              "refs": [
+                "casework.Casework.termination_export"
               ]
             }
           ],
@@ -460,6 +554,9 @@
               "en": "Register unpaid claim",
               "previous": [
                 "5.9"
+              ],
+              "refs": [
+                "casework.Casework.unpaid_filing"
               ]
             },
             {
@@ -491,7 +588,11 @@
               "en": "Record unpaid-claim approval",
               "previous": [
                 "5.12"
-              ]
+              ],
+              "refs": [
+                "casework.Casework.unpaid_decision"
+              ],
+              "outcome": "approved"
             },
             {
               "id": "6.4",
@@ -499,7 +600,11 @@
               "en": "Prepare unpaid allowance award notice",
               "previous": [
                 "6.1"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "unpaid_approved"
             },
             {
               "id": "6.6",
@@ -507,7 +612,11 @@
               "en": "Deliver unpaid allowance award notice",
               "previous": [
                 "6.4"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "unpaid_approved"
             },
             {
               "id": "6.7",
@@ -515,6 +624,9 @@
               "en": "Hand unpaid award to payments",
               "previous": [
                 "6.6"
+              ],
+              "refs": [
+                "casework.Casework.unpaid_handoff"
               ]
             }
           ],
@@ -530,7 +642,11 @@
               "en": "Record unpaid-claim rejection",
               "previous": [
                 "5.12"
-              ]
+              ],
+              "refs": [
+                "casework.Casework.unpaid_decision"
+              ],
+              "outcome": "rejected"
             },
             {
               "id": "6.3",
@@ -538,7 +654,11 @@
               "en": "Prepare unpaid-claim rejection notice",
               "previous": [
                 "6.2"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "unpaid_rejected"
             },
             {
               "id": "6.5",
@@ -546,7 +666,11 @@
               "en": "Deliver unpaid-claim rejection notice",
               "previous": [
                 "6.3"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "unpaid_rejected"
             }
           ],
           "acceptance": "却下記録と通知の内容、送付結果を確認する。 / Check the unpaid-claim rejection, notice and delivery."
@@ -566,7 +690,10 @@
               "id": "7.1",
               "ja": "必要に応じて対象者の抽出",
               "en": "Identify affected recipients if needed",
-              "previous": []
+              "previous": [],
+              "refs": [
+                "casework.Casework.change_candidates"
+              ]
             },
             {
               "id": "7.4",
@@ -574,6 +701,9 @@
               "en": "Review proposed changes",
               "previous": [
                 "7.1"
+              ],
+              "refs": [
+                "casework.Casework.administrative_change"
               ]
             }
           ],
@@ -587,13 +717,21 @@
               "id": "7.2",
               "ja": "届受理",
               "en": "Receive change filing",
-              "previous": []
+              "previous": [],
+              "refs": [
+                "casework.Casework.change_filing"
+              ],
+              "outcome": "change:paper"
             },
             {
               "id": "7.3",
               "ja": "電子申請情報取込",
               "en": "Import online change filing",
-              "previous": []
+              "previous": [],
+              "refs": [
+                "casework.Casework.change_filing"
+              ],
+              "outcome": "change:online"
             },
             {
               "id": "7.5",
@@ -602,7 +740,11 @@
               "previous": [
                 "7.2",
                 "7.3"
-              ]
+              ],
+              "refs": [
+                "casework.Casework._check"
+              ],
+              "outcome": "change"
             },
             {
               "id": "7.6",
@@ -610,7 +752,11 @@
               "en": "Verify change request",
               "previous": [
                 "7.5"
-              ]
+              ],
+              "refs": [
+                "casework.Casework.change_review"
+              ],
+              "outcome": "verified"
             }
           ],
           "acceptance": "変更届の本人、変更項目、確認結果を照合する。 / Match the filing, changed fields and verification result."
@@ -626,6 +772,9 @@
               "previous": [
                 "7.4",
                 "7.6"
+              ],
+              "refs": [
+                "casework.Casework.post_change"
               ]
             }
           ],
@@ -659,7 +808,11 @@
               "en": "Prepare declaration form and filing request",
               "previous": [
                 "8.1"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "declaration_request"
             },
             {
               "id": "8.3",
@@ -667,7 +820,11 @@
               "en": "Deliver declaration form and filing request",
               "previous": [
                 "8.2"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "declaration_request"
             }
           ],
           "acceptance": "提出対象者への依頼書の作成と送付を追跡する。 / Trace each filing request from recipient selection through delivery."
@@ -709,7 +866,11 @@
               "previous": [
                 "8.4",
                 "8.5"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "declaration_reminder"
             },
             {
               "id": "8.7",
@@ -717,7 +878,11 @@
               "en": "Deliver filing reminder if needed",
               "previous": [
                 "8.6"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "declaration_reminder"
             }
           ],
           "acceptance": "未提出で督促が必要な場合に督促状が送付される。 / Verify reminder delivery when an outstanding filing requires it."
@@ -821,6 +986,9 @@
               "previous": [
                 "8.7",
                 "8.8"
+              ],
+              "refs": [
+                "declarations.Declarations.suspend"
               ]
             },
             {
@@ -829,7 +997,11 @@
               "en": "Prepare suspension notice",
               "previous": [
                 "10.1"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "nonfiling_suspension"
             },
             {
               "id": "10.5",
@@ -837,7 +1009,11 @@
               "en": "Deliver suspension notice",
               "previous": [
                 "10.3"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "nonfiling_suspension"
             }
           ],
           "acceptance": "差止めの登録内容と通知内容を照合する。 / Match the suspension record to its notice."
@@ -853,6 +1029,9 @@
               "previous": [
                 "8.7",
                 "8.8"
+              ],
+              "refs": [
+                "declarations.Declarations.expire"
               ]
             },
             {
@@ -861,7 +1040,11 @@
               "en": "Prepare expiry notice",
               "previous": [
                 "10.2"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "nonfiling_expiry"
             },
             {
               "id": "10.6",
@@ -869,7 +1052,11 @@
               "en": "Deliver expiry notice",
               "previous": [
                 "10.4"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "nonfiling_expiry"
             }
           ],
           "acceptance": "未提出期間を確認し、時効消滅の登録と通知を照合する。 / Check the non-filing period and trace expiry into the record and notice."
@@ -893,7 +1080,12 @@
               "refs": [
                 "payment.payment_amount"
               ],
-              "limit": "支払額を算定。全受給者からの支払対象者抽出は未対応付け。 / Calculates the payment. Selection from the recipient population is unmapped."
+              "limit": "支払額を算定。全受給者からの支払対象者抽出は未対応付け。 / Calculates the payment. Selection from the recipient population is unmapped.",
+              "completeMapping": {
+                "refs": [
+                  "settlement.Settlement.select_payees"
+                ]
+              }
             }
           ],
           "acceptance": "対象期間の受給者と支払額を照合する。 / Reconcile selected payees and amounts for the payment period."
@@ -908,7 +1100,11 @@
               "en": "Check collection information",
               "previous": [
                 "11.1"
-              ]
+              ],
+              "refs": [
+                "settlement.Settlement._check_adjustment"
+              ],
+              "outcome": "collection"
             },
             {
               "id": "11.3",
@@ -916,6 +1112,9 @@
               "en": "Record collections",
               "previous": [
                 "11.2"
+              ],
+              "refs": [
+                "settlement.Settlement.collect"
               ]
             },
             {
@@ -924,7 +1123,11 @@
               "en": "Prepare collection notice",
               "previous": [
                 "11.3"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "collection"
             },
             {
               "id": "11.5",
@@ -932,7 +1135,11 @@
               "en": "Deliver collection notice",
               "previous": [
                 "11.4"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "collection"
             }
           ],
           "acceptance": "徴収額を台帳と徴収通知書で照合する。 / Reconcile the collection amount across the record and notice."
@@ -948,7 +1155,11 @@
               "previous": [
                 "11.2",
                 "11.5"
-              ]
+              ],
+              "refs": [
+                "settlement.Settlement._check_adjustment"
+              ],
+              "outcome": "donation"
             },
             {
               "id": "11.7",
@@ -956,6 +1167,9 @@
               "en": "Record donation",
               "previous": [
                 "11.6"
+              ],
+              "refs": [
+                "settlement.Settlement.donate"
               ]
             },
             {
@@ -964,7 +1178,11 @@
               "en": "Prepare donation receipt",
               "previous": [
                 "11.7"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "donation"
             },
             {
               "id": "11.9",
@@ -972,7 +1190,11 @@
               "en": "Deliver donation receipt",
               "previous": [
                 "11.8"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "donation"
             }
           ],
           "acceptance": "寄附額を台帳と受領証で照合する。 / Match the donation amount in the ledger and receipt."
@@ -988,7 +1210,11 @@
               "previous": [
                 "11.6",
                 "11.9"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "disbursement"
             },
             {
               "id": "12.2",
@@ -996,7 +1222,11 @@
               "en": "Submit disbursement data",
               "previous": [
                 "12.1"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "disbursement"
             }
           ],
           "acceptance": "支払データの作成と提出先の受付を確認する。 / Verify the payment output and the destination’s acknowledgement."
@@ -1011,6 +1241,9 @@
               "en": "Receive failed-transfer list",
               "previous": [
                 "12.2"
+              ],
+              "refs": [
+                "settlement.Settlement.receive_failures"
               ]
             },
             {
@@ -1019,6 +1252,9 @@
               "en": "Correct causes of failed transfers",
               "previous": [
                 "12.3"
+              ],
+              "refs": [
+                "settlement.Settlement.correct_account"
               ]
             },
             {
@@ -1027,7 +1263,11 @@
               "en": "Prepare retry payment data",
               "previous": [
                 "12.4"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "retry"
             },
             {
               "id": "12.6",
@@ -1035,7 +1275,11 @@
               "en": "Submit retry payment data",
               "previous": [
                 "12.5"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "retry"
             }
           ],
           "acceptance": "振込不能の原因訂正から再振込受付までを追跡する。 / Trace a failed transfer through correction and resubmission."
@@ -1055,7 +1299,10 @@
               "id": "13.1",
               "ja": "手当支払差止・解除情報の登録",
               "en": "Record payment suspension or release",
-              "previous": []
+              "previous": [],
+              "refs": [
+                "settlement.Settlement.hold_payment"
+              ]
             },
             {
               "id": "13.2",
@@ -1063,7 +1310,11 @@
               "en": "Prepare suspension or release information",
               "previous": [
                 "13.1"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "payment_hold"
             },
             {
               "id": "13.3",
@@ -1071,7 +1322,11 @@
               "en": "Deliver suspension or release notice",
               "previous": [
                 "13.2"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "payment_hold"
             }
           ],
           "acceptance": "差止め・解除の区分が台帳と送付通知で一致する。 / Match the suspension or release action in the ledger and delivered notice."
@@ -1091,7 +1346,11 @@
               "id": "14.1",
               "ja": "各種報告書の作成",
               "en": "Prepare statistical reports",
-              "previous": []
+              "previous": [],
+              "refs": [
+                "exchange.Correspondence.document"
+              ],
+              "outcome": "payment_report"
             },
             {
               "id": "14.2",
@@ -1099,6 +1358,9 @@
               "en": "Edit or process reports if needed",
               "previous": [
                 "14.1"
+              ],
+              "refs": [
+                "settlement.Settlement._subtotals"
               ]
             },
             {
@@ -1108,7 +1370,11 @@
               "previous": [
                 "14.1",
                 "14.2"
-              ]
+              ],
+              "refs": [
+                "exchange.Correspondence.deliver"
+              ],
+              "outcome": "payment_report"
             }
           ],
           "acceptance": "統計帳票の作成、必要な加工、提出先の受付を確認する。 / Verify report creation, any required edits and submission acknowledgement."

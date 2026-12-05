@@ -173,6 +173,7 @@ class EveryOperationTest(unittest.TestCase):
             ("examine", {"case": case}),
             ("income_status_warning", {"case": case}),
             ("decide", {"receipt_no": "R9", "result": "認定", "on": "2024-11-01", "現況届": "不要", "case": case}),
+            ("decision_notice", {"receipt_no": "R9", "issued_on": "2024-11-02"}),
             ("assign_number", {}),
             ("assign_manual_number", {"number": "1234567"}),
             ("tax_missing", {}),
@@ -201,10 +202,17 @@ class EveryOperationTest(unittest.TestCase):
             ("payment_explain", {"household": h, "as_of": "2024-11-01"}),
             ("payment_amount", {"household": h, "pay_month": "2024-12"}),
         ]
-        self.assertEqual(sorted(op for op, _ in table), sorted(app.OPERATIONS))
         for op, args in table:
             with self.subTest(op=op):
                 call(op, **args)
+        # The remaining operations need registered filings, payment batches and receipt-capable destinations.
+        from .test_workflow_operations import WorkflowTest
+        exercised = {op for op, _ in table}
+        for name in unittest.defaultTestLoader.getTestCaseNames(WorkflowTest):
+            scenario = WorkflowTest(name)
+            scenario.debug()
+            exercised.update(scenario.exercised)
+        self.assertEqual(exercised, set(app.OPERATIONS))
 
 
 class WhitelistTest(unittest.TestCase):

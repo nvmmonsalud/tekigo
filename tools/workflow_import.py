@@ -172,7 +172,6 @@ def history(store):
 
 def serve(store, port):
     reference = fixed_catalog()
-    example_sources = set(read_report(analyzer.DATA / "coverage.js")["files"])
     token = secrets.token_urlsafe(24)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -222,7 +221,7 @@ def serve(store, port):
                            "docs/workflow/coverage.js": "text/javascript", "docs/workflow/catalog.json": "application/json"}
                 target = analyzer.ROOT / name
                 mime = allowed.get(name)
-                if not mime and name in example_sources:
+                if not mime and name in read_report(analyzer.DATA / "coverage.js")["files"]:
                     mime = "text/plain"
                 if not mime or not target.is_file() or not target.resolve().is_relative_to(analyzer.ROOT):
                     return self.send_error(404)

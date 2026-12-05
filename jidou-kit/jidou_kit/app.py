@@ -26,6 +26,7 @@ import copy
 import inspect
 from datetime import date
 
+from . import casework, declarations, exchange, settlement
 from . import intake, payment, reassessment, review, status, status_review, third_child
 
 OPERATIONS = {
@@ -60,6 +61,8 @@ OPERATIONS = {
     "assign_manual_number": "jidou_kit/review.py:ReviewLedger.assign_manual_number",
     "tax_missing": "jidou_kit/review.py:ReviewLedger.tax_missing",
     "review_history": "jidou_kit/review.py:ReviewLedger.review_history",
+    # 1.3 認定結果通知等出力
+    "decision_notice": "jidou_kit/review.py:ReviewLedger.decision_notice",
     # 2.3 額改定要件審査
     "revision_explain": "jidou_kit/reassessment.py:revision_explain",
     "batch_revise": "jidou_kit/reassessment.py:batch_revise",
@@ -88,14 +91,51 @@ OPERATIONS = {
     # 6.2 支払額算定
     "payment_explain": "jidou_kit/payment.py:explain",
     "payment_amount": "jidou_kit/payment.py:payment_amount",
+    # Filings and decisions
+    "revision_filing": "jidou_kit/casework.py:Casework.revision_filing",
+    "review_revision": "jidou_kit/casework.py:Casework.review_revision",
+    "revision_notice": "jidou_kit/casework.py:Casework.revision_notice",
+    "removed_from_register": "jidou_kit/casework.py:Casework.removed_from_register",
+    "termination_age": "jidou_kit/casework.py:Casework.termination_age",
+    "termination_filing": "jidou_kit/casework.py:Casework.termination_filing",
+    "terminate": "jidou_kit/casework.py:Casework.terminate",
+    "termination_notice": "jidou_kit/casework.py:Casework.termination_notice",
+    "termination_export": "jidou_kit/casework.py:Casework.termination_export",
+    "unpaid_filing": "jidou_kit/casework.py:Casework.unpaid_filing",
+    "unpaid_decision": "jidou_kit/casework.py:Casework.unpaid_decision",
+    "unpaid_notice": "jidou_kit/casework.py:Casework.unpaid_notice",
+    "unpaid_handoff": "jidou_kit/casework.py:Casework.unpaid_handoff",
+    "change_candidates": "jidou_kit/casework.py:Casework.change_candidates",
+    "administrative_change": "jidou_kit/casework.py:Casework.administrative_change",
+    "change_filing": "jidou_kit/casework.py:Casework.change_filing",
+    "post_change": "jidou_kit/casework.py:Casework.post_change",
+    # Payment accounting
+    "hold_payment": "jidou_kit/settlement.py:Settlement.hold_payment",
+    "hold_notice": "jidou_kit/settlement.py:Settlement.hold_notice",
+    "select_payees": "jidou_kit/settlement.py:Settlement.select_payees",
+    "collect": "jidou_kit/settlement.py:Settlement.collect",
+    "donate": "jidou_kit/settlement.py:Settlement.donate",
+    "deduction_notice": "jidou_kit/settlement.py:Settlement.deduction_notice",
+    "disbursement": "jidou_kit/settlement.py:Settlement.disbursement",
+    "receive_failures": "jidou_kit/settlement.py:Settlement.receive_failures",
+    "correct_account": "jidou_kit/settlement.py:Settlement.correct_account",
+    "retry_transfer": "jidou_kit/settlement.py:Settlement.retry_transfer",
+    "payment_report": "jidou_kit/settlement.py:Settlement.payment_report",
+    # Annual declarations
+    "declaration_request": "jidou_kit/declarations.py:Declarations.request",
+    "declaration_reminder": "jidou_kit/declarations.py:Declarations.reminder",
+    "declaration_suspend": "jidou_kit/declarations.py:Declarations.suspend",
+    "declaration_expire": "jidou_kit/declarations.py:Declarations.expire",
+    "declaration_decision_notice": "jidou_kit/declarations.py:Declarations.decision_notice",
 }
 
 UNKNOWN_OPERATION = "unknown_operation"
 _MODULES = {m.__name__.rsplit(".", 1)[1]: m
-            for m in (intake, payment, reassessment, review, status, status_review, third_child)}
+            for m in (intake, payment, reassessment, review, status, status_review, third_child, casework, settlement, declarations)}
 # The ledger class a mapped method lives on -> the Madoguchi attribute holding its one instance.
 _LEDGERS = {"IntakeLedger": "intake", "ReviewLedger": "review", "StatusLedger": "status",
-            "StatusReviewLedger": "status_review", "KakuninshoLedger": "kakuninsho"}
+            "StatusReviewLedger": "status_review", "KakuninshoLedger": "kakuninsho",
+            "Casework": "casework", "Settlement": "settlement", "Declarations": "declarations"}
 
 
 def _jsonable(value):
@@ -118,19 +158,26 @@ def _error(message, **extra):
 class Madoguchi:
     """The 窓口: one instance of each ledger, and `dispatch` as the only way in."""
 
-    def __init__(self):
+    def __init__(self, *, mailboxes=None, required_documents=None, postal_receipts=None):
         self.intake = intake.IntakeLedger()
         self.review = review.ReviewLedger()
         self.status = status.StatusLedger()
         self.status_review = status_review.StatusReviewLedger()
         self.kakuninsho = third_child.KakuninshoLedger()
+        mail = exchange.Correspondence(mailboxes)
+        self.post = exchange.TrackedPost(mail, postal_receipts)
+        self.casework = casework.Casework(self.status_review, mail, required_documents)
+        self.settlement = settlement.Settlement(self.status_review, mail)
+        self.declarations = declarations.Declarations(self.status_review, self.status, self.settlement, mail)
         # Bound once from OPERATIONS; dispatch only ever looks names up in this table.
         self._targets = {op: self._bind(ref) for op, ref in OPERATIONS.items()}
         self._adapters = {"intake": self._adapt_intake,
                           "import_online_application": self._adapt_import_online_application,
                           "fetch_tenshutsu": self._adapt_fetch_tenshutsu,
                           "check_application": self._adapt_check_application,
-                          "decide": self._adapt_decide}
+                          "decide": self._adapt_decide,
+                          "status_register": self._adapt_status_register,
+                          "decision_notice": self._adapt_decision_notice}
 
     def _bind(self, ref):
         path, qualname = ref.split(":")
@@ -157,7 +204,7 @@ class Madoguchi:
         except review.ReviewError as exc:
             return _error(str(exc), findings=_jsonable(exc.findings))
         except KeyError as exc:
-            return _error("not_found: %s" % (exc.args[0] if exc.args else exc))
+            return _error(f"not_found: {exc.args[0] if exc.args else exc}")
         except ValueError as exc:  # every module's domain errors (OutOfDomain, EnvelopeError, ...) are ValueErrors
             return _error(str(exc))
         return {"ok": True, "result": _jsonable(result)}
@@ -204,6 +251,30 @@ class Madoguchi:
                     self.intake.record_submission(receipt_no, doc["type"], submitted_on or args["as_of"])
         return result
 
+    def _adapt_decision_notice(self, target, args):
+        post = args.pop("post", False)
+        if type(post) is not bool:
+            raise ValueError("post must be a boolean")
+        notice = self._call(target, args)
+        if post:
+            receipt = args["receipt_no"]
+            claimant = self.review.records[receipt]["case"]["請求者番号"]
+            return self.post.send(receipt, claimant, notice)
+        return notice
+
+    def _adapt_status_register(self, target, args):
+        declaration = args.pop("declaration", None)
+        if declaration is not None and (not isinstance(declaration, dict) or set(declaration) != {"rid", "year"}):
+            raise ValueError("declaration must identify a recipient and filing year")
+        row = self._call(target, args)
+        if declaration is not None:
+            try:
+                self.declarations.mark_received(receipt=row["受付番号"], **declaration)
+            except (KeyError, TypeError, ValueError):
+                self.status.delete(row["受付番号"])
+                raise
+        return row
+
     def _adapt_decide(self, target, args):
         case = args.pop("case", None)
         opened_on = args.pop("opened_on", None)
@@ -225,6 +296,7 @@ class Madoguchi:
         if todoke is not None and record["審査結果"] == review.RESULT_APPROVED:
             self.status_review.add_recipient({"受給者番号": receipt_no, "現況届": todoke,
                                               "household": record["case"]["application"]["household"]})
+            self.status_review.recipients[receipt_no]["支給開始年月"] = record["支給開始年月"]
         return record
 
 
