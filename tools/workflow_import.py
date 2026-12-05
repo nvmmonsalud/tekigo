@@ -17,6 +17,7 @@ import uuid
 
 import record_workflow as analyzer
 import workflow_documents as documents
+import workflow_agent
 
 DOCS = analyzer.ROOT / "docs"
 DEFAULT_STORE = Path(os.environ.get("TEKIGO_WORKSPACE", Path.home() / "Tekigo" / "imports"))
@@ -85,7 +86,7 @@ def fixed_catalog():
     return documents.bundled()
 
 
-def import_source(store, source, package=None, execute=False, source_label=None, parent=None, document_version="bundled"):
+def import_source(store, source, package=None, execute=None, source_label=None, parent=None, document_version="bundled"):
     """Ingestion entry point shared by the manual form, CLI and future providers."""
     source, store = source.resolve(), store.resolve()
     if not source.is_dir():
@@ -127,6 +128,11 @@ def import_source(store, source, package=None, execute=False, source_label=None,
         (target / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
         inventory = [f.relative_to(run).as_posix() for f in files if f.suffix.lower() in analyzer.SOURCE_SUFFIXES]
         meta["state"] = "tested" if execute else "indexed" if has_python else "inventory"
+        agent_run = None
+        if execute is None:
+            agent_run = workflow_agent.run(src, pkg, catalog) if has_python else {
+                "state": "unsupported", "reason": "AI testing currently supports Python operations.", "cases": []}
+            meta["state"] = "agent-tested" if agent_run["state"] == "executed" else "agent-unsupported"
         baseline = None
         for old in history(store):
             if (old.get("project", old["source"]), old.get("baselineId", "bundled"), old["documentHash"], old["state"], old["package"]) == (
@@ -141,7 +147,7 @@ def import_source(store, source, package=None, execute=False, source_label=None,
             shutil.copytree(src, analysis_root / "source")
             kit = analysis_root / kit.relative_to(run)
             pkg = analysis_root / pkg.relative_to(run)
-        report = analyzer.build(catalog, kit, pkg, analysis_root, inventory, "manual import", execute, meta, profile=profile, baseline=baseline, checklist=saved["requirements"])
+        report = analyzer.build(catalog, kit, pkg, analysis_root, inventory, "manual import", execute, meta, profile=profile, baseline=baseline, checklist=saved["requirements"], agent_run=agent_run)
         (target / "coverage.js").write_text(report, encoding="utf-8")
         for name in ("workflow-dashboard.html", "workflow-dashboard.md"):
             shutil.copyfile(DOCS / name, docs / name)
@@ -189,10 +195,19 @@ def serve(store, port):
         def json_reply(self, obj, status=200):
             self.send_bytes(json.dumps(obj, ensure_ascii=False).encode(), "application/json; charset=utf-8", status)
 
+        def send_error(self, code, message=None, explain=None):
+            if urlsplit(getattr(self, "path", "")).path.startswith("/api/"):
+                return self.json_reply({"error": message or HTTPStatus(code).phrase}, code)
+            return super().send_error(code, message, explain)
+
         def do_GET(self):
             if self.headers.get("Host") not in {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}:
                 return self.send_error(403)
             path = unquote(urlsplit(self.path).path)
+            if path == "/workflow-api.js":
+                return self.send_bytes((DOCS / "workflow-api.js").read_bytes(), "text/javascript; charset=utf-8")
+            if path == "/api/import-session":
+                return self.json_reply({"token": token})
             if path in {"/", "/documents/import"}:
                 return self.send_bytes((DOCS / "workflow-import.html").read_bytes(), "text/html; charset=utf-8")
             if path == "/documents":
@@ -283,10 +298,13 @@ def serve(store, port):
             return self.send_bytes(target.read_bytes(), mime+"; charset=utf-8")
 
         def do_POST(self):
-            if (self.headers.get("Host") not in {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
-                    or self.path not in {"/api/import", "/api/documents/import", "/api/documents/draft", "/api/documents/approve"}
-                    or not secrets.compare_digest(self.headers.get("X-Import-Token", ""), token)):
+            if self.headers.get("Host") not in {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}:
                 return self.send_error(403)
+            if self.path not in {"/api/import", "/api/documents/import", "/api/documents/draft", "/api/documents/approve"}:
+                return self.send_error(404)
+            supplied = self.headers.get("X-Import-Token", "")
+            if not supplied.isascii() or not secrets.compare_digest(supplied, token):
+                return self.json_reply({"error": "ページを再読み込みして再試行してください。 / Refresh the page and try again. The import session expired."}, 403)
             try:
                 size = int(self.headers.get("Content-Length", "0"))
                 if not 0 < size <= BYTE_LIMIT:
@@ -373,7 +391,10 @@ def main():
     cmd = sub.add_parser("import")
     cmd.add_argument("--source", type=Path, required=True)
     cmd.add_argument("--package")
-    cmd.add_argument("--run-tests", action="store_true", help="execute the trusted snapshot's Python unittest suite")
+    mode = cmd.add_mutually_exclusive_group()
+    mode.add_argument("--run-tests", dest="execute", action="store_true", help="run the existing product unittest suite")
+    mode.add_argument("--static-only", dest="execute", action="store_false", help="index source without AI testing")
+    cmd.set_defaults(execute=None)
     saved = sub.add_parser("analyze", help="analyze a previously imported snapshot")
     saved.add_argument("id")
     saved.add_argument("--run-tests", action="store_true", required=True, help="execute this trusted snapshot's unittest suite")
@@ -388,11 +409,11 @@ def main():
         if args.action == "analyze":
             item = reanalyze(args.workspace, args.id)
         else:
-            item = import_source(args.workspace, args.source, args.package, args.run_tests)
+            item = import_source(args.workspace, args.source, args.package, args.execute)
     except (ValueError, OSError, SyntaxError) as e:
         parser.exit(2, str(e) + "\n")
     print(json.dumps(item, ensure_ascii=False, indent=2))
-    if item["state"] in {"indexed", "tested", "inventory"}:
+    if item["state"] in {"indexed", "tested", "inventory", "agent-tested", "agent-unsupported"}:
         print(args.workspace.resolve() / item["id"] / "docs/workflow-dashboard.html")
 
 
