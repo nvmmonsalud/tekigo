@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "0270195": {
+    "kind": "not_adopted",
+    "ref": "認定請求書 printing needs 住民記録 name/address/age; this SUT is synthetic-only (no 住民記録 link, no personal data).",
+    "tests": []
+  },
+  "0270196": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.register_claim",
+    "tests": [
+      "tests/test_intake.py:ClaimTest.test_register_update_inquire_delete",
+      "tests/test_intake.py:ClaimTest.test_juki_linked_fields_are_not_edited"
+    ]
+  },
+  "0270197": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.claimant_list",
+    "tests": [
+      "tests/test_intake.py:ListsAndLettersTest.test_claimant_list"
+    ]
+  },
+  "0270198": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.status_list",
+    "tests": [
+      "tests/test_intake.py:ListsAndLettersTest.test_status_list"
+    ]
+  },
+  "0270199": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:judge_15day_rule",
+    "tests": [
+      "tests/test_intake.py:FifteenDayRuleTest.test_within_and_after_15_days",
+      "tests/test_intake.py:FifteenDayRuleTest.test_manual_override"
+    ]
+  },
+  "0270200": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.set_dates",
+    "tests": [
+      "tests/test_intake.py:DatesTest.test_retroactive_registration_and_correction"
+    ]
+  },
+  "0270201": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:monthly_amount",
+    "tests": [
+      "tests/test_intake.py:AmountTest.test_hand_derived_amounts",
+      "tests/test_intake.py:AmountTest.test_third_child_rate_after_reform",
+      "tests/test_intake.py:AmountTest.test_explain_marks_payable_and_rank"
+    ],
+    "entrypoint": "jidou_kit/intake.py:monthly_amount",
+    "oracle_method": "monthly_amount"
+  },
+  "0270202": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:import_online_application",
+    "tests": [
+      "tests/test_intake.py:EnvelopeTest.test_import_online_application",
+      "tests/test_intake.py:EnvelopeTest.test_import_rejects_off_contract_envelopes",
+      "tests/test_intake.py:EnvelopeTest.test_generated_samples"
+    ]
+  },
+  "0270203": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:check_application",
+    "tests": [
+      "tests/test_intake.py:DocumentCheckTest.test_hand_derived_intake_cases",
+      "tests/test_intake.py:DocumentCheckTest.test_hold_lists_every_missing_type_and_blocks_release",
+      "tests/test_intake.py:DocumentCheckTest.test_income_certificate_year_switches_in_may",
+      "tests/test_intake.py:EnvelopeTest.test_generated_samples"
+    ],
+    "entrypoint": "jidou_kit/intake.py:check_application",
+    "oracle_method": "check_application"
+  },
+  "0270204": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:render_hold_notice",
+    "tests": [
+      "tests/test_intake.py:NoticeTest.test_hold_notice_lists_missing_documents",
+      "tests/test_intake.py:EnvelopeTest.test_generated_samples"
+    ]
+  },
+  "0270205": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.hold_list",
+    "tests": [
+      "tests/test_intake.py:ListsAndLettersTest.test_hold_list"
+    ]
+  },
+  "0270206": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.render_shortage_letter",
+    "tests": [
+      "tests/test_intake.py:ListsAndLettersTest.test_shortage_letter"
+    ]
+  },
+  "0270207": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.letters_due",
+    "tests": [
+      "tests/test_intake.py:ListsAndLettersTest.test_letters_due_on_a_city_schedule"
+    ]
+  },
+  "0270208": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.hold_summary",
+    "tests": [
+      "tests/test_intake.py:ListsAndLettersTest.test_hold_period_and_notice_count"
+    ]
+  },
+  "0270209": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:render_hold_info",
+    "tests": [
+      "tests/test_intake.py:NoticeTest.test_hold_info_output_at_registration"
+    ]
+  },
+  "0270210": {
+    "kind": "code",
+    "ref": "jidou_kit/intake.py:IntakeLedger.withdraw",
+    "tests": [
+      "tests/test_intake.py:WithdrawTest.test_withdrawal_registration"
+    ]
+  },
+  "0270365": {
+    "kind": "not_adopted",
+    "ref": "転出証明書情報 from 住民記録 before 転入: no 住民記録 link in this synthetic intake checker.",
+    "tests": []
+  },
+  "0270368": {
+    "kind": "not_adopted",
+    "ref": "転入/転居予約・転出証明書情報 search: 住民記録 data this synthetic intake checker does not hold.",
+    "tests": []
+  },
+  "0270369": {
+    "kind": "not_adopted",
+    "ref": "Pre-printed forms from 転出証明書/転入予約 data: needs 住民記録 personal data; synthetic-only SUT.",
+    "tests": []
+  },
+  "0270370": {
+    "kind": "not_adopted",
+    "ref": "転入/転居予約 deletion by マイナポータル 受付番号: 住民記録 reservation data is out of this SUT.",
+    "tests": []
+  }
+}
