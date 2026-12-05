@@ -69,6 +69,8 @@ adjudicated cross-family in TK-2b, NVM-318). The evidence for each pitch claim i
   *located*. Mapped to code, they are `PROVEN` on their cited tests alone: no law parameter means no oracle and no
   mutants, and the card shows 0/0 on those rows. Only law-linked IDs carry an oracle and mutants.
 
+Potential customers and first pilot: [English / 日本語](docs/PITCH-AND-PILOT.md).
+
 More: [`docs/ONE-PAGER.md`](docs/ONE-PAGER.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) ·
 [`docs/TIMELINE.md`](docs/TIMELINE.md) · [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) ·
 [`docs/JUDGE-QA.md`](docs/JUDGE-QA.md) · [`pitch/DAY-PLAN.md`](pitch/DAY-PLAN.md) · [`docs/reviews/`](docs/reviews/) · [`CLAIMS.md`](CLAIMS.md) · [`specs/LANES.md`](specs/LANES.md) · [`docs/PAPERCLIP.md`](docs/PAPERCLIP.md)
