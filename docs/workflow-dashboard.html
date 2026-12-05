@@ -9,14 +9,14 @@
 header{background:#162f2c;color:#fff}header>div,main{max-width:1280px;margin:auto;padding:12px 24px}header>div{display:flex;align-items:center;gap:18px}header strong{font-size:23px}header span{font-size:13px;color:#cbe0d3}main{padding-top:25px;padding-bottom:50px}
 h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 small,h3 small{font-size:.6em;letter-spacing:0;font-weight:500;color:var(--muted)}h2,h3{margin:0}h2{font-size:22px}h3{font-size:18px}p{margin:6px 0}.muted,.meta{font-size:13px;color:var(--muted)}.heading,.head,.toolbar,.tabs,.legend,.legend button,.row,.titleline{display:flex;align-items:center;gap:12px}.heading,.head{justify-content:space-between;flex-wrap:wrap}.heading{margin-bottom:18px}.tabs{gap:0}.tabs button,.control,.legend button{background:white;border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px}.tabs button{border-radius:0}.tabs button:first-child{border-radius:6px 0 0 6px}.tabs button:last-child{border-radius:0 6px 6px 0}.tabs button[aria-pressed=true]{background:#193e37;color:white}.legend button[aria-pressed=true]{outline:2px solid #1e4339}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat,.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px}.stat{padding:13px 15px;border-left:4px solid var(--stroke);text-align:left}.stat b{font:600 30px ui-monospace,monospace;display:block}.stat span{font-size:13px}.stat small{color:var(--muted)}.stat[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--stroke)}.covered{--ink:#135542;--fill:#c7ebd6;--stroke:#428261}.partial{--ink:#6c4b05;--fill:#ffe1a2;--stroke:#a97921}.untested{--ink:#244d75;--fill:#d7e6fb;--stroke:#668db8}.gap{--ink:#8d3447;--fill:#f6d4d9;--stroke:#bb687a}
 .head{padding:14px 18px;border-bottom:1px solid var(--line)}.toolbar,.legend{flex-wrap:wrap}.toolbar{gap:8px}.control{max-width:100%}.matrix{padding:6px 18px 12px}.row{border-bottom:1px solid #e8ede9;min-height:40px;gap:12px}.row:last-child{border:0}.flowName{width:26%;border:0;background:transparent;text-align:left;font-weight:600;padding:5px 0}.flowName small{font-weight:400;color:var(--muted);margin-left:6px}.cells{flex:1;display:grid;grid-template-columns:repeat(var(--columns,19),minmax(0,1fr));gap:3px}.cell{height:22px;min-width:0;padding:0;border:1px solid var(--stroke);border-radius:3px;background:var(--fill);color:var(--ink);font:bold 11px ui-monospace,monospace}.cell:hover,.cell[aria-pressed=true]{outline:2px solid #263e35;outline-offset:1px}.dim{opacity:.24}.ratio{font:12px ui-monospace,monospace;min-width:49px;text-align:right}.headnote{font-size:12px;color:var(--muted);padding:0 18px 12px}.workspace{margin-top:15px;display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:14px;align-items:start}
-.board{overflow:auto;max-height:580px;background-color:#fafbf8;background-image:radial-gradient(#d7dfd7 .8px,transparent .8px);background-size:16px 16px;border-radius:0 0 10px 10px}.graph{position:relative}.graph svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.node{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:2px;border:1.5px solid var(--stroke);background:var(--fill);color:var(--ink);border-radius:7px;padding:7px 10px;text-align:left;line-height:1.23}.node strong{font-size:13px}.node small{font-size:11px}.node .branchName{font-size:10px;opacity:.85;border-bottom:1px solid var(--stroke);padding-bottom:2px;margin-bottom:2px}.node .tag{font:600 10px ui-monospace,monospace;margin-top:4px}.node[aria-pressed=true]{outline:2px solid #243e34;outline-offset:2px}.inspector{padding:17px;min-width:0}.inspector h3{margin-top:9px}.inspector h3 small{display:block;font-size:14px}.chip{font-size:12px;background:var(--fill);color:var(--ink);border:1px solid var(--stroke);border-radius:4px;padding:3px 7px;display:inline-block}.inspector h4{font-size:13px;margin:15px 0 3px}.inspector p,.inspector li,.inspector summary{font-size:13px}.inspector code,code{font:12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}.inspector ul{margin:4px 0;padding-left:19px}details summary{cursor:pointer}.linkBtn{display:block;text-align:left;padding:3px 0;background:none;border:none;text-decoration:underline;color:#19654c}.module-list{padding:12px 18px}.module-list details{border-bottom:1px solid var(--line);padding:7px 0}.fn{padding:5px 0 5px 15px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px}.fn span{color:var(--muted)}footer{margin:15px 0;font-size:12px;color:var(--muted)}[hidden]{display:none!important}
-@media(max-width:780px){main,header>div{padding-left:12px;padding-right:12px}.workspace{grid-template-columns:minmax(0,1fr)}.flowName{width:28%;font-size:12px}.flowName small{display:block;margin:0;font-size:10px}.matrix{padding:4px 8px}.row{gap:6px}.cells{gap:2px}.cell{font-size:9px}.cards{grid-template-columns:repeat(2,1fr)}.head{padding:12px}.fn{grid-template-columns:1fr}.board{max-height:430px}.ratio{min-width:33px}.workspace:focus-within .inspector{scroll-margin:12px}}
+.board{overflow:auto;max-height:580px;background-color:#fafbf8;background-image:radial-gradient(#d7dfd7 .8px,transparent .8px);background-size:16px 16px;border-radius:0 0 10px 10px}.graph{position:relative}.graph svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.node{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:2px;border:1.5px solid var(--stroke);background:var(--fill);color:var(--ink);border-radius:7px;padding:7px 10px;text-align:left;line-height:1.23}.node strong{font-size:13px}.node small{font-size:11px}.node .branchName{font-size:10px;opacity:.85;border-bottom:1px solid var(--stroke);padding-bottom:2px;margin-bottom:2px}.node .tag{font:600 10px ui-monospace,monospace;margin-top:4px}.node[aria-pressed=true]{outline:2px solid #243e34;outline-offset:2px}.inspector{padding:17px;min-width:0}.inspector h3{margin-top:9px}.inspector h3 small{display:block;font-size:14px}.chip{font-size:12px;background:var(--fill);color:var(--ink);border:1px solid var(--stroke);border-radius:4px;padding:3px 7px;display:inline-block}.inspector h4{font-size:13px;margin:15px 0 3px}.inspector p,.inspector li,.inspector summary{font-size:13px}.inspector code,code{font:12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}.inspector ul{margin:4px 0;padding-left:19px}details summary{cursor:pointer}.linkBtn{display:block;text-align:left;padding:3px 0;background:none;border:none;text-decoration:underline;color:#19654c}.module-list{padding:12px 18px}.module-list details{border-bottom:1px solid var(--line);padding:7px 0}footer{margin:15px 0;font-size:12px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:780px){main,header>div{padding-left:12px;padding-right:12px}.workspace{grid-template-columns:minmax(0,1fr)}.flowName{width:28%;font-size:12px}.flowName small{display:block;margin:0;font-size:10px}.matrix{padding:4px 8px}.row{gap:6px}.cells{gap:2px}.cell{font-size:9px}.cards{grid-template-columns:repeat(2,1fr)}.head{padding:12px}.board{max-height:430px}.ratio{min-width:33px}.workspace:focus-within .inspector{scroll-margin:12px}}
 .neutral{--fill:#eef0ec;--ink:#52605e;--stroke:#aab7b2}.check-group,.case-summary,#diffRows{padding:12px 18px}.check-group h3{margin-bottom:6px}.check-row{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;padding:8px 0;align-items:start;font-size:13px}.check-row>*{min-width:0;overflow-wrap:anywhere}.case-summary{border-left:3px solid #527e70;margin:8px 0}.warning{color:#834600;font-weight:bold}.tabs{flex-wrap:wrap}@media(max-width:700px){.check-row{grid-template-columns:1fr 1fr}.check-row .linkBtn{grid-column:1/-1}}
 </style></head>
 <body><header><div><strong>Tekigō</strong><span id="inputName">同梱サンプル / Bundled example</span><a id="importsLink" style="margin-left:auto;color:white" href="http://127.0.0.1:8791/">インポート / Imports</a></div></header>
 <main><div class="heading"><div><h1>業務フロー網羅状況 <small>Workflow coverage</small></h1><p id="meta" class="meta"></p></div>
 <label id="businessLabel">業務 / Business <select id="flowSelect" class="control"><option value="">全業務 / All businesses</option></select></label>
-<nav class="tabs" aria-label="表示 / View"><button id="flowTab">業務フロー / Workflows</button><button id="checkTab">機能確認リスト / Function checklist</button><button id="diffTab">前回との差分 / Changes</button><button id="codeTab">コード / Code inventory</button></nav></div>
+<nav class="tabs" aria-label="表示 / View"><button id="flowTab">業務フロー / Workflows</button><button id="checkTab">機能確認リスト / Function checklist</button><button id="diffTab">前回との差分 / Changes</button></nav></div>
 <details id="measure" hidden><summary>テストで計測 / Measure with tests</summary><p>信頼できるソースを再解析するコマンド / Command to reanalyze this trusted source</p><code id="measureCommand"></code></details>
 <p id="legacy" class="warning" hidden>旧形式の記録です。案件を計測するにはソースを再解析してください。 / This earlier snapshot has no case measurements. Reanalyze its source to collect them.</p><div id="flowView"><section id="stats" class="cards" aria-label="工程別集計 / Step totals"></section>
 <section class="panel"><div class="head"><h2 id="matrixTitle">全業務 <small>Coverage by workflow</small></h2><div class="toolbar"><label for="caseGraph">案件 / Case</label><select id="caseGraph" class="control"></select><label for="filter">強調 / Highlight</label><select class="control" id="filter"></select></div></div>
@@ -27,7 +27,6 @@ h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 
 <section id="checkView" style="margin-top:15px" class="panel" hidden><div class="head"><h2>機能確認リスト <small>Function checklist</small></h2><label>実装状況 / Implementation <select class="control" id="implementationFilter"><option value="">すべて / All</option></select></label><label>機能検索 / Find feature <input type="search" id="featureSearch" class="control" placeholder="機能ID・関数 / ID or function"></label></div><p id="checkNote" class="headnote"></p><div id="checkRows"></div></section>
 
 <section id="diffView" class="panel" hidden><div class="head"><h2>前回との差分 <small>Changes since the previous import</small></h2></div><div id="diffRows"></div></section>
-<section id="codeView" class="panel" hidden><div class="head"><div><h2>コードから工程へ <small>Code to workflow</small></h2><p id="codeMeta" class="muted"></p></div><input id="codeSearch" class="control" type="search" placeholder="ファイル・関数 / File or function" aria-label="コード検索 / Search code"></div><div id="modules" class="module-list"></div></section>
 <footer>ローカルテストによる計測 / Local test evidence · <a href="workflow-dashboard.md">集計方法 / Coverage method</a></footer>
 </main><script src="workflow/coverage.js"></script><script>
 const data=workflowCoverage;
@@ -61,8 +60,8 @@ $('matrix').style.setProperty('--columns',Math.max(...data.flows.map(f=>f.steps.
 function stepTitle(s){return bi(s)+' · '+appearance(s)[2];}
 function button(txt,cls,action){const b=el('button',txt,cls);b.onclick=action;return b;}
 function setView(v){
-  view=v;$('flowView').hidden=v!=='flow'||commonScope;$('codeView').hidden=v!=='code';
-  $('flowTab').setAttribute('aria-pressed',v==='flow');$('codeTab').setAttribute('aria-pressed',v==='code');
+  view=v;$('flowView').hidden=v!=='flow'||commonScope;
+  $('flowTab').setAttribute('aria-pressed',v==='flow');
   for(const k of ['check','diff']){$(k+'View').hidden=v!==k;$(k+'Tab').setAttribute('aria-pressed',v===k);}
   $('businessLabel').hidden=v!=='flow'&&v!=='check';
   if(v==='flow'&&business)$('checkView').hidden=false;
@@ -70,7 +69,7 @@ function setView(v){
   $('sharedView').hidden=v!=='flow'||!(commonScope||business);
   if(!$('sharedView').hidden)renderShared();
   if(commonScope&&['check','flow'].includes(v)){renderChecks();return;}
-  if(v==='flow')render();else if(v==='check')renderChecks();else if(v==='diff')renderComparison();else renderCode();
+  if(v==='flow')render();else if(v==='check')renderChecks();else if(v==='diff')renderComparison();
 }
 function setFilter(v){
   filter=v;$('filter').value=v;
@@ -175,28 +174,7 @@ function render(){
   if(business && view==='flow')renderChecks();
   renderMatrix();drawGraph();renderDetail();
 }
-function renderCode(){
-  const root=$('modules');root.replaceChildren();
-  const query=$('codeSearch').value.trim().toLowerCase(), modules=new Map();
-  for(const [ref,fn] of Object.entries(data.functions)){
-    if(query&&!(ref+' '+fn.path).toLowerCase().includes(query))continue;
-    if(!modules.has(fn.path))modules.set(fn.path,[]);
-    modules.get(fn.path).push([ref,fn]);
-  }
-  for(const [path,functions] of modules){
-    const d=el('details'),linked=functions.filter(([key])=>byRef.has(key)).length;
-    d.open=!!query;d.append(el('summary',path+' · '+linked+'/'+functions.length+' 工程に対応 / linked to steps'));
-    for(const [key,fn] of functions){
-      const row=el('div','','fn'),name=el('a',key+' · L'+fn.line);name.href=sourceURL(path);row.append(name);
-      const cell=el('span',fn.tests.length+' テストで呼出 / tests entered');for(const s of byRef.get(key)||[])cell.append(button(s.id+' · '+bi(s),'linkBtn',()=>{setView('flow');selectStep(s,true);}));row.append(cell);d.append(row);
-    }root.append(d);
-  }
-  const files=data.files.filter(path=>path.toLowerCase().includes(query));
-  const d=el('details');d.open=!!query;d.append(el('summary','全ソースファイル / Repository source inventory ('+files.length+')'));
-  const list=el('ul');for(const path of files){const li=el('li'),a=el('a',path);a.href=sourceURL(path);li.append(a);list.append(li);}d.append(list);root.append(d);
-}
 $('meta').textContent=data.flows.length+' 業務 / workflows · '+all.length+' 工程 / activities · '+data.testCount+' 製品テスト / product tests'+(data.skipped?' ('+data.skipped+' skipped)':'')+' · '+data.revision+' · SUT '+data.productHash.slice(0,8)+(data.importInfo?.state==='indexed'?' · 静的解析 / Static analysis':'');
-$('codeMeta').textContent=data.files.length+' source files · '+Object.keys(data.functions).length+' 製品関数 / product functions · '+Object.values(data.functions).filter(f=>f.tests.length).length+' 関数をテストで呼出 / entered in tests';
 $('filter').add(new Option('すべて / All','all'));
 for(const [key,[symbol,ja,en]] of Object.entries(states)){
   const b=button('','stat '+key,()=>setFilter(filter===key?'all':key));b.dataset.state=key;
@@ -205,7 +183,7 @@ for(const [key,[symbol,ja,en]] of Object.entries(states)){
 $('flowSelect').add(new Option('共通 / Common','0'));
 for(const f of data.flows)$('flowSelect').add(new Option(bi(f),f.id));
 $('flowSelect').onchange=()=>selectBusiness($('flowSelect').value);
-$('flowTab').onclick=()=>setView('flow');$('codeTab').onclick=()=>setView('code');$('filter').onchange=()=>setFilter($('filter').value);$('codeSearch').oninput=renderCode;
+$('flowTab').onclick=()=>setView('flow');$('filter').onchange=()=>setFilter($('filter').value);
 let resize=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(()=>{if(view==='flow')drawGraph();});});
 const verification = data.verification || {proofs:{}, cases:[]};
 const proofNames = {

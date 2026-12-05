@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Removed the Code inventory tab from the workflow dashboard. The navigation now contains Workflows, Function checklist and Changes.
+
 - The Function checklist tab now opens directly to requirement rows and their status. Source references and test witnesses are available under Evidence, and the Workflows tab groups shared function names in a collapsed section.
 
 - Changed the function checklist baseline from declared implementation IDs to all 406 v2.0 specification IDs. Each business now shows located, missing, unresolved, declared and non-adopted implementations with a status filter, independently of test execution.

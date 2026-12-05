@@ -46,12 +46,6 @@ Each cell represents one of 94 activities in eight child allowance workflows. Se
 
 The denominator counts the activity boxes on pages 2 and 4–14. Decisions organize paths and groups. Document and system symbols supply context. Page 1 is the function tree and page 3 contains notes. The percentage measures activity coverage; legal compliance and the full requirements workbook have separate criteria. Approval, rejection, notice preparation and delivery each retain their own evidence.
 
-## コードの範囲 / Code scope
-
-「コード」ビューでは、作業ツリー内のソースファイルと、`jidou-kit/jidou_kit` 配下の全製品関数を確認できます。各関数から対応工程に戻れます。補助関数の呼出も計測します。テスト、検証器、オラクル、録画済みの生成例、動画素材に同じロジックがあっても、それだけで製品工程を緑にしません。
-
-The Code inventory lists repository source files and all declared functions in the child allowance product package, including helpers with no direct activity mapping. Function entry counts how many distinct tests called the function. Activity evidence requires a result from the mapped function. The prover, oracle, test fixtures, recorded copies and presentation code are indexed separately from the deployed business implementation.
-
 ## 同梱サンプルの更新 / Refresh the bundled example
 
 ```sh
