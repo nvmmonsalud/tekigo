@@ -124,6 +124,70 @@
       "tests/test_intake.py:WithdrawTest.test_withdrawal_registration"
     ]
   },
+  "0270211": {
+    "kind": "code",
+    "ref": "jidou_kit/review.py:ReviewLedger.decide",
+    "tests": [
+      "tests/test_review.py:ResultTest.test_register_correct_delete_inquire",
+      "tests/test_review.py:ResultTest.test_rejection_needs_a_reason"
+    ]
+  },
+  "0270213": {
+    "kind": "code",
+    "ref": "jidou_kit/review.py:ReviewLedger.tax_missing",
+    "tests": [
+      "tests/test_review.py:TaxTest.test_extract_and_register_missing_tax_information"
+    ]
+  },
+  "0270214": {
+    "kind": "code",
+    "ref": "jidou_kit/review.py:ReviewLedger.assign_number",
+    "tests": [
+      "tests/test_review.py:NumberTest.test_automatic_numbers",
+      "tests/test_review.py:NumberTest.test_automatic_numbering_skips_manual_numbers"
+    ]
+  },
+  "0270215": {
+    "kind": "code",
+    "ref": "jidou_kit/review.py:ReviewLedger.assign_manual_number",
+    "tests": [
+      "tests/test_review.py:NumberTest.test_manual_number_is_checked_for_duplicates",
+      "tests/test_review.py:NumberTest.test_automatic_numbering_skips_manual_numbers"
+    ]
+  },
+  "0270216": {
+    "kind": "code",
+    "ref": "jidou_kit/review.py:ReviewLedger.review_history",
+    "tests": [
+      "tests/test_review.py:HistoryTest.test_history_is_kept_and_queryable"
+    ]
+  },
+  "0270217": {
+    "kind": "code",
+    "ref": "jidou_kit/review.py:examine",
+    "tests": [
+      "tests/test_review.py:ReviewErrorTest.test_missing_document_is_an_error_and_blocks_approval",
+      "tests/test_review.py:ReviewErrorTest.test_complete_documents_allow_approval",
+      "tests/test_review.py:ReviewErrorTest.test_sibling_past_age_18_needs_kakuninsho",
+      "tests/test_review.py:ReviewErrorTest.test_child_of_18_is_still_a_child_with_a_counted_sibling",
+      "tests/test_review.py:ReviewErrorTest.test_hand_derived_intake_cases_as_review_findings",
+      "tests/test_review.py:ReviewErrorTest.test_age_error",
+      "tests/test_review.py:ReviewErrorTest.test_input_error",
+      "tests/test_review.py:ReviewErrorTest.test_duplicate_child_error",
+      "tests/test_review.py:ReviewErrorTest.test_warnings_need_confirmation",
+      "tests/test_review.py:ReviewErrorTest.test_account_name_mismatch_and_no_tax_warning_after_reform"
+    ],
+    "entrypoint": "jidou_kit/review.py:review_documents",
+    "oracle_method": "check_application"
+  },
+  "0270218": {
+    "kind": "code",
+    "ref": "jidou_kit/review.py:income_status_warning",
+    "tests": [
+      "tests/test_review.py:IncomeWarningTest.test_spouse_with_higher_income_warns",
+      "tests/test_review.py:IncomeWarningTest.test_no_warning_when_claimant_earns_more_or_data_missing"
+    ]
+  },
   "0270365": {
     "kind": "not_adopted",
     "ref": "転出証明書情報 from 住民記録 before 転入: no 住民記録 link in this synthetic intake checker.",
