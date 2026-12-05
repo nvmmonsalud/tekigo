@@ -182,14 +182,14 @@ class ReviewErrorTest(unittest.TestCase):
 
 
 class ResultTest(unittest.TestCase):
-    """0270211: 審査結果 registration, correction, deletion and inquiry."""
+    """0270398: 審査結果 registration, correction, deletion and inquiry."""
 
     def setUp(self):
         self.ledger = review.ReviewLedger()
         self.ok = make_case([child("c1", "2017-05-10")], ["ninteiseikyusho"])
         self.ledger.open_review("SYN202410150020", self.ok, "2024-10-16")
 
-    # 機能ID: 0270211
+    # 機能ID: 0270398
     def test_register_correct_delete_inquire(self):
         self.assertEqual(self.ledger.inquire("SYN202410150020")["審査状況"], review.STATUS_REVIEW)
         record = self.ledger.decide("SYN202410150020", review.RESULT_APPROVED, "2024-10-20", category="児童手当")
@@ -209,7 +209,7 @@ class ResultTest(unittest.TestCase):
         self.assertEqual((deleted["審査結果"], deleted["認定番号"], deleted["審査状況"]),
                          (None, None, review.STATUS_REVIEW))
 
-    # 機能ID: 0270211
+    # 機能ID: 0270398
     def test_rejection_needs_a_reason(self):
         with self.assertRaises(ValueError):
             self.ledger.decide("SYN202410150020", review.RESULT_REJECTED, "2024-10-20")
@@ -337,7 +337,7 @@ def _oracle():
 
 class OracleAgreementTest(unittest.TestCase):
     """review_documents vs the reference oracle on generated households, both sides of each effective date."""
-    DATES = ["2022-10-01", "2023-12-03", "2023-12-04", "2024-01-31", "2024-04-30", "2024-05-01", "2024-09-30",
+    DATES = ["1902-12-21", "1902-12-22", "2022-09-30", "2022-10-01", "2023-12-03", "2023-12-04", "2024-01-31", "2024-04-30", "2024-05-01", "2024-09-30",
              "2024-10-01", "2024-10-31", "2025-03-31", "2025-04-01", "2026-04-01"]
 
     # 機能ID: 0270217
