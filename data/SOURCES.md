@@ -1,6 +1,6 @@
 # Sources for `data/raw/`
 
-All files were downloaded 2026-11-28 from こども家庭庁, 標準仕様書（児童手当）: https://www.cfa.go.jp/jichitaijoho_system/jidouteate
+The child allowance workbooks in the table below were downloaded 2026-11-28 from こども家庭庁, 標準仕様書（児童手当）: https://www.cfa.go.jp/jichitaijoho_system/jidouteate
 Base URL: `https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/8ad5d599-f903-48c1-9fd8-bed3e14dffeb/`
 
 | Local file | Upstream path | Sheet title |
@@ -17,6 +17,14 @@ come from the 改定履歴シート: v1.0 2022-08-31, v1.1 2023-03-31, v2.0 2024
 Law amounts (Oct 2024 reform): https://www.cfa.go.jp/policies/kokoseido/jidouteate/mottoouen
 Conformance duty: デジタル庁「標準仕様書と適合確認に関する考え方」(2023-10-27) and 標準化基本方針 (2024-12) §5.1.4.
 The national tool excludes functional conformance: データ要件・連携要件の標準の適合確認試験実施手順書 第4.1版 (2025-12).
+
+## Child allowance business flows
+
+[Appendix 1, 機能フロー及びツリー図](raw/workflow/20241105_jichitaijoho_system_jidouteate_20.pdf)
+is the 14-page PDF supplied for the workflow review. Page 1 contains the function tree,
+page 2 shows the 新規認定 flow, and page 3 gives its accompanying notes.
+The original filename and bytes are preserved. To verify the file, run
+`(cd data/raw/workflow && shasum -a 256 -c SHA256SUMS)` from the repository root.
 
 ## Second-business rehearsal (downloaded 2026-11-30)
 
