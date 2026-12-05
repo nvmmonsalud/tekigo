@@ -30,19 +30,19 @@ class ManualSourceImport(unittest.TestCase):
                 "        self.assertTrue(intake())\n        self.assertFalse(payment(False))\n")
             (source / "workflow-profile.json").write_text(json.dumps({
                 "mappings": {"2.3": ["jobs.intake"], "11.1": ["jobs.payment"]}}))
-            for flags in ([], ["--run-tests"]):
+            for flags in (["--static-only"], ["--run-tests"]):
                 proc = subprocess.run([sys.executable, str(CLI), "--workspace", str(workspace), "import",
                                        "--source", str(source), *flags], check=True, capture_output=True, text=True)
                 report = Path(proc.stdout.splitlines()[-1]).parent / "workflow/coverage.js"
                 data = json.loads(report.read_text().removeprefix("const workflowCoverage = ").removesuffix(";\n"))
                 shared = data["shared"]
-                self.assertEqual(shared["measured"], bool(flags))
+                self.assertEqual(shared["measured"], flags == ["--run-tests"])
                 row, = shared["functions"]
                 self.assertEqual(row["symbol"], "common.work")
                 intake, payment = row["calls"]
                 self.assertEqual((intake["business"], payment["business"]), ("1", "6"))
                 self.assertTrue(intake["static"] and payment["static"])
-                self.assertEqual(bool(intake["tests"]), bool(flags))
+                self.assertEqual(bool(intake["tests"]), flags == ["--run-tests"])
                 self.assertEqual(payment["tests"], [])
 
     def test_static_then_tested_snapshot(self):
@@ -78,7 +78,7 @@ class ManualSourceImport(unittest.TestCase):
                 self.assertIsNone(data["features"][1]["refs"][0]["symbol"])
                 step = next(s for f in data["flows"] for b in f["branches"] for s in b["steps"] if s["id"] == "2.3")
                 return data["testCount"], step["status"]
-            invoke("import", "--source", str(src))
+            invoke("import", "--source", str(src), "--static-only")
             first = json.loads(next(workspace.glob("*/import.json")).read_text())
             self.assertEqual(report(first), (0, "untested"))
             (product / "intake.py").write_text("raise AssertionError('original folder must not be used')\n")

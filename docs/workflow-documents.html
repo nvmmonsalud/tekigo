@@ -20,13 +20,12 @@
 <div><div class="actions"><button id="add">工程を追加 / Add activity</button><button id="remove">削除 / Remove</button></div><div id="editor" class="pair"></div></div></div>
 <div class="approve"><label><input type="checkbox" id="confirm"> チェックリスト・工程・矢印を確認しました / I reviewed the checklist, activities and links.</label>
 <div class="actions"><button id="approve" class="primary" disabled>確認して保存 / Approve and save</button></div></div></section>
-<p id="status" aria-live="polite"></p></main><script>
+<p id="status" aria-live="polite"></p></main><script src="/workflow-api.js"></script><script>
 const $=id=>document.getElementById(id);
 const labels={business:'業務 ID / Business ID',businessJa:'業務名 / Business (JA)',businessEn:'業務名 / Business (EN)',branchJa:'分岐 / Branch (JA)',branchEn:'分岐 / Branch (EN)',acceptance:'判定基準 / Acceptance criterion',id:'工程 ID / Activity ID',ja:'工程名 / Activity (JA)',en:'工程名 / Activity (EN)',page:'PDF ページ / PDF page',previous:'先行工程 ID（カンマ区切り） / Predecessor IDs (comma-separated)',proof:'必要な証跡 / Required evidence'};
-let token='',draft=null,selected=null;
+let draft=null,selected=null;
 function say(message,error=false){$('status').setAttribute('role',error?'alert':'status');$('status').textContent=message;}
 function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n;}
-async function api(url,options){const response=await fetch(url,options);if(!response.ok){const body=await response.json().catch(()=>({}));throw Error(body.error||('HTTP '+response.status));}return response.json();}
 function updateNav(){
   const options=new Map(draft.rows.map(r=>[r.business,r.businessJa+' / '+r.businessEn]));
   $('business').replaceChildren(...Array.from(options,([id,text])=>new Option(text,id)));
@@ -65,14 +64,14 @@ function show(item){
 $('upload').onsubmit=async e=>{e.preventDefault();$('prepare').disabled=true;
   try{const form=new FormData();form.append('excel',$('excel').files[0]);form.append('pdf',$('pdf').files[0]);
     say('文書を読み取り中 / Reading documents…');
-    const item=await api('/api/documents/draft',{method:'POST',headers:{'X-Import-Token':token},body:form});
+    const item=await workflowApi('/api/documents/draft',{method:'POST',body:form});
     history.replaceState(null,'','?draft='+item.id);show(item);say('下書きを確認してください / Draft ready for review.');$('review').scrollIntoView();
   }catch(err){say(err.message,true);}finally{$('prepare').disabled=false;}};
 $('approve').onclick=async()=>{if(!$('confirm').checked)return;$('approve').disabled=true;
-  try{await api('/api/documents/approve',{method:'POST',headers:{'X-Import-Token':token,'Content-Type':'application/json'},body:JSON.stringify({id:draft.id,rows:draft.rows})});
+  try{await workflowApi('/api/documents/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:draft.id,rows:draft.rows})});
     location.assign('/documents/import');}catch(err){say(err.message,true);$('approve').disabled=false;}};
-async function init(){const info=await api('/api/documents/workspace?view=import');token=info.token;const ref=info.reference;
+async function init(){const info=await workflowApi('/api/documents/workspace?view=import');const ref=info.reference;
   $('active').textContent=ref.id==='bundled'?'承認待ち / Awaiting document approval':'試験用の承認済み文書 / Approved for experimental imports · '+ref.workbook+' · '+ref.name+' · '+ref.id.slice(0,8);$('prepare').disabled=false;
-  const id=new URLSearchParams(location.search).get('draft')||info.latestDraft;if(id&&/^[0-9a-f]{32}$/.test(id))show(await api('/api/documents/'+id+'/draft'));}
+  const id=new URLSearchParams(location.search).get('draft')||info.latestDraft;if(id&&/^[0-9a-f]{32}$/.test(id))show(await workflowApi('/api/documents/'+id+'/draft'));}
 init().catch(err=>say(err.message,true));
 </script></html>

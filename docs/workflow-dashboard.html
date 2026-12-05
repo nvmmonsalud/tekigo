@@ -141,6 +141,14 @@ function renderDetail(){
   root.lastChild.append(el('small',s.en));
   root.append(el('p',bi(s.branch)+' · p. '+(s.page||s.id.split('.')[0]),'muted'));
   if(activeCase)root.append(el('p',activeCase.id+' · '+appearance(s)[2],'chip '+appearance(s)[1]));
+  for(const c of data.agentTesting?.cases||[]){
+    if(c.activity!==s.id)continue;
+    const detail=el('details');detail.append(el('summary','AI '+(c.passed?'PASS':'FAIL')+' · '+c.scenario));
+    for(const call of c.calls)detail.append(el('code',call.operation+'('+call.arguments_json+')'));
+    detail.append(el('p',(c.pointer||'/')+' · 期待値 / Expected '+c.expected_json));
+    if('actual' in c)detail.append(el('p','実測値 / Actual '+JSON.stringify(c.actual)));
+    if(c.error)detail.append(el('p',c.error));root.append(detail);
+  }
   if(s.branch.acceptance)root.append(el('p',s.branch.acceptance));
   if(proofNames[verification.proofs[s.id]])root.append(el('p','必要な証跡 / Required evidence · '+proofNames[verification.proofs[s.id]]));
   const sharedCalls=(data.shared?.functions||[]).filter(f=>f.calls.some(c=>c.business===s.flow.id && (s.refs||[]).includes(c.caller)));
@@ -177,6 +185,11 @@ function render(){
   renderMatrix();drawGraph();renderDetail();
 }
 $('meta').textContent=data.flows.length+' 業務 / workflows · '+all.length+' 工程 / activities · '+data.testCount+' 製品テスト / product tests'+(data.skipped?' ('+data.skipped+' skipped)':'')+' · '+data.revision+' · SUT '+data.productHash.slice(0,8)+(data.importInfo?.state==='indexed'?' · 静的解析 / Static analysis':'');
+if(data.agentTesting){
+  const cases=data.agentTesting.cases;
+  $('meta').textContent+=data.agentTesting.state==='executed'?' · AI テスト / Agent tests · '+cases.filter(c=>c.passed).length+'/'+cases.length+' passed':' · AI 対象外 / '+data.agentTesting.reason;
+}
+
 $('filter').add(new Option('すべて / All','all'));
 for(const [key,[symbol,ja,en]] of Object.entries(states)){
   const b=button('','stat '+key,()=>setFilter(filter===key?'all':key));b.dataset.state=key;

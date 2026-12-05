@@ -84,7 +84,7 @@ class WorkflowChecks(unittest.TestCase):
             def snapshot():
                 (src / "workflow-profile.json").write_text(json.dumps(profile))
                 output = run([sys.executable, ROOT / "tools/workflow_import.py", "--workspace", store,
-                              "import", "--source", src], capture_output=True, text=True, check=True)
+                              "import", "--static-only", "--source", src], capture_output=True, text=True, check=True)
                 return read_report(Path(output.stdout.splitlines()[-1]).parent / "workflow/coverage.js")
             first = snapshot()
             self.assertEqual(checks.steps(first)["12.2"]["status"], "untested")
