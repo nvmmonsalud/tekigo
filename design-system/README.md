@@ -51,8 +51,9 @@ Never rely on color alone: every status also carries a glyph (✓ ◐ ○ ×) an
 The same tokens and components are in the Tekigo Figma file, page "Tekigo":
 
 - Variable collection **DADS v2.18.3** (DADS color names, `Tekigo/Status/*` aliases, `BorderRadius/*`) and text styles under **DADS/**.
-- Frame **Tekigo × DADS · components** holds the component sets Button, Select box, Tab item, Chip label · status, Coverage cell, Flow node and Stat card.
-- Frame **Workflow coverage · 業務フロー網羅状況 · DADS (1440)** shows the dashboard assembled from those components.
+- Frame **Tekigo × DADS · components** holds the component sets Button, Select box, Tab item, Chip label · status, Coverage cell, Flow node and Stat card, plus Info button and Info popup.
+- Frame **業務フロー網羅状況 · 日本語 (1440)** is the dashboard for Japanese users, with no English text. Frame **Workflow coverage · English (1440)** is the English-only version for presentations. Each is a prototype starting point.
+- In both frames, an info button (i) sits next to each of the eight workflow names and the graph title. Tapping it opens a **Popup · JA/EN · …** overlay explaining the government term. The overlay closes from its × button or by tapping outside the card. The explanations summarize 機能要件 v2.0 (`data/spec/v2.0.json`, chapters 1–8) and the こども家庭庁 業務フロー chart (`data/raw/workflow/`), and each popup cites its chapter and page.
 
 ## Notes
 
