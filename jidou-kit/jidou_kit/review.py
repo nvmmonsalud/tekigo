@@ -1,4 +1,4 @@
-"""1.2 認定審査 (児童手当 v1.1, general): review a received 認定請求 and register the 審査結果.
+"""1.2 認定審査 (児童手当 v2.0, general; effective-dated v1.1 behaviour retained): review a received 認定請求 and register the 審査結果.
 
 The intake checker (1.1) holds an application with missing documents and never approves. This module is the
 only place a claim can be 認定, and only when the review finds no error: input errors, document defects (the
@@ -204,7 +204,7 @@ class ReviewLedger:
         self._sequence = 0
 
     # ------------------------------------------------------------------ cases
-    # 機能ID: 0270211
+    # 機能ID: 0270398
     def open_review(self, receipt_no, case, on):
         """Register a 認定請求 for review (審査状況 審査中)."""
         if receipt_no in self.records:
@@ -239,8 +239,8 @@ class ReviewLedger:
         record["findings"] = copy.deepcopy(findings)
         return findings
 
-    # ------------------------------------------------------------------ 審査結果 (0270211, 0270214, 0270215, 0270217)
-    # 機能ID: 0270211
+    # ------------------------------------------------------------------ 審査結果 (0270398, 0270214, 0270215, 0270217)
+    # 機能ID: 0270398
     # 機能ID: 0270217
     def decide(self, receipt_no, result, on, reason=None, category=CATEGORIES[0], nintei_no=None, proceed=()):
         """Register the 審査結果.
@@ -279,7 +279,7 @@ class ReviewLedger:
         self._log(receipt_no, "審査結果登録", on, before, record)
         return copy.deepcopy(record)
 
-    # 機能ID: 0270211
+    # 機能ID: 0270398
     def correct(self, receipt_no, changes, on, reason):
         """修正 of a registered 審査結果 (not the result itself or the 認定番号; delete and re-decide for those)."""
         record = self._get(receipt_no)
@@ -301,7 +301,7 @@ class ReviewLedger:
         self._log(receipt_no, "審査結果修正", on, before, record, reason)
         return copy.deepcopy(record)
 
-    # 機能ID: 0270211
+    # 機能ID: 0270398
     def delete_result(self, receipt_no, on, reason):
         """削除 of the 審査結果: the case returns to 審査中. A deleted 認定番号 is never issued again."""
         record = self._get(receipt_no)
@@ -316,7 +316,7 @@ class ReviewLedger:
         self._log(receipt_no, "審査結果削除", on, before, record, reason)
         return copy.deepcopy(record)
 
-    # 機能ID: 0270211
+    # 機能ID: 0270398
     def inquire(self, receipt_no):
         """照会: the 管理項目 of one review."""
         record = self._get(receipt_no)

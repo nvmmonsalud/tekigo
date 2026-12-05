@@ -173,7 +173,7 @@
     "ref": "転入/転居予約 deletion by マイナポータル 受付番号: 住民記録 reservation data is out of this SUT.",
     "tests": []
   },
-  "0270211": {
+  "0270398": {
     "kind": "code",
     "ref": "jidou_kit/review.py:ReviewLedger.decide",
     "tests": [
@@ -224,10 +224,19 @@
       "tests/test_review.py:ReviewErrorTest.test_input_error",
       "tests/test_review.py:ReviewErrorTest.test_duplicate_child_error",
       "tests/test_review.py:ReviewErrorTest.test_warnings_need_confirmation",
-      "tests/test_review.py:ReviewErrorTest.test_account_name_mismatch_and_no_tax_warning_after_reform"
+      "tests/test_review.py:ReviewErrorTest.test_account_name_mismatch_and_no_tax_warning_after_reform",
+      "tests/test_review_v20.py:ReviewBoundariesTest.test_document_reform_boundary",
+      "tests/test_review_v20.py:ReviewBoundariesTest.test_statutory_age_boundary_on_april_first",
+      "tests/test_review_v20.py:ReviewBoundariesTest.test_income_warning_abolition_boundary",
+      "tests/test_review_v20.py:ReviewBoundariesTest.test_income_certificate_year_changes_in_may"
     ],
     "entrypoint": "jidou_kit/review.py:review_documents",
     "oracle_method": "check_application"
+  },
+  "0270399": {
+    "kind": "not_adopted",
+    "ref": "Optional combined account/15-day alert is not adopted: the review case has no event-date field for judging the 15-day exception. Required account and start-month warnings remain under 0270217; intake owns the event-date judgment.",
+    "tests": []
   },
   "0270218": {
     "kind": "code",
