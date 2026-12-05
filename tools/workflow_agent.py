@@ -107,7 +107,8 @@ def validate(plan, catalog, adapter, mapping):
         if not 1 <= len(case["calls"]) <= CALL_LIMIT:
             raise ValueError("Invalid agent scenario call count.")
         for call in case["calls"]:
-            if call["operation"] not in mapping or not isinstance(json.loads(call["arguments_json"]), dict):
+            if (not isinstance(call["operation"], str) or (mapping is not None and call["operation"] not in mapping)
+                    or not isinstance(json.loads(call["arguments_json"]), dict)):
                 raise ValueError("Unknown operation or invalid agent arguments.")
         pointer = case["pointer"]
         if pointer and not pointer.startswith("/"):
@@ -130,6 +131,57 @@ def pointed(value, pointer):
     return value
 
 
+def saved_cases(source, catalog, adapter):
+    """Expand source-supplied regression journeys only for the fixed dispatcher reference."""
+    path = source / "workflow-scenarios.json"
+    if adapter != "dispatch" or catalog.get("customWorkflow") or not path.is_file():
+        return []
+    if path.stat().st_size > 512 * 1024:
+        raise ValueError("Saved workflow scenarios exceed 512 KiB.")
+    suite = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(suite, dict) or suite.get("reference") != catalog["sha256"]:
+        return []
+    inboxes = suite.get("inboxes", [])
+    if not isinstance(inboxes, list) or len(inboxes) > 32 or not all(analyzer.checks.valid_name(a) for a in inboxes):
+        raise ValueError("Invalid test inbox addresses.")
+    cases = []
+    try:
+        for journey in suite["journeys"]:
+            calls = []
+            for step in journey["steps"]:
+                op, args = suite["actions"][step["action"]]
+                calls.append({"operation": op, "arguments_json": json.dumps(args, ensure_ascii=False)})
+                if len(calls) > CALL_LIMIT:
+                    raise ValueError("Saved journey exceeds its call budget.")
+                for activity, pointer, expected in step.get("checks", []):
+                    case = {"activity": activity, "scenario": "Saved scenario · " + journey["name"],
+                            "origin": "saved", "inboxes": inboxes, "calls": list(calls), "pointer": "/result" + pointer,
+                            "expected_json": json.dumps(expected, ensure_ascii=False)}
+                    # Missing product operations are observed as failed calls on reimport.
+                    validate({"cases": [case]}, catalog, adapter, None)
+                    cases.append(case)
+                    if len(cases) > 128:
+                        raise ValueError("Saved workflow scenarios exceed 128 assertions.")
+    except (TypeError, KeyError, IndexError) as exc:
+        raise ValueError("Invalid saved workflow scenario.") from exc
+    return cases
+
+
+class TestInbox:
+    """Synthetic recipient endpoint for offline delivery tests."""
+    def __init__(self, address):
+        self.address = address
+        self.messages = {}
+
+    def receive(self, packet):
+        if packet["destination"] != self.address:
+            raise ValueError("wrong test inbox")
+        body = json.dumps(packet, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+        digest = hashlib.sha256(body.encode()).hexdigest()
+        self.messages[digest] = body
+        return {"digest": digest, "destination": self.address}
+
+
 def execute(job):
     root = Path.cwd()
     package = root / job["package"]
@@ -139,7 +191,8 @@ def execute(job):
     observations = []
     for index, case in enumerate(job["cases"], 1):
         fingerprint = hashlib.sha256(json.dumps(case, sort_keys=True).encode()).hexdigest()[:10]
-        test = f"agent.{case['activity']}.{index}.{fingerprint}"
+        origin = "saved" if case.get("origin") == "saved" else "agent"
+        test = f"{origin}.{case['activity']}.{index}.{fingerprint}"
         witness = analyzer.Evidence(functions, root)
         witness.current = test
         item = dict(case, test=test, passed=False)
@@ -149,8 +202,15 @@ def execute(job):
                 app = importlib.import_module(package.name + ".app")
                 if Path(app.__file__).resolve() != package / "app.py":
                     raise ValueError("Dispatcher did not resolve to the imported product.")
-                dispatcher = app.Madoguchi()
+                if case.get("origin") == "saved":
+                    inboxes = {a: TestInbox(a) for a in case["inboxes"]}
+                    dispatcher = app.Madoguchi(mailboxes=inboxes)
+                else:
+                    dispatcher = app.Madoguchi()
             for call in case["calls"]:
+                if case.get("origin") == "saved" and call is case["calls"][-1]:
+                    witness.entries.clear()
+                    witness.returns.clear()
                 operation, args = call["operation"], json.loads(call["arguments_json"])
                 if job["adapter"] == "dispatch":
                     value = dispatcher.dispatch({"op": operation, "args": args})
@@ -163,6 +223,12 @@ def execute(job):
                     if Path(target.__file__).resolve() != expected_file:
                         raise ValueError("Operation did not resolve to the imported product.")
                     value = getattr(target, name)(**args)
+            if origin == "saved" and case["pointer"].startswith("/result/receipt/"):
+                packet = dict(value["result"])
+                receipt = packet.pop("receipt")
+                stored = inboxes[packet["destination"]].messages[receipt["digest"]]
+                if json.loads(stored) != packet:
+                    raise ValueError("The test inbox did not receive the asserted document.")
             actual = pointed(value, case["pointer"])
             encoded = json.dumps(actual, sort_keys=True, allow_nan=False)
             item["actual"] = actual
@@ -193,7 +259,8 @@ def run(source, package, catalog):
             shutil.copytree(source, folder / "source")
             rel = Path("source") / package.relative_to(source)
             cases = design(binary, folder, package, catalog, adapter, mapping)
-            job = {"adapter": adapter, "package": str(rel), "cases": cases}
+            saved = saved_cases(package.parent if package != source else source, catalog, adapter)
+            job = {"adapter": adapter, "package": str(rel), "cases": cases + saved}
             # The model supplies data only. Imported product code runs in a read-only, offline sandbox.
             command = [binary, "sandbox", "-c", 'sandbox_mode="read-only"', "--",
                        sys.executable, "-B", str(Path(__file__).resolve()), "--execute"]

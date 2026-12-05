@@ -63,6 +63,8 @@ OPERATIONS = {
     "review_history": "jidou_kit/review.py:ReviewLedger.review_history",
     # 1.3 認定結果通知等出力
     "decision_notice": "jidou_kit/review.py:ReviewLedger.decision_notice",
+    "certification_export": "jidou_kit/review.py:ReviewLedger.certification_export",
+    "annual_review_notice": "jidou_kit/declarations.py:Declarations.review_notice",
     # 2.3 額改定要件審査
     "revision_explain": "jidou_kit/reassessment.py:revision_explain",
     "batch_revise": "jidou_kit/reassessment.py:batch_revise",
@@ -165,6 +167,7 @@ class Madoguchi:
         self.status_review = status_review.StatusReviewLedger()
         self.kakuninsho = third_child.KakuninshoLedger()
         mail = exchange.Correspondence(mailboxes)
+        self.mail = mail
         self.post = exchange.TrackedPost(mail, postal_receipts)
         self.casework = casework.Casework(self.status_review, mail, required_documents)
         self.settlement = settlement.Settlement(self.status_review, mail)
@@ -177,6 +180,7 @@ class Madoguchi:
                           "check_application": self._adapt_check_application,
                           "decide": self._adapt_decide,
                           "status_register": self._adapt_status_register,
+                          "render_hold_notice": self._adapt_hold_notice,
                           "decision_notice": self._adapt_decision_notice}
 
     def _bind(self, ref):
@@ -250,6 +254,22 @@ class Madoguchi:
                 if doc["提出状況"] == "未提出" and doc["type"] in now:
                     self.intake.record_submission(receipt_no, doc["type"], submitted_on or args["as_of"])
         return result
+
+    def _adapt_hold_notice(self, target, args):
+        if "receipt_no" not in args:
+            return self._call(target, args)
+        return self._hold_document(**args)
+
+    def _hold_document(self, receipt_no, deliver=False):
+        record = self.intake.get_claim(receipt_no)
+        if record["status"] != intake.STATUS_HOLD or not record.get("addressee"):
+            raise ValueError("an active hold with a registered addressee is required")
+        hold = record["hold"]
+        missing = [doc for doc in hold["不備書類種別"] if doc["提出状況"] == "未提出"]
+        fields = {"receipt": receipt_no, "missing": [doc["type"] for doc in missing],
+                  "text": intake.render_hold_notice(dict(hold, 不備書類種別=missing))}
+        return self.mail.document("intake_hold", receipt_no, "recipient/" + record["addressee"],
+                                  intake.HOLD_NOTICE_TITLE, fields, deliver)
 
     def _adapt_decision_notice(self, target, args):
         post = args.pop("post", False)

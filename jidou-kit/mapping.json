@@ -698,5 +698,26 @@
     "tests": [
       "tests/test_workflow_operations.py:WorkflowTest.test_declarations"
     ]
+  },
+  "0270024": {
+    "kind": "code",
+    "ref": "jidou_kit/review.py:ReviewLedger.certification_export",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_certification_export"
+    ]
+  },
+  "0270442": {
+    "kind": "code",
+    "ref": "jidou_kit/declarations.py:Declarations.review_notice",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_continued_review_notice"
+    ]
+  },
+  "0270443": {
+    "kind": "code",
+    "ref": "jidou_kit/declarations.py:Declarations.review_notice",
+    "tests": [
+      "tests/test_workflow_operations.py:WorkflowTest.test_ended_review_notice"
+    ]
   }
 }

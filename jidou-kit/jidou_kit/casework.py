@@ -186,10 +186,16 @@ class Casework:
         if "result" not in row:
             raise ValueError("unpaid claim is pending")
         packet = self.mail.document("unpaid_" + row["result"], claim, "recipient/" + row["claimant"],
-                                    "未支払児童手当　支給決定・請求却下通知書", row, deliver)
-        if deliver and row["result"] == "approved":
-            self.award_receipts[claim] = packet["receipt"]["digest"]
-        return packet
+                                    "未支払児童手当　支給決定・請求却下通知書", row)
+        if type(deliver) is not bool:
+            raise ValueError("deliver must be a boolean")
+        return self._deliver_unpaid(packet) if deliver else packet
+
+    def _deliver_unpaid(self, packet):
+        received = self.mail.deliver(packet)
+        if packet["kind"] == "unpaid_approved":
+            self.award_receipts[packet["subject"]] = received["receipt"]["digest"]
+        return received
 
     # 機能ID: 0270256
     def unpaid_handoff(self, claim):

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Moved the shared functions panel and feature checklist below the workflow graph into the Function checklist tab. Selecting a business filters both lists on that tab.
+
+- Extended jidou-kit with hold-notice delivery, resident-register certification output, and notices for unchanged or ended annual eligibility. Added evidence mappings for both unpaid-decision notice steps and the new operations.
+- Reimports now replay jidou-kit’s saved functional journeys alongside freshly designed AI cases. Saved assertions run against the selected snapshot, identify their terminal operation, and check electronic delivery against isolated test inboxes. Reports distinguish saved checks from fresh AI cases.
+
 - Import and document forms now fetch a fresh session token before submission, so an open page can submit after a local server restart. API errors return JSON and the forms show a readable status for unexpected HTML responses.
 
 - Local source imports now ask Codex to design functional scenarios against the selected business reference and execute their assertions on a temporary product snapshot. Activity reports include the expected and actual results. The CLI retains explicit static-only and existing-suite modes.

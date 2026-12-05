@@ -1,0 +1,1507 @@
+{
+  "reference": "28d3ae4ef8e321239130922e323d395132c02a30f26b3f816fa88cc51676e972",
+  "inboxes": [
+    "recipient/R1",
+    "recipient/Child",
+    "recipient/SYN000000000003",
+    "agency/payments",
+    "agency/reporting",
+    "agency/finance"
+  ],
+  "actions": {
+    "enroll": [
+      "decide",
+      {
+        "receipt_no": "R1",
+        "result": "認定",
+        "on": "2024-10-16",
+        "case": {
+          "請求者番号": "R1",
+          "請求年月日": "2024-10-15",
+          "請求事由": "出生",
+          "認定開始月": "2024-11",
+          "application": {
+            "household": {
+              "id": "H1",
+              "children": [
+                {
+                  "id": "C1",
+                  "birth_date": "2017-05-10"
+                }
+              ],
+              "income": {},
+              "claimant": {
+                "employee": false,
+                "jan1_resident_here": {}
+              }
+            },
+            "submitted": [
+              "ninteiseikyusho"
+            ]
+          },
+          "口座": {
+            "登録": true,
+            "名義一致": true
+          }
+        },
+        "現況届": "要"
+      }
+    ],
+    "online-hold": [
+      "intake",
+      {
+        "envelope": {
+          "shinsei": {
+            "市区町村コード": "999999",
+            "受付番号": "SYN202410150003",
+            "最新フラグ": "1",
+            "手続コード": "SYN-027-NINTEISEIKYU",
+            "手続名称": "児童手当等の受給資格及び児童手当の額についての認定請求",
+            "手続名称通称": "児童手当の認定請求",
+            "宛名番号": "SYN000000000003",
+            "形式審査年月日": "2024-10-15",
+            "形式審査時刻": "09:00:00",
+            "削除フラグ": "0",
+            "操作者ID": "SYN-OP-01",
+            "操作年月日": "2024-10-15",
+            "操作時刻": "09:00:00"
+          },
+          "application": {
+            "household": {
+              "id": "I03",
+              "children": [
+                {
+                  "id": "c1",
+                  "birth_date": "2005-06-10",
+                  "supported": true
+                },
+                {
+                  "id": "c2",
+                  "birth_date": "2008-06-10"
+                },
+                {
+                  "id": "c3",
+                  "birth_date": "2017-05-10"
+                }
+              ],
+              "income": {
+                "2020": 3000000,
+                "2021": 3000000,
+                "2022": 3000000,
+                "2023": 3000000,
+                "2024": 3000000,
+                "2025": 3000000,
+                "2026": 3000000
+              },
+              "dependents": 3,
+              "elderly_dependents": 0,
+              "claimant": {
+                "employee": false,
+                "jan1_resident_here": {}
+              }
+            },
+            "submitted": [
+              "ninteiseikyusho"
+            ]
+          }
+        }
+      }
+    ],
+    "hold-letter": [
+      "render_hold_notice",
+      {
+        "receipt_no": "SYN202410150003",
+        "deliver": true
+      }
+    ],
+    "approval": [
+      "decision_notice",
+      {
+        "receipt_no": "R1",
+        "issued_on": "2024-10-18"
+      }
+    ],
+    "certificate": [
+      "certification_export",
+      {
+        "receipt_no": "R1"
+      }
+    ],
+    "reject": [
+      "decide",
+      {
+        "receipt_no": "R2",
+        "result": "却下",
+        "reason": "不足",
+        "on": "2024-10-17",
+        "case": {
+          "請求者番号": "P2"
+        }
+      }
+    ],
+    "denial": [
+      "decision_notice",
+      {
+        "receipt_no": "R2",
+        "issued_on": "2024-10-18"
+      }
+    ],
+    "revision-online": [
+      "revision_filing",
+      {
+        "receipt": "revision-online",
+        "rid": "R1",
+        "on": "2024-11-01",
+        "channel": "online",
+        "source_reference": "online/revision-online",
+        "submitted": [
+          "revision_request"
+        ],
+        "household": {
+          "id": "H1",
+          "children": [
+            {
+              "id": "C1",
+              "birth_date": "2017-05-10"
+            },
+            {
+              "id": "C2",
+              "birth_date": "2020-05-01"
+            }
+          ],
+          "income": {},
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        }
+      }
+    ],
+    "review-revision-online": [
+      "review_revision",
+      {
+        "receipt": "revision-online",
+        "on": "2024-11-03",
+        "approve": true,
+        "reason": "approved"
+      }
+    ],
+    "send-revision-online": [
+      "revision_notice",
+      {
+        "receipt": "revision-online",
+        "deliver": true
+      }
+    ],
+    "revision-paper": [
+      "revision_filing",
+      {
+        "receipt": "revision-paper",
+        "rid": "R1",
+        "on": "2024-11-01",
+        "channel": "paper",
+        "source_reference": "paper/revision-paper",
+        "submitted": [],
+        "household": {
+          "id": "H1",
+          "children": [
+            {
+              "id": "C1",
+              "birth_date": "2017-05-10"
+            },
+            {
+              "id": "C2",
+              "birth_date": "2020-05-01"
+            }
+          ],
+          "income": {},
+          "claimant": {
+            "employee": false,
+            "jan1_resident_here": {}
+          }
+        }
+      }
+    ],
+    "review-revision-paper": [
+      "review_revision",
+      {
+        "receipt": "revision-paper",
+        "on": "2024-11-03",
+        "approve": false,
+        "reason": "rejected"
+      }
+    ],
+    "send-revision-paper": [
+      "revision_notice",
+      {
+        "receipt": "revision-paper",
+        "deliver": true
+      }
+    ],
+    "T1": [
+      "termination_filing",
+      {
+        "receipt": "T1",
+        "rid": "R1",
+        "on": "2024-11-01",
+        "channel": "online",
+        "source_reference": "online/T1",
+        "submitted": [
+          "termination_filing"
+        ],
+        "cause": "転出",
+        "effective": "2024-11-10"
+      }
+    ],
+    "end": [
+      "terminate",
+      {
+        "receipt": "T1",
+        "on": "2024-11-10"
+      }
+    ],
+    "removals": [
+      "removed_from_register",
+      {
+        "removals": {
+          "C1": "2024-10-01"
+        },
+        "on": "2024-11-01"
+      }
+    ],
+    "T0": [
+      "termination_filing",
+      {
+        "receipt": "T0",
+        "rid": "R1",
+        "on": "2024-11-01",
+        "channel": "paper",
+        "source_reference": "paper/T0",
+        "submitted": [],
+        "cause": "転出",
+        "effective": "2024-11-01"
+      }
+    ],
+    "term-notice": [
+      "termination_notice",
+      {
+        "receipt": "T1",
+        "deliver": true
+      }
+    ],
+    "term-export": [
+      "termination_export",
+      {
+        "receipt": "T1"
+      }
+    ],
+    "unpaid": [
+      "unpaid_filing",
+      {
+        "claim": "U1",
+        "termination": "T1",
+        "claimant": "Child",
+        "amount": 10000,
+        "period": "2024-11"
+      }
+    ],
+    "rejected": [
+      "unpaid_decision",
+      {
+        "claim": "U1",
+        "award": 0,
+        "reason": "rejected",
+        "on": "2024-11-12"
+      }
+    ],
+    "unpaid-letter": [
+      "unpaid_notice",
+      {
+        "claim": "U1",
+        "deliver": true
+      }
+    ],
+    "approved": [
+      "unpaid_decision",
+      {
+        "claim": "U1",
+        "award": 10000,
+        "reason": "approved",
+        "on": "2024-11-12"
+      }
+    ],
+    "handoff": [
+      "unpaid_handoff",
+      {
+        "claim": "U1"
+      }
+    ],
+    "update-bank": [
+      "administrative_change",
+      {
+        "rid": "R1",
+        "registry_values": {
+          "account_ref": "First"
+        },
+        "source_reference": "bank-1",
+        "on": "2024-11-01",
+        "apply": true
+      }
+    ],
+    "changed": [
+      "change_candidates",
+      {
+        "registry": {
+          "R1": {
+            "district": "D2"
+          }
+        }
+      }
+    ],
+    "C1": [
+      "change_filing",
+      {
+        "receipt": "C1",
+        "rid": "R1",
+        "on": "2024-11-01",
+        "channel": "paper",
+        "source_reference": "paper/C1",
+        "submitted": [],
+        "changes": {
+          "account_ref": "B"
+        }
+      }
+    ],
+    "C2": [
+      "change_filing",
+      {
+        "receipt": "C2",
+        "rid": "R1",
+        "on": "2024-11-01",
+        "channel": "online",
+        "source_reference": "online/C2",
+        "submitted": [
+          "change_filing"
+        ],
+        "changes": {
+          "account_ref": "B"
+        }
+      }
+    ],
+    "post-change": [
+      "post_change",
+      {
+        "receipt": "C2",
+        "on": "2024-11-02",
+        "registry_values": {
+          "account_ref": "B"
+        }
+      }
+    ],
+    "request": [
+      "declaration_request",
+      {
+        "rid": "R1",
+        "year": 2025,
+        "due": "2025-06-30",
+        "deliver": true
+      }
+    ],
+    "reminder": [
+      "declaration_reminder",
+      {
+        "rid": "R1",
+        "year": 2025,
+        "on": "2025-07-02",
+        "deliver": true
+      }
+    ],
+    "suspend": [
+      "declaration_suspend",
+      {
+        "rid": "R1",
+        "year": 2025,
+        "on": "2025-08-01"
+      }
+    ],
+    "suspend-letter": [
+      "declaration_decision_notice",
+      {
+        "rid": "R1",
+        "year": 2025,
+        "decision": "suspension",
+        "deliver": true
+      }
+    ],
+    "request-next": [
+      "declaration_request",
+      {
+        "rid": "R1",
+        "year": 2026,
+        "due": "2026-06-30"
+      }
+    ],
+    "expire": [
+      "declaration_expire",
+      {
+        "rid": "R1",
+        "year": 2025,
+        "on": "2027-06-30"
+      }
+    ],
+    "expiry-letter": [
+      "declaration_decision_notice",
+      {
+        "rid": "R1",
+        "year": 2025,
+        "decision": "expiry",
+        "deliver": true
+      }
+    ],
+    "payees": [
+      "select_payees",
+      {
+        "month": "2024-12"
+      }
+    ],
+    "collect": [
+      "collect",
+      {
+        "month": "2024-12",
+        "rid": "R1",
+        "amount": 1100,
+        "purpose": "school",
+        "authority": "collect-mandate"
+      }
+    ],
+    "collection": [
+      "deduction_notice",
+      {
+        "month": "2024-12",
+        "rid": "R1",
+        "category": "collection",
+        "deliver": true
+      }
+    ],
+    "donate": [
+      "donate",
+      {
+        "month": "2024-12",
+        "rid": "R1",
+        "amount": 900,
+        "purpose": "school",
+        "authority": "donate-mandate"
+      }
+    ],
+    "donation": [
+      "deduction_notice",
+      {
+        "month": "2024-12",
+        "rid": "R1",
+        "category": "donation",
+        "deliver": true
+      }
+    ],
+    "pay": [
+      "disbursement",
+      {
+        "month": "2024-12",
+        "deliver": true
+      }
+    ],
+    "report": [
+      "payment_report",
+      {
+        "month": "2024-12",
+        "group_by": "deduction",
+        "deliver": true
+      }
+    ],
+    "bank-return": [
+      "receive_failures",
+      {
+        "month": "2024-12",
+        "bank_reference": "Return-1",
+        "rows": [
+          {
+            "recipient": "R1",
+            "account": "First",
+            "amount": 10000,
+            "reason": "closed"
+          }
+        ]
+      }
+    ],
+    "fix-bank": [
+      "correct_account",
+      {
+        "month": "2024-12",
+        "rid": "R1",
+        "account": "Second"
+      }
+    ],
+    "retry": [
+      "retry_transfer",
+      {
+        "month": "2024-12",
+        "rid": "R1",
+        "deliver": true
+      }
+    ],
+    "hold-pay": [
+      "hold_payment",
+      {
+        "rid": "R1",
+        "on": "2024-11-01",
+        "reason": "account check"
+      }
+    ],
+    "hold-pay-letter": [
+      "hold_notice",
+      {
+        "rid": "R1",
+        "deliver": true
+      }
+    ],
+    "annual-review": [
+      "review_submitted",
+      {
+        "as_of": "2025-06-30",
+        "submissions": {
+          "R1": {
+            "提出日": "2025-06-10"
+          }
+        }
+      }
+    ],
+    "annual-letter": [
+      "annual_review_notice",
+      {
+        "rid": "R1",
+        "deliver": true
+      }
+    ],
+    "historic-approval": [
+      "decide",
+      {
+        "receipt_no": "R1",
+        "result": "認定",
+        "on": "2024-03-16",
+        "case": {
+          "請求者番号": "R1",
+          "請求年月日": "2024-03-15",
+          "請求事由": "出生",
+          "認定開始月": "2024-04",
+          "application": {
+            "household": {
+              "id": "H1",
+              "children": [
+                {
+                  "id": "C1",
+                  "birth_date": "2017-05-10"
+                }
+              ],
+              "income": {
+                "2022": 1000000,
+                "2023": 20000000
+              },
+              "claimant": {
+                "employee": false,
+                "jan1_resident_here": {
+                  "2022": true,
+                  "2023": true
+                }
+              }
+            },
+            "submitted": [
+              "ninteiseikyusho"
+            ]
+          },
+          "口座": {
+            "登録": true,
+            "名義一致": true
+          }
+        },
+        "現況届": "要"
+      }
+    ],
+    "historic-end": [
+      "extinguish_over_limit",
+      {
+        "ids": [
+          "R1"
+        ],
+        "as_of": "2024-09-01"
+      }
+    ],
+    "annual-review-next": [
+      "review_submitted",
+      {
+        "as_of": "2026-06-30",
+        "submissions": {
+          "R1": {
+            "提出日": "2026-06-10"
+          }
+        }
+      }
+    ]
+  },
+  "journeys": [
+    {
+      "name": "Incomplete online claim and recipient hold notice",
+      "steps": [
+        {
+          "action": "online-hold",
+          "checks": [
+            [
+              "2.2",
+              "/受付番号",
+              "SYN202410150003"
+            ],
+            [
+              "2.3",
+              "/response/missing",
+              [
+                "kakuninsho"
+              ]
+            ],
+            [
+              "2.4",
+              "/受付番号",
+              "SYN202410150003"
+            ],
+            [
+              "2.5",
+              "/response/shinsei_status",
+              "要再申請"
+            ]
+          ]
+        },
+        {
+          "action": "hold-letter",
+          "checks": [
+            [
+              "2.6",
+              "/fields/missing",
+              [
+                "kakuninsho"
+              ]
+            ],
+            [
+              "2.9",
+              "/receipt/destination",
+              "recipient/SYN000000000003"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Approved claim and resident-register record",
+      "steps": [
+        {
+          "action": "enroll",
+          "checks": [
+            [
+              "2.12",
+              "/審査結果",
+              "認定"
+            ]
+          ]
+        },
+        {
+          "action": "approval",
+          "checks": [
+            [
+              "2.14",
+              "/審査結果",
+              "認定"
+            ]
+          ]
+        },
+        {
+          "action": "certificate",
+          "checks": [
+            [
+              "2.16",
+              "/支給開始年月",
+              "2024-11"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rejected claim and reason on the decision",
+      "steps": [
+        {
+          "action": "reject",
+          "checks": [
+            [
+              "2.10",
+              "/認定却下事由",
+              "不足"
+            ]
+          ]
+        },
+        {
+          "action": "denial",
+          "checks": [
+            [
+              "2.11",
+              "/審査結果",
+              "却下"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Revision approved",
+      "steps": [
+        {
+          "action": "enroll"
+        },
+        {
+          "action": "revision-online",
+          "checks": [
+            [
+              "4.3",
+              "/source_reference",
+              "online/revision-online"
+            ],
+            [
+              "4.4",
+              "/documents/complete",
+              true
+            ],
+            [
+              "4.5",
+              "/receipt",
+              "revision-online"
+            ]
+          ]
+        },
+        {
+          "action": "review-revision-online",
+          "checks": [
+            [
+              "4.6",
+              "/result",
+              "approved"
+            ],
+            [
+              "4.7",
+              "/result",
+              "approved"
+            ]
+          ]
+        },
+        {
+          "action": "send-revision-online",
+          "checks": [
+            [
+              "4.10",
+              "/kind",
+              "revision_approved"
+            ],
+            [
+              "4.12",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Revision rejected",
+      "steps": [
+        {
+          "action": "enroll"
+        },
+        {
+          "action": "revision-paper",
+          "checks": [
+            [
+              "4.2",
+              "/source_reference",
+              "paper/revision-paper"
+            ],
+            [
+              "4.4",
+              "/documents/complete",
+              false
+            ],
+            [
+              "4.5",
+              "/receipt",
+              "revision-paper"
+            ]
+          ]
+        },
+        {
+          "action": "review-revision-paper",
+          "checks": [
+            [
+              "4.6",
+              "/result",
+              "rejected"
+            ],
+            [
+              "4.8",
+              "/result",
+              "rejected"
+            ]
+          ]
+        },
+        {
+          "action": "send-revision-paper",
+          "checks": [
+            [
+              "4.9",
+              "/kind",
+              "revision_rejected"
+            ],
+            [
+              "4.11",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Resident-register termination and filing",
+      "steps": [
+        {
+          "action": "enroll"
+        },
+        {
+          "action": "removals",
+          "checks": [
+            [
+              "5.1",
+              "/0/removed",
+              "C1"
+            ]
+          ]
+        },
+        {
+          "action": "T0",
+          "checks": [
+            [
+              "5.3",
+              "/channel",
+              "paper"
+            ]
+          ]
+        },
+        {
+          "action": "T1",
+          "checks": [
+            [
+              "5.4",
+              "/channel",
+              "online"
+            ],
+            [
+              "5.5",
+              "/documents/complete",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "end",
+          "checks": [
+            [
+              "5.6",
+              "/cause",
+              "転出"
+            ]
+          ]
+        },
+        {
+          "action": "term-notice",
+          "checks": [
+            [
+              "5.7",
+              "/kind",
+              "termination_terminated"
+            ],
+            [
+              "5.8",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        },
+        {
+          "action": "term-export",
+          "checks": [
+            [
+              "5.9",
+              "/資格",
+              "消滅"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unpaid claim rejected",
+      "steps": [
+        {
+          "action": "enroll"
+        },
+        {
+          "action": "T1"
+        },
+        {
+          "action": "end"
+        },
+        {
+          "action": "unpaid",
+          "checks": [
+            [
+              "5.10",
+              "/claimed",
+              10000
+            ]
+          ]
+        },
+        {
+          "action": "rejected",
+          "checks": [
+            [
+              "6.2",
+              "/award",
+              0
+            ]
+          ]
+        },
+        {
+          "action": "unpaid-letter",
+          "checks": [
+            [
+              "5.11",
+              "/kind",
+              "unpaid_rejected"
+            ],
+            [
+              "5.12",
+              "/receipt/destination",
+              "recipient/Child"
+            ],
+            [
+              "6.3",
+              "/fields/award",
+              0
+            ],
+            [
+              "6.5",
+              "/receipt/destination",
+              "recipient/Child"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unpaid claim approved",
+      "steps": [
+        {
+          "action": "enroll"
+        },
+        {
+          "action": "T1"
+        },
+        {
+          "action": "end"
+        },
+        {
+          "action": "unpaid",
+          "checks": [
+            [
+              "5.10",
+              "/claimed",
+              10000
+            ]
+          ]
+        },
+        {
+          "action": "approved",
+          "checks": [
+            [
+              "6.1",
+              "/award",
+              10000
+            ]
+          ]
+        },
+        {
+          "action": "unpaid-letter",
+          "checks": [
+            [
+              "5.11",
+              "/kind",
+              "unpaid_approved"
+            ],
+            [
+              "5.12",
+              "/receipt/destination",
+              "recipient/Child"
+            ],
+            [
+              "6.4",
+              "/fields/award",
+              10000
+            ],
+            [
+              "6.6",
+              "/receipt/destination",
+              "recipient/Child"
+            ]
+          ]
+        },
+        {
+          "action": "handoff",
+          "checks": [
+            [
+              "6.7",
+              "/fields/amount",
+              10000
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Register and verify recipient changes",
+      "steps": [
+        {
+          "action": "enroll"
+        },
+        {
+          "action": "changed",
+          "checks": [
+            [
+              "7.1",
+              "/0/recipient",
+              "R1"
+            ]
+          ]
+        },
+        {
+          "action": "update-bank",
+          "checks": [
+            [
+              "7.4",
+              "/changes/account_ref/after",
+              "First"
+            ]
+          ]
+        },
+        {
+          "action": "C1",
+          "checks": [
+            [
+              "7.2",
+              "/channel",
+              "paper"
+            ]
+          ]
+        },
+        {
+          "action": "C2",
+          "checks": [
+            [
+              "7.3",
+              "/channel",
+              "online"
+            ],
+            [
+              "7.5",
+              "/documents/complete",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "post-change",
+          "checks": [
+            [
+              "7.6",
+              "/verified",
+              true
+            ],
+            [
+              "7.7",
+              "/verified",
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Non-filing reminders, suspension and expiry",
+      "steps": [
+        {
+          "action": "enroll"
+        },
+        {
+          "action": "request",
+          "checks": [
+            [
+              "8.2",
+              "/kind",
+              "declaration_request"
+            ],
+            [
+              "8.3",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        },
+        {
+          "action": "reminder",
+          "checks": [
+            [
+              "8.6",
+              "/fields/issued",
+              "2025-07-02"
+            ],
+            [
+              "8.7",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        },
+        {
+          "action": "suspend",
+          "checks": [
+            [
+              "10.1",
+              "/held",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "suspend-letter",
+          "checks": [
+            [
+              "10.3",
+              "/kind",
+              "nonfiling_suspension"
+            ],
+            [
+              "10.5",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        },
+        {
+          "action": "request-next"
+        },
+        {
+          "action": "expire",
+          "checks": [
+            [
+              "10.2",
+              "/on",
+              "2027-06-30"
+            ]
+          ]
+        },
+        {
+          "action": "expiry-letter",
+          "checks": [
+            [
+              "10.4",
+              "/kind",
+              "nonfiling_expiry"
+            ],
+            [
+              "10.6",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Deductions, disbursement and reporting",
+      "steps": [
+        {
+          "action": "enroll"
+        },
+        {
+          "action": "update-bank"
+        },
+        {
+          "action": "payees",
+          "checks": [
+            [
+              "11.1",
+              "/R1/gross",
+              10000
+            ]
+          ]
+        },
+        {
+          "action": "collect",
+          "checks": [
+            [
+              "11.2",
+              "/adjustments/collection/amount",
+              1100
+            ],
+            [
+              "11.3",
+              "/net",
+              8900
+            ]
+          ]
+        },
+        {
+          "action": "collection",
+          "checks": [
+            [
+              "11.4",
+              "/kind",
+              "collection"
+            ],
+            [
+              "11.5",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        },
+        {
+          "action": "donate",
+          "checks": [
+            [
+              "11.6",
+              "/adjustments/donation/amount",
+              900
+            ],
+            [
+              "11.7",
+              "/net",
+              8000
+            ]
+          ]
+        },
+        {
+          "action": "donation",
+          "checks": [
+            [
+              "11.8",
+              "/kind",
+              "donation"
+            ],
+            [
+              "11.9",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        },
+        {
+          "action": "pay",
+          "checks": [
+            [
+              "12.1",
+              "/fields/total",
+              8000
+            ],
+            [
+              "12.2",
+              "/receipt/destination",
+              "agency/finance"
+            ]
+          ]
+        },
+        {
+          "action": "report",
+          "checks": [
+            [
+              "14.1",
+              "/fields/net",
+              8000
+            ],
+            [
+              "14.2",
+              "/fields/subtotals",
+              {
+                "collection": 1100,
+                "donation": 900
+              }
+            ],
+            [
+              "14.3",
+              "/receipt/destination",
+              "agency/reporting"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Returned transfer and corrected account",
+      "steps": [
+        {
+          "action": "enroll"
+        },
+        {
+          "action": "update-bank"
+        },
+        {
+          "action": "payees"
+        },
+        {
+          "action": "pay"
+        },
+        {
+          "action": "bank-return",
+          "checks": [
+            [
+              "12.3",
+              "/R1/bank_reference",
+              "Return-1"
+            ]
+          ]
+        },
+        {
+          "action": "fix-bank",
+          "checks": [
+            [
+              "12.4",
+              "/corrected_account",
+              "Second"
+            ]
+          ]
+        },
+        {
+          "action": "retry",
+          "checks": [
+            [
+              "12.5",
+              "/fields/account",
+              "Second"
+            ],
+            [
+              "12.6",
+              "/receipt/destination",
+              "agency/finance"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Account hold and recipient notice",
+      "steps": [
+        {
+          "action": "enroll"
+        },
+        {
+          "action": "hold-pay",
+          "checks": [
+            [
+              "13.1",
+              "/held",
+              true
+            ]
+          ]
+        },
+        {
+          "action": "hold-pay-letter",
+          "checks": [
+            [
+              "13.2",
+              "/fields/held",
+              true
+            ],
+            [
+              "13.3",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Continued entitlement after unchanged review",
+      "steps": [
+        {
+          "action": "enroll"
+        },
+        {
+          "action": "annual-review"
+        },
+        {
+          "action": "annual-review-next",
+          "checks": [
+            [
+              "8.1",
+              "/reviewed/0/受給者番号",
+              "R1"
+            ]
+          ]
+        },
+        {
+          "action": "annual-letter",
+          "checks": [
+            [
+              "9.4",
+              "/kind",
+              "annual_continued"
+            ],
+            [
+              "9.5",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Historical income-limit termination",
+      "steps": [
+        {
+          "action": "historic-approval"
+        },
+        {
+          "action": "historic-end"
+        },
+        {
+          "action": "annual-letter",
+          "checks": [
+            [
+              "9.2",
+              "/kind",
+              "annual_ended"
+            ],
+            [
+              "9.3",
+              "/receipt/destination",
+              "recipient/R1"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

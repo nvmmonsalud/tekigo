@@ -347,6 +347,15 @@ class ReviewLedger:
         body = "\n".join([title] + [f"{key}: {value}" for key, value in fields])
         return {"審査結果": result, "発行年月日": issued.isoformat(), "本文": body}
 
+    # 機能ID: 0270024
+    def certification_export(self, receipt_no):
+        """Build the resident-register record from a recorded approval."""
+        record = self._get(receipt_no)
+        if record["審査結果"] != RESULT_APPROVED:
+            raise ValueError("the resident register requires an approved certification")
+        return {"受付番号": receipt_no, "請求者番号": record["case"]["請求者番号"],
+                **{k: record[k] for k in ("認定番号", "認定年月日", "支給開始年月", "支給区分")}}
+
     # ------------------------------------------------------------------ 認定番号 (0270214, 0270215)
     # 機能ID: 0270214
     def assign_number(self):
