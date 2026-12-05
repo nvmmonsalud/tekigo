@@ -122,7 +122,7 @@ class DocumentCheckTest(unittest.TestCase):
 class EnvelopeTest(unittest.TestCase):
     # 機能ID: 0270202
     # 機能ID: 0270203
-    # 機能ID: 0270204
+    # 機能ID: 0270396
     def test_generated_samples(self):
         """All 20 申請管理 samples: response equals the contract's expected; holds get registered and a notice."""
         self.assertEqual(len(SAMPLES), 20)
@@ -138,6 +138,7 @@ class EnvelopeTest(unittest.TestCase):
             else:
                 self.assertEqual(response["shinsei_status"], "完了")
                 self.assertIsNone(record["hold"])
+                self.assertEqual(record["status"], intake.STATUS_REVIEW)
 
     # 機能ID: 0270202
     def test_import_online_application(self):
@@ -167,13 +168,20 @@ class NoticeTest(unittest.TestCase):
         return ledger, ledger.register_hold("SYN202410150002", "2024-10-15", "書類不備",
                                             ["health_insurance_proof"], "2024-10-15")
 
-    # 機能ID: 0270204
+    # 機能ID: 0270396
     def test_hold_notice_lists_missing_documents(self):
-        _, hold = self._hold()
-        text = intake.render_hold_notice(hold)
-        self.assertTrue(text.startswith("児童手当・特例給付　関係書類 返戻・保留 通知書"))
+        """v2.0 form 「児童手当　関係書類 返戻・保留 通知書」: printed for a defect, listing every missing type."""
+        ledger = intake.IntakeLedger()
+        ledger.register_claim("SYN202410150002", {"請求年月日": "2024-10-15"})
+        app = {"household": household(True, {"2024": True}, "2017-05-10"), "submitted": ["ninteiseikyusho"]}
+        text = intake.issue_hold_notice(ledger, "SYN202410150002", app, "2024-10-15")
+        self.assertIsNotNone(text)
+        self.assertTrue(text.startswith("児童手当　関係書類 返戻・保留 通知書"))
+        self.assertNotIn("特例給付", text)
         self.assertIn("health_insurance_proof", text)
         self.assertIn(core.document_label("health_insurance_proof", "2024-10-15"), text)
+        self.assertEqual(text, intake.render_hold_notice(ledger.get_claim("SYN202410150002")["hold"]))
+        self.assertEqual(ledger.get_claim("SYN202410150002")["status"], intake.STATUS_HOLD)
 
     # 機能ID: 0270209
     def test_hold_info_output_at_registration(self):
@@ -219,12 +227,12 @@ class DatesTest(unittest.TestCase):
 
 
 class ClaimTest(unittest.TestCase):
-    # 機能ID: 0270196
+    # 機能ID: 0270394
     def test_register_update_inquire_delete(self):
         ledger = intake.IntakeLedger()
         rec = ledger.register_claim("SYN202410150010", {"請求年月日": "2024-10-15", "請求事由": "出生",
                                                         "申請方法": "窓口"})
-        self.assertEqual(rec["status"], intake.STATUS_REVIEW)
+        self.assertEqual(rec["status"], intake.STATUS_CLAIMED)
         with self.assertRaises(ValueError):
             ledger.register_claim("SYN202410150010", {})
         ledger.update_claim("SYN202410150010", {"請求事由": "転入"})
@@ -235,7 +243,7 @@ class ClaimTest(unittest.TestCase):
         with self.assertRaises(KeyError):
             ledger.get_claim("SYN202410150010")
 
-    # 機能ID: 0270196
+    # 機能ID: 0270394
     def test_juki_linked_fields_are_not_edited(self):
         ledger = intake.IntakeLedger()
         ledger.register_claim("SYN202410150011", {"請求年月日": "2024-10-15"}, juki_linked=True)
@@ -303,10 +311,12 @@ class ListsAndLettersTest(unittest.TestCase):
         self.assertEqual(len(rows), 5)
         self.assertTrue(all(r.endswith(",オンライン") for r in rows[1:]))
 
-    # 機能ID: 0270198
+    # 機能ID: 0270395
     def test_status_list(self):
         statuses = {r["受付番号"]: r["status"] for r in self.ledger.status_list()}
         self.assertEqual(sorted(n for n, s in statuses.items() if s == intake.STATUS_HOLD), sorted(self.held))
+        self.assertEqual(sorted(n for n, s in statuses.items() if s == intake.STATUS_REVIEW),
+                         sorted(set(statuses) - set(self.held)))
         self.assertEqual(len(statuses), 4)
 
     # 機能ID: 0270205
