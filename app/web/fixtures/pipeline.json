@@ -9,11 +9,11 @@
   },
   "plan": {
    "path": "factory/plan.json",
-   "sha256": "8a112eee18dcd6a31ed9ce25b95f9f599573158283095a61637f63094f81c0fc"
+   "sha256": "39ea00096bfeb8977a6f800a26ce3203204a91d870d40eeff7c5ccf81759acec"
   },
   "revise": {
    "path": "factory/revise_v1.1_v2.0.json",
-   "sha256": "68ddfb4174f028b70c3f3624e3ab4fe98d6a7344c7cccc0c98c6918271f788bb"
+   "sha256": "87bc0d4783f9663acc947c91330f56697c76e3ebe8b9ddb488babd2589ba56fa"
   },
   "slice": {
    "path": "data/spec/slice.json",

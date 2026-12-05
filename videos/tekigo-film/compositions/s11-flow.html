@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#F4F4F4;color:#111418;font-family:"Inter",sans-serif}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#E2E5E9 2px,transparent 2px),linear-gradient(90deg,#E2E5E9 2px,transparent 2px);background-size:96px 48px}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+.abs{position:absolute}
+.h1{position:absolute;left:144px;top:150px;font-size:68px;font-weight:900;letter-spacing:-0.03em;line-height:1.1}
+.rail{position:absolute;left:144px;top:64px;display:flex;gap:44px;font-size:30px;font-weight:700;color:#6F7884}
+.rail span{padding-bottom:8px;border-bottom:4px solid transparent}
+.rail span.on{color:#1F5BD6;border-bottom-color:#1F5BD6}
+.ring{position:absolute;border:5px solid #1F5BD6;border-radius:12px;opacity:0}
+.ch{opacity:0}
+.shot{position:absolute;box-shadow:0 10px 30px rgba(17,20,24,0.12);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:100%}
+
+#s11-h{top:120px;font-size:60px}
+#s11-map{left:144px;top:250px;width:714px;height:780px}
+#s11-met{left:930px;top:250px;width:860px;height:84px}
+#s11-det{left:930px;top:400px;width:560px;height:400px}
+.s11-ring{position:absolute;border:5px solid #B3261E;border-radius:10px;opacity:0}
+#s11-tag{left:1530px;top:410px;width:270px;font-size:28px;font-weight:700;color:#5E6873;line-height:1.35}
+#s11-l{left:930px;top:850px;width:880px;font-size:52px;font-weight:900;letter-spacing:-0.02em;line-height:1.15;opacity:0}
+#s11-l b{color:#B3261E}
+</style>
+      <div id="root" data-composition-id="s11-flow" data-width="1920" data-height="1080">
+
+        <div class="grid"></div>
+        <div class="h1" id="s11-h">The dashboard checks the steps between IDs</div>
+        <div class="shot" id="s11-map"><img src="assets/screens/wf-map.png" alt="workflow dashboard expected path"></div>
+        <div class="shot" id="s11-met"><img src="assets/screens/wf-metrics.png" alt="workflow metrics"></div>
+        <div class="shot" id="s11-det"><img src="assets/screens/wf-detail.png" alt="step evidence"></div>
+        <div class="abs" id="s11-tag">Fault drill: hold handling skipped in the test run. Prototype, recorded replay.</div>
+        <div class="s11-ring" id="s11-k1" style="left:176px;top:639px;width:666px;height:71px"></div>
+        <div class="s11-ring" id="s11-k2" style="left:176px;top:704px;width:666px;height:72px"></div>
+        <div class="s11-ring" id="s11-k3" style="left:1352px;top:243px;width:226px;height:98px"></div>
+        <div class="abs" id="s11-l" data-hold>Skip a required step, and the dashboard <b>names it</b>, with its evidence</div>
+
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          tl.fromTo("#s11-h", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0);
+          tl.fromTo("#s11-map", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.3);
+          tl.fromTo("#s11-met", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.9);
+          tl.fromTo("#s11-tag", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.4);
+          tl.fromTo("#s11-k1,#s11-k2", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.25 }, 2.4);
+          tl.fromTo("#s11-det", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 3.3);
+          tl.fromTo("#s11-l", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 4.6);
+          tl.fromTo("#s11-k3", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 6.6);
+
+          window.__timelines["s11-flow"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

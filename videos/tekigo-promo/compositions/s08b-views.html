@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; overflow: hidden; background: #F4F5F2; color: #17201E; font-family: "Inter", sans-serif; }
+        /* real product tab row */
+        #s8b-tabs { position: absolute; left: 0; top: 40px; width: 1920px; height: 64px; }
+        .s8b-tab { position: absolute; top: 0; height: 56px; display: flex; align-items: center; justify-content: center; font-family: "Noto Sans JP", sans-serif; font-size: 28px; font-weight: 700; color: #68726E; white-space: nowrap; }
+        .s8b-tab b { font-family: "Inter", sans-serif; font-weight: 700; margin-left: 10px; }
+        #s8b-t1 { left: 120px; width: 380px; }
+        #s8b-t2 { left: 520px; width: 520px; }
+        #s8b-t3 { left: 1060px; width: 400px; }
+        .s8b-on { position: absolute; top: 0; height: 56px; display: flex; align-items: center; justify-content: center; font-family: "Noto Sans JP", sans-serif; font-size: 28px; font-weight: 900; color: #17201E; white-space: nowrap; background: #F4F5F2; }
+        .s8b-on b { font-family: "Inter", sans-serif; font-weight: 900; margin-left: 10px; }
+        #s8b-u { position: absolute; left: 520px; top: 60px; width: 520px; height: 5px; border-radius: 3px; background: #1D5546; transform-origin: left center; }
+        #s8b-rule { position: absolute; left: 120px; top: 65px; width: 1680px; height: 2px; background: #D3D9D5; }
+        /* headlines and stats */
+        .s8b-h { position: absolute; left: 120px; top: 128px; font-size: 76px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; white-space: nowrap; }
+        .s8b-h span { display: inline-block; }
+        .s8b-h .g { color: #1D5546; }
+        .s8b-sub { position: absolute; left: 124px; top: 224px; font-size: 32px; font-weight: 700; color: #4C5652; white-space: nowrap; }
+        .s8b-stats { position: absolute; left: 1300px; top: 118px; width: 520px; }
+        .s8b-st { display: flex; align-items: center; gap: 14px; height: 52px; font-size: 30px; font-weight: 700; color: #3A4541; white-space: nowrap; }
+        .s8b-st b { min-width: 86px; text-align: right; font-size: 44px; font-weight: 900; letter-spacing: -0.03em; }
+        .s8b-sq { width: 24px; height: 24px; border-radius: 7px; flex: none; }
+        /* screens */
+        .s8b-view { position: absolute; left: 0; top: 300px; width: 1920px; height: 780px; overflow: hidden; }
+        #s8b-va { perspective: 1800px; }
+        #s8b-scrA { position: absolute; left: -96px; top: -277px; width: 2112px; height: 4224px; }
+        #s8b-scrA img { position: absolute; left: 0; top: 0; width: 2112px; height: 4224px; }
+        #s8b-scrB { position: absolute; left: -96px; top: -290px; width: 2112px; height: 1320px; }
+        #s8b-ring { position: absolute; left: 236px; top: 369px; width: 1226px; height: 46px; border: 5px solid #1D5546; border-radius: 12px; }
+        #s8b-dim { position: absolute; left: 0; top: 0; width: 1920px; height: 780px; background: #F4F5F2; }
+        #s8b-lift { position: absolute; left: 152px; top: 500px; width: 1612px; height: 115px; overflow: hidden; border-radius: 10px; box-shadow: 0 22px 60px rgba(20, 32, 28, 0.22); }
+        #s8b-lift { background: url("assets/screens/changes.png") -248px -490px / 2112px 1320px no-repeat; }
+        #s8b-stamp { position: absolute; left: 1330px; top: 520px; width: 380px; height: 76px; perspective: 900px; }
+        .s8b-face { position: absolute; inset: 0; border-radius: 38px; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; white-space: nowrap; backface-visibility: hidden; }
+        #s8b-f1 { background: #FBE7EB; border: 3px solid #EEB0BD; color: #A0374D; }
+        #s8b-f2 { background: #3F9A6B; border: 3px solid #3F9A6B; color: #FFFFFF; }
+        /* closing card, in the wiki's words */
+        #s8b-end { position: absolute; inset: 0; background: #F4F5F2; }
+        #s8b-e1 { position: absolute; left: 120px; top: 330px; font-size: 200px; font-weight: 900; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+        #s8b-e1 span { display: inline-block; }
+        #s8b-e1 .g { color: #1D5546; }
+        #s8b-e2 { position: absolute; left: 128px; top: 780px; font-size: 56px; font-weight: 700; color: #4C5652; }
+        #s8b-bp { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background-color: #123F34; background-image: linear-gradient(rgba(207, 227, 216, 0.16) 2px, rgba(207, 227, 216, 0) 2px), linear-gradient(90deg, rgba(207, 227, 216, 0.16) 2px, rgba(207, 227, 216, 0) 2px); background-size: 48px 48px; }
+      </style>
+      <div id="root" data-composition-id="s08b-views" data-width="1920" data-height="1080">
+        <!-- Function checklist -->
+        <div class="s8b-view" id="s8b-va">
+          <div id="s8b-scrA"><img src="assets/screens/checklist-list.png" alt="Tekigō Function checklist, 406 機能IDs" /><div id="s8b-ring"></div></div>
+        </div>
+        <!-- Changes since the last read -->
+        <div class="s8b-view" id="s8b-vb">
+          <img id="s8b-scrB" src="assets/screens/changes.png" alt="Tekigō Changes since the last read, 70 changed steps" />
+          <div id="s8b-dim"></div>
+        </div>
+        <div id="s8b-lift" role="img" aria-label="Step 2.9, No code mapped to Covered"></div>
+        <div id="s8b-stamp" data-layout-allow-overlap><div class="s8b-face" id="s8b-f1">× No code mapped</div><div class="s8b-face" id="s8b-f2">✓ Covered</div></div>
+
+        <div id="s8b-tabs" data-layout-allow-overlap>
+          <i id="s8b-rule"></i>
+          <div class="s8b-tab" id="s8b-t1">業務フロー /<b>Workflows</b></div>
+          <div class="s8b-tab" id="s8b-t2">機能確認リスト /<b>Function checklist</b></div>
+          <div class="s8b-tab" id="s8b-t3">前回との差分 /<b>Changes</b></div>
+          <div class="s8b-on" id="s8b-o2" style="left:520px;width:520px">機能確認リスト /<b>Function checklist</b></div>
+          <div class="s8b-on" id="s8b-o3" style="left:1060px;width:400px">前回との差分 /<b>Changes</b></div>
+          <i id="s8b-u"></i>
+        </div>
+
+        <div class="s8b-h" id="s8b-ha"><span>Every</span> <span class="g">機能ID,</span> <span>on</span> <span>one</span> <span>list.</span></div>
+        <div class="s8b-sub" id="s8b-sa">The whole 児童手当 spec, matched against the code.</div>
+        <div class="s8b-stats" id="s8b-xa">
+          <div class="s8b-st"><b id="s8b-n1">0</b><i class="s8b-sq" style="background:#3F9A6B"></i>Implementation found</div>
+          <div class="s8b-st"><b id="s8b-n2">0</b><i class="s8b-sq" style="background:#D9667D"></i>No implementation found</div>
+          <div class="s8b-st"><b id="s8b-n3">0</b><i class="s8b-sq" style="background:#AEB6B2"></i>Not adopted</div>
+        </div>
+
+        <div class="s8b-h" id="s8b-hb"><span>Changes</span> <span>since</span> <span>the</span> <span class="g">last</span> <span class="g">read.</span></div>
+        <div class="s8b-sub" id="s8b-sb">Step 2.9, the red one, is now covered.</div>
+        <div class="s8b-stats" id="s8b-xb">
+          <div class="s8b-st"><b id="s8b-m1">0</b>steps changed</div>
+          <div class="s8b-st"><b>68</b><i class="s8b-sq" style="background:#3F9A6B"></i>now Covered</div>
+          <div class="s8b-st"><b>1</b><i class="s8b-sq" style="background:#7FA3D3"></i>slipped back</div>
+        </div>
+
+        <div id="s8b-end">
+          <div id="s8b-e1"><span>We</span> <span>give</span><br /><span class="g">evidence.</span></div>
+          <div id="s8b-e2">Not a guarantee. Not a certificate.</div>
+        </div>
+        <div id="s8b-bp"></div>
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          var root = document.querySelector('[data-composition-id="s08b-views"]');
+          var words = function (sel, t) { tl.fromTo(sel + " span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.07 }, t); };
+          var count = function (id, to, t, d) {
+            var el = root.querySelector(id), o = { v: 0 };
+            tl.fromTo(o, { v: 0 }, { v: to, duration: d, ease: "expo.out", onUpdate: function () { el.textContent = Math.round(o.v); } }, t);
+          };
+
+          // ── Function checklist ─────────────────────────────
+          tl.fromTo("#s8b-va", { x: 1920, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, 0);
+          tl.fromTo("#s8b-tabs", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.08);
+          tl.fromTo("#s8b-u", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0.2);
+          tl.set("#s8b-o3", { opacity: 0 }, 0);
+          words("#s8b-ha", 0.25);
+          tl.fromTo("#s8b-sa", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.7);
+          // every row streams past, tilted back
+          tl.fromTo("#s8b-scrA", { y: 0, rotationX: 0, filter: "blur(0px)" }, { y: -1500, rotationX: 14, filter: "blur(2px)", duration: 1.0, ease: "power2.in", transformOrigin: "960px 0px" }, 0.6);
+          tl.to("#s8b-scrA", { y: -3000, rotationX: 0, filter: "blur(0px)", duration: 0.9, ease: "power2.out" }, 1.6);
+          tl.fromTo("#s8b-xa .s8b-st", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out", stagger: 0.1 }, 0.9);
+          count("#s8b-n1", 85, 0.95, 1.2);
+          count("#s8b-n2", 318, 1.05, 1.2);
+          count("#s8b-n3", 3, 1.15, 0.8);
+          // back to the top: the totals line on the real screen
+          tl.to("#s8b-scrA", { y: 0, filter: "blur(10px)", duration: 0.32, ease: "power3.inOut" }, 2.6);
+          tl.to("#s8b-scrA", { filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 2.92);
+          tl.fromTo("#s8b-ring", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 3.0);
+          tl.to("#s8b-xa .s8b-st", { scale: 1.08, duration: 0.18, ease: "back.out(2)", stagger: 0.08, transformOrigin: "left center" }, 3.05);
+          tl.to("#s8b-xa .s8b-st", { scale: 1, duration: 0.25, ease: "power2.out", stagger: 0.08 }, 3.35);
+
+          // ── tab switch: Changes ────────────────────────────
+          var S = 4.1;
+          tl.to("#s8b-u", { x: 540, scaleX: 400 / 520, duration: 0.38, ease: "power3.inOut" }, S);
+          tl.to("#s8b-o2", { opacity: 0, duration: 0.2 }, S + 0.08);
+          tl.fromTo("#s8b-o3", { opacity: 0 }, { opacity: 1, duration: 0.2 }, S + 0.2);
+          tl.to(["#s8b-ha", "#s8b-sa", "#s8b-xa"], { y: -40, opacity: 0, duration: 0.22, ease: "power2.in" }, S);
+          tl.to("#s8b-va", { x: -1920, filter: "blur(16px)", duration: 0.34, ease: "power3.in" }, S);
+          tl.fromTo("#s8b-vb", { x: 1920, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, S + 0.22);
+          words("#s8b-hb", S + 0.3);
+          tl.fromTo("#s8b-xb .s8b-st", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out", stagger: 0.1 }, S + 0.55);
+          count("#s8b-m1", 70, S + 0.6, 1.0);
+          // lift step 2.9 off the page and flip its status
+          tl.fromTo("#s8b-dim", { opacity: 0 }, { opacity: 0.62, duration: 0.35 }, S + 0.85);
+          tl.fromTo("#s8b-lift", { opacity: 0, scale: 1 }, { opacity: 1, scale: 1.1, duration: 0.45, ease: "back.out(1.6)" }, S + 0.85);
+          tl.fromTo("#s8b-sb", { opacity: 0 }, { opacity: 1, duration: 0.3 }, S + 0.9);
+          tl.fromTo("#s8b-stamp", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, S + 1.1);
+          tl.fromTo("#s8b-f1", { rotationX: 0 }, { rotationX: 180, duration: 0.45, ease: "power3.inOut" }, S + 1.6);
+          tl.fromTo("#s8b-f2", { rotationX: -180 }, { rotationX: 0, duration: 0.45, ease: "power3.inOut" }, S + 1.6);
+          tl.to("#s8b-stamp", { scale: 1.12, duration: 0.15, ease: "power2.out" }, S + 2.05);
+          tl.to("#s8b-stamp", { scale: 1, duration: 0.25, ease: "power2.out" }, S + 2.2);
+
+          // ── the promise, in the wiki's words ───────────────
+          var E = 7.4;
+          tl.fromTo("#s8b-end", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.5, ease: "power3.inOut" }, E);
+          words("#s8b-e1", E + 0.3);
+          tl.fromTo("#s8b-e2", { opacity: 0 }, { opacity: 1, duration: 0.35 }, E + 0.45);
+          tl.set(["#s8b-vb", "#s8b-lift", "#s8b-stamp", "#s8b-tabs", "#s8b-hb", "#s8b-sb", "#s8b-xb"], { opacity: 0 }, E + 0.52);
+          // blueprint wipe into the future
+          tl.fromTo("#s8b-bp", { clipPath: "polygon(100% 0, 100% 0, 100% 100%, 100% 100%)" }, { clipPath: "polygon(-20% 0, 100% 0, 100% 100%, 0% 100%)", duration: 0.5, ease: "power3.in" }, 9.3);
+          var outer = gsap.timeline({ paused: true });
+          tl.paused(false).timeScale(1.065217);
+          outer.add(tl, 0);
+          window.__timelines["s08b-views"] = outer;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

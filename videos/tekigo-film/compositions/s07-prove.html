@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#F4F4F4;color:#111418;font-family:"Inter",sans-serif}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#E2E5E9 2px,transparent 2px),linear-gradient(90deg,#E2E5E9 2px,transparent 2px);background-size:96px 48px}
+.jp{font-family:"Noto Sans JP",sans-serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+.abs{position:absolute}
+.h1{position:absolute;left:144px;top:150px;font-size:68px;font-weight:900;letter-spacing:-0.03em;line-height:1.1}
+.rail{position:absolute;left:144px;top:64px;display:flex;gap:44px;font-size:30px;font-weight:700;color:#6F7884}
+.rail span{padding-bottom:8px;border-bottom:4px solid transparent}
+.rail span.on{color:#1F5BD6;border-bottom-color:#1F5BD6}
+.ring{position:absolute;border:5px solid #1F5BD6;border-radius:12px;opacity:0}
+.ch{opacity:0}
+.shot{position:absolute;box-shadow:0 10px 30px rgba(17,20,24,0.12);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:100%}
+
+.s7-co{position:absolute;left:144px;font-size:50px;font-weight:800;letter-spacing:-0.02em;opacity:0}
+.s7-co b{color:#1F5BD6;font-weight:900}
+#s7-stamp{left:1400px;top:680px;font-family:"IBM Plex Mono";font-size:84px;font-weight:600;color:#fff;background:#1F5BD6;border-radius:14px;padding:10px 34px;opacity:0}
+#s7-sum{left:144px;top:900px;font-size:52px;font-weight:900;letter-spacing:-0.02em;opacity:0}
+#s7-sum span{color:#5E6873;font-weight:600;font-size:34px;letter-spacing:0}
+</style>
+      <div id="root" data-composition-id="s07-prove" data-width="1920" data-height="1080">
+
+        <div class="grid"></div>
+        <div class="rail" id="s7-rail"><span id="s7-r0" class="">Spec</span><span id="s7-r1" class="">Plan</span><span id="s7-r2" class="">Build</span><span id="s7-r3" class="on">Prove</span><span id="s7-r4" class="">Revise</span></div>
+        <div class="h1" id="s7-h">Then Tekigō proves each ID</div>
+        <div class="shot" id="s7-thL" style="left:120px;top:320px;width:457px;height:99px;border-radius:10px 0 0 0"><img src="assets/screens/th-L.png" alt=""></div><div class="shot" id="s7-thR" style="left:617px;top:320px;width:1183px;height:99px;border-radius:0 10px 0 0"><img src="assets/screens/th-R.png" alt=""></div><div class="shot" id="s7-rowL" style="left:120px;top:419px;width:457px;height:121px;border-radius:0 0 0 10px"><img src="assets/screens/v11-L.png" alt="0270201 row, Dec 5 v1.1 verdict"></div><div class="shot" id="s7-rowR" style="left:617px;top:419px;width:1183px;height:121px;border-radius:0 0 10px 0"><img src="assets/screens/v11-R.png" alt="0270201 row, Dec 5 v1.1 verdict"></div><div class="abs" style="left:577px;top:439px;width:40px;text-align:center;font-size:44px;font-weight:900;color:#8A939D">⋯</div>
+        <div class="ring" id="s7-k1" style="left:864px;top:420px;width:72px;height:102px"></div>
+        <div class="ring" id="s7-k2" style="left:983px;top:420px;width:140px;height:102px"></div>
+        <div class="ring" id="s7-k3" style="left:1201px;top:420px;width:103px;height:102px"></div>
+        <div class="ring" id="s7-k4" style="left:389px;top:441px;width:164px;height:70px"></div>
+        <div class="s7-co" id="s7-c1" style="top:630px"><b>✓</b> Its cited tests pass</div>
+        <div class="s7-co" id="s7-c2" style="top:710px"><b>✓</b> 11 of 11 planted bugs caught</div>
+        <div class="s7-co" id="s7-c3" style="top:790px"><b>✓</b> 806 cases agree with a model of the law</div>
+        <div class="abs" id="s7-stamp">PROVEN</div>
+        <div class="abs" id="s7-sum" data-hold>Dec 5 build: 23 IDs proven · 31/31 planted bugs caught</div>
+
+      </div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          tl.fromTo("#s7-rail", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+          tl.fromTo("#s7-h", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0.1);
+          tl.fromTo("#s7-thL,#s7-thR,#s7-rowL,#s7-rowR", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.06 }, 0.35);
+          [["#s7-k1", "#s7-c1"], ["#s7-k2", "#s7-c2"], ["#s7-k3", "#s7-c3"]].forEach(function (p, i) {
+            var s = 1.1 + i * 1.0;
+            tl.fromTo(p[0], { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, s);
+            tl.fromTo(p[1], { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, s + 0.05);
+          });
+          tl.fromTo("#s7-k4", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.2);
+          tl.fromTo("#s7-stamp", { opacity: 0, scale: 1.6, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.35, ease: "back.out(2)" }, 4.3);
+          tl.fromTo("#s7-sum", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 5.1);
+
+          window.__timelines["s07-prove"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
