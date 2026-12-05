@@ -30,6 +30,10 @@ python3 -c "import json,sys;from pathlib import Path;from app import prover as P
   --reuse-key-file $KEY --out app/web/fixtures/verdict-latest.json                             # after the fixes
 ```
 
+**Card fixture gotcha (Dec 5):** `app/web/fixtures/verdict-latest.json` is runtime-only (gitignored). While it sits in
+the folder, `app/tests/test_web.py` fails 11 tests (committed fixtures must be mock). Before every gate run:
+`mv app/web/fixtures/verdict-latest.json /tmp/` → gate → move it back. Never commit it; live verdicts go to `docs/evidence/dec5-*`.
+
 Prove-time gotchas, checked on the toy on 2026-11-30: `0270410` (the 確認書) **does not exist in v1.1** (it is added as ◎ in v2.0).
 Under the whitelist rule (基本方針 §5.1.4, CLAIMS) a mapped ID outside the spec counts as FORBIDDEN_PRESENT, so the v1.1 build must not implement it; `0270063` is on every work item's must-NOT list.
 

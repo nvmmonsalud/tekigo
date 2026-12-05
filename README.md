@@ -7,7 +7,8 @@ its own manual says functional conformance is out of scope.
 
 Tekigō is a software factory built on those IDs. Agents build a module function by function from the official spec,
 each piece cites its 機能ID, and a deterministic prover checks every ID. When the government publishes a new
-revision, Tekigō diffs it, re-builds and re-proves **only the IDs that changed**. It also catches the case a text
+revision, Tekigō diffs it and re-builds **only the IDs that changed**, then re-proves (evidence is reused only when
+the code behind it is byte-identical; on Dec 5 the revise lanes changed it, so every ID was re-checked). It also catches the case a text
 diff misses: an ID whose wording stayed the same while the law behind it changed.
 
 Team entry for c0mpiled-15 (Tokyo, Dec 5, 2026). YC RFS: **AI for City Hall**. Factory stages: spec → codegen →
