@@ -1,0 +1,1083 @@
+{
+  "source": "20241105_jichitaijoho_system_jidouteate_20.pdf",
+  "sha256": "28d3ae4ef8e321239130922e323d395132c02a30f26b3f816fa88cc51676e972",
+  "flows": [
+    {
+      "id": "1",
+      "ja": "新規認定",
+      "en": "New certification",
+      "branches": [
+        {
+          "ja": "紙申請",
+          "en": "Paper intake",
+          "steps": [
+            {
+              "id": "2.1",
+              "ja": "請求受理",
+              "en": "Receive paper claim",
+              "previous": [],
+              "refs": [
+                "intake.IntakeLedger.register_claim"
+              ],
+              "limit": "窓口での受付記録まで。紙の受領確認は未対応付け。 / Counter registration is evidenced. Physical receipt is unmapped.",
+              "outcome": "counter"
+            }
+          ]
+        },
+        {
+          "ja": "電子申請",
+          "en": "Online intake",
+          "steps": [
+            {
+              "id": "2.2",
+              "ja": "電子申請情報取込",
+              "en": "Import online claim",
+              "previous": [],
+              "refs": [
+                "intake.import_online_application"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "共通受付",
+          "en": "Intake",
+          "steps": [
+            {
+              "id": "2.3",
+              "ja": "不備書類の確認",
+              "en": "Check documents",
+              "previous": [
+                "2.1",
+                "2.2"
+              ],
+              "refs": [
+                "intake.check_application"
+              ]
+            },
+            {
+              "id": "2.4",
+              "ja": "申請情報登録",
+              "en": "Register application",
+              "previous": [
+                "2.3"
+              ],
+              "refs": [
+                "intake.IntakeLedger.register_claim"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "書類不備あり",
+          "en": "Documents missing",
+          "steps": [
+            {
+              "id": "2.5",
+              "ja": "返戻・保留情報登録",
+              "en": "Record return or hold",
+              "previous": [
+                "2.4"
+              ],
+              "refs": [
+                "intake.IntakeLedger.register_hold"
+              ]
+            },
+            {
+              "id": "2.6",
+              "ja": "返戻・保留通知書の作成",
+              "en": "Prepare hold notice",
+              "previous": [
+                "2.5"
+              ],
+              "refs": [
+                "intake.render_hold_notice"
+              ]
+            },
+            {
+              "id": "2.8",
+              "ja": "必要に応じ返戻・保留情報の作成",
+              "en": "Prepare supporting hold details if needed",
+              "previous": [
+                "2.6"
+              ],
+              "refs": [
+                "intake.render_hold_info"
+              ]
+            },
+            {
+              "id": "2.9",
+              "ja": "返戻・保留通知書の送付",
+              "en": "Deliver hold notice",
+              "previous": [
+                "2.6",
+                "2.8"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "書類不備なし",
+          "en": "Documents complete",
+          "steps": [
+            {
+              "id": "2.7",
+              "ja": "認定審査",
+              "en": "Review eligibility",
+              "previous": [
+                "2.4"
+              ],
+              "refs": [
+                "review.examine"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "認定可",
+          "en": "Approved",
+          "steps": [
+            {
+              "id": "2.12",
+              "ja": "認定情報の登録",
+              "en": "Record approval",
+              "previous": [
+                "2.7"
+              ],
+              "refs": [
+                "review.ReviewLedger.decide"
+              ],
+              "outcome": "approved"
+            },
+            {
+              "id": "2.14",
+              "ja": "認定通知書の作成",
+              "en": "Prepare approval notice",
+              "previous": [
+                "2.12"
+              ]
+            },
+            {
+              "id": "2.15",
+              "ja": "認定通知書の送付",
+              "en": "Deliver approval notice",
+              "previous": [
+                "2.14"
+              ]
+            },
+            {
+              "id": "2.16",
+              "ja": "認定情報データ作成",
+              "en": "Produce certification data for the resident register",
+              "previous": [
+                "2.15"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "認定不可",
+          "en": "Rejected",
+          "steps": [
+            {
+              "id": "2.10",
+              "ja": "却下情報登録",
+              "en": "Record rejection",
+              "previous": [
+                "2.7"
+              ],
+              "refs": [
+                "review.ReviewLedger.decide"
+              ],
+              "outcome": "rejected"
+            },
+            {
+              "id": "2.11",
+              "ja": "却下通知書の作成",
+              "en": "Prepare rejection notice",
+              "previous": [
+                "2.10"
+              ]
+            },
+            {
+              "id": "2.13",
+              "ja": "却下通知書の送付",
+              "en": "Deliver rejection notice",
+              "previous": [
+                "2.11"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "ja": "額改定",
+      "en": "Amount revision",
+      "branches": [
+        {
+          "ja": "職権による改定",
+          "en": "Administrative revision",
+          "steps": [
+            {
+              "id": "4.1",
+              "ja": "必要に応じて年齢到達対象児童の抽出",
+              "en": "Identify children reaching an age threshold",
+              "previous": [],
+              "refs": [
+                "third_child.batch_revise_at_child_cap",
+                "third_child.batch_revise_at_sibling_cap"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "紙・電子申請",
+          "en": "Paper or online intake",
+          "steps": [
+            {
+              "id": "4.2",
+              "ja": "請求・届受理",
+              "en": "Receive revision claim or filing",
+              "previous": []
+            },
+            {
+              "id": "4.3",
+              "ja": "電子申請情報取込",
+              "en": "Import online revision request",
+              "previous": []
+            },
+            {
+              "id": "4.4",
+              "ja": "不備書類の確認",
+              "en": "Check revision documents",
+              "previous": [
+                "4.2",
+                "4.3"
+              ]
+            },
+            {
+              "id": "4.5",
+              "ja": "額改定情報登録",
+              "en": "Register revision request details",
+              "previous": [
+                "4.4"
+              ]
+            },
+            {
+              "id": "4.6",
+              "ja": "認定審査",
+              "en": "Review the proposed revision",
+              "previous": [
+                "4.5"
+              ],
+              "refs": [
+                "reassessment.revise_household"
+              ],
+              "limit": "改定額と理由を算定。申請の認定可否の決定は未対応付け。 / Computes the amount and reasons. A revision claim decision is unmapped."
+            }
+          ]
+        },
+        {
+          "ja": "認定・職権改定",
+          "en": "Approved or administrative revision",
+          "steps": [
+            {
+              "id": "4.7",
+              "ja": "額改定情報登録",
+              "en": "Record revised award",
+              "previous": [
+                "4.6",
+                "4.1"
+              ],
+              "refs": [
+                "reassessment.batch_revise"
+              ],
+              "limit": "改定候補を出力。台帳への確定登録は未対応付け。 / Produces revision records. Posting the final award is unmapped."
+            },
+            {
+              "id": "4.10",
+              "ja": "額改定通知書の作成",
+              "en": "Prepare revision notice",
+              "previous": [
+                "4.7"
+              ]
+            },
+            {
+              "id": "4.12",
+              "ja": "額改定通知書の送付",
+              "en": "Deliver revision notice",
+              "previous": [
+                "4.10"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "却下",
+          "en": "Rejected",
+          "steps": [
+            {
+              "id": "4.8",
+              "ja": "却下情報登録",
+              "en": "Record rejected revision",
+              "previous": [
+                "4.6"
+              ]
+            },
+            {
+              "id": "4.9",
+              "ja": "額改定請求却下通知書の作成",
+              "en": "Prepare revision rejection notice",
+              "previous": [
+                "4.8"
+              ]
+            },
+            {
+              "id": "4.11",
+              "ja": "額改定請求却下通知書の送付",
+              "en": "Deliver revision rejection notice",
+              "previous": [
+                "4.9"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "ja": "認定資格消滅",
+      "en": "Eligibility termination",
+      "branches": [
+        {
+          "ja": "職権による抽出",
+          "en": "Administrative selection",
+          "steps": [
+            {
+              "id": "5.1",
+              "ja": "住基上で除票となった対象者の抽出",
+              "en": "Identify recipients removed from the resident register",
+              "previous": []
+            },
+            {
+              "id": "5.2",
+              "ja": "年齢到達対象児童の抽出",
+              "en": "Identify children reaching the termination age",
+              "previous": []
+            }
+          ]
+        },
+        {
+          "ja": "届出",
+          "en": "Filing",
+          "steps": [
+            {
+              "id": "5.3",
+              "ja": "請求・届受理",
+              "en": "Receive termination filing",
+              "previous": []
+            },
+            {
+              "id": "5.4",
+              "ja": "電子申請情報登録",
+              "en": "Register online termination filing",
+              "previous": []
+            },
+            {
+              "id": "5.5",
+              "ja": "不備書類の確認",
+              "en": "Check termination documents",
+              "previous": [
+                "5.3",
+                "5.4"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "資格消滅",
+          "en": "Termination",
+          "steps": [
+            {
+              "id": "5.6",
+              "ja": "受給資格消滅情報の登録",
+              "en": "Record termination of eligibility",
+              "previous": [
+                "5.1",
+                "5.2",
+                "5.5"
+              ]
+            },
+            {
+              "id": "5.7",
+              "ja": "支給事由消滅通知書の作成",
+              "en": "Prepare termination notice",
+              "previous": [
+                "5.6"
+              ]
+            },
+            {
+              "id": "5.8",
+              "ja": "支給事由消滅通知書の送付",
+              "en": "Deliver termination notice",
+              "previous": [
+                "5.7"
+              ]
+            },
+            {
+              "id": "5.9",
+              "ja": "資格消滅データ作成",
+              "en": "Produce termination data for the resident register",
+              "previous": [
+                "5.8"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "未支払請求書の提出あり",
+          "en": "Unpaid claim filed",
+          "steps": [
+            {
+              "id": "5.10",
+              "ja": "未支払請求情報の登録",
+              "en": "Register unpaid claim",
+              "previous": [
+                "5.9"
+              ]
+            },
+            {
+              "id": "5.11",
+              "ja": "支給決定・請求却下通知書作成",
+              "en": "Prepare unpaid-claim decision notice",
+              "previous": [
+                "5.10"
+              ]
+            },
+            {
+              "id": "5.12",
+              "ja": "支給決定・請求却下通知書送付",
+              "en": "Deliver unpaid-claim decision notice",
+              "previous": [
+                "5.11"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "未支払請求を認定",
+          "en": "Unpaid claim approved",
+          "steps": [
+            {
+              "id": "6.1",
+              "ja": "未支払請求認定情報の登録",
+              "en": "Record unpaid-claim approval",
+              "previous": [
+                "5.12"
+              ]
+            },
+            {
+              "id": "6.4",
+              "ja": "未支払児童手当支給決定通知書の作成",
+              "en": "Prepare unpaid allowance award notice",
+              "previous": [
+                "6.1"
+              ]
+            },
+            {
+              "id": "6.6",
+              "ja": "未支払児童手当支給決定通知書の送付",
+              "en": "Deliver unpaid allowance award notice",
+              "previous": [
+                "6.4"
+              ]
+            },
+            {
+              "id": "6.7",
+              "ja": "手当支払へ引継ぎ",
+              "en": "Hand unpaid award to payments",
+              "previous": [
+                "6.6"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "未支払請求を却下",
+          "en": "Unpaid claim rejected",
+          "steps": [
+            {
+              "id": "6.2",
+              "ja": "未支払請求却下情報の登録",
+              "en": "Record unpaid-claim rejection",
+              "previous": [
+                "5.12"
+              ]
+            },
+            {
+              "id": "6.3",
+              "ja": "未支払児童手当請求却下通知書の作成",
+              "en": "Prepare unpaid-claim rejection notice",
+              "previous": [
+                "6.2"
+              ]
+            },
+            {
+              "id": "6.5",
+              "ja": "未支払児童手当請求却下通知書の送付",
+              "en": "Deliver unpaid-claim rejection notice",
+              "previous": [
+                "6.3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "ja": "登録情報変更",
+      "en": "Registration changes",
+      "branches": [
+        {
+          "ja": "職権による修正",
+          "en": "Administrative correction",
+          "steps": [
+            {
+              "id": "7.1",
+              "ja": "必要に応じて対象者の抽出",
+              "en": "Identify affected recipients if needed",
+              "previous": []
+            },
+            {
+              "id": "7.4",
+              "ja": "内容の確認",
+              "en": "Review proposed changes",
+              "previous": [
+                "7.1"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "届出による修正",
+          "en": "Changes requested by filing",
+          "steps": [
+            {
+              "id": "7.2",
+              "ja": "届受理",
+              "en": "Receive change filing",
+              "previous": []
+            },
+            {
+              "id": "7.3",
+              "ja": "電子申請情報取込",
+              "en": "Import online change filing",
+              "previous": []
+            },
+            {
+              "id": "7.5",
+              "ja": "不備書類の確認",
+              "en": "Check change documents",
+              "previous": [
+                "7.2",
+                "7.3"
+              ]
+            },
+            {
+              "id": "7.6",
+              "ja": "申請情報確認",
+              "en": "Verify change request",
+              "previous": [
+                "7.5"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "変更が必要",
+          "en": "Change required",
+          "steps": [
+            {
+              "id": "7.7",
+              "ja": "変更情報の登録",
+              "en": "Record changes to recipient details",
+              "previous": [
+                "7.4",
+                "7.6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "ja": "現況届",
+      "en": "Status reporting",
+      "branches": [
+        {
+          "ja": "提出依頼",
+          "en": "Request declarations",
+          "steps": [
+            {
+              "id": "8.1",
+              "ja": "現況届提出対象者の抽出",
+              "en": "Select recipients required to file",
+              "previous": [],
+              "refs": [
+                "status_review.StatusReviewLedger._targets"
+              ],
+              "limit": "既存の提出要否区分で抽出。提出義務の決定は未対応付け。 / Selects by an existing filing flag. Determining who must file is unmapped.",
+              "outcome": "filers"
+            },
+            {
+              "id": "8.2",
+              "ja": "現況届・提出依頼通知書の作成",
+              "en": "Prepare declaration form and filing request",
+              "previous": [
+                "8.1"
+              ]
+            },
+            {
+              "id": "8.3",
+              "ja": "現況届・提出依頼通知書の送付",
+              "en": "Deliver declaration form and filing request",
+              "previous": [
+                "8.2"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "提出受付",
+          "en": "Receive declarations",
+          "steps": [
+            {
+              "id": "8.4",
+              "ja": "電子申請情報取込",
+              "en": "Import online declaration",
+              "previous": [],
+              "refs": [
+                "status.StatusLedger.import_online"
+              ],
+              "outcome": "imported"
+            },
+            {
+              "id": "8.5",
+              "ja": "現況届・現況情報受理",
+              "en": "Receive declaration or status details",
+              "previous": [],
+              "refs": [
+                "status.StatusLedger.register"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "未提出・督促",
+          "en": "Missing declaration and reminder",
+          "steps": [
+            {
+              "id": "8.6",
+              "ja": "必要に応じ現況届提出依頼通知書の作成",
+              "en": "Prepare filing reminder if needed",
+              "previous": [
+                "8.4",
+                "8.5"
+              ]
+            },
+            {
+              "id": "8.7",
+              "ja": "必要に応じ現況届提出依頼通知書の送付",
+              "en": "Deliver filing reminder if needed",
+              "previous": [
+                "8.6"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "提出済み",
+          "en": "Declaration received",
+          "steps": [
+            {
+              "id": "8.8",
+              "ja": "不備書類の確認",
+              "en": "Check declaration documents",
+              "previous": [
+                "8.4",
+                "8.5",
+                "8.7"
+              ],
+              "refs": [
+                "status._application"
+              ],
+              "limit": "項目と添付書類リストの形式を検査。現況届に必要な書類の突合は未対応付け。 / Validates the declaration and document-list format. Checking required attachments is unmapped."
+            }
+          ]
+        },
+        {
+          "ja": "現況審査",
+          "en": "Review current status",
+          "steps": [
+            {
+              "id": "9.1",
+              "ja": "配偶者の所得の確認・決定情報の登録",
+              "en": "Check spouse income and record determination",
+              "previous": [
+                "8.1",
+                "8.8"
+              ],
+              "refs": [
+                "status_review.StatusReviewLedger.spouse_higher_income_list",
+                "status_review.StatusReviewLedger._apply"
+              ],
+              "limit": "所得比較と現況審査結果の更新は個別に確認。同一決定での連動は未確認。 / Income comparison and review updates are separately exercised. Their linkage in one determination is unverified."
+            }
+          ]
+        },
+        {
+          "ja": "支給事由が消滅",
+          "en": "Entitlement ended",
+          "steps": [
+            {
+              "id": "9.2",
+              "ja": "支給事由消滅通知書の作成",
+              "en": "Prepare termination notice",
+              "previous": [
+                "9.1"
+              ]
+            },
+            {
+              "id": "9.3",
+              "ja": "支給事由消滅通知書の送付",
+              "en": "Deliver termination notice",
+              "previous": [
+                "9.2"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "支給事由の変更なし",
+          "en": "Entitlement unchanged",
+          "steps": [
+            {
+              "id": "9.4",
+              "ja": "認定通知書の作成",
+              "en": "Prepare continued eligibility notice",
+              "previous": [
+                "9.1"
+              ]
+            },
+            {
+              "id": "9.5",
+              "ja": "認定通知書の送付",
+              "en": "Deliver continued eligibility notice",
+              "previous": [
+                "9.4"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "差止・2年以内に提出あり",
+          "en": "Suspension branch",
+          "steps": [
+            {
+              "id": "10.1",
+              "ja": "手当支払差止情報の登録",
+              "en": "Register suspension of payment",
+              "previous": [
+                "8.7",
+                "8.8"
+              ]
+            },
+            {
+              "id": "10.3",
+              "ja": "支払差止通知書の作成",
+              "en": "Prepare suspension notice",
+              "previous": [
+                "10.1"
+              ]
+            },
+            {
+              "id": "10.5",
+              "ja": "支払差止通知書の送付",
+              "en": "Deliver suspension notice",
+              "previous": [
+                "10.3"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "2年以上提出なし",
+          "en": "No filing for at least two years",
+          "steps": [
+            {
+              "id": "10.2",
+              "ja": "時効による受給資格消滅情報の登録",
+              "en": "Record expiry of entitlement",
+              "previous": [
+                "8.7",
+                "8.8"
+              ]
+            },
+            {
+              "id": "10.4",
+              "ja": "支給事由消滅通知書の作成",
+              "en": "Prepare expiry notice",
+              "previous": [
+                "10.2"
+              ]
+            },
+            {
+              "id": "10.6",
+              "ja": "支給事由消滅通知書の送付",
+              "en": "Deliver expiry notice",
+              "previous": [
+                "10.4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "ja": "手当支払",
+      "en": "Allowance payments",
+      "branches": [
+        {
+          "ja": "支払対象",
+          "en": "Payment selection",
+          "steps": [
+            {
+              "id": "11.1",
+              "ja": "支払対象者の抽出・金額確認",
+              "en": "Select payees and verify amounts",
+              "previous": [],
+              "refs": [
+                "payment.payment_amount"
+              ],
+              "limit": "支払額を算定。全受給者からの支払対象者抽出は未対応付け。 / Calculates the payment. Selection from the recipient population is unmapped."
+            }
+          ]
+        },
+        {
+          "ja": "徴収情報あり",
+          "en": "Collections apply",
+          "steps": [
+            {
+              "id": "11.2",
+              "ja": "徴収情報の確認",
+              "en": "Check collection information",
+              "previous": [
+                "11.1"
+              ]
+            },
+            {
+              "id": "11.3",
+              "ja": "徴収情報の登録",
+              "en": "Record collections",
+              "previous": [
+                "11.2"
+              ]
+            },
+            {
+              "id": "11.4",
+              "ja": "徴収通知書の作成",
+              "en": "Prepare collection notice",
+              "previous": [
+                "11.3"
+              ]
+            },
+            {
+              "id": "11.5",
+              "ja": "徴収通知書の送付",
+              "en": "Deliver collection notice",
+              "previous": [
+                "11.4"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "寄附情報あり",
+          "en": "Donations apply",
+          "steps": [
+            {
+              "id": "11.6",
+              "ja": "寄附情報の確認",
+              "en": "Check donation information",
+              "previous": [
+                "11.2",
+                "11.5"
+              ]
+            },
+            {
+              "id": "11.7",
+              "ja": "寄附情報の登録",
+              "en": "Record donation",
+              "previous": [
+                "11.6"
+              ]
+            },
+            {
+              "id": "11.8",
+              "ja": "寄附受領証明書の作成",
+              "en": "Prepare donation receipt",
+              "previous": [
+                "11.7"
+              ]
+            },
+            {
+              "id": "11.9",
+              "ja": "寄附受領証明書の送付",
+              "en": "Deliver donation receipt",
+              "previous": [
+                "11.8"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "支出情報",
+          "en": "Disbursement",
+          "steps": [
+            {
+              "id": "12.1",
+              "ja": "支出情報の作成",
+              "en": "Prepare disbursement data",
+              "previous": [
+                "11.6",
+                "11.9"
+              ]
+            },
+            {
+              "id": "12.2",
+              "ja": "支出情報の提出",
+              "en": "Submit disbursement data",
+              "previous": [
+                "12.1"
+              ]
+            }
+          ]
+        },
+        {
+          "ja": "振込不能・再振込",
+          "en": "Failed transfer and retry",
+          "steps": [
+            {
+              "id": "12.3",
+              "ja": "振込不能者一覧の受領",
+              "en": "Receive failed-transfer list",
+              "previous": [
+                "12.2"
+              ]
+            },
+            {
+              "id": "12.4",
+              "ja": "振込不能要因の修正",
+              "en": "Correct causes of failed transfers",
+              "previous": [
+                "12.3"
+              ]
+            },
+            {
+              "id": "12.5",
+              "ja": "再振込用支出情報の作成",
+              "en": "Prepare retry payment data",
+              "previous": [
+                "12.4"
+              ]
+            },
+            {
+              "id": "12.6",
+              "ja": "再振込用支出情報の提出",
+              "en": "Submit retry payment data",
+              "previous": [
+                "12.5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "ja": "差止・差止解除",
+      "en": "Suspension and release",
+      "branches": [
+        {
+          "ja": "差止または解除",
+          "en": "Suspend or release",
+          "steps": [
+            {
+              "id": "13.1",
+              "ja": "手当支払差止・解除情報の登録",
+              "en": "Record payment suspension or release",
+              "previous": []
+            },
+            {
+              "id": "13.2",
+              "ja": "手当支払差止・解除情報の作成",
+              "en": "Prepare suspension or release information",
+              "previous": [
+                "13.1"
+              ]
+            },
+            {
+              "id": "13.3",
+              "ja": "手当支払差止・解除通知書の送付",
+              "en": "Deliver suspension or release notice",
+              "previous": [
+                "13.2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "ja": "統計・報告等に係る集計",
+      "en": "Statistics and reporting",
+      "branches": [
+        {
+          "ja": "集計・報告",
+          "en": "Compile and submit",
+          "steps": [
+            {
+              "id": "14.1",
+              "ja": "各種報告書の作成",
+              "en": "Prepare statistical reports",
+              "previous": []
+            },
+            {
+              "id": "14.2",
+              "ja": "必要に応じて編集・加工",
+              "en": "Edit or process reports if needed",
+              "previous": [
+                "14.1"
+              ]
+            },
+            {
+              "id": "14.3",
+              "ja": "各種報告書の送付",
+              "en": "Submit reports",
+              "previous": [
+                "14.1",
+                "14.2"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

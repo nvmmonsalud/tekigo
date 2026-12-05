@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務フロー網羅状況 / Workflow coverage · Tekigō</title>
+<style>
+:root{font:15px/1.48 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#182e30;background:#f6f7f3;--line:#d3ddd5;--muted:#4e6362}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:#16604e;overflow-wrap:anywhere}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #186ac1;outline-offset:2px}
+header{background:#162f2c;color:#fff}header>div,main{max-width:1280px;margin:auto;padding:12px 24px}header>div{display:flex;align-items:center;gap:18px}header strong{font-size:23px}header span{font-size:13px;color:#cbe0d3}main{padding-top:25px;padding-bottom:50px}
+h1{font-size:clamp(26px,3.5vw,42px);letter-spacing:-.055em;margin:0}h1 small,h2 small,h3 small{font-size:.6em;letter-spacing:0;font-weight:500;color:var(--muted)}h2,h3{margin:0}h2{font-size:22px}h3{font-size:18px}p{margin:6px 0}.muted,.meta{font-size:13px;color:var(--muted)}.heading,.head,.toolbar,.tabs,.legend,.legend button,.row,.titleline{display:flex;align-items:center;gap:12px}.heading,.head{justify-content:space-between;flex-wrap:wrap}.heading{margin-bottom:18px}.tabs{gap:0}.tabs button,.control,.legend button{background:white;border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px}.tabs button{border-radius:0}.tabs button:first-child{border-radius:6px 0 0 6px}.tabs button:last-child{border-radius:0 6px 6px 0}.tabs button[aria-pressed=true]{background:#193e37;color:white}.legend button[aria-pressed=true]{outline:2px solid #1e4339}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat,.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px}.stat{padding:13px 15px;border-left:4px solid var(--stroke);text-align:left}.stat b{font:600 30px ui-monospace,monospace;display:block}.stat span{font-size:13px}.stat small{color:var(--muted)}.stat[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--stroke)}.covered{--ink:#135542;--fill:#c7ebd6;--stroke:#428261}.partial{--ink:#6c4b05;--fill:#ffe1a2;--stroke:#a97921}.untested{--ink:#244d75;--fill:#d7e6fb;--stroke:#668db8}.gap{--ink:#8d3447;--fill:#f6d4d9;--stroke:#bb687a}
+.head{padding:14px 18px;border-bottom:1px solid var(--line)}.toolbar,.legend{flex-wrap:wrap}.toolbar{gap:8px}.control{max-width:100%}.matrix{padding:6px 18px 12px}.row{border-bottom:1px solid #e8ede9;min-height:40px;gap:12px}.row:last-child{border:0}.flowName{width:26%;border:0;background:transparent;text-align:left;font-weight:600;padding:5px 0}.flowName small{font-weight:400;color:var(--muted);margin-left:6px}.cells{flex:1;display:grid;grid-template-columns:repeat(var(--columns,19),minmax(0,1fr));gap:3px}.cell{height:22px;min-width:0;padding:0;border:1px solid var(--stroke);border-radius:3px;background:var(--fill);color:var(--ink);font:bold 11px ui-monospace,monospace}.cell:hover,.cell[aria-pressed=true]{outline:2px solid #263e35;outline-offset:1px}.dim{opacity:.24}.ratio{font:12px ui-monospace,monospace;min-width:49px;text-align:right}.headnote{font-size:12px;color:var(--muted);padding:0 18px 12px}.workspace{margin-top:15px;display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:14px;align-items:start}
+.board{overflow:auto;max-height:580px;background-color:#fafbf8;background-image:radial-gradient(#d7dfd7 .8px,transparent .8px);background-size:16px 16px;border-radius:0 0 10px 10px}.graph{position:relative}.graph svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.node{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:2px;border:1.5px solid var(--stroke);background:var(--fill);color:var(--ink);border-radius:7px;padding:7px 10px;text-align:left;line-height:1.23}.node strong{font-size:13px}.node small{font-size:11px}.node .branchName{font-size:10px;opacity:.85;border-bottom:1px solid var(--stroke);padding-bottom:2px;margin-bottom:2px}.node .tag{font:600 10px ui-monospace,monospace;margin-top:4px}.node[aria-pressed=true]{outline:2px solid #243e34;outline-offset:2px}.inspector{padding:17px;min-width:0}.inspector h3{margin-top:9px}.inspector h3 small{display:block;font-size:14px}.chip{font-size:12px;background:var(--fill);color:var(--ink);border:1px solid var(--stroke);border-radius:4px;padding:3px 7px;display:inline-block}.inspector h4{font-size:13px;margin:15px 0 3px}.inspector p,.inspector li,.inspector summary{font-size:13px}.inspector code,code{font:12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}.inspector ul{margin:4px 0;padding-left:19px}details summary{cursor:pointer}.linkBtn{display:block;text-align:left;padding:3px 0;background:none;border:none;text-decoration:underline;color:#19654c}.module-list{padding:12px 18px}.module-list details{border-bottom:1px solid var(--line);padding:7px 0}.fn{padding:5px 0 5px 15px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px}.fn span{color:var(--muted)}footer{margin:15px 0;font-size:12px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:780px){main,header>div{padding-left:12px;padding-right:12px}.workspace{grid-template-columns:minmax(0,1fr)}.flowName{width:28%;font-size:12px}.flowName small{display:block;margin:0;font-size:10px}.matrix{padding:4px 8px}.row{gap:6px}.cells{gap:2px}.cell{font-size:9px}.cards{grid-template-columns:repeat(2,1fr)}.head{padding:12px}.fn{grid-template-columns:1fr}.board{max-height:430px}.ratio{min-width:33px}.workspace:focus-within .inspector{scroll-margin:12px}}
+</style></head>
+<body><header><div><strong>Tekigō</strong><span id="inputName">同梱サンプル / Bundled example</span><a id="importsLink" style="margin-left:auto;color:white" href="http://127.0.0.1:8791/">インポート / Imports</a></div></header>
+<main><div class="heading"><div><h1>業務フロー網羅状況 <small>Workflow coverage</small></h1><p id="meta" class="meta"></p></div>
+<nav class="tabs" aria-label="表示 / View"><button id="flowTab">業務フロー / Workflows</button><button id="codeTab">コード / Code inventory</button></nav></div>
+<div id="flowView"><section id="stats" class="cards" aria-label="工程別集計 / Step totals"></section>
+<section class="panel"><div class="head"><h2>全業務 <small>Coverage by workflow</small></h2><div class="toolbar"><label for="filter">強調 / Highlight</label><select class="control" id="filter"></select></div></div>
+<div id="matrix" class="matrix"></div><div class="headnote">1マス＝1工程。右端は対応確認済みの工程数／全工程数です。 / One cell per activity. The ratio counts fully covered activities.</div></section>
+<div class="workspace" id="workspace"><section class="panel"><div class="head"><div><h2 id="flowTitle"></h2><p class="muted">矢印は業務上の前後関係を示します。 / Arrows show the reference workflow.</p></div><select id="flowSelect" class="control" aria-label="業務を選択 / Select workflow"></select></div><div class="board" id="board" tabindex="0" aria-label="業務フロー図 / Workflow graph"><div class="graph" id="graph"></div></div></section>
+<section class="panel inspector" id="inspector" aria-live="polite"></section></div></div>
+<section id="codeView" class="panel" hidden><div class="head"><div><h2>コードから工程へ <small>Code to workflow</small></h2><p id="codeMeta" class="muted"></p></div><input id="codeSearch" class="control" type="search" placeholder="ファイル・関数 / File or function" aria-label="コード検索 / Search code"></div><div id="modules" class="module-list"></div></section>
+<footer>ローカルテストによる計測 / Local test evidence · <a href="workflow-dashboard.md">集計方法 / Coverage method</a></footer>
+</main><script src="workflow/coverage.js"></script><script>
+const data=workflowCoverage;
+if(data.importInfo){
+  document.getElementById('inputName').textContent=data.importInfo.document+' × '+data.importInfo.source;
+  if(location.protocol!=='file:')document.getElementById('importsLink').href='/';
+}
+function sourceURL(path){return '../'+path.split('/').map(encodeURIComponent).join('/');}
+const states={covered:['✓','対応確認','Covered'],partial:['◐','一部対応','Partial'],untested:['○','実行未確認','Unverified'],gap:['×','実装未対応付け','No code mapped']};
+const $=id=>document.getElementById(id);
+function el(tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;}
+function bi(obj){return obj.ja+' / '+obj.en;}
+function label(key){return states[key].join(' ');}
+const all=[], byId=new Map(), byRef=new Map();
+for(const flow of data.flows){
+  flow.steps=[];
+  for(const branch of flow.branches)for(const step of branch.steps){
+    step.flow=flow;step.branch=branch;flow.steps.push(step);all.push(step);byId.set(step.id,step);
+    for(const ref of step.refs||[]){if(!byRef.has(ref))byRef.set(ref,[]);byRef.get(ref).push(step);}
+  }
+}
+let selected=all.find(s=>s.id==='2.3')||all[0], filter='all',view='flow';
+const counts=items=>items.reduce((r,s)=>(r[s.status]=(r[s.status]||0)+1,r),{});
+const totals=counts(all);
+$('matrix').style.setProperty('--columns',Math.max(...data.flows.map(f=>f.steps.length)));
+function stepTitle(s){return bi(s)+' · '+label(s.status);}
+function button(txt,cls,action){const b=el('button',txt,cls);b.onclick=action;return b;}
+function setView(v){
+  view=v;$('flowView').hidden=v!=='flow';$('codeView').hidden=v!=='code';
+  $('flowTab').setAttribute('aria-pressed',v==='flow');$('codeTab').setAttribute('aria-pressed',v==='code');
+  if(v==='flow')render();else renderCode();
+}
+function setFilter(v){
+  filter=v;$('filter').value=v;
+  if(v!=='all'&&selected.status!==v){const match=all.find(s=>s.status===v);if(match)selected=match;}
+  render();
+}
+function selectStep(s,scroll=false){
+  const origin=document.activeElement;
+  const fromCell=origin?.classList.contains('cell'),fromNode=origin?.classList.contains('node');
+  const changed=s.flow!==selected.flow;selected=s;
+  if(filter!=='all'&&filter!==s.status){filter='all';$('filter').value=filter;}
+  render();
+  if(fromCell)$('matrix').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+  if(fromNode)document.getElementById('step-'+s.id)?.focus({preventScroll:true});
+  if(changed)$('board').scrollTop=0;
+  if(scroll){const node=document.getElementById('step-'+s.id);if(node)node.scrollIntoView({block:'nearest',inline:'nearest'});}
+}
+function renderMatrix(){
+  const root=$('matrix');root.replaceChildren();
+  for(const flow of data.flows){
+    const row=el('div','','row'),cells=el('div','','cells'),name=button(flow.ja,'flowName',()=>selectStep(flow.steps.find(s=>s.status===filter)||flow.steps[0],true));
+    name.append(el('small',flow.en));row.append(name,cells);
+    for(const s of flow.steps){
+      const b=button(states[s.status][0],'cell '+s.status,()=>selectStep(s,true));
+      b.title=stepTitle(s);b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',s===selected);
+      if(filter!=='all'&&filter!==s.status)b.classList.add('dim');
+      cells.append(b);
+    }
+    row.append(el('span',(counts(flow.steps).covered||0)+'/'+flow.steps.length,'ratio'));root.append(row);
+  }
+}
+function drawGraph(){
+  const flow=selected.flow,graph=$('graph'),levels=new Map(),rows=[];
+  for(const s of flow.steps){
+    const depth=Math.max(-1,...s.previous.map(id=>levels.get(id)??-1))+1;
+    levels.set(s.id,depth);(rows[depth]??=[]).push(s);
+  }
+  const wide=Math.max(...rows.map(r=>r.length)),box=184,height=108,pitch=144,gutter=26;
+  const width=Math.max($('board').clientWidth,wide*(box+gutter)+gutter);
+  graph.style.width=width+'px';graph.style.height=(rows.length*pitch+12)+'px';graph.replaceChildren();
+  const ns='http://www.w3.org/2000/svg';
+  function svg(tag,attr){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attr))n.setAttribute(k,v);return n;}
+  const lines=svg('svg',{'aria-hidden':'true'}),defs=svg('defs',{}),m=svg('marker',{id:'tip',markerWidth:8,markerHeight:6,refX:7,refY:3,orient:'auto'});
+  m.append(svg('path',{d:'M0 0 L8 3 L0 6 Z',fill:'#698382'}));defs.append(m);lines.append(defs);graph.append(lines);
+  const pos=new Map();
+  rows.forEach((row,depth)=>row.forEach((s,i)=>{
+    const x=(width-(row.length*box+(row.length-1)*gutter))/2+i*(box+gutter),y=depth*pitch+10;
+    pos.set(s.id,{x:x+box/2,y});
+    const n=button('','node '+s.status,()=>selectStep(s));
+    n.id='step-'+s.id;n.title=stepTitle(s);n.setAttribute('aria-pressed',s===selected);
+    if(filter!=='all'&&filter!==s.status)n.classList.add('dim');
+    Object.assign(n.style,{left:x+'px',top:y+'px',width:box+'px',height:height+'px'});
+    n.append(el('small',s.branch.ja,'branchName'),el('strong',s.ja),el('small',s.en),el('span',states[s.status][0]+' '+states[s.status][2]+' · '+s.id,'tag'));graph.append(n);
+  }));
+  for(const s of flow.steps)for(const id of s.previous){
+    const a=pos.get(id),b=pos.get(s.id),y1=a.y+height,y2=b.y-3;
+    const d=levels.get(s.id)-levels.get(id)>1
+      ? 'M'+a.x+' '+y1+' v10 H12 V'+(y2-9)+' H'+b.x+' V'+y2
+      : 'M'+a.x+' '+y1+' V'+(y1+y2)/2+' H'+b.x+' V'+y2;
+    lines.append(svg('path',{d,fill:'none',stroke:'#819795','stroke-width':1.4,'marker-end':'url(#tip)'}));
+  }
+}
+function renderDetail(){
+  const s=selected,root=$('inspector');
+  root.replaceChildren(el('span',label(s.status),'chip '+s.status),el('h3',s.ja));
+  root.lastChild.append(el('small',s.en));
+  root.append(el('p',bi(s.branch)+' · p. '+s.id.split('.')[0],'muted'));
+  if(s.limit)root.append(el('p',s.limit));
+  if(!s.refs)root.append(el('p','この業務操作に対応する製品関数は、現在の対応表にありません。 / The current mapping has no product function for this activity.'));
+  for(const ref of s.refs||[]){
+    const fn=data.functions[ref];root.append(el('h4','実装 / Implementation'));
+    if(fn){const link=el('a',ref);link.href=sourceURL(fn.path);root.append(link,el('p',fn.path+' · L'+fn.line+(fn.ids?' · '+fn.ids.join(', '):''),'muted'));}
+    else root.append(el('code',ref+' · 未検出 / Missing'));
+    const ids=s.evidence[ref],list=el('details'),summary=el('summary',ids.length+' 件のテスト / Witness tests');
+    list.append(summary);
+    const ul=el('ul');for(const i of ids){const li=el('li');li.append(el('code',data.tests[i]));ul.append(li);}list.append(ul);root.append(list);
+  }
+  if(s.outcome)root.append(el('p','照合した結果 / Required result · '+s.outcome,'muted'));
+  for(const [caption,neighbors] of [['前の工程 / From',s.previous.map(id=>byId.get(id))],['次の工程 / To',s.flow.steps.filter(n=>n.previous.includes(s.id))]]){
+    if(neighbors.length){root.append(el('h4',caption));for(const n of neighbors)root.append(button(n.id+' · '+bi(n),'linkBtn',()=>selectStep(n,true)));}
+  }
+}
+function render(){
+  $('flowSelect').value=selected.flow.id;$('flowTitle').replaceChildren(el('span',selected.flow.ja+' '),el('small',selected.flow.en));
+  $('stats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',filter===b.dataset.state));
+  renderMatrix();drawGraph();renderDetail();
+}
+function renderCode(){
+  const root=$('modules');root.replaceChildren();
+  const query=$('codeSearch').value.trim().toLowerCase(), modules=new Map();
+  for(const [ref,fn] of Object.entries(data.functions)){
+    if(query&&!(ref+' '+fn.path).toLowerCase().includes(query))continue;
+    if(!modules.has(fn.path))modules.set(fn.path,[]);
+    modules.get(fn.path).push([ref,fn]);
+  }
+  for(const [path,functions] of modules){
+    const d=el('details'),linked=functions.filter(([key])=>byRef.has(key)).length;
+    d.open=!!query;d.append(el('summary',path+' · '+linked+'/'+functions.length+' 工程に対応 / linked to steps'));
+    for(const [key,fn] of functions){
+      const row=el('div','','fn'),name=el('a',key+' · L'+fn.line);name.href=sourceURL(path);row.append(name);
+      const cell=el('span',fn.tests.length+' テストで呼出 / tests entered');for(const s of byRef.get(key)||[])cell.append(button(s.id+' · '+bi(s),'linkBtn',()=>{setView('flow');selectStep(s,true);}));row.append(cell);d.append(row);
+    }root.append(d);
+  }
+  const files=data.files.filter(path=>path.toLowerCase().includes(query));
+  const d=el('details');d.open=!!query;d.append(el('summary','全ソースファイル / Repository source inventory ('+files.length+')'));
+  const list=el('ul');for(const path of files){const li=el('li'),a=el('a',path);a.href=sourceURL(path);li.append(a);list.append(li);}d.append(list);root.append(d);
+}
+$('meta').textContent=data.flows.length+' 業務 / workflows · '+all.length+' 工程 / activities · '+data.testCount+' 製品テスト / product tests'+(data.skipped?' ('+data.skipped+' skipped)':'')+' · '+data.revision+' · SUT '+data.productHash.slice(0,8)+(data.importInfo?.state==='indexed'?' · 静的解析 / Static analysis':'');
+$('codeMeta').textContent=data.files.length+' source files · '+Object.keys(data.functions).length+' 製品関数 / product functions · '+Object.values(data.functions).filter(f=>f.tests.length).length+' 関数をテストで呼出 / entered in tests';
+$('filter').add(new Option('すべて / All','all'));
+for(const [key,[symbol,ja,en]] of Object.entries(states)){
+  const b=button('','stat '+key,()=>setFilter(filter===key?'all':key));b.dataset.state=key;
+  b.append(el('b',totals[key]||0),el('span',symbol+' '+ja+' '),el('small',en));$('stats').append(b);$('filter').add(new Option(label(key),key));
+}
+for(const f of data.flows)$('flowSelect').add(new Option(bi(f),f.id));
+$('flowSelect').onchange=()=>{const f=data.flows.find(f=>f.id===$('flowSelect').value);selectStep(f.steps.find(s=>s.status===filter)||f.steps[0]);};
+$('flowTab').onclick=()=>setView('flow');$('codeTab').onclick=()=>setView('code');$('filter').onchange=()=>setFilter($('filter').value);$('codeSearch').oninput=renderCode;
+let resize=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(()=>{if(view==='flow')drawGraph();});});
+setView('flow');
+</script></body></html>
