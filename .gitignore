@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 .env*
 runs/
+app/web/fixtures/verdict-latest.json
