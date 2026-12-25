@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `design-system/`: dashboard components restyled to the Digital Agency Design System (DADS) v2.18.3. DTCG tokens, generated CSS variables, `tk-*` component classes and a static preview. Status colors map to DADS Chip Label (Filled 1) families. Layout stays Tekigo's own.
+
 - Added the Tekigō film and promotional video projects with their editable compositions, media assets and 90-second renders.
 
 - English headings, labels and controls in the workflow workspace now use the bundled Inter variable font in place of system fonts, including in standalone reports.
