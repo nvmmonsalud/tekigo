@@ -1,6 +1,8 @@
 # Tekigo design system (DADS-based)
 
-These are the components the workflow coverage dashboard uses, restyled to the Digital Agency Design System (DADS, デジタル庁デザインシステム), using the values in its Figma design data, v2.18.3. Buttons, select boxes, tabs, chip labels, colors, type and radii come from DADS. Page layout is Tekigo's own and does not follow the DADS layout rules.
+These are components for the workflow coverage dashboard, restyled to the Digital Agency Design System ([DADS, デジタル庁デザインシステム](https://design.digital.go.jp/dads/)), using the values in its Figma design data, v2.18.3. Buttons, select boxes, tabs, chip labels, colors, type and radii come from DADS. Page layout is Tekigo's own and does not follow the DADS layout rules.
+
+The dashboard (`docs/workflow-dashboard.html`) does not use these components yet.
 
 [Preview the components](index.html) (open the file in a browser; it has no dependencies or network requests).
 
@@ -46,16 +48,13 @@ Unverified uses Light Blue rather than the Key blue so status never looks like a
 
 Never rely on color alone: every status also carries a glyph (✓ ◐ ○ ×) and a label.
 
-## Figma
-
-The same tokens and components are in the Tekigo Figma file, page "Tekigo":
-
-- Variable collection **DADS v2.18.3** (DADS color names, `Tekigo/Status/*` aliases, `BorderRadius/*`) and text styles under **DADS/**.
-- Frame **Tekigo × DADS · components** holds the component sets Button, Select box, Tab item, Chip label · status, Coverage cell, Flow node and Stat card, plus Info button and Info popup.
-- Frame **業務フロー網羅状況 · 日本語 (1440)** is the dashboard for Japanese users, with no English text. Frame **Workflow coverage · English (1440)** is the English-only version for presentations. Each is a prototype starting point.
-- In both frames, an info button (i) sits next to each of the eight workflow names and the graph title. Tapping it opens a **Popup · JA/EN · …** overlay explaining the government term. The overlay closes from its × button or by tapping outside the card. The explanations summarize 機能要件 v2.0 (`data/spec/v2.0.json`, chapters 1–8) and the こども家庭庁 業務フロー chart (`data/raw/workflow/`), and each popup cites its chapter and page.
-
 ## Notes
 
 - Fonts: DADS specifies Noto Sans JP and Noto Sans Mono. The CSS lists them first with system fallbacks and loads no web fonts, so the dashboard keeps working offline. In Figma, Roboto Mono stands in for Noto Sans Mono, which that file doesn't have.
-- Values were read from the DADS Figma community file (v2.18.3). Check the DADS terms of use before redistributing the design data outside this repository.
+- Values were read from the DADS design data on [Figma Community](https://www.figma.com/@digitalagencyjp) (v2.18.3). The Digital Agency publishes that data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see its [terms of use (利用上の注意事項)](https://design.digital.go.jp/dads/introduction/notices/).
+
+## Credit
+
+出典：デジタル庁デザインシステムウェブサイト https://design.digital.go.jp/dads/ およびデジタル庁Figma Community https://www.figma.com/@digitalagencyjp をもとに Tekigō が作成。
+
+Adapted by Tekigō from the Digital Agency Design System. The Digital Agency did not create or endorse these components.

@@ -1,5 +1,5 @@
 /* Tekigo components on Digital Agency Design System (DADS) v2.18.3 tokens.
-   Requires tokens.css. Figma: "Tekigo × DADS · components" (see README.md). */
+   Requires tokens.css. Sources and terms: see README.md. */
 
 /* ---------- Base ---------- */
 .tk {
@@ -22,15 +22,15 @@
 .tk-std-20b-150 { font-size: var(--dads-typography-std-20b-150-size); font-weight: var(--dads-typography-std-20b-150-weight); line-height: var(--dads-typography-std-20b-150-line-height); letter-spacing: var(--dads-typography-std-20b-150-letter-spacing); }
 .tk-std-16b-170 { font-size: var(--dads-typography-std-16b-170-size); font-weight: var(--dads-typography-std-16b-170-weight); line-height: var(--dads-typography-std-16b-170-line-height); letter-spacing: var(--dads-typography-std-16b-170-letter-spacing); }
 .tk-std-16n-170 { font-size: var(--dads-typography-std-16n-170-size); font-weight: var(--dads-typography-std-16n-170-weight); line-height: var(--dads-typography-std-16n-170-line-height); letter-spacing: var(--dads-typography-std-16n-170-letter-spacing); }
-.tk-dns-16b-120 { font-size: var(--dads-typography-dns-16b-120-size); font-weight: var(--dads-typography-dns-16b-120-weight); line-height: var(--dads-typography-dns-16b-120-line-height); }
-.tk-dns-16n-120 { font-size: var(--dads-typography-dns-16n-120-size); font-weight: var(--dads-typography-dns-16n-120-weight); line-height: var(--dads-typography-dns-16n-120-line-height); }
-.tk-dns-14b-130 { font-size: var(--dads-typography-dns-14b-130-size); font-weight: var(--dads-typography-dns-14b-130-weight); line-height: var(--dads-typography-dns-14b-130-line-height); }
-.tk-dns-14n-130 { font-size: var(--dads-typography-dns-14n-130-size); font-weight: var(--dads-typography-dns-14n-130-weight); line-height: var(--dads-typography-dns-14n-130-line-height); }
-.tk-dns-14n-120 { font-size: var(--dads-typography-dns-14n-120-size); font-weight: var(--dads-typography-dns-14n-120-weight); line-height: var(--dads-typography-dns-14n-120-line-height); }
+.tk-dns-16b-120 { font-size: var(--dads-typography-dns-16b-120-size); font-weight: var(--dads-typography-dns-16b-120-weight); line-height: var(--dads-typography-dns-16b-120-line-height); letter-spacing: var(--dads-typography-dns-16b-120-letter-spacing); }
+.tk-dns-16n-120 { font-size: var(--dads-typography-dns-16n-120-size); font-weight: var(--dads-typography-dns-16n-120-weight); line-height: var(--dads-typography-dns-16n-120-line-height); letter-spacing: var(--dads-typography-dns-16n-120-letter-spacing); }
+.tk-dns-14b-130 { font-size: var(--dads-typography-dns-14b-130-size); font-weight: var(--dads-typography-dns-14b-130-weight); line-height: var(--dads-typography-dns-14b-130-line-height); letter-spacing: var(--dads-typography-dns-14b-130-letter-spacing); }
+.tk-dns-14n-130 { font-size: var(--dads-typography-dns-14n-130-size); font-weight: var(--dads-typography-dns-14n-130-weight); line-height: var(--dads-typography-dns-14n-130-line-height); letter-spacing: var(--dads-typography-dns-14n-130-letter-spacing); }
+.tk-dns-14n-120 { font-size: var(--dads-typography-dns-14n-120-size); font-weight: var(--dads-typography-dns-14n-120-weight); line-height: var(--dads-typography-dns-14n-120-line-height); letter-spacing: var(--dads-typography-dns-14n-120-letter-spacing); }
 .tk-oln-16b-100 { font-size: var(--dads-typography-oln-16b-100-size); font-weight: var(--dads-typography-oln-16b-100-weight); line-height: var(--dads-typography-oln-16b-100-line-height); letter-spacing: var(--dads-typography-oln-16b-100-letter-spacing); }
 .tk-oln-16n-100 { font-size: var(--dads-typography-oln-16n-100-size); font-weight: var(--dads-typography-oln-16n-100-weight); line-height: var(--dads-typography-oln-16n-100-line-height); letter-spacing: var(--dads-typography-oln-16n-100-letter-spacing); }
 .tk-oln-14b-100 { font-size: var(--dads-typography-oln-14b-100-size); font-weight: var(--dads-typography-oln-14b-100-weight); line-height: var(--dads-typography-oln-14b-100-line-height); letter-spacing: var(--dads-typography-oln-14b-100-letter-spacing); }
-.tk-mono { font-family: var(--dads-font-family-mono); font-size: var(--dads-typography-mono-14n-150-size); line-height: var(--dads-typography-mono-14n-150-line-height); }
+.tk-mono { font-family: var(--dads-font-family-mono); font-size: var(--dads-typography-mono-14n-150-size); line-height: var(--dads-typography-mono-14n-150-line-height); letter-spacing: var(--dads-typography-mono-14n-150-letter-spacing); }
 .tk-muted { color: var(--tekigo-text-muted); }
 .tk-primary { color: var(--tekigo-text-primary); }
 
@@ -70,7 +70,7 @@
 .tk-tab {
   padding: 16px 16px 22px; border: 0; background: var(--dads-color-neutral-white); cursor: pointer; position: relative;
   color: var(--tekigo-text-primary); font-family: var(--dads-font-family-sans);
-  font-size: var(--dads-typography-dns-16n-120-size); font-weight: var(--dads-typography-dns-16n-120-weight); line-height: var(--dads-typography-dns-16n-120-line-height);
+  font-size: var(--dads-typography-dns-16n-120-size); font-weight: var(--dads-typography-dns-16n-120-weight); line-height: var(--dads-typography-dns-16n-120-line-height); letter-spacing: var(--dads-typography-dns-16n-120-letter-spacing);
 }
 .tk-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; }
 .tk-tab:hover { background: var(--dads-color-neutral-solid-gray-50); text-decoration: underline; }
@@ -102,10 +102,10 @@
   background: var(--tekigo-surface-card); border: 1px solid var(--tekigo-border-default); border-radius: var(--dads-radius-16); overflow: hidden;
 }
 .tk-stat::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--tk-border); }
-.tk-stat__label { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; white-space: nowrap; color: var(--tk-ink); font-size: var(--dads-typography-dns-16b-120-size); font-weight: var(--dads-typography-dns-16b-120-weight); line-height: var(--dads-typography-dns-16b-120-line-height); }
-.tk-stat__label small { color: var(--tekigo-text-muted); font-weight: 400; font-size: var(--dads-typography-dns-14n-130-size); }
+.tk-stat__label { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; white-space: nowrap; color: var(--tk-ink); font-size: var(--dads-typography-dns-16b-120-size); font-weight: var(--dads-typography-dns-16b-120-weight); line-height: var(--dads-typography-dns-16b-120-line-height); letter-spacing: var(--dads-typography-dns-16b-120-letter-spacing); }
+.tk-stat__label small { color: var(--tekigo-text-muted); font-weight: 400; font-size: var(--dads-typography-dns-14n-130-size); letter-spacing: var(--dads-typography-dns-14n-130-letter-spacing); }
 .tk-stat__value { color: var(--tekigo-text-primary); font-size: var(--dads-typography-std-32b-150-size); font-weight: var(--dads-typography-std-32b-150-weight); line-height: var(--dads-typography-std-32b-150-line-height); }
-.tk-stat__value small { margin-left: 6px; color: var(--tekigo-text-muted); font-weight: 400; font-size: var(--dads-typography-dns-14n-130-size); }
+.tk-stat__value small { margin-left: 6px; color: var(--tekigo-text-muted); font-weight: 400; font-size: var(--dads-typography-dns-14n-130-size); letter-spacing: var(--dads-typography-dns-14n-130-letter-spacing); }
 
 /* ---------- Coverage cell ---------- */
 .tk-cell {
@@ -114,16 +114,17 @@
   font-family: var(--dads-font-family-sans); font-size: var(--dads-typography-oln-14b-100-size); font-weight: var(--dads-typography-oln-14b-100-weight); line-height: 1;
 }
 .tk-cell[aria-pressed="true"] { outline: 2px solid var(--dads-color-key-900); outline-offset: 1px; }
+.tk .tk-cell[aria-pressed="true"]:focus-visible { outline: 4px solid var(--tekigo-focus-ring); outline-offset: 2px; box-shadow: inset 0 0 0 2px var(--dads-color-key-900); }
 
 /* ---------- Flow node ---------- */
 .tk-node {
   width: 216px; display: grid; gap: 4px; padding: 12px 16px; text-align: left;
   border: 1px solid var(--tk-border); border-radius: var(--dads-radius-8); background: var(--tk-surface);
+  font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer;
 }
 .tk-node[aria-pressed="true"] { border: 2px solid var(--dads-color-key-900); padding: 11px 15px; box-shadow: var(--dads-elevation-1); }
-.tk-node__branch { padding-bottom: 4px; border-bottom: 1px solid var(--tk-border); color: var(--tk-ink); font-size: var(--dads-typography-dns-14n-120-size); line-height: var(--dads-typography-dns-14n-120-line-height); }
-.tk-node__title { color: var(--tekigo-text-primary); font-size: var(--dads-typography-dns-16b-120-size); font-weight: var(--dads-typography-dns-16b-120-weight); line-height: var(--dads-typography-dns-16b-120-line-height); }
-.tk-node__subtitle { color: var(--tekigo-text-body); font-size: var(--dads-typography-dns-14n-130-size); line-height: var(--dads-typography-dns-14n-130-line-height); }
+.tk-node__branch { padding-bottom: 4px; border-bottom: 1px solid var(--tk-border); color: var(--tk-ink); font-size: var(--dads-typography-dns-14n-120-size); line-height: var(--dads-typography-dns-14n-120-line-height); letter-spacing: var(--dads-typography-dns-14n-120-letter-spacing); }
+.tk-node__title { color: var(--tekigo-text-primary); font-size: var(--dads-typography-dns-16b-120-size); font-weight: var(--dads-typography-dns-16b-120-weight); line-height: var(--dads-typography-dns-16b-120-line-height); letter-spacing: var(--dads-typography-dns-16b-120-letter-spacing); }
+.tk-node__subtitle { color: var(--tekigo-text-body); font-size: var(--dads-typography-dns-14n-130-size); line-height: var(--dads-typography-dns-14n-130-line-height); letter-spacing: var(--dads-typography-dns-14n-130-letter-spacing); }
 .tk-node__status { display: flex; gap: 6px; color: var(--tk-ink); font-size: var(--dads-typography-oln-14b-100-size); font-weight: var(--dads-typography-oln-14b-100-weight); line-height: var(--dads-typography-oln-14b-100-line-height); letter-spacing: var(--dads-typography-oln-14b-100-letter-spacing); }
-.tk-node__status span { opacity: 0.8; }
 .tk-graph-edge { stroke: var(--tekigo-border-edge); stroke-width: 1.5; fill: none; }
